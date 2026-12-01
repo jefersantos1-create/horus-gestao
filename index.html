@@ -356,6 +356,14 @@ select:hover, .search:hover { border-color: var(--faint); }
 .auth-card p { margin: 0; }
 .logo.dark { color: var(--ink); }
 .btn.full { width: 100%; justify-content: center; padding: 11px 16px; }
+.auth-card.wide { width: min(580px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
+.termo-box { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg, #F6F4FB); font-size: 13px; line-height: 1.5; }
+.termo-box h3 { font-size: 13px; margin: 12px 0 4px; }
+.termo-box h3:first-child { margin-top: 0; }
+.termo-box p, .termo-box li { margin: 0 0 6px; }
+.termo-box ul { padding-left: 18px; margin: 0 0 6px; }
+.termo-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.termo-ok input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
 .auth-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .fok { color: var(--ok); font-size: 13px; margin: 0; font-weight: 600; }
 .welcome { display: grid; gap: 10px; margin: 14px 0 4px; }
@@ -1946,6 +1954,7 @@ details.pd-rec:not([open]) > .pd-sum { margin-bottom: 0 !important; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
+window.DONNA_VERSAO = '2026.11.30b · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -2605,7 +2614,8 @@ App.ICONES = {
 /* js/core/demo.js */
 /*
  * Dados de demonstração.
- * As 4 responsabilidades são as suas reais e NÃO são marcadas como demonstração.
+ * As 4 responsabilidades são um ponto de partida genérico (servem para qualquer assessor;
+ * dá para renomear em Frentes) e NÃO são marcadas como demonstração.
  * Atividades e metas de exemplo levam demo:true e podem ser apagadas em "Backup e dados".
  * As datas são relativas ao dia em que os dados foram criados.
  */
@@ -2615,8 +2625,8 @@ App.ICONES = {
 
   Demo.RESP = [
     { id: 'r_assessoria', nome: 'Assessoria de Investimentos', descricao: 'Carteira de clientes, captação e relacionamento.', cor: '#6E3FF0' },
-    { id: 'r_vida', nome: 'Capitão de Vida', descricao: 'Liderança do time de seguros de vida.', cor: '#2F855A' },
-    { id: 'r_xceed', nome: 'Capitão de Xceed', descricao: 'Liderança e prospecção do Xceed.', cor: '#1E7A86' },
+    { id: 'r_vida', nome: 'Seguros e proteção', descricao: 'Vida, saúde, auto, residencial e RC.', cor: '#2F855A' },
+    { id: 'r_xceed', nome: 'Prospecção', descricao: 'Novos clientes e indicações.', cor: '#1E7A86' },
     { id: 'r_pessoal', nome: 'Projetos pessoais', descricao: 'Família, casa, estudos e saúde.', cor: '#B7791F' }
   ];
 
@@ -2653,11 +2663,11 @@ App.ICONES = {
       { titulo: 'Ligar para as indicações do cliente A', responsabilidadeId: R('r_assessoria'), categoria: C, prazo: d(1), prioridade: 'media', status: 'andamento', metaId: 'm_contatos' },
       { titulo: 'Revisar carteira do cliente exemplo', responsabilidadeId: R('r_assessoria'), categoria: 'Carteira', prazo: d(-1), prioridade: 'urgente', status: 'pendente' },
       { titulo: 'Enviar relatório mensal aos clientes', responsabilidadeId: R('r_assessoria'), categoria: 'Relacionamento', prazo: d(5), prioridade: 'media', status: 'pendente' },
-      { titulo: 'Reunião semanal com o time de Vida', responsabilidadeId: R('r_vida'), categoria: 'Gestão do time', prazo: t, prioridade: 'media', status: 'andamento' },
-      { titulo: 'Treinamento de Whole Life para novos assessores', responsabilidadeId: R('r_vida'), categoria: 'Treinamento', prazo: d(4), prioridade: 'alta', status: 'pendente' },
+      { titulo: 'Revisar propostas de seguro em andamento', responsabilidadeId: R('r_vida'), categoria: 'Gestão do time', prazo: t, prioridade: 'media', status: 'andamento' },
+      { titulo: 'Estudar a nova tabela de seguro de vida', responsabilidadeId: R('r_vida'), categoria: 'Treinamento', prazo: d(4), prioridade: 'alta', status: 'pendente' },
       { titulo: 'Acompanhar propostas pendentes na seguradora', responsabilidadeId: R('r_vida'), categoria: 'Operacional', prazo: d(2), prioridade: 'alta', status: 'adiada', adiamentos: 1 },
       { titulo: 'Planejar ação de prospecção do próximo mês', responsabilidadeId: R('r_xceed'), categoria: 'Prospecção', prazo: d(2), prioridade: 'media', status: 'pendente', metaId: 'm_prosp' },
-      { titulo: 'Feedback individual com a equipe', responsabilidadeId: R('r_xceed'), categoria: 'Gestão do time', prazo: d(-4), prioridade: 'media', status: 'concluida' },
+      { titulo: 'Ligar para 5 indicações novas', responsabilidadeId: R('r_xceed'), categoria: 'Indicações', prazo: d(-4), prioridade: 'media', status: 'concluida' },
       { titulo: 'Organizar finanças da casa', responsabilidadeId: R('r_pessoal'), categoria: 'Casa', prazo: d(-1), prioridade: 'media', status: 'pendente' },
       { titulo: 'Renovar CNH', responsabilidadeId: R('r_pessoal'), categoria: 'Documentos', prazo: d(12), prioridade: 'baixa', status: 'pendente' },
       { titulo: 'Proposta de consórcio imobiliário', responsabilidadeId: R('r_assessoria'), categoria: 'Negócios', prazo: d(2), prioridade: 'alta', status: 'andamento', tipoNegocio: 'consorcio', cliente: 'Cliente Exemplo 1', valorNegocio: 500000, descricao: 'Carta de crédito para o apartamento novo.' },
@@ -3819,7 +3829,7 @@ App.ICONES = {
           <button class="btn primary full" type="submit">${modo === 'entrar' ? 'Entrar' : modo === 'criar' ? 'Criar conta' : 'Enviar link'}</button>
         </form>
         <div class="auth-links">
-          ${modo === 'entrar' ? '<button class="link" data-m="criar">Criar conta</button><button class="link" data-m="esqueci">Esqueci minha senha</button>' : '<button class="link" data-m="entrar">Voltar para entrar</button>'}
+          ${modo === 'entrar' ? '<span class="muted small">Acesso por convite</span><button class="link" data-m="esqueci">Esqueci minha senha</button>' : '<button class="link" data-m="entrar">Voltar para entrar</button>'}
         </div></div>`;
       el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { modo = b.dataset.m; desenhar(); });
       const f = el.querySelector('#fAuth');
@@ -3848,6 +3858,84 @@ App.ICONES = {
     };
     desenhar();
   };
+
+  /* ---------- Primeiro acesso de um assessor convidado: nome, senha e aceite do termo (30/11) ----------
+     O aceite fica gravado em perfis (termo_versao, termo_aceito_em) pela função aceitar_termo. O admin não passa por aqui. */
+  C.TERMO_VERSAO = 'piloto-v1 · 30/11/2026';
+  C.TERMO_HTML = `
+    <h3>1. O que é</h3>
+    <p>A Donna AI é um painel de gestão para assessores de investimento, em fase de <b>piloto</b> (versão de teste). O piloto é gratuito e é conduzido pelo Jeferson, responsável pela Donna AI. Ao participar, você ajuda a testar e melhorar o produto.</p>
+    <h3>2. Versão de teste</h3>
+    <ul><li>Podem acontecer falhas, mudanças de tela e interrupções. Não há garantia de continuidade do serviço.</li>
+      <li>A Donna AI <b>não substitui</b> os sistemas oficiais do escritório nem da XP. Confira nas fontes oficiais qualquer informação antes de tomar uma decisão ou falar com um cliente.</li>
+      <li>Nesta fase, o uso não é uma ferramenta oficial do escritório.</li></ul>
+    <h3>3. Os dados que você coloca</h3>
+    <ul><li>Você é responsável pelos dados de clientes que cadastrar e por ter autorização para usá-los no seu trabalho de assessoria, seguindo as regras do escritório e da XP.</li>
+      <li>Cadastre só o necessário para o atendimento. <b>Não coloque</b> senhas, CPF completo, dados de acesso a contas ou documentos pessoais dos clientes.</li>
+      <li>Da XP, só entra o que você mesmo digitar (como o PL total). A Donna AI não se conecta aos sistemas da XP.</li></ul>
+    <h3>4. Onde os dados ficam e quem vê</h3>
+    <ul><li>Os dados ficam num banco de dados na nuvem (Supabase), com servidores em <b>São Paulo</b>.</li>
+      <li>O acesso exige senha e <b>verificação em duas etapas</b>. Cada assessor vê só os próprios dados; nenhum outro assessor vê os seus clientes.</li>
+      <li>O responsável pela Donna AI tem acesso técnico ao banco para manutenção, backup e suporte. Ele não consulta nem usa os dados dos seus clientes, a não ser a seu pedido (por exemplo, para resolver um problema) ou por obrigação legal.</li>
+      <li>Nesta fase, nenhuma inteligência artificial lê os dados dos seus clientes sem você saber. Se isso mudar, você será avisado antes e poderá escolher.</li>
+      <li>Os dados não são vendidos, compartilhados nem usados para outra finalidade.</li></ul>
+    <h3>5. Sua conta</h3>
+    <ul><li>O login é pessoal: não compartilhe senha nem o app de verificação.</li>
+      <li>Avise na hora se perder o celular ou suspeitar de acesso indevido.</li></ul>
+    <h3>6. Saída e exclusão</h3>
+    <ul><li>Você pode sair do piloto a qualquer momento. Antes, pode baixar um backup completo em Ajustes › Backup e dados.</li>
+      <li>Quando você sair, ou quando o piloto terminar, os seus dados são apagados do banco em até 30 dias.</li></ul>
+    <h3>7. Incidentes</h3>
+    <p>Se houver qualquer incidente de segurança que envolva os seus dados, você será avisado assim que ele for identificado, com o que aconteceu e o que foi feito.</p>
+    <h3>8. Sigilo e ideias</h3>
+    <p>O que você vir do produto durante o piloto é confidencial. Sugestões e ideias que você der podem ser usadas para melhorar a Donna AI.</p>
+    <h3>9. Mudanças neste termo</h3>
+    <p>Se o termo mudar, a nova versão será mostrada no app e precisará do seu aceite para continuar.</p>`;
+
+  C.perfil = async uid => {
+    try { const { data, error } = await sb.from('perfis').select('nome, admin, termo_aceito_em, termo_versao').eq('user_id', uid).maybeSingle(); return error ? null : data; }
+    catch (e) { return null; }
+  };
+  C.precisaTermo = p => !!(p && !p.admin && (!p.termo_aceito_em || p.termo_versao !== C.TERMO_VERSAO));
+
+  C.primeiroAcesso = (user, perfil, aoOk) => {
+    const meta = user.user_metadata || {};
+    const precisaSenha = !!user.invited_at && !meta.senha_criada;
+    const novo = !perfil || !perfil.termo_aceito_em;
+    const el = document.createElement('div'); el.className = 'auth'; document.body.appendChild(el);
+    el.innerHTML = `<div class="auth-card wide">
+      <b class="logo dark">Donna <span>AI</span></b>
+      <h1>${novo ? 'Crie sua conta' : 'O termo de uso mudou'}</h1>
+      <p class="muted small">${novo ? 'Bem-vindo ao piloto da Donna AI. Falta pouco: confirme seu nome' + (precisaSenha ? ', crie sua senha' : '') + ' e leia o termo de uso.' : 'Leia a nova versão do termo de uso para continuar.'}</p>
+      <form class="form" id="fPa">
+        <label class="f full"><span>Seu nome</span><input name="nome" required maxlength="80" autocomplete="name" value="${U.esc((perfil && perfil.nome) || meta.nome || '')}"></label>
+        <label class="f full"><span>E-mail</span><input value="${U.esc(user.email || '')}" disabled></label>
+        ${precisaSenha ? `<label class="f"><span>Crie uma senha</span><input type="password" name="senha" minlength="8" required autocomplete="new-password" placeholder="Mínimo 8 caracteres"></label>
+        <label class="f"><span>Repita a senha</span><input type="password" name="senha2" minlength="8" required autocomplete="new-password"></label>` : ''}
+        <div class="f full"><span>Termo de uso do piloto <span class="muted small">(${U.esc(C.TERMO_VERSAO)})</span></span><div class="termo-box">${C.TERMO_HTML}</div></div>
+        <label class="termo-ok full"><input type="checkbox" name="aceito" required><span>Li e aceito o Termo de uso do piloto da Donna AI.</span></label>
+        <p class="ferr full" id="paErr" hidden></p>
+        <button class="btn primary full" type="submit">${novo ? 'Criar minha conta' : 'Aceitar e continuar'}</button>
+      </form>
+      <div class="auth-links"><button class="link" id="paSair">Sair</button></div></div>`;
+    const f = el.querySelector('#fPa'), err = m => { const e = el.querySelector('#paErr'); e.textContent = m; e.hidden = false; };
+    el.querySelector('#paSair').onclick = async () => { try { await sb.auth.signOut(); } catch (e) {} Store.limparCopiaLocal(); location.reload(); };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const nome = f.nome.value.trim();
+      if (precisaSenha && f.senha.value !== f.senha2.value) return err('As duas senhas não são iguais.');
+      if (!f.aceito.checked) return err('Para continuar, marque que leu e aceita o termo.');
+      const bt = f.querySelector('button[type=submit]'); bt.disabled = true; bt.textContent = 'Aguarde...';
+      try {
+        const upd = precisaSenha ? { password: f.senha.value, data: { nome, senha_criada: true } } : { data: { nome } };
+        const r1 = await sb.auth.updateUser(upd); if (r1.error) throw r1.error;
+        const r2 = await sb.rpc('aceitar_termo', { p_versao: C.TERMO_VERSAO, p_nome: nome }); if (r2.error) throw r2.error;
+        el.remove(); aoOk();
+      } catch (x) { bt.disabled = false; bt.textContent = novo ? 'Criar minha conta' : 'Aceitar e continuar'; err(traduz(x)); }
+    };
+    setTimeout(() => f.nome.focus(), 30);
+  };
+  C.verTermo = () => App.UI.modal({ title: 'Termo de uso do piloto', size: 'md', body: `<p class="muted small">Versão ${U.esc(C.TERMO_VERSAO)}</p><div class="termo-box" style="max-height:none">${C.TERMO_HTML}</div>`, footer: '<button class="btn primary" data-close>Fechar</button>' });
 
   C.novaSenha = () => {
     App.UI.modal({
@@ -3881,9 +3969,9 @@ App.ICONES = {
       title: 'Bem-vindo à Donna AI', size: 'md',
       body: `<p>Sua conta está pronta e ainda não tem dados. Como você quer começar?</p>
         <div class="welcome">
-          <label class="wopt"><b>Trazer meus dados do painel antigo</b><span>Escolha o backup (.json) baixado em "Backup e dados" do arquivo que você já usava.</span><input type="file" accept=".json,application/json" id="wFile"></label>
-          <button class="wopt" data-w="resp"><b>Começar com as minhas 4 responsabilidades</b><span>Assessoria, Capitão de Vida, Capitão de Xceed e Projetos pessoais, sem atividades.</span></button>
-          <button class="wopt" data-w="demo"><b>Ver com exemplos</b><span>Inclui a Campanha de indicações 2027. Você apaga depois em "Backup e dados".</span></button>
+          <label class="wopt"><b>Restaurar um backup da Donna</b><span>Escolha um arquivo de backup (.json) baixado em Ajustes › Backup e dados.</span><input type="file" accept=".json,application/json" id="wFile"></label>
+          <button class="wopt" data-w="resp"><b>Começar do zero</b><span>Cria 4 frentes para organizar o trabalho: Assessoria de Investimentos, Seguros e proteção, Prospecção e Projetos pessoais. Dá para renomear depois.</span></button>
+          <button class="wopt" data-w="demo"><b>Ver com exemplos</b><span>Atividades, metas e negócios de exemplo para conhecer o app. Você apaga depois em Ajustes › Backup e dados.</span></button>
         </div><p class="ferr" id="wErr" hidden></p>`,
       onMount(el, api) {
         el.querySelector('#wFile').onchange = async e => {
@@ -3947,7 +4035,7 @@ App.ICONES = {
   };
   const campoCodigo = '<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="000000" class="mfa-code" autofocus>';
 
-  S.ativar = () => {
+  S.ativar = (opts = {}) => {
     const UI = App.UI; let fator = null, ok = false;
     UI.modal({
       title: 'Ativar verificação em duas etapas', size: 'sm',
@@ -3970,12 +4058,24 @@ App.ICONES = {
         el.querySelector('#mfaOk').disabled = false;
         el.querySelector('#fMfa').onsubmit = async e => {
           e.preventDefault(); const bt = el.querySelector('#mfaOk'); bt.disabled = true;
-          try { await verificar(fator.id, e.target.codigo.value.trim()); ok = true; ativoCache = true; api.close(); UI.toast('Verificação em duas etapas ativada'); App.render && App.render(); }
+          try { await verificar(fator.id, e.target.codigo.value.trim()); ok = true; ativoCache = true; api.close(); UI.toast('Verificação em duas etapas ativada'); if (opts.aoOk) opts.aoOk(); else App.render && App.render(); }
           catch (err) { const er = el.querySelector('#mfaErr'); er.textContent = traduz(err); er.hidden = false; bt.disabled = false; }
         };
       },
-      onClose() { if (!ok && fator) sb().auth.mfa.unenroll({ factorId: fator.id }).catch(() => {}); }
+      onClose() { if (!ok && fator) sb().auth.mfa.unenroll({ factorId: fator.id }).catch(() => {}); if (!ok && opts.aoCancelar) opts.aoCancelar(); }
     });
+  };
+
+  /* Assessor sem duas etapas não entra (30/11): tela cheia com o passo a passo */
+  S.exigirAtivacao = aoOk => {
+    const el = document.createElement('div'); el.className = 'auth'; document.body.appendChild(el);
+    el.innerHTML = `<div class="auth-card"><b class="logo dark">Donna <span>AI</span></b><h1>Último passo: proteja sua conta</h1>
+      <p class="muted small">A Donna AI guarda dados de clientes, por isso o login pede, além da senha, um código de 6 números gerado no seu celular (verificação em duas etapas).</p>
+      <p class="small">Você vai precisar de um app autenticador no celular: <b>Microsoft Authenticator</b> ou <b>Google Authenticator</b> (gratuitos).</p>
+      <button class="btn primary full" id="exAt">Ativar agora</button>
+      <div class="auth-links"><button class="link" id="exSair">Sair</button></div></div>`;
+    el.querySelector('#exSair').onclick = () => App.Cloud.sair();
+    el.querySelector('#exAt').onclick = () => { el.remove(); S.ativar({ aoOk, aoCancelar: () => S.exigirAtivacao(aoOk) }); };
   };
 
   S.desativar = async () => {
@@ -7576,7 +7676,7 @@ App.ICONES = {
     const ult = Store.config('ultimoBackup'), demo = Demo.count();
     const n = c => Store.all(c).length;
     el.innerHTML = `
-      <div class="page-h"><div><h1>Ajustes</h1><p class="muted">${Store.adapter().remote ? 'Seus dados ficam na nuvem. O backup em JSON é uma cópia extra, sua, para guardar.' : 'Seus dados ficam salvos neste navegador. Faça backups para não perdê-los e para levar a outro computador.'}</p></div></div>
+      <div class="page-h"><div><h1>Ajustes</h1><p class="muted small">${Store.adapter().email ? 'Conectado como <b>' + U.esc(Store.adapter().email) + '</b> · ' : ''}versão ${U.esc(window.DONNA_VERSAO || '')}${Store.adapter().remote ? ' · <button class="link" data-termo>termo de uso</button>' : ''}</p><p class="muted">${Store.adapter().remote ? 'Seus dados ficam na nuvem. O backup em JSON é uma cópia extra, sua, para guardar.' : 'Seus dados ficam salvos neste navegador. Faça backups para não perdê-los e para levar a outro computador.'}</p></div></div>
       ${App.Instalar && !App.Instalar.instalado() ? App.Instalar.cartao() : ''}
       <section class="card ajustes-links"><div class="card-h"><h2>Atalhos</h2></div>
         <div class="aj-grid">
@@ -7642,6 +7742,7 @@ App.ICONES = {
 
     el.querySelectorAll('[data-pv]').forEach(i => i.onchange = () => { App.Cli.alternarVisivel(i.dataset.pv, i.checked); UI.toast((i.dataset.pv === 'xp' ? 'XP' : App.Cli.produto(i.dataset.pv).nome) + (i.checked ? ' aparece' : ' escondido')); });
     el.querySelectorAll('[data-ant]').forEach(i => i.onchange = () => { App.Ren.salvarAntec(i.dataset.ant, i.value); UI.toast('Antecedência salva'); });
+    const lt = el.querySelector('[data-termo]'); if (lt) lt.onclick = () => App.Cloud.verTermo();
     el.querySelectorAll('[data-segdel]').forEach(b => b.onclick = () => { App.Cli.salvarSeguradoras(App.Cli.seguradoras().filter(x => x !== b.dataset.segdel)); V.render(el); });
     const sa = el.querySelector('#segAdd'); if (sa) sa.onsubmit = e => { e.preventDefault(); const v = sa.nome.value.trim(); if (!v) return; App.Cli.salvarSeguradoras(App.Cli.seguradoras().concat(v)); V.render(el); setTimeout(() => { const n = el.querySelector('#segAdd input'); if (n) n.focus(); }); };
     const bs = el.querySelector('#bkSem'); if (bs) bs.onclick = async () => { const m = await Backup.semanal(); if (m) UI.toast(m); V.render(el); };
@@ -9068,6 +9169,11 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       if (!s) { C.telaLogin(() => location.reload()); return; }
       /* duas etapas: quem tem código cadastrado e entrou só com a senha digita o código antes de ver os dados */
       if (App.Seg && await App.Seg.precisaCodigo()) { App.Seg.telaCodigo(() => location.reload()); return; }
+      /* Central (30/11): assessor convidado cria a senha e aceita o termo; depois ativa as duas etapas (obrigatório, exceto admin) */
+      const perfil = await C.perfil(s.user.id);
+      if (C.precisaTermo(perfil)) { C.primeiroAcesso(s.user, perfil, () => location.reload()); return; }
+      if (perfil && !perfil.admin && App.Seg && (await App.Seg.atualizar()) === false) { App.Seg.exigirAtivacao(() => location.reload()); return; }
+      try { C.sb().rpc('registrar_acesso').then(() => {}, () => {}); } catch (e) {}
       Store.useAdapter(C.adapter(s.user));
       Store.onStatus(statusUI);
       Store.init();
