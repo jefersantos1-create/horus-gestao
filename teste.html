@@ -1912,6 +1912,84 @@ details.pd-rec:not([open]) > .pd-sum { margin-bottom: 0 !important; }
 .vd-ben li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 4px; border-top: 1px solid var(--line); font-size: 13px; }
 @media (max-width: 560px) { .vd-th, .vd-cob li, .vd-tot { grid-template-columns: minmax(0, 1fr) 92px 66px; gap: 8px; } .vd-cob li, .vd-tot { font-size: 12.5px; } }
 
+/* 03/12 · filtro de responsabilidades: botão "Somente" em cada linha */
+.mf-row { display: flex; align-items: center; gap: 4px; border-radius: 8px; }
+.mf-row:hover { background: var(--surface-2); }
+.mf-row .mf-op { flex: 1; min-width: 0; }
+.mf-row .mf-op:hover { background: transparent; }
+.mf-row .mf-op span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mf-so { flex: none; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; font-weight: 600; padding: 6px 8px; border-radius: 8px; cursor: pointer; opacity: 0; }
+.mf-row:hover .mf-so, .mf-so:focus-visible { opacity: 1; }
+.mf-so:hover { background: var(--accent-soft); }
+@media (hover: none) { .mf-so { opacity: 1; } }
+
+/* 03/12 · agenda: reagendar/cancelar na Donna */
+.ag-acts { display: inline-flex; align-items: center; gap: 4px; }
+.ag-aj { width: 30px; height: 30px; opacity: .55; }
+.ag-it:hover .ag-aj, .ag-aj:focus-visible { opacity: 1; }
+@media (hover: none) { .ag-aj { opacity: .8; } }
+.ag-reag { color: #B45309; font-weight: 600; }
+.ag-ajtipo { display: flex; gap: 18px; }
+.ag-ajtipo label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.ag-ajdata { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; grid-column: 1 / -1; }
+.ag-ajdata[hidden] { display: none; }
+@media (max-width: 520px) { .ag-ajdata { grid-template-columns: 1fr 1fr; } .ag-ajdata label:first-child { grid-column: 1 / -1; } }
+
+/* 03/12 · Acompanhamentos (problemas em andamento) */
+.ptop .kpis.kp4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ptop .kpis.kp4 .kpi { padding: 12px 14px; min-width: 0; }
+.ptop .kpis.kp4 .kpi span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptop .kpis.kp4 .kpi b { font-size: 30px; }
+.kpi-ac small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi.k-ac-hoje { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); }
+.kpi.k-ac-hoje small, .kpi.k-ac-hoje span { color: var(--warn); }
+@media (max-width: 520px) { .ptop .kpis.kp4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ptop .kpis.kp4 .kpi b { font-size: 24px; } }
+.ac-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.ac-it { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 6px; border-top: 1px solid var(--line); cursor: pointer; border-radius: 8px; }
+.ac-it:first-child { border-top: 0; }
+.ac-it:hover, .ac-it:focus-visible { background: var(--surface-2); outline: none; }
+.ac-dot { width: 9px; height: 9px; border-radius: 50%; }
+.ac-b { display: grid; gap: 3px; min-width: 0; }
+.ac-b b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-m { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.ac-cli { color: var(--ink); font-weight: 600; }
+.ac-ult { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-q { font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: right; }
+.ac-q.hoje { color: var(--warn); font-weight: 700; }
+.ac-q.late { color: var(--late); font-weight: 700; }
+.ac-it.ac-res { opacity: .65; }
+.ac-st { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.ac-st.ac-and { background: var(--accent-soft); color: var(--accent); }
+.ac-st.ac-cli { background: #E6F1FB; color: #185FA5; }
+.ac-st.ac-emp { background: var(--warn-soft); color: var(--warn); }
+.ac-st.ac-ok { background: var(--ok-soft); color: var(--ok); }
+.ac-prio { margin: 0 0 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--line)); background: color-mix(in srgb, var(--warn-soft) 70%, var(--surface)); border-radius: 12px; }
+.ac-prio-h { display: flex; align-items: center; gap: 8px; color: var(--warn); font-size: 13px; }
+.ac-prio-h .ic { width: 16px; height: 16px; }
+.ac-prio .ac-it { padding: 8px 4px; }
+.ac-card .card-h .btn { margin-left: 8px; }
+.ac-card.ac-vazio { padding-top: 12px; padding-bottom: 12px; }
+.ac-card.ac-vazio .card-h { margin: 0; }
+.ac-mais { margin-top: 8px; }
+.ac-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ac-prod { font-size: 12.5px; font-weight: 600; color: var(--pc); }
+.ac-desc { white-space: pre-wrap; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; }
+.ac-upd { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 6px; }
+.ac-atal > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ac-upd .ac-atal { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ac-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 10px; }
+.ac-tl li { display: grid; gap: 2px; position: relative; font-size: 14px; }
+.ac-tl li::before { content: ''; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.ac-tl time { font-size: 12px; color: var(--muted); }
+.ac-tg { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) { .ac-it { grid-template-columns: 10px minmax(0, 1fr); } .ac-q { grid-column: 2; text-align: left; } }
+@media (max-width: 520px) { .ag-it { grid-template-columns: 46px minmax(0, 1fr) auto; } .ag-it .ag-acts { grid-column: 3; grid-row: 1; flex-direction: column-reverse; align-items: flex-end; } .ag-it .ag-acts .btn { grid-column: auto; } }
+.mf-pop { width: 310px; }
+@media (max-width: 520px) { .mf-pop { width: auto; } }
+@media (hover: hover) { .mf-so { display: none; opacity: 1; } .mf-row:hover .mf-so, .mf-row:focus-within .mf-so { display: inline-flex; } }
+
 </style>
 
 <div class="app">
@@ -1954,7 +2032,7 @@ details.pd-rec:not([open]) > .pd-sum { margin-bottom: 0 !important; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.11.30b · Central';
+window.DONNA_VERSAO = '2026.12.03 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -2100,7 +2178,7 @@ App.ICONES = {
  */
 (function (App) {
   const BASE = 'gestao-pessoal:dados:v1', QBASE = 'gestao-pessoal:fila:v1';
-  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas'];
+  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas', 'acompanhamentos'];
   const SCHEMA = 1;
 
   const ls = {
@@ -3681,9 +3759,9 @@ App.ICONES = {
     faturamento: ['id', 'data', 'cliente', 'tipo', 'descricao', 'valor', 'receita', 'responsabilidadeId', 'atividadeId', 'observacoes', 'demo', 'criadoEm', 'atualizadoEm']
   };
   /* Tabelas do faturamento guardam o registro inteiro em JSON (fácil de evoluir sem mudar o banco) */
-  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas' };
+  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas', acompanhamentos: 'acompanhamentos' };
   /* Tabelas novas: se ainda não existem no banco, o painel segue funcionando (guarda só neste aparelho) e avisa uma vez */
-  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true }, ausentes = {};
+  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true, acompanhamentos: true }, ausentes = {};
   const faltaTabela = e => /does not exist|could not find the table|PGRST205|42P01/i.test(((e && (e.message || '')) + ' ' + (e && e.code || '')));
   Object.assign(TABELAS, JSONT);
   const DATAS = ['inicio', 'prazo', 'fim', 'data', 'concluidaEm', 'em', 'criadoEm', 'atualizadoEm'];
@@ -5952,7 +6030,10 @@ App.ICONES = {
    Quem grava é o Claude (tarefas agendadas "Donna AI · agenda e resumo da manhã" e "Donna AI · revisão da semana");
    o painel só mostra. Nada de e-mail ou telefone de participantes: só nomes.
    agenda.dados  = { evId, titulo, inicio:'AAAA-MM-DDTHH:MM', fim, diaTodo, local, online, link, participantes:[nomes],
-                     clienteId, clienteNome, cancelado, prep:{ resumo, pontos:[...], perguntas:[...], em }, atualizadoEm }
+                     clienteId, clienteNome, cancelado, prep:{ resumo, pontos:[...], perguntas:[...], em }, atualizadoEm,
+                     ajuste:{ tipo:'reagendado'|'cancelado', inicio, fim, nota, em } }
+   03/12: "ajuste" é gravado pelo app (o assessor marca reagendado/cancelado na Donna). A rotina do Outlook faz merge
+   (dados || excluded.dados) e nunca manda "ajuste", então a marcação não é sobrescrita. O evento passa a valer pela data do ajuste.
    resumos.dados = { tipo:'manha'|'semana', data:'AAAA-MM-DD', titulo, recado:[linhas], blocos:[{ titulo, itens:[texto] }], geradoEm } */
 (function (App) {
   const { U, UI, Store } = App;
@@ -5964,7 +6045,13 @@ App.ICONES = {
   const nomeDia = iso => { const d = new Date(iso + 'T12:00:00'); return DIAS[d.getDay()] + ', ' + d.getDate() + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
 
   /* ---------- Agenda ---------- */
-  A.eventos = () => Store.all('agenda').filter(e => !e.cancelado && e.inicio).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  /* evento como vale para a tela: com reagendamento, a data nova; com cancelamento marcado na Donna, some */
+  A.efetivo = e => {
+    const aj = e.ajuste;
+    if (!aj || aj.tipo !== 'reagendado' || !aj.inicio) return e;
+    return { ...e, inicio: aj.inicio, fim: aj.fim || '', diaTodo: false, origInicio: e.inicio };
+  };
+  A.eventos = () => Store.all('agenda').filter(e => !e.cancelado && e.inicio && !(e.ajuste && e.ajuste.tipo === 'cancelado')).map(A.efetivo).sort((a, b) => a.inicio.localeCompare(b.inicio));
   A.doDia = d => A.eventos().filter(e => dia(e.inicio) === d);
   A.proximoDia = () => { const hoje = U.today(), e = A.eventos().find(x => dia(x.inicio) > hoje); return e ? dia(e.inicio) : null; };
   A.doCliente = cid => A.eventos().filter(e => e.clienteId === cid && dia(e.inicio) >= U.today());
@@ -5974,8 +6061,8 @@ App.ICONES = {
     return `<li class="ag-it${passou ? ' passou' : ''}${agoraJa ? ' agora' : ''}">
       <span class="ag-h">${e.diaTodo ? 'dia todo' : hora(e.inicio)}${e.fim && !e.diaTodo ? `<small>${hora(e.fim)}</small>` : ''}</span>
       <div class="ag-b"><b>${U.esc(e.titulo || 'Sem título')}</b>
-        <span class="ag-m">${e.clienteNome ? `<button class="ag-cli" data-agcli="${U.esc(e.clienteId || '')}" data-agnome="${U.esc(e.clienteNome)}">${U.esc(e.clienteNome)}</button>` : ''}${e.online ? '<span>online</span>' : e.local ? `<span>${U.esc(e.local)}</span>` : ''}${agoraJa ? '<span class="ag-agora">agora</span>' : ''}</span></div>
-      ${e.prep ? `<button class="btn sm ${passou ? 'ghost' : 'primary'}" data-agprep="${e.id}">Preparação</button>` : ''}</li>`;
+        <span class="ag-m">${e.origInicio ? `<span class="ag-reag" title="${U.esc((e.ajuste && e.ajuste.nota) || '')}">reagendado · era ${U.esc(U.fmtDate ? U.fmtDate(dia(e.origInicio)) : dia(e.origInicio))}${e.origInicio.length > 10 ? ' ' + hora(e.origInicio) : ''}</span>` : ''}${e.clienteNome ? `<button class="ag-cli" data-agcli="${U.esc(e.clienteId || '')}" data-agnome="${U.esc(e.clienteNome)}">${U.esc(e.clienteNome)}</button>` : ''}${e.online ? '<span>online</span>' : e.local ? `<span>${U.esc(e.local)}</span>` : ''}${agoraJa ? '<span class="ag-agora">agora</span>' : ''}</span></div>
+      <span class="ag-acts">${e.prep ? `<button class="btn sm ${passou ? 'ghost' : 'primary'}" data-agprep="${e.id}">Preparação</button>` : ''}<button class="icon-btn ag-aj" data-agaj="${e.id}" aria-label="Reagendar ou cancelar" title="Reagendar ou cancelar">${UI.icon('calendario')}</button></span></li>`;
   };
 
   /* Varredura 26/11 (F2): a leitura automática está atrasada? horarios = ['07:23'] (dias úteis).
@@ -6017,6 +6104,51 @@ App.ICONES = {
     });
   };
 
+  /* 03/12: marcar na Donna que a reunião foi reagendada ou cancelada (combinado fora do Outlook) */
+  /* grava o ajuste sem mexer em atualizadoEm, que mostra a hora da última leitura do Outlook */
+  const gravarAjuste = (id, ajuste) => { const rec = Store.get('agenda', id); if (!rec) return; const lido = rec.atualizadoEm; Store.update('agenda', id, { ajuste }, { silent: true }); rec.atualizadoEm = lido; Store.commit(); };
+  A.ajustar = id => {
+    const e = Store.get('agenda', id); if (!e) return;
+    const aj = e.ajuste || {}, ef = A.efetivo(e);
+    const base = aj.tipo === 'reagendado' && aj.inicio ? aj : { inicio: e.inicio, fim: e.fim };
+    const d0 = dia(base.inicio) || U.today(), h0 = e.diaTodo && !aj.inicio ? '' : hora(base.inicio), h1 = hora(base.fim || '');
+    UI.modal({
+      title: 'Reagendar ou cancelar', size: 'sm',
+      body: `<p class="muted small" style="margin:0 0 10px"><b>${U.esc(e.titulo || 'Compromisso')}</b><br>No Outlook: ${U.esc(nomeDia(dia(e.inicio)))}${e.diaTodo ? ' · dia todo' : ' · ' + hora(e.inicio)}. A mudança vale só aqui na Donna; o Outlook não é alterado.</p>
+        <form class="form" id="fAj">
+          <div class="f full ag-ajtipo"><label><input type="radio" name="tipo" value="reagendado" ${aj.tipo !== 'cancelado' ? 'checked' : ''}> Reagendado</label><label><input type="radio" name="tipo" value="cancelado" ${aj.tipo === 'cancelado' ? 'checked' : ''}> Cancelado</label></div>
+          <div class="ag-ajdata">
+            <label class="f"><span>Nova data</span><input type="date" name="data" value="${d0}"></label>
+            <label class="f"><span>Início</span><input type="time" name="hi" value="${h0}"></label>
+            <label class="f"><span>Fim</span><input type="time" name="hf" value="${h1}"></label>
+          </div>
+          <label class="f full"><span>Observação (opcional)</span><input name="nota" maxlength="200" value="${U.esc(aj.nota || '')}" placeholder="Ex.: remarcado pelo organizador por WhatsApp"></label>
+          <p class="ferr full" id="ajErr" hidden></p>
+        </form>`,
+      footer: `${e.ajuste ? '<button class="btn ghost" id="ajDesf">Desfazer</button>' : ''}<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fAj" type="submit">Salvar</button>`,
+      onMount(el, api) {
+        const f = el.querySelector('#fAj'), box = el.querySelector('.ag-ajdata');
+        const sync = () => { box.hidden = f.tipo.value === 'cancelado'; };
+        f.querySelectorAll('[name=tipo]').forEach(r => r.onchange = sync); sync();
+        const des = el.querySelector('#ajDesf'); if (des) des.onclick = () => { gravarAjuste(id, null); api.close(); UI.toast('Voltou para a data do Outlook'); App.render && App.render(); };
+        f.onsubmit = ev => {
+          ev.preventDefault();
+          const tipo = f.tipo.value, nota = f.nota.value.trim(), err = m => { const x = el.querySelector('#ajErr'); x.textContent = m; x.hidden = false; };
+          let novo;
+          if (tipo === 'cancelado') novo = { tipo, nota, em: new Date().toISOString() };
+          else {
+            if (!f.data.value || !f.hi.value) return err('Informe a nova data e o horário de início.');
+            if (f.hf.value && f.hf.value <= f.hi.value) return err('O fim precisa ser depois do início.');
+            novo = { tipo, inicio: f.data.value + 'T' + f.hi.value, fim: f.hf.value ? f.data.value + 'T' + f.hf.value : '', nota, em: new Date().toISOString() };
+          }
+          gravarAjuste(id, novo);
+          api.close(); UI.toast(tipo === 'cancelado' ? 'Marcado como cancelado' : 'Reagendado para ' + nomeDia(dia(novo.inicio)) + ' ' + hora(novo.inicio));
+          App.render && App.render();
+        };
+      }
+    });
+  };
+
   A.dia = d => {
     const evs = A.doDia(d);
     UI.modal({
@@ -6029,6 +6161,7 @@ App.ICONES = {
 
   const ligar = (el, api) => {
     el.querySelectorAll('[data-agprep]').forEach(b => b.onclick = () => A.prep(b.dataset.agprep));
+    el.querySelectorAll('[data-agaj]').forEach(b => b.onclick = () => { if (api) api.close(); A.ajustar(b.dataset.agaj); });
     el.querySelectorAll('[data-agcli]').forEach(b => b.onclick = () => { if (api) api.close(); if (b.dataset.agcli && App.Cli && App.Cli.cliente(b.dataset.agcli)) App.go('clientes', { cliente: b.dataset.agcli }, { origem: true }); else UI.toast(b.dataset.agnome + ' não está na base.', 'aviso'); });
     el.querySelectorAll('[data-agdia]').forEach(b => b.onclick = () => A.dia(b.dataset.agdia));
   };
@@ -6072,6 +6205,202 @@ App.ICONES = {
   };
 
   App.Agenda = A; App.Resumo = R;
+})(window.App = window.App || {});
+
+</script>
+<script>
+/* js/ui/acompanhamentos.js */
+/* Acompanhamentos (03/12/2026): problemas e tratativas que levam tempo para resolver e não podem sair do radar.
+   Sempre ligados a um cliente. Ex.: "Cartão MB bloqueado" do cliente X, aguardando a empresa.
+   acompanhamentos.dados = { clienteId, titulo, produto (id de Cli.PRODUTOS ou ''), descricao,
+     status: 'aberto' | 'aguardando_cliente' | 'aguardando_empresa' | 'resolvido',
+     proximo: 'AAAA-MM-DD' (próximo acompanhamento), resolvidoEm (ISO),
+     atualizacoes: [{ id, em (ISO), texto, status? (quando mudou a situação) }] }
+   Onde aparece: 4º quadro do Painel + faixa em "Minhas prioridades" (os que chegaram na data), Gestão e ficha do cliente.
+   Banco: tabela public.acompanhamentos (mesmo formato das outras: user_id, id, dados). Opcional no cloud.js. */
+(function (App) {
+  const { U, UI, Store } = App;
+  const Ac = {};
+  Ac.STATUS = [
+    { id: 'aberto', label: 'Em andamento', tom: 'ac-and' },
+    { id: 'aguardando_cliente', label: 'Aguardando cliente', tom: 'ac-cli' },
+    { id: 'aguardando_empresa', label: 'Aguardando empresa', tom: 'ac-emp' },
+    { id: 'resolvido', label: 'Resolvido', tom: 'ac-ok' }
+  ];
+  const st = id => Ac.STATUS.find(s => s.id === id) || Ac.STATUS[0];
+  const col = () => Store.all('acompanhamentos') || [];
+  const cliNome = a => { const c = App.Cli && App.Cli.cliente(a.clienteId); return c ? c.nome : (a.clienteNome || 'Cliente não encontrado'); };
+  const prodNome = a => a.produto && App.Cli ? App.Cli.produto(a.produto).nome : '';
+  const prodCor = a => a.produto && App.Cli ? App.Cli.produto(a.produto).cor : '#8A93A3';
+
+  Ac.abertos = () => col().filter(a => a.status !== 'resolvido').sort((a, b) => (a.proximo || '9999').localeCompare(b.proximo || '9999') || (a.criadoEm || '').localeCompare(b.criadoEm || ''));
+  Ac.vencidos = () => { const h = U.today(); return Ac.abertos().filter(a => a.proximo && a.proximo <= h); };
+  Ac.doCliente = cid => col().filter(a => a.clienteId === cid).sort((a, b) => (a.status === 'resolvido') - (b.status === 'resolvido') || (a.proximo || '9999').localeCompare(b.proximo || '9999'));
+
+  const quando = a => {
+    if (a.status === 'resolvido') return a.resolvidoEm ? 'resolvido em ' + U.fmtDate(a.resolvidoEm.slice(0, 10)) : 'resolvido';
+    if (!a.proximo) return 'sem data de acompanhamento';
+    const d = U.diff(a.proximo, U.today());
+    return d < 0 ? `acompanhar · ${-d} dia${d === -1 ? '' : 's'} de atraso` : d === 0 ? 'acompanhar hoje' : d === 1 ? 'acompanhar amanhã' : 'acompanhar em ' + U.fmtDate(a.proximo);
+  };
+  const atrasado = a => a.status !== 'resolvido' && a.proximo && a.proximo < U.today();
+  const hojeJa = a => a.status !== 'resolvido' && a.proximo && a.proximo <= U.today();
+
+  Ac.item = (a, { semNome } = {}) => {
+    const s = st(a.status), ult = (a.atualizacoes || [])[0];
+    return `<li class="ac-it${hojeJa(a) ? ' ac-vence' : ''}${a.status === 'resolvido' ? ' ac-res' : ''}" data-ac="${a.id}" tabindex="0" role="button">
+      <i class="ac-dot" style="background:${prodCor(a)}"></i>
+      <div class="ac-b"><b>${U.esc(a.titulo || 'Acompanhamento')}</b>
+        <span class="ac-m">${semNome ? '' : `<span class="ac-cli">${U.esc(cliNome(a))}</span>`}${prodNome(a) ? `<span>${U.esc(prodNome(a))}</span>` : ''}<span class="ac-st ${s.tom}">${s.label}</span></span>
+        ${ult ? `<span class="ac-ult">${U.esc(U.fmtDate(ult.em.slice(0, 10)))}: ${U.esc(ult.texto)}</span>` : ''}</div>
+      <span class="ac-q${atrasado(a) ? ' late' : hojeJa(a) ? ' hoje' : ''}">${U.esc(quando(a))}</span></li>`;
+  };
+
+  /* Faixa dentro de "Minhas prioridades": os que chegaram na data de acompanhar */
+  Ac.faixaPrioridades = () => {
+    const v = Ac.vencidos(); if (!v.length) return '';
+    return `<div class="ac-prio"><div class="ac-prio-h">${UI.icon('historico')}<b>Acompanhamentos para hoje</b><span class="count">${v.length}</span></div>
+      <ul class="ac-list">${v.slice(0, 5).map(a => Ac.item(a)).join('')}</ul>${v.length > 5 ? `<button class="link" data-ac-todos>Ver todos (${v.length})</button>` : ''}</div>`;
+  };
+
+  /* 4º quadro do Painel */
+  Ac.kpi = () => {
+    const ab = Ac.abertos().length, v = Ac.vencidos().length;
+    return `<button class="kpi kpi-ac${v ? ' k-ac-hoje' : ''}" data-ac-todos type="button"><span>Acompanhamentos</span><b>${ab}</b>${v ? `<small>${v} para hoje</small>` : ab ? '<small>em dia</small>' : '<small>nenhum aberto</small>'}</button>`;
+  };
+
+  /* Cartão na Gestão e na ficha do cliente */
+  Ac.card = ({ cliente } = {}) => {
+    const lista = cliente ? Ac.doCliente(cliente.id) : Ac.abertos();
+    const ab = lista.filter(a => a.status !== 'resolvido'), res = lista.filter(a => a.status === 'resolvido');
+    if (cliente && !lista.length) return `<section class="card ac-card ac-vazio"><div class="card-h"><h2>Acompanhamentos</h2><span class="grow"></span><button class="btn ghost sm" data-ac-novo="${cliente.id}">${UI.icon('mais')}Novo</button></div></section>`;
+    return `<section class="card ac-card" aria-label="Acompanhamentos"><div class="card-h"><h2>Acompanhamentos</h2>${ab.length ? `<span class="count">${ab.length}</span>` : ''}<span class="grow"></span>
+        ${cliente ? '' : `<button class="link" data-ac-todos>Ver todos</button>`}<button class="btn ghost sm" data-ac-novo="${cliente ? cliente.id : ''}">${UI.icon('mais')}Novo</button></div>
+      ${ab.length ? `<ul class="ac-list">${(cliente ? ab : ab.slice(0, 6)).map(a => Ac.item(a, { semNome: !!cliente })).join('')}</ul>` : `<div class="empty sm"><p>${cliente ? 'Nenhum em aberto.' : 'Nenhum problema em andamento. Use “Novo” para registrar uma tratativa que precisa de acompanhamento (ex.: produto com problema, pedido à empresa).'}</p></div>`}
+      ${!cliente && ab.length > 6 ? `<button class="link ac-mais" data-ac-todos>Ver os ${ab.length} em aberto ›</button>` : ''}
+      ${cliente && res.length ? `<details class="ren-mais"><summary>Resolvidos · ${res.length}</summary><ul class="ac-list">${res.map(a => Ac.item(a, { semNome: true })).join('')}</ul></details>` : ''}</section>`;
+  };
+
+  /* Lista completa (abertos + resolvidos) */
+  Ac.lista = () => {
+    let verRes = false;
+    UI.modal({
+      title: 'Acompanhamentos', size: 'md',
+      body: '<div id="acLista"></div>',
+      footer: `<label class="ac-tg"><input type="checkbox" id="acRes"> Mostrar resolvidos</label><span class="grow"></span><button class="btn ghost" data-close>Fechar</button><button class="btn primary" id="acNovoL">${UI.icon('mais')}Novo</button>`,
+      onMount(el, api) {
+        const desenhar = () => {
+          const ab = Ac.abertos(), res = col().filter(a => a.status === 'resolvido').sort((a, b) => (b.resolvidoEm || '').localeCompare(a.resolvidoEm || ''));
+          el.querySelector('#acLista').innerHTML = (ab.length ? `<ul class="ac-list">${ab.map(a => Ac.item(a)).join('')}</ul>` : '<p class="muted">Nenhum acompanhamento em aberto.</p>')
+            + (verRes && res.length ? `<h3 class="ag-h3">Resolvidos</h3><ul class="ac-list">${res.map(a => Ac.item(a)).join('')}</ul>` : '');
+          ligarItens(el, () => { api.close(); });
+        };
+        el.querySelector('#acRes').onchange = e => { verRes = e.target.checked; desenhar(); };
+        el.querySelector('#acNovoL').onclick = () => { api.close(); Ac.form(); };
+        desenhar();
+      }
+    });
+  };
+
+  /* Cadastro / edição */
+  Ac.form = (id, { clienteId } = {}) => {
+    const a = id ? Store.get('acompanhamentos', id) : null;
+    const cli = App.Cli && App.Cli.cliente(a ? a.clienteId : clienteId);
+    const prods = App.Cli ? App.Cli.PRODUTOS.filter(p => !p.especial || p.id === 'mb' || p.id === 'xp') : [];
+    UI.modal({
+      title: a ? 'Editar acompanhamento' : 'Novo acompanhamento', size: 'md',
+      body: `<form class="form" id="fAc">
+        <label class="f full"><span>Cliente</span>${UI.clientePicker(cli ? cli.nome : '', cli ? cli.id : '')}</label>
+        <label class="f full"><span>O que está acontecendo</span><input name="titulo" required maxlength="120" value="${U.esc(a ? a.titulo : '')}" placeholder="Ex.: Cartão MB bloqueado · CredMay em análise"></label>
+        <label class="f"><span>Produto</span><select name="produto">${UI.options(prods.map(p => ({ id: p.id, label: p.nome })), a ? a.produto || '' : '', { vazio: 'Geral / outro' })}</select></label>
+        <label class="f"><span>Situação</span><select name="status">${UI.options(Ac.STATUS.map(s => ({ id: s.id, label: s.label })), a ? a.status : 'aberto')}</select></label>
+        <label class="f"><span>Próximo acompanhamento</span><input type="date" name="proximo" value="${U.esc(a ? a.proximo || '' : U.addDays(U.today(), 3))}"></label>
+        <div class="f ac-atal"><span>Atalhos</span><div>${[1, 3, 7, 15].map(n => `<button type="button" class="chip-btn" data-dias="${n}">+${n} dia${n === 1 ? '' : 's'}</button>`).join('')}</div></div>
+        <label class="f full"><span>Detalhes (opcional)</span><textarea name="descricao" rows="3" maxlength="1000" placeholder="Contexto, número de protocolo, com quem falou...">${U.esc(a ? a.descricao || '' : '')}</textarea></label>
+        <p class="ferr full" id="acErr" hidden></p></form>`,
+      footer: `${a ? `<button class="btn ghost danger-text" id="acDel">${UI.icon('lixo')}Excluir</button>` : ''}<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fAc" type="submit">Salvar</button>`,
+      onMount(el, api) {
+        UI.ligarClientePicker(el);
+        const f = el.querySelector('#fAc');
+        f.querySelectorAll('[data-dias]').forEach(b => b.onclick = () => { f.proximo.value = U.addDays(U.today(), +b.dataset.dias); });
+        const del = el.querySelector('#acDel');
+        if (del) del.onclick = async () => { if (!(await UI.confirm({ title: 'Excluir este acompanhamento?', text: 'O histórico de atualizações também é apagado. Se o caso terminou, prefira marcar como resolvido.', ok: 'Excluir' }))) return; Store.remove('acompanhamentos', a.id); api.close(); UI.toast('Acompanhamento excluído'); App.render && App.render(); };
+        f.onsubmit = e => {
+          e.preventDefault();
+          const err = m => { const x = el.querySelector('#acErr'); x.textContent = m; x.hidden = false; };
+          const cid = f.clienteId.value;
+          if (!cid) return err('Escolha um cliente da base (ou cadastre como prospect pela própria busca). O acompanhamento precisa estar ligado a um cliente.');
+          const dados = { clienteId: cid, titulo: f.titulo.value.trim(), produto: f.produto.value, status: f.status.value, proximo: f.status.value === 'resolvido' ? '' : f.proximo.value, descricao: f.descricao.value.trim() };
+          if (!dados.titulo) return err('Diga em uma linha o que está acontecendo.');
+          if (a) {
+            const mudou = a.status !== dados.status;
+            const atual = (a.atualizacoes || []).slice();
+            if (mudou) atual.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: ' + st(dados.status).label, status: dados.status });
+            Store.update('acompanhamentos', a.id, { ...dados, atualizacoes: atual, resolvidoEm: dados.status === 'resolvido' ? (a.resolvidoEm || U.nowISO()) : '' });
+            api.close(); UI.toast('Acompanhamento atualizado');
+          } else {
+            const novo = Store.insert('acompanhamentos', { ...dados, atualizacoes: [{ id: U.uid('upd'), em: U.nowISO(), texto: 'Aberto' + (dados.descricao ? ': ' + dados.descricao.slice(0, 140) : ''), status: dados.status }], resolvidoEm: dados.status === 'resolvido' ? U.nowISO() : '' });
+            api.close(); UI.toast('Acompanhamento criado'); App.render && App.render(); Ac.ver(novo.id); return;
+          }
+          App.render && App.render();
+        };
+      }
+    });
+  };
+
+  /* Ver um caso: linha do tempo + registrar atualização */
+  Ac.ver = id => {
+    const a = Store.get('acompanhamentos', id); if (!a) return;
+    const c = App.Cli && App.Cli.cliente(a.clienteId), s = st(a.status);
+    UI.modal({
+      title: a.titulo || 'Acompanhamento', size: 'md',
+      body: `<div class="ac-cab"><span class="ac-st ${s.tom}">${s.label}</span>${prodNome(a) ? `<span class="ac-prod" style="--pc:${prodCor(a)}">${U.esc(prodNome(a))}</span>` : ''}<span class="muted small">${c ? U.esc(c.nome) : 'Cliente não encontrado'} · ${U.esc(quando(a))}</span></div>
+        ${a.descricao ? `<p class="ac-desc">${U.esc(a.descricao)}</p>` : ''}
+        ${a.status !== 'resolvido' ? `<form class="form ac-upd" id="fUpd">
+          <label class="f full"><span>Nova atualização</span><textarea name="texto" rows="2" maxlength="600" placeholder="Ex.: liguei no MB, abriram protocolo 12345 e prometeram retorno em 5 dias"></textarea></label>
+          <label class="f"><span>Situação</span><select name="status">${UI.options(Ac.STATUS.map(x => ({ id: x.id, label: x.label })), a.status)}</select></label>
+          <label class="f"><span>Próximo acompanhamento</span><input type="date" name="proximo" value="${U.esc(a.proximo || U.addDays(U.today(), 3))}"></label>
+          <div class="f full ac-atal"><div>${[1, 3, 7, 15].map(n => `<button type="button" class="chip-btn" data-dias="${n}">+${n} dia${n === 1 ? '' : 's'}</button>`).join('')}</div><button class="btn primary sm" type="submit">Registrar</button></div>
+          <p class="ferr full" id="updErr" hidden></p></form>` : ''}
+        <h3 class="ag-h3">Histórico</h3>
+        <ul class="ac-tl">${(a.atualizacoes || []).map(u => `<li><time>${U.esc(U.fmtDateTime(u.em))}</time><span>${U.esc(u.texto)}</span></li>`).join('') || '<li class="muted">Sem atualizações ainda.</li>'}</ul>`,
+      footer: `<button class="btn ghost" id="acEd">${UI.icon('editar')}Editar</button>${c ? '<button class="btn ghost" id="acFicha">Ficha do cliente</button>' : ''}<span class="grow"></span>${a.status === 'resolvido' ? '<button class="btn ghost" id="acReab">Reabrir</button>' : '<button class="btn ghost" id="acOk">' + UI.icon('check') + 'Resolvido</button>'}<button class="btn primary" data-close>Fechar</button>`,
+      onMount(el, api) {
+        const f = el.querySelector('#fUpd');
+        if (f) {
+          f.querySelectorAll('[data-dias]').forEach(b => b.onclick = () => { f.proximo.value = U.addDays(U.today(), +b.dataset.dias); });
+          f.onsubmit = e => {
+            e.preventDefault();
+            const texto = f.texto.value.trim(), status = f.status.value, mudou = status !== a.status;
+            if (!texto && !mudou && f.proximo.value === (a.proximo || '')) { const x = el.querySelector('#updErr'); x.textContent = 'Escreva a atualização ou mude a situação/data.'; x.hidden = false; return; }
+            const ups = (a.atualizacoes || []).slice();
+            ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: [texto, mudou ? 'Situação: ' + st(status).label : ''].filter(Boolean).join(' · ') || 'Próximo acompanhamento: ' + U.fmtDate(f.proximo.value), status: mudou ? status : undefined });
+            Store.update('acompanhamentos', a.id, { atualizacoes: ups, status, proximo: status === 'resolvido' ? '' : f.proximo.value, resolvidoEm: status === 'resolvido' ? U.nowISO() : '' });
+            api.close(); UI.toast(status === 'resolvido' ? 'Resolvido. Bom trabalho!' : 'Atualização registrada'); App.render && App.render();
+            if (status !== 'resolvido') Ac.ver(a.id);
+          };
+        }
+        el.querySelector('#acEd').onclick = () => { api.close(); Ac.form(a.id); };
+        const fi = el.querySelector('#acFicha'); if (fi) fi.onclick = () => { api.close(); App.go('clientes', { cliente: a.clienteId }, { origem: true }); };
+        const ok = el.querySelector('#acOk'); if (ok) ok.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: Resolvido', status: 'resolvido' }); Store.update('acompanhamentos', a.id, { status: 'resolvido', proximo: '', resolvidoEm: U.nowISO(), atualizacoes: ups }); api.close(); UI.toast('Resolvido. Bom trabalho!'); App.render && App.render(); };
+        const re = el.querySelector('#acReab'); if (re) re.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Reaberto', status: 'aberto' }); Store.update('acompanhamentos', a.id, { status: 'aberto', proximo: U.addDays(U.today(), 1), resolvidoEm: '', atualizacoes: ups }); api.close(); App.render && App.render(); Ac.ver(a.id); };
+      }
+    });
+  };
+
+  const ligarItens = (el, antes) => {
+    el.querySelectorAll('[data-ac]').forEach(li => {
+      const abrir = () => { if (antes) antes(); Ac.ver(li.dataset.ac); };
+      li.onclick = abrir; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
+    });
+  };
+  Ac.ligar = el => {
+    ligarItens(el);
+    el.querySelectorAll('[data-ac-todos]').forEach(b => b.onclick = () => Ac.lista());
+    el.querySelectorAll('[data-ac-novo]').forEach(b => b.onclick = () => Ac.form(null, { clienteId: b.dataset.acNovo || '' }));
+  };
+
+  App.Acomp = Ac;
 })(window.App = window.App || {});
 
 </script>
@@ -6834,16 +7163,17 @@ App.ICONES = {
       <div class="page-h${temRes ? ' pg-semsaud' : ''}">${temRes ? '' : `<div><h1>Bom dia</h1><p class="muted cap">${U.todayLong()}</p></div>`}
         <div class="mfilter"><button class="mf-btn${filtroResp.length ? ' on' : ''}" id="fResp" aria-haspopup="true" aria-expanded="false"><span class="mf-dots">${(filtroResp.length ? filtroResp.map(M.resp) : M.respAtivas()).slice(0, 4).map(x => `<i style="background:${x.cor || '#8A93A3'}"></i>`).join('')}</span><span class="mf-l">${U.esc(rotuloFiltro())}</span>${UI.icon('seta')}</button>
           <div class="mf-pop" id="fRespPop" hidden><p class="mf-h">Ver no Painel</p>
-            ${M.respAtivas().map(x => `<label class="mf-op"><input type="checkbox" value="${x.id}" ${filtroResp.includes(x.id) ? 'checked' : ''}><i style="background:${x.cor || '#8A93A3'}"></i><span>${U.esc(x.nome)}</span></label>`).join('')}
+            ${M.respAtivas().map(x => `<div class="mf-row"><label class="mf-op"><input type="checkbox" value="${x.id}" ${filtroResp.includes(x.id) ? 'checked' : ''}><i style="background:${x.cor || '#8A93A3'}"></i><span>${U.esc(x.nome)}</span></label><button type="button" class="mf-so" data-so="${x.id}" title="Ver somente ${U.esc(x.nome)}">Somente</button></div>`).join('')}
             <div class="mf-act"><button class="link" id="fRespTodas">Ver todas</button><button class="btn primary sm" id="fRespOk">Aplicar</button></div></div></div></div>
 
       ${(() => { const ls = App.Seg ? App.Seg.lembretes() : []; return ls.length ? `<section class="rotina" aria-label="Lembretes de rotina">${ls.map(x => `<div class="rt-it rt-${x.tom}"><div><b>${U.esc(x.titulo)}</b><span>${U.esc(x.texto)}</span></div><button class="btn sm ${x.tom === 'info' ? 'primary' : 'ghost'}" data-rt="${x.id}">${U.esc(x.acao)}</button></div>`).join('')}</section>` : ''; })()}
       ${App.Resumo ? App.Resumo.card() : ''}
       <div class="ptop">
-        <section class="kpis kp3" aria-label="Indicadores">
+        <section class="kpis kp3${App.Acomp ? ' kp4' : ''}" aria-label="Indicadores">
           <a class="kpi" href="#atividades" data-go="atividades" data-q="prazo=hoje${qr}"><span>Para hoje</span><b>${r.hoje}</b></a>
           <a class="kpi ${r.atrasadas ? 'k-late' : ''}" href="#atividades" data-go="atividades" data-q="prazo=atrasadas${qr}"><span>Atrasadas</span><b>${r.atrasadas}</b></a>
           <a class="kpi" href="#atividades" data-go="atividades" data-q="status=abertas${qr}"><span>Pendentes</span><b>${r.pendentes}</b></a>
+          ${App.Acomp ? App.Acomp.kpi() : ''}
         </section>
         ${App.Funil ? App.Funil.card(filtroResp, { topo: true, rodape: negLink }) : ''}
       </div>
@@ -6861,6 +7191,7 @@ App.ICONES = {
               <a class="link" href="#atividades" data-go="atividades">Ver atividades</a></div>
             <div class="pv" id="pv"><div class="pv-track">
               <div class="pv-pane" data-pane="0">
+                ${App.Acomp ? App.Acomp.faixaPrioridades() : ''}
                 ${nAtr > 1 ? `<div class="pv-reo"><span><b>${nAtr}</b> atrasadas</span><button class="btn ghost sm" data-reo>${UI.icon('adiar')}Reorganizar atrasadas</button></div>` : ''}
                 ${prior.length ? `<ul class="plist">${prior.map(itemAt).join('')}</ul>`
                   : `<div class="empty"><b>Nada urgente por aqui.</b><p>Nenhuma atividade atrasada ou para hoje. Aproveite para adiantar as próximas.</p></div>`}
@@ -6909,6 +7240,8 @@ App.ICONES = {
     const aplicar = ids => { filtroResp = ids; salvarFiltro(); fecharPop(); V.render(el); };
     el.querySelector('#fRespOk').onclick = () => aplicar([...pop.querySelectorAll('input:checked')].map(i => i.value));
     el.querySelector('#fRespTodas').onclick = () => aplicar([]);
+    /* 03/12: "Somente" ao lado de cada responsabilidade (como no Google Agenda): um clique e fica só ela */
+    pop.querySelectorAll('[data-so]').forEach(b => b.onclick = e => { e.preventDefault(); aplicar([b.dataset.so]); });
     pop.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharPop(); fb.focus(); } });
     /* Prioridades: Hoje ⇄ Próximos 7 dias, de lado (não empurra os e-mails para baixo) */
     const pv = el.querySelector('#pv');
@@ -6936,6 +7269,7 @@ App.ICONES = {
     const reo = el.querySelector('[data-reo]'); if (reo) reo.onclick = () => App.Forms.reorganizar(atrIds);
     el.querySelectorAll('[data-renova]').forEach(b => b.onclick = () => { const nv = M.renovarMeta(b.dataset.renova); if (nv) UI.toast(`Meta renovada: ${U.fmtDate(nv.inicio)} a ${U.fmtDate(nv.fim)}`); });
     if (App.Agenda) App.Agenda.ligar(el);
+    if (App.Acomp) App.Acomp.ligar(el);
     if (App.Resumo) App.Resumo.ligar(el);
     el.querySelectorAll('[data-rt]').forEach(b => b.onclick = async () => { b.disabled = true; await App.Seg.executar(b.dataset.rt); b.disabled = false; });
     if (App.Emails) App.Emails.ligar(el.querySelector('.mail-card') || el);
@@ -8486,6 +8820,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <section class="card gs-venc"><div class="card-h"><h2>Próximos vencimentos</h2><span class="muted small">até 60 dias</span></div>
           ${grupos.length ? `<ul class="cl-vlist">${grupos.slice(0, 10).map(grupoItem).join('')}</ul>` : `<div class="empty sm"><b>Nada mais vencendo.</b><p>Seguros entram em Renovações ${App.Ren ? App.Ren.antec('seguros') : 30} dias antes e a renda fixa ${App.Ren ? App.Ren.antec('rf') : 15} dias antes. Os prazos ficam em Ajustes.</p></div>`}</section>
       </div>
+      ${App.Acomp ? App.Acomp.card() : ''}
       ${outrosProdutos()}
       <div class="gs-mais">
         <details class="card gs-det" id="clMapa"><summary><span class="gs-dt"><b>Mapa 360 da base</b><small>com você, com outros e onde não têm nada</small></span>${UI.icon('seta')}</summary>${mapaBase()}</details>
@@ -8497,6 +8832,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const bPat = el.querySelector('#clPat'); if (bPat) bPat.onclick = () => ir({ patrimonio: true });
     el.querySelector('#clTodos').onclick = el.querySelector('#clTodos2').onclick = () => ir({ todos: true });
     if (App.Ren) App.Ren.ligar(el);
+    if (App.Acomp) App.Acomp.ligar(el);
     el.querySelectorAll('[data-area]').forEach(b => b.onclick = () => areaModal(b.dataset.area));
     ligarBusca(el);
     ligarCarrossel(el);
@@ -9036,6 +9372,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         return rs.length ? `<section class="card ren-ficha"><div class="card-h"><h2>Renovações</h2>${ab.length ? `<span class="count">${ab.length}</span>` : ''}</div>
           ${ab.length ? `<ul class="cl-vlist ren-list">${ab.map(r => App.Ren.item(r, { semNome: true })).join('')}</ul>` : '<p class="muted small">Nenhuma em aberto.</p>'}
           ${fe.length ? `<details class="ren-mais"><summary>Baixadas · ${fe.length}</summary><ul class="cl-vlist ren-list">${fe.map(r => App.Ren.item(r, { semNome: true })).join('')}</ul></details>` : ''}</section>` : ''; })()}
+      ${App.Acomp ? App.Acomp.card({ cliente: c }) : ''}
       ${mapaFicha(c)}
       ${App.FP ? App.FP.linhaFicha(c) : ''}
       <div class="pblocks">${pids.map(pid => blocoHTML(bloco(pid, porProd[pid] || [], c, m), pid)).join('')}
@@ -9048,6 +9385,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (App.Regua) App.Regua.ligar(el);
     if (App.PatView) App.PatView.ligarFicha(el, c, ir);
     if (App.Agenda) App.Agenda.ligar(el);
+    if (App.Acomp) App.Acomp.ligar(el);
     if (App.FP) App.FP.ligar(el);
     el.querySelectorAll('[data-m360]').forEach(b => b.onclick = () => editarArea(c, b.dataset.m360));
     const md = el.querySelector('#m360d'); if (md) md.addEventListener('toggle', () => { try { localStorage.setItem('donna-m360', md.open ? '1' : '0'); } catch (e) {} });
