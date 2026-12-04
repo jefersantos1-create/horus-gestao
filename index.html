@@ -2163,7 +2163,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.06 · Central';
+window.DONNA_VERSAO = '2026.12.07 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4179,7 +4179,7 @@ App.ICONES = {
       body: `<p>Sua conta está pronta e ainda não tem dados. Como você quer começar?</p>
         <div class="welcome">
           <label class="wopt"><b>Restaurar um backup da Allve (ou da Donna)</b><span>Escolha um arquivo de backup (.json) baixado em Ajustes › Backup e dados.</span><input type="file" accept=".json,application/json" id="wFile"></label>
-          <button class="wopt" data-w="resp"><b>Começar do zero</b><span>Cria 4 frentes para organizar o trabalho: Assessoria de Investimentos, Seguros e proteção, Prospecção e Projetos pessoais. Dá para renomear depois.</span></button>
+          <button class="wopt" data-w="resp"><b>Começar do zero</b><span>Cria uma frente, Assessoria de Investimentos. As outras (seguros, prospecção, pessoal…) você cria quando quiser em Ajustes › Frentes.</span></button>
           <button class="wopt" data-w="demo"><b>Ver com exemplos</b><span>Atividades, metas e negócios de exemplo para conhecer o app. Você apaga depois em Ajustes › Backup e dados.</span></button>
         </div><p class="ferr" id="wErr" hidden></p>`,
       onMount(el, api) {
@@ -4190,7 +4190,7 @@ App.ICONES = {
         };
         el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
           if (b.dataset.w === 'demo') App.Demo.seed();
-          else { App.Demo.RESP.forEach(r => Store.insert('responsabilidades', { ...r, status: 'ativa' }, { silent: true })); Store.commit(); Store.config('inicializado', true); }
+          else { App.Demo.RESP.slice(0, 1).forEach(r => Store.insert('responsabilidades', { ...r, status: 'ativa' }, { silent: true })); /* 2026.12.07: só Assessoria de Investimentos; o assessor cria as outras */ Store.commit(); Store.config('inicializado', true); }
           api.close(); App.UI.toast('Tudo pronto');
         });
       }
