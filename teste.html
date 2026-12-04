@@ -1990,6 +1990,135 @@ details.pd-rec:not([open]) > .pd-sum { margin-bottom: 0 !important; }
 @media (max-width: 520px) { .mf-pop { width: auto; } }
 @media (hover: hover) { .mf-so { display: none; opacity: 1; } .mf-row:hover .mf-so, .mf-row:focus-within .mf-so { display: inline-flex; } }
 
+/* 03/12 noite · acompanhamentos por evento (vários clientes) */
+.ac-n { display: inline-flex; padding: 0 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 11.5px; font-weight: 700; margin-right: 4px; }
+.ac-mc > span { font-weight: 600; }
+.ac-mc .clipick { margin-top: 6px; }
+.ac-mc-esc { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; max-height: 320px; overflow: auto; }
+.ac-mc-esc > li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 6px; }
+.ac-mc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ac-mc-top .icon-btn { width: 32px; height: 32px; }
+.ac-mc-obs { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: var(--surface); color: var(--ink); }
+.ac-mc-esc > li.ac-mc-vazio { border-style: dashed; }
+.ac-cls { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
+.ac-cls summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.ac-cl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; max-height: 300px; overflow: auto; }
+.ac-cl li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 6px; padding: 6px 0; border-top: 1px solid var(--line); }
+.ac-cl li:first-child { border-top: 0; }
+.ac-cl li.ok .ac-clb .link { text-decoration: line-through; color: var(--muted); }
+.ac-clk { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; cursor: pointer; }
+.ac-clk input { width: 18px; height: 18px; accent-color: var(--ok); }
+.ac-clb { display: grid; gap: 2px; min-width: 0; padding-top: 5px; }
+.ac-clb .link { justify-self: start; font-weight: 600; text-align: left; }
+
+/* 03/12 · Apresentação ao cliente (reunião de relacionamento) · js/ui/apresentacao.js · prefixo ap- */
+body.ap-aberta { overflow: hidden; }
+.ap { position: fixed; inset: 0; z-index: 45; background: #F6F4FB; color: #1D1630; overflow: auto; font-size: 16px; }
+.ap-in { max-width: 1280px; margin: 0 auto; padding: 28px 24px 110px; display: flex; flex-direction: column; gap: 20px; }
+.ap-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.ap-k { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6E3FF0; }
+.ap-top h1 { font-size: 34px; margin: 4px 0 2px; }
+.ap-top p { margin: 0; color: #5E5873; }
+.ap-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.ap-b { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #E5E0F0; background: #fff; color: #1D1630; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ap-b .ic { width: 18px; height: 18px; }
+.ap-b.dark { background: #1D1630; color: #fff; border-color: #1D1630; }
+.ap-b.primary { background: #6E3FF0; color: #fff; border-color: #6E3FF0; }
+.ap-hero { background: #14111F; color: #fff; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; }
+.ap-hrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
+.ap-hrow > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.ap-hl { font-size: 14px; color: #C9C6D6; font-weight: 600; }
+.ap-tot { font-family: var(--display); font-size: 46px; line-height: 1.05; }
+.ap-cres { font-size: 15px; color: #8EE0B0; font-weight: 600; }
+.ap-hx { display: flex; gap: 12px; flex-wrap: wrap; }
+.ap-hx > div { background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 16px; min-width: 150px; display: grid; }
+.ap-hx span, .ap-hx small { color: #C9C6D6; font-size: 13px; }
+.ap-hx b { font-family: var(--display); font-size: 20px; }
+.ap-seg { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); }
+.ap-seg i { display: block; height: 100%; }
+.ap-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #E7E4F0; }
+.ap-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.ap-leg i { width: 10px; height: 10px; border-radius: 50%; }
+.ap-cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.ap-nav { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.ap-g { display: flex; flex-direction: column; gap: 8px; }
+.ap-gh { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6B6580; }
+.ap-it { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; cursor: pointer; color: #1D1630; background: #fff; border: 1px solid #E5E0F0; font: inherit; text-align: left; }
+.ap-it:hover { border-color: #6E3FF0; }
+.ap-it.on { background: #EFE9FE; border: 2px solid #6E3FF0; padding: 11px 15px; }
+.ap-it > i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ap-it > span { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ap-it b { font-size: 16px; }
+.ap-it small { font-size: 13.5px; color: #6B6580; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-it em { font-style: normal; font-family: var(--display); font-weight: 600; white-space: nowrap; }
+.ap-det { flex: 999 1 540px; min-width: 0; background: #fff; border: 1px solid #E5E0F0; border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; gap: 20px; }
+.ap-dh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.ap-fam { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ap-fam i { width: 10px; height: 10px; border-radius: 50%; }
+.ap-dh h2 { font-size: 26px; margin: 2px 0; }
+.ap-dh p { margin: 0; color: #5E5873; }
+.ap-qd { font-size: 13px; color: #6B6580; padding-top: 6px; }
+.ap-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.ap-kpis > div { background: #F6F4FB; border-radius: 14px; padding: 14px 16px; display: grid; gap: 3px; }
+.ap-kpis span { font-size: 13px; color: #5E5873; font-weight: 600; }
+.ap-kpis b { font-family: var(--display); font-size: 22px; }
+.ap-kpis small { font-size: 13px; color: #6B6580; }
+.ap-sec { display: flex; flex-direction: column; gap: 10px; }
+.ap-sec h3 { font-size: 16px; font-family: var(--body); font-weight: 700; }
+.ap-bar { display: grid; grid-template-columns: minmax(120px, 210px) minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.ap-bt { height: 10px; border-radius: 999px; background: #EFEBF7; overflow: hidden; }
+.ap-bt i { display: block; height: 100%; border-radius: 999px; }
+.ap-bar b { white-space: nowrap; text-align: right; }
+.ap-bar em { font-style: normal; color: #6B6580; font-weight: 500; }
+.ap-tw { overflow-x: auto; border: 1px solid #E5E0F0; border-radius: 14px; }
+.ap-t { width: 100%; border-collapse: collapse; min-width: 480px; }
+.ap-t th { background: #F6F4FB; text-align: left; padding: 10px 14px; font-size: 13px; color: #5E5873; }
+.ap-t td { padding: 11px 14px; border-top: 1px solid #EFEBF7; }
+.ap-nota { margin: 0; font-size: 14px; color: #5E5873; background: #F6F4FB; border-radius: 12px; padding: 12px 14px; }
+.ap-hr { border: 0; border-top: 1px dashed #E5E0F0; margin: 4px 0; }
+.ap-rod { font-size: 13px; color: #6B6580; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.ap-oculto .ap-v { filter: blur(9px); user-select: none; }
+.ap-fab { position: fixed; z-index: 46; right: 24px; bottom: 24px; min-height: 56px; padding: 0 20px 0 18px; border-radius: 999px; border: 0; background: #6E3FF0; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 12px 30px rgba(110,63,240,.35); }
+.ap-fab .ic { width: 20px; height: 20px; }
+.ap-fab span { min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #fff; color: #5530C8; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.ap-notas { position: fixed; z-index: 46; right: 24px; bottom: 96px; width: min(380px, calc(100vw - 48px)); max-height: calc(100vh - 140px); overflow: auto; box-sizing: border-box; background: #fff; border: 1px solid #E5E0F0; border-radius: 20px; box-shadow: 0 24px 60px rgba(29,22,48,.18); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.ap-nh { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.ap-nh h2 { font-size: 19px; }
+.ap-nh p { margin: 4px 0 0; font-size: 13.5px; color: #5E5873; }
+.ap-nl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow: auto; }
+.ap-nl li { background: #F6F4FB; border-radius: 12px; padding: 9px 12px; }
+.ap-nl li span { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #6B6580; font-weight: 600; }
+.ap-nl li p { margin: 3px 0 0; white-space: pre-wrap; }
+.ap-nl li.vz { background: none; color: #6B6580; padding: 0; }
+.ap-nlbl { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: #5E5873; }
+.ap-nlbl textarea { font: inherit; font-size: 15px; font-weight: 400; color: #1D1630; border: 1px solid #E5E0F0; border-radius: 12px; padding: 10px 12px; resize: vertical; }
+.ap-nf { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; color: #6B6580; }
+.ap-ok { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 6px 0; }
+.ap-ok > input { width: 20px; height: 20px; margin-top: 2px; accent-color: #6E3FF0; flex: none; }
+.ap-ok > span { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.ap-ok small { color: #5E5873; font-size: 13.5px; }
+.ap-ok small.ap-por { color: #6B6580; font-size: 12.5px; }
+.ap-okl { margin: 4px 0 0 32px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.ap-okl li { background: #F6F4FB; border-radius: 10px; padding: 7px 10px; }
+.ap-okh { font-size: 12.5px; font-family: var(--body); letter-spacing: .08em; text-transform: uppercase; color: #6B6580; margin: 16px 0 6px; }
+.ap-sg { border: 1px solid #E5E0F0; border-radius: 14px; padding: 6px 12px; margin-bottom: 8px; }
+.ap-atv { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ap-atv input { font: inherit; font-size: 14.5px; border: 1px solid #E5E0F0; border-radius: 10px; padding: 7px 10px; }
+.ap-atv input:first-child { flex: 1 1 240px; min-width: 0; }
+@media (max-width: 640px) {
+  .ap-in { padding: 18px 14px 100px; }
+  .ap-top h1 { font-size: 26px; } .ap-tot { font-size: 34px; } .ap-hero, .ap-det { padding: 18px; }
+  .ap-bar { grid-template-columns: 1fr auto; } .ap-bar .ap-bt { grid-column: 1 / -1; grid-row: 2; }
+  .ap-fab { right: 14px; bottom: 14px; } .ap-notas { right: 14px; bottom: 84px; width: calc(100vw - 28px); }
+}
+
+/* 2026.12.05 · Conectar ao Claude (Ajustes) */
+.cnx-card .tag { margin-left: auto; }
+.cnx-campo { display: flex; gap: 8px; align-items: center; margin: 4px 0 12px; }
+.cnx-campo code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: #F6F4FB; border: 1px solid #E4E0F0; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+.cnx-passos { padding-left: 18px; margin: 8px 0 0; line-height: 1.55; }
+.cnx-passos li { margin-bottom: 4px; }
+
 </style>
 
 <div class="app">
@@ -2032,7 +2161,7 @@ details.pd-rec:not([open]) > .pd-sum { margin-bottom: 0 !important; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.03 · Central';
+window.DONNA_VERSAO = '2026.12.05 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4250,6 +4379,8 @@ App.ICONES = {
     lista: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     kanban: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    tela: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     seta: '<path d="M9 6l6 6-6 6"/>',
     voltar: '<path d="M15 18l-6-6 6-6"/>',
@@ -6210,14 +6341,17 @@ App.ICONES = {
 </script>
 <script>
 /* js/ui/acompanhamentos.js */
-/* Acompanhamentos (03/12/2026): problemas e tratativas que levam tempo para resolver e não podem sair do radar.
-   Sempre ligados a um cliente. Ex.: "Cartão MB bloqueado" do cliente X, aguardando a empresa.
-   acompanhamentos.dados = { clienteId, titulo, produto (id de Cli.PRODUTOS ou ''), descricao,
+/* Acompanhamentos (03/12/2026; por EVENTO desde 03/12 noite): problemas e tratativas que levam tempo e não podem
+   sair do radar. Um acompanhamento é um EVENTO (ex.: "Cartões (A55) em liquidação extrajudicial") com os clientes
+   atingidos dentro; a atualização vale para o evento todo, sem repetir cliente por cliente.
+   acompanhamentos.dados = { titulo, produto (id de Cli.PRODUTOS ou ''), descricao (geral),
      status: 'aberto' | 'aguardando_cliente' | 'aguardando_empresa' | 'resolvido',
-     proximo: 'AAAA-MM-DD' (próximo acompanhamento), resolvidoEm (ISO),
-     atualizacoes: [{ id, em (ISO), texto, status? (quando mudou a situação) }] }
-   Onde aparece: 4º quadro do Painel + faixa em "Minhas prioridades" (os que chegaram na data), Gestão e ficha do cliente.
-   Banco: tabela public.acompanhamentos (mesmo formato das outras: user_id, id, dados). Opcional no cloud.js. */
+     proximo: 'AAAA-MM-DD', resolvidoEm (ISO),
+     clientes: [{ clienteId, obs (o que é dele: posição, valor...), resolvido (bool), resolvidoEm }],
+     atualizacoes: [{ id, em (ISO), texto, status? }] (mais recente primeiro) }
+   Registro antigo (um cliente só, campo clienteId) continua valendo: vira clientes:[{clienteId}].
+   Onde aparece: 4º quadro do Painel, faixa em "Minhas prioridades" (os que chegaram na data), Gestão e ficha do cliente.
+   Banco: tabela public.acompanhamentos (user_id, id, dados). Opcional no cloud.js. */
 (function (App) {
   const { U, UI, Store } = App;
   const Ac = {};
@@ -6229,13 +6363,18 @@ App.ICONES = {
   ];
   const st = id => Ac.STATUS.find(s => s.id === id) || Ac.STATUS[0];
   const col = () => Store.all('acompanhamentos') || [];
-  const cliNome = a => { const c = App.Cli && App.Cli.cliente(a.clienteId); return c ? c.nome : (a.clienteNome || 'Cliente não encontrado'); };
+  const cli = id => App.Cli && App.Cli.cliente(id);
+  const nomeCli = id => { const c = cli(id); return c ? c.nome : 'Cliente não encontrado'; };
   const prodNome = a => a.produto && App.Cli ? App.Cli.produto(a.produto).nome : '';
   const prodCor = a => a.produto && App.Cli ? App.Cli.produto(a.produto).cor : '#8A93A3';
+  /* lista de clientes do evento (aceita o formato antigo, de um cliente só) */
+  Ac.clientes = a => Array.isArray(a.clientes) ? a.clientes : a.clienteId ? [{ clienteId: a.clienteId, obs: '' }] : [];
+  const resumoNomes = a => { const n = Ac.clientes(a).map(x => nomeCli(x.clienteId)); return !n.length ? 'sem clientes' : n.length <= 2 ? n.join(', ') : n.slice(0, 2).join(', ') + ` e mais ${n.length - 2}`; };
 
   Ac.abertos = () => col().filter(a => a.status !== 'resolvido').sort((a, b) => (a.proximo || '9999').localeCompare(b.proximo || '9999') || (a.criadoEm || '').localeCompare(b.criadoEm || ''));
   Ac.vencidos = () => { const h = U.today(); return Ac.abertos().filter(a => a.proximo && a.proximo <= h); };
-  Ac.doCliente = cid => col().filter(a => a.clienteId === cid).sort((a, b) => (a.status === 'resolvido') - (b.status === 'resolvido') || (a.proximo || '9999').localeCompare(b.proximo || '9999'));
+  Ac.doCliente = cid => col().filter(a => Ac.clientes(a).some(x => x.clienteId === cid)).sort((a, b) => (a.status === 'resolvido') - (b.status === 'resolvido') || (a.proximo || '9999').localeCompare(b.proximo || '9999'));
+  Ac.abertosDoCliente = cid => Ac.doCliente(cid).filter(a => a.status !== 'resolvido' && !(Ac.clientes(a).find(x => x.clienteId === cid) || {}).resolvido);
 
   const quando = a => {
     if (a.status === 'resolvido') return a.resolvidoEm ? 'resolvido em ' + U.fmtDate(a.resolvidoEm.slice(0, 10)) : 'resolvido';
@@ -6246,42 +6385,42 @@ App.ICONES = {
   const atrasado = a => a.status !== 'resolvido' && a.proximo && a.proximo < U.today();
   const hojeJa = a => a.status !== 'resolvido' && a.proximo && a.proximo <= U.today();
 
-  Ac.item = (a, { semNome } = {}) => {
-    const s = st(a.status), ult = (a.atualizacoes || [])[0];
-    return `<li class="ac-it${hojeJa(a) ? ' ac-vence' : ''}${a.status === 'resolvido' ? ' ac-res' : ''}" data-ac="${a.id}" tabindex="0" role="button">
+  /* item de lista; com cliente, mostra a observação daquele cliente no evento */
+  Ac.item = (a, { cliente } = {}) => {
+    const s = st(a.status), ult = (a.atualizacoes || [])[0], cs = Ac.clientes(a);
+    const meu = cliente ? cs.find(x => x.clienteId === cliente) : null;
+    return `<li class="ac-it${hojeJa(a) ? ' ac-vence' : ''}${a.status === 'resolvido' || (meu && meu.resolvido) ? ' ac-res' : ''}" data-ac="${a.id}" tabindex="0" role="button">
       <i class="ac-dot" style="background:${prodCor(a)}"></i>
       <div class="ac-b"><b>${U.esc(a.titulo || 'Acompanhamento')}</b>
-        <span class="ac-m">${semNome ? '' : `<span class="ac-cli">${U.esc(cliNome(a))}</span>`}${prodNome(a) ? `<span>${U.esc(prodNome(a))}</span>` : ''}<span class="ac-st ${s.tom}">${s.label}</span></span>
-        ${ult ? `<span class="ac-ult">${U.esc(U.fmtDate(ult.em.slice(0, 10)))}: ${U.esc(ult.texto)}</span>` : ''}</div>
+        <span class="ac-m">${cliente ? '' : `<span class="ac-cli">${cs.length > 1 ? `<span class="ac-n">${cs.length} clientes</span> ` : ''}${U.esc(resumoNomes(a))}</span>`}${prodNome(a) ? `<span>${U.esc(prodNome(a))}</span>` : ''}<span class="ac-st ${s.tom}">${s.label}</span>${meu && meu.resolvido ? '<span class="ac-st ac-ok">Resolvido para este cliente</span>' : ''}${cliente && cs.length > 1 ? `<span>evento com ${cs.length} clientes</span>` : ''}</span>
+        ${meu && meu.obs ? `<span class="ac-ult">${U.esc(meu.obs)}</span>` : ult ? `<span class="ac-ult">${U.esc(U.fmtDate(ult.em.slice(0, 10)))}: ${U.esc(ult.texto)}</span>` : ''}</div>
       <span class="ac-q${atrasado(a) ? ' late' : hojeJa(a) ? ' hoje' : ''}">${U.esc(quando(a))}</span></li>`;
   };
 
-  /* Faixa dentro de "Minhas prioridades": os que chegaram na data de acompanhar */
   Ac.faixaPrioridades = () => {
     const v = Ac.vencidos(); if (!v.length) return '';
     return `<div class="ac-prio"><div class="ac-prio-h">${UI.icon('historico')}<b>Acompanhamentos para hoje</b><span class="count">${v.length}</span></div>
       <ul class="ac-list">${v.slice(0, 5).map(a => Ac.item(a)).join('')}</ul>${v.length > 5 ? `<button class="link" data-ac-todos>Ver todos (${v.length})</button>` : ''}</div>`;
   };
 
-  /* 4º quadro do Painel */
   Ac.kpi = () => {
-    const ab = Ac.abertos().length, v = Ac.vencidos().length;
-    return `<button class="kpi kpi-ac${v ? ' k-ac-hoje' : ''}" data-ac-todos type="button"><span>Acompanhamentos</span><b>${ab}</b>${v ? `<small>${v} para hoje</small>` : ab ? '<small>em dia</small>' : '<small>nenhum aberto</small>'}</button>`;
+    const ab = Ac.abertos(), v = Ac.vencidos().length, nc = new Set(ab.flatMap(a => Ac.clientes(a).filter(x => !x.resolvido).map(x => x.clienteId))).size;
+    const cl = `${nc} cliente${nc === 1 ? '' : 's'}`;
+    return `<button class="kpi kpi-ac${v ? ' k-ac-hoje' : ''}" data-ac-todos type="button"><span>Acompanhamentos</span><b>${ab.length}</b>${v ? `<small>${v} para hoje · ${cl}</small>` : ab.length ? `<small>${cl} envolvido${nc === 1 ? '' : 's'}</small>` : '<small>nenhum aberto</small>'}</button>`;
   };
 
-  /* Cartão na Gestão e na ficha do cliente */
   Ac.card = ({ cliente } = {}) => {
     const lista = cliente ? Ac.doCliente(cliente.id) : Ac.abertos();
-    const ab = lista.filter(a => a.status !== 'resolvido'), res = lista.filter(a => a.status === 'resolvido');
+    const aberto = a => a.status !== 'resolvido' && !(cliente && (Ac.clientes(a).find(x => x.clienteId === cliente.id) || {}).resolvido);
+    const ab = lista.filter(aberto), res = lista.filter(a => !aberto(a));
     if (cliente && !lista.length) return `<section class="card ac-card ac-vazio"><div class="card-h"><h2>Acompanhamentos</h2><span class="grow"></span><button class="btn ghost sm" data-ac-novo="${cliente.id}">${UI.icon('mais')}Novo</button></div></section>`;
     return `<section class="card ac-card" aria-label="Acompanhamentos"><div class="card-h"><h2>Acompanhamentos</h2>${ab.length ? `<span class="count">${ab.length}</span>` : ''}<span class="grow"></span>
         ${cliente ? '' : `<button class="link" data-ac-todos>Ver todos</button>`}<button class="btn ghost sm" data-ac-novo="${cliente ? cliente.id : ''}">${UI.icon('mais')}Novo</button></div>
-      ${ab.length ? `<ul class="ac-list">${(cliente ? ab : ab.slice(0, 6)).map(a => Ac.item(a, { semNome: !!cliente })).join('')}</ul>` : `<div class="empty sm"><p>${cliente ? 'Nenhum em aberto.' : 'Nenhum problema em andamento. Use “Novo” para registrar uma tratativa que precisa de acompanhamento (ex.: produto com problema, pedido à empresa).'}</p></div>`}
+      ${ab.length ? `<ul class="ac-list">${(cliente ? ab : ab.slice(0, 6)).map(a => Ac.item(a, { cliente: cliente && cliente.id })).join('')}</ul>` : `<div class="empty sm"><p>${cliente ? 'Nenhum em aberto.' : 'Nenhum problema em andamento. Use “Novo” para registrar um evento que precisa de acompanhamento (ex.: produto com problema) e coloque dentro os clientes atingidos.'}</p></div>`}
       ${!cliente && ab.length > 6 ? `<button class="link ac-mais" data-ac-todos>Ver os ${ab.length} em aberto ›</button>` : ''}
-      ${cliente && res.length ? `<details class="ren-mais"><summary>Resolvidos · ${res.length}</summary><ul class="ac-list">${res.map(a => Ac.item(a, { semNome: true })).join('')}</ul></details>` : ''}</section>`;
+      ${cliente && res.length ? `<details class="ren-mais"><summary>Resolvidos · ${res.length}</summary><ul class="ac-list">${res.map(a => Ac.item(a, { cliente: cliente.id })).join('')}</ul></details>` : ''}</section>`;
   };
 
-  /* Lista completa (abertos + resolvidos) */
   Ac.lista = () => {
     let verRes = false;
     UI.modal({
@@ -6293,7 +6432,7 @@ App.ICONES = {
           const ab = Ac.abertos(), res = col().filter(a => a.status === 'resolvido').sort((a, b) => (b.resolvidoEm || '').localeCompare(a.resolvidoEm || ''));
           el.querySelector('#acLista').innerHTML = (ab.length ? `<ul class="ac-list">${ab.map(a => Ac.item(a)).join('')}</ul>` : '<p class="muted">Nenhum acompanhamento em aberto.</p>')
             + (verRes && res.length ? `<h3 class="ag-h3">Resolvidos</h3><ul class="ac-list">${res.map(a => Ac.item(a)).join('')}</ul>` : '');
-          ligarItens(el, () => { api.close(); });
+          ligarItens(el, () => api.close());
         };
         el.querySelector('#acRes').onchange = e => { verRes = e.target.checked; desenhar(); };
         el.querySelector('#acNovoL').onclick = () => { api.close(); Ac.form(); };
@@ -6302,70 +6441,115 @@ App.ICONES = {
     });
   };
 
-  /* Cadastro / edição */
+  /* Escolher vários clientes: busca + lista de escolhidos (cada um com a sua observação) */
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const multiCli = (el, escolhidos, onChange) => {
+    const box = el.querySelector('.ac-mc'), inp = box.querySelector('.ac-mc-q'), ul = box.querySelector('.ac-mc-l'), lst = box.querySelector('.ac-mc-esc');
+    const desenhar = () => {
+      lst.innerHTML = escolhidos.length ? escolhidos.map((x, i) => `<li><div class="ac-mc-top"><b>${U.esc(nomeCli(x.clienteId))}</b><button type="button" class="icon-btn" data-rm="${i}" aria-label="Tirar ${U.esc(nomeCli(x.clienteId))}">${UI.icon('x')}</button></div>
+        <input class="ac-mc-obs" data-obs="${i}" maxlength="200" value="${U.esc(x.obs || '')}" placeholder="O que é deste cliente (opcional): posição, valor, protocolo..." aria-label="Observação de ${U.esc(nomeCli(x.clienteId))}"></li>`).join('')
+        : '<li class="muted small ac-mc-vazio">Nenhum cliente ainda. Busque acima e clique para incluir.</li>';
+      lst.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { escolhidos.splice(+b.dataset.rm, 1); desenhar(); });
+      lst.querySelectorAll('[data-obs]').forEach(i => i.oninput = () => { escolhidos[+i.dataset.obs].obs = i.value; });
+      onChange();
+    };
+    const abrir = () => {
+      const q = norm(inp.value), partes = q.split(/\s+/).filter(Boolean), ja = new Set(escolhidos.map(x => x.clienteId));
+      const it = Store.all('clientes').filter(c => !ja.has(c.id) && partes.every(p => norm(c.nome).includes(p))).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).slice(0, 8);
+      ul.innerHTML = q ? (it.map(c => `<li role="option" data-id="${c.id}"><b>${U.esc(c.nome)}</b></li>`).join('') || '<li class="vazio">Ninguém com esse nome fora do evento (quem já está incluído não aparece)</li>') : '';
+      ul.hidden = !ul.children.length;
+    };
+    const incluir = id => { escolhidos.push({ clienteId: id, obs: '' }); inp.value = ''; ul.hidden = true; desenhar(); inp.focus(); };
+    inp.addEventListener('input', abrir);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); const li = ul.querySelector('li[data-id]'); if (li && !ul.hidden) incluir(li.dataset.id); }
+      if (e.key === 'Escape' && !ul.hidden) { e.stopPropagation(); ul.hidden = true; }
+    });
+    inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 120));
+    ul.addEventListener('mousedown', e => { e.preventDefault(); const li = e.target.closest('li[data-id]'); if (li) incluir(li.dataset.id); });
+    desenhar();
+  };
+
+  /* Cadastro / edição do evento */
   Ac.form = (id, { clienteId } = {}) => {
     const a = id ? Store.get('acompanhamentos', id) : null;
-    const cli = App.Cli && App.Cli.cliente(a ? a.clienteId : clienteId);
+    const escolhidos = a ? Ac.clientes(a).map(x => ({ ...x })) : clienteId && cli(clienteId) ? [{ clienteId, obs: '' }] : [];
     const prods = App.Cli ? App.Cli.PRODUTOS.filter(p => !p.especial || p.id === 'mb' || p.id === 'xp') : [];
     UI.modal({
       title: a ? 'Editar acompanhamento' : 'Novo acompanhamento', size: 'md',
       body: `<form class="form" id="fAc">
-        <label class="f full"><span>Cliente</span>${UI.clientePicker(cli ? cli.nome : '', cli ? cli.id : '')}</label>
-        <label class="f full"><span>O que está acontecendo</span><input name="titulo" required maxlength="120" value="${U.esc(a ? a.titulo : '')}" placeholder="Ex.: Cartão MB bloqueado · CredMay em análise"></label>
+        <label class="f full"><span>O que está acontecendo (o evento)</span><input name="titulo" required maxlength="120" value="${U.esc(a ? a.titulo : '')}" placeholder="Ex.: Cartões (A55) em liquidação extrajudicial"></label>
         <label class="f"><span>Produto</span><select name="produto">${UI.options(prods.map(p => ({ id: p.id, label: p.nome })), a ? a.produto || '' : '', { vazio: 'Geral / outro' })}</select></label>
         <label class="f"><span>Situação</span><select name="status">${UI.options(Ac.STATUS.map(s => ({ id: s.id, label: s.label })), a ? a.status : 'aberto')}</select></label>
         <label class="f"><span>Próximo acompanhamento</span><input type="date" name="proximo" value="${U.esc(a ? a.proximo || '' : U.addDays(U.today(), 3))}"></label>
         <div class="f ac-atal"><span>Atalhos</span><div>${[1, 3, 7, 15].map(n => `<button type="button" class="chip-btn" data-dias="${n}">+${n} dia${n === 1 ? '' : 's'}</button>`).join('')}</div></div>
-        <label class="f full"><span>Detalhes (opcional)</span><textarea name="descricao" rows="3" maxlength="1000" placeholder="Contexto, número de protocolo, com quem falou...">${U.esc(a ? a.descricao || '' : '')}</textarea></label>
+        <label class="f full"><span>Detalhes do evento (opcional)</span><textarea name="descricao" rows="3" maxlength="1500" placeholder="Contexto, comunicado da empresa, protocolo, com quem falou...">${U.esc(a ? a.descricao || '' : '')}</textarea></label>
+        <div class="f full ac-mc"><span>Clientes atingidos <b class="ac-mc-n"></b></span>
+          <div class="clipick"><input class="ac-mc-q" placeholder="Buscar cliente na base para incluir" autocomplete="off" aria-label="Buscar cliente para incluir"><ul class="clipick-l ac-mc-l" role="listbox" hidden></ul></div>
+          <ul class="ac-mc-esc"></ul></div>
         <p class="ferr full" id="acErr" hidden></p></form>`,
       footer: `${a ? `<button class="btn ghost danger-text" id="acDel">${UI.icon('lixo')}Excluir</button>` : ''}<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fAc" type="submit">Salvar</button>`,
       onMount(el, api) {
-        UI.ligarClientePicker(el);
         const f = el.querySelector('#fAc');
+        multiCli(el, escolhidos, () => { const n = el.querySelector('.ac-mc-n'); if (n) n.textContent = escolhidos.length ? `· ${escolhidos.length}` : ''; });
         f.querySelectorAll('[data-dias]').forEach(b => b.onclick = () => { f.proximo.value = U.addDays(U.today(), +b.dataset.dias); });
         const del = el.querySelector('#acDel');
-        if (del) del.onclick = async () => { if (!(await UI.confirm({ title: 'Excluir este acompanhamento?', text: 'O histórico de atualizações também é apagado. Se o caso terminou, prefira marcar como resolvido.', ok: 'Excluir' }))) return; Store.remove('acompanhamentos', a.id); api.close(); UI.toast('Acompanhamento excluído'); App.render && App.render(); };
+        if (del) del.onclick = async () => { if (!(await UI.confirm({ title: 'Excluir este acompanhamento?', text: 'Sai de todos os clientes e o histórico é apagado. Se o caso terminou, prefira encerrar o evento.', ok: 'Excluir' }))) return; Store.remove('acompanhamentos', a.id); api.close(); UI.toast('Acompanhamento excluído'); App.render && App.render(); };
         f.onsubmit = e => {
           e.preventDefault();
           const err = m => { const x = el.querySelector('#acErr'); x.textContent = m; x.hidden = false; };
-          const cid = f.clienteId.value;
-          if (!cid) return err('Escolha um cliente da base (ou cadastre como prospect pela própria busca). O acompanhamento precisa estar ligado a um cliente.');
-          const dados = { clienteId: cid, titulo: f.titulo.value.trim(), produto: f.produto.value, status: f.status.value, proximo: f.status.value === 'resolvido' ? '' : f.proximo.value, descricao: f.descricao.value.trim() };
+          const dados = { titulo: f.titulo.value.trim(), produto: f.produto.value, status: f.status.value, proximo: f.status.value === 'resolvido' ? '' : f.proximo.value, descricao: f.descricao.value.trim(), clientes: escolhidos.map(x => ({ ...x, obs: (x.obs || '').trim() })), clienteId: '' };
           if (!dados.titulo) return err('Diga em uma linha o que está acontecendo.');
+          if (!dados.clientes.length) return err('Inclua pelo menos um cliente atingido.');
           if (a) {
-            const mudou = a.status !== dados.status;
-            const atual = (a.atualizacoes || []).slice();
-            if (mudou) atual.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: ' + st(dados.status).label, status: dados.status });
-            Store.update('acompanhamentos', a.id, { ...dados, atualizacoes: atual, resolvidoEm: dados.status === 'resolvido' ? (a.resolvidoEm || U.nowISO()) : '' });
-            api.close(); UI.toast('Acompanhamento atualizado');
+            const ups = (a.atualizacoes || []).slice(), antes = new Set(Ac.clientes(a).map(x => x.clienteId)), depois = new Set(dados.clientes.map(x => x.clienteId));
+            const ent = dados.clientes.filter(x => !antes.has(x.clienteId)).map(x => nomeCli(x.clienteId)), sai = [...antes].filter(x => !depois.has(x)).map(nomeCli);
+            if (a.status !== dados.status) ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: ' + st(dados.status).label, status: dados.status });
+            if (ent.length) ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Incluído' + (ent.length > 1 ? 's' : '') + ': ' + ent.join(', ') });
+            if (sai.length) ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Retirado' + (sai.length > 1 ? 's' : '') + ': ' + sai.join(', ') });
+            Store.update('acompanhamentos', a.id, { ...dados, atualizacoes: ups, resolvidoEm: dados.status === 'resolvido' ? (a.resolvidoEm || U.nowISO()) : '' });
+            api.close(); UI.toast('Acompanhamento atualizado'); App.render && App.render();
           } else {
-            const novo = Store.insert('acompanhamentos', { ...dados, atualizacoes: [{ id: U.uid('upd'), em: U.nowISO(), texto: 'Aberto' + (dados.descricao ? ': ' + dados.descricao.slice(0, 140) : ''), status: dados.status }], resolvidoEm: dados.status === 'resolvido' ? U.nowISO() : '' });
-            api.close(); UI.toast('Acompanhamento criado'); App.render && App.render(); Ac.ver(novo.id); return;
+            const novo = Store.insert('acompanhamentos', { ...dados, atualizacoes: [{ id: U.uid('upd'), em: U.nowISO(), texto: `Aberto com ${dados.clientes.length} cliente${dados.clientes.length === 1 ? '' : 's'}` + (dados.descricao ? ': ' + dados.descricao.slice(0, 140) : ''), status: dados.status }], resolvidoEm: dados.status === 'resolvido' ? U.nowISO() : '' });
+            api.close(); UI.toast('Acompanhamento criado'); App.render && App.render(); Ac.ver(novo.id);
           }
-          App.render && App.render();
         };
       }
     });
   };
 
-  /* Ver um caso: linha do tempo + registrar atualização */
+  /* Ver o evento: clientes (com o que é de cada um), linha do tempo e registrar atualização */
   Ac.ver = id => {
     const a = Store.get('acompanhamentos', id); if (!a) return;
-    const c = App.Cli && App.Cli.cliente(a.clienteId), s = st(a.status);
+    const s = st(a.status), cs = Ac.clientes(a), nRes = cs.filter(x => x.resolvido).length;
     UI.modal({
       title: a.titulo || 'Acompanhamento', size: 'md',
-      body: `<div class="ac-cab"><span class="ac-st ${s.tom}">${s.label}</span>${prodNome(a) ? `<span class="ac-prod" style="--pc:${prodCor(a)}">${U.esc(prodNome(a))}</span>` : ''}<span class="muted small">${c ? U.esc(c.nome) : 'Cliente não encontrado'} · ${U.esc(quando(a))}</span></div>
+      body: `<div class="ac-cab"><span class="ac-st ${s.tom}">${s.label}</span>${prodNome(a) ? `<span class="ac-prod" style="--pc:${prodCor(a)}">${U.esc(prodNome(a))}</span>` : ''}<span class="muted small">${cs.length} cliente${cs.length === 1 ? '' : 's'}${nRes ? ` · ${nRes} já resolvido${nRes === 1 ? '' : 's'}` : ''} · ${U.esc(quando(a))}</span></div>
         ${a.descricao ? `<p class="ac-desc">${U.esc(a.descricao)}</p>` : ''}
+        <details class="ac-cls" ${cs.length <= 6 ? 'open' : ''}><summary>Clientes atingidos · ${cs.length}</summary>
+          <ul class="ac-cl">${cs.map((x, i) => `<li class="${x.resolvido ? 'ok' : ''}"><label class="ac-clk" title="Resolvido para este cliente"><input type="checkbox" data-res="${i}" ${x.resolvido ? 'checked' : ''} aria-label="Resolvido para ${U.esc(nomeCli(x.clienteId))}"></label>
+            <div class="ac-clb"><button type="button" class="link" data-ficha="${U.esc(x.clienteId)}">${U.esc(nomeCli(x.clienteId))}</button>${x.obs ? `<span class="muted small">${U.esc(x.obs)}</span>` : ''}</div></li>`).join('')}</ul>
+          <p class="muted small" style="margin:6px 0 0">Marque quem já teve o caso resolvido. Quando todos estiverem marcados, encerre o evento.</p></details>
         ${a.status !== 'resolvido' ? `<form class="form ac-upd" id="fUpd">
-          <label class="f full"><span>Nova atualização</span><textarea name="texto" rows="2" maxlength="600" placeholder="Ex.: liguei no MB, abriram protocolo 12345 e prometeram retorno em 5 dias"></textarea></label>
+          <label class="f full"><span>Nova atualização (vale para todos os clientes do evento)</span><textarea name="texto" rows="2" maxlength="600" placeholder="Ex.: o liquidante publicou o cronograma; primeiro pagamento previsto para março"></textarea></label>
           <label class="f"><span>Situação</span><select name="status">${UI.options(Ac.STATUS.map(x => ({ id: x.id, label: x.label })), a.status)}</select></label>
           <label class="f"><span>Próximo acompanhamento</span><input type="date" name="proximo" value="${U.esc(a.proximo || U.addDays(U.today(), 3))}"></label>
           <div class="f full ac-atal"><div>${[1, 3, 7, 15].map(n => `<button type="button" class="chip-btn" data-dias="${n}">+${n} dia${n === 1 ? '' : 's'}</button>`).join('')}</div><button class="btn primary sm" type="submit">Registrar</button></div>
           <p class="ferr full" id="updErr" hidden></p></form>` : ''}
         <h3 class="ag-h3">Histórico</h3>
         <ul class="ac-tl">${(a.atualizacoes || []).map(u => `<li><time>${U.esc(U.fmtDateTime(u.em))}</time><span>${U.esc(u.texto)}</span></li>`).join('') || '<li class="muted">Sem atualizações ainda.</li>'}</ul>`,
-      footer: `<button class="btn ghost" id="acEd">${UI.icon('editar')}Editar</button>${c ? '<button class="btn ghost" id="acFicha">Ficha do cliente</button>' : ''}<span class="grow"></span>${a.status === 'resolvido' ? '<button class="btn ghost" id="acReab">Reabrir</button>' : '<button class="btn ghost" id="acOk">' + UI.icon('check') + 'Resolvido</button>'}<button class="btn primary" data-close>Fechar</button>`,
+      footer: `<button class="btn ghost" id="acEd">${UI.icon('editar')}Editar e incluir clientes</button><span class="grow"></span>${a.status === 'resolvido' ? '<button class="btn ghost" id="acReab">Reabrir</button>' : '<button class="btn ghost" id="acOk">' + UI.icon('check') + 'Encerrar evento</button>'}<button class="btn primary" data-close>Fechar</button>`,
       onMount(el, api) {
+        const reabrirVer = () => { api.close(); App.render && App.render(); Ac.ver(a.id); };
+        el.querySelectorAll('[data-res]').forEach(cb => cb.onchange = () => {
+          const lista = Ac.clientes(a).map(x => ({ ...x })), x = lista[+cb.dataset.res];
+          x.resolvido = cb.checked; x.resolvidoEm = cb.checked ? U.nowISO() : '';
+          const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: (cb.checked ? 'Resolvido para ' : 'Reaberto para ') + nomeCli(x.clienteId) });
+          Store.update('acompanhamentos', a.id, { clientes: lista, clienteId: '', atualizacoes: ups });
+          if (cb.checked && lista.every(y => y.resolvido) && a.status !== 'resolvido') UI.toast('Todos os clientes resolvidos. Se terminou, use “Encerrar evento”.');
+          reabrirVer();
+        });
+        el.querySelectorAll('[data-ficha]').forEach(b => b.onclick = () => { api.close(); App.go('clientes', { cliente: b.dataset.ficha }, { origem: true }); });
         const f = el.querySelector('#fUpd');
         if (f) {
           f.querySelectorAll('[data-dias]').forEach(b => b.onclick = () => { f.proximo.value = U.addDays(U.today(), +b.dataset.dias); });
@@ -6376,14 +6560,13 @@ App.ICONES = {
             const ups = (a.atualizacoes || []).slice();
             ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: [texto, mudou ? 'Situação: ' + st(status).label : ''].filter(Boolean).join(' · ') || 'Próximo acompanhamento: ' + U.fmtDate(f.proximo.value), status: mudou ? status : undefined });
             Store.update('acompanhamentos', a.id, { atualizacoes: ups, status, proximo: status === 'resolvido' ? '' : f.proximo.value, resolvidoEm: status === 'resolvido' ? U.nowISO() : '' });
-            api.close(); UI.toast(status === 'resolvido' ? 'Resolvido. Bom trabalho!' : 'Atualização registrada'); App.render && App.render();
-            if (status !== 'resolvido') Ac.ver(a.id);
+            UI.toast(status === 'resolvido' ? 'Evento encerrado' : 'Atualização registrada para ' + cs.length + ' cliente' + (cs.length === 1 ? '' : 's'));
+            if (status === 'resolvido') { api.close(); App.render && App.render(); } else reabrirVer();
           };
         }
         el.querySelector('#acEd').onclick = () => { api.close(); Ac.form(a.id); };
-        const fi = el.querySelector('#acFicha'); if (fi) fi.onclick = () => { api.close(); App.go('clientes', { cliente: a.clienteId }, { origem: true }); };
-        const ok = el.querySelector('#acOk'); if (ok) ok.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: Resolvido', status: 'resolvido' }); Store.update('acompanhamentos', a.id, { status: 'resolvido', proximo: '', resolvidoEm: U.nowISO(), atualizacoes: ups }); api.close(); UI.toast('Resolvido. Bom trabalho!'); App.render && App.render(); };
-        const re = el.querySelector('#acReab'); if (re) re.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Reaberto', status: 'aberto' }); Store.update('acompanhamentos', a.id, { status: 'aberto', proximo: U.addDays(U.today(), 1), resolvidoEm: '', atualizacoes: ups }); api.close(); App.render && App.render(); Ac.ver(a.id); };
+        const ok = el.querySelector('#acOk'); if (ok) ok.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Situação: Resolvido (evento encerrado)', status: 'resolvido' }); Store.update('acompanhamentos', a.id, { status: 'resolvido', proximo: '', resolvidoEm: U.nowISO(), atualizacoes: ups }); api.close(); UI.toast('Evento encerrado'); App.render && App.render(); };
+        const re = el.querySelector('#acReab'); if (re) re.onclick = () => { const ups = (a.atualizacoes || []).slice(); ups.unshift({ id: U.uid('upd'), em: U.nowISO(), texto: 'Reaberto', status: 'aberto' }); Store.update('acompanhamentos', a.id, { status: 'aberto', proximo: U.addDays(U.today(), 1), resolvidoEm: '', atualizacoes: ups }); reabrirVer(); };
       }
     });
   };
@@ -6401,6 +6584,269 @@ App.ICONES = {
   };
 
   App.Acomp = Ac;
+})(window.App = window.App || {});
+
+</script>
+<script>
+/* js/ui/apresentacao.js */
+/* Apresentação ao cliente · Reunião de relacionamento (03/12/2026). Desenho aprovado:
+   https://claude.ai/artifact/RtcnHnrtu4aGZ9XJSLL1gq
+   - Botão "Apresentar" na ficha → tela cheia por cima da Donna, de frente para o cliente (nada interno: sem anotações à vista,
+     funil, comissões, régua, Mapa 360 ou acompanhamentos).
+   - Topo: patrimônio investido com o assessor (App.Pat.consolidado), quanto cresceu desde a última reunião, barra por plataforma,
+     proteção (capital segurado) e projetos (cartas de consórcio). "Ocultar valores" borra todos os valores.
+   - Esquerda: produtos por grupo (Investimentos, Proteção, Planejamento); direita: o detalhe do que foi clicado.
+     XP só com o PL e o mês a mês (compliance). MB: rendimento, tipos, próximos vencimentos e posições do retrato do mês.
+   - Botão flutuante "Anotações" (canto inferior direito): notas com hora e o produto aberto; rascunho guardado no aparelho
+     (localStorage 'donna-ap-<clienteId>') até encerrar.
+   - "Encerrar reunião": registra na linha do tempo do cliente um contato { em, nota, tipo:'reuniao', patrimonio } (conta na régua
+     e guarda o patrimônio do dia para a próxima comparação) e sugere oportunidades achadas nas anotações (palavras dos produtos):
+     Mapa 360 da área em "A abordar" e atividade com título e prazo editáveis. Nada é gravado sem a caixa marcada. */
+(function (App) {
+  const { U, UI, Store } = App;
+  const Ap = {};
+  const C = () => App.Cli, P = () => App.Pat;
+  const brl = v => U.brl(v), usd = v => 'US$ ' + U.num(Math.round(+v || 0));
+  const v$ = s => `<span class="ap-v">${s}</span>`;
+  const pct = (v, d = 2) => (+v || 0).toLocaleString('pt-BR', { maximumFractionDigits: d }) + '%';
+  const ativos = (cli, pid) => C().contratos({ clienteId: cli.id, produto: pid });
+  const dataBR = s => s ? U.fmtDate(s) : '—';
+  const vencISO = s => { const m = /^(\d{2})\/(\d{2})\/(\d{2,4})$/.exec(String(s || '').trim()); if (!m) return null; const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + m[2] + '-' + m[1]; };
+  const chave = cid => 'donna-ap-' + cid;
+  const lerRasc = cid => { try { return JSON.parse(localStorage.getItem(chave(cid)) || '[]'); } catch (e) { return []; } };
+  const salvarRasc = (cid, notas) => { try { if (notas.length) localStorage.setItem(chave(cid), JSON.stringify(notas)); else localStorage.removeItem(chave(cid)); } catch (e) {} };
+
+  /* ---------- montagem dos produtos do cliente ---------- */
+  const COR = { xp: '#374151', mb: '#0E9AA7', eqseed: '#9A5CE6', intl: '#1B5E8C', previdencia: '#2F7FB5', zentis: '#4361EE', vida: '#D63E7A', auto: '#C2578A', re: '#B0409F', consorcio: '#F28C28', credito: '#7C879A' };
+  const montar = cli => {
+    const Pt = P(), cons = Pt ? Pt.consolidado(cli) : { total: 0, plats: [], capital: 0, consorcio: 0, l: {} };
+    const itens = [];
+    const add = (grupo, id, nome, sub, valor, det) => itens.push({ grupo, id, nome, sub, valor, cor: COR[id.split(':')[0]] || '#8A93A3', det });
+    const ref = cons.ref;
+    /* XP: só o PL e o mês a mês */
+    const xh = (cli.xpHist || []).filter(x => x.pl != null).sort((a, b) => b.ref.localeCompare(a.ref));
+    if (xh.length) add('Investimentos', 'xp', 'XP Investimentos', 'Patrimônio informado em ' + (Pt ? Pt.rotulo(xh[0].ref) : xh[0].ref), brl(xh[0].pl), () => detXP(cli, xh, cons));
+    const mbc = C().mbDoCliente(cli);
+    if (mbc) add('Investimentos', 'mb', 'Mercado Bitcoin', 'Renda fixa digital, dólar e cripto', brl(mbc.pl), () => detMB(cli, mbc, cons));
+    const eq = ativos(cli, 'eqseed').filter(x => !['Saída', 'Perda'].includes(x.situacao));
+    if (eq.length) add('Investimentos', 'eqseed', 'Eqseed', U.plural(new Set(eq.map(x => x.startup || x.id)).size, 'empresa', 'empresas'), brl(eq.reduce((s, x) => s + (+x.valor || 0), 0)), () => detEq(eq));
+    const ext = (Pt ? Pt.INTL : ['ita', 'stonex', 'avenue', 'dominion']).flatMap(pid => ativos(cli, pid));
+    const usdOf = ct => +(ct.produto === 'stonex' || ct.produto === 'avenue' ? ct.valor : ct.valorConta) || 0;
+    if (ext.length) add('Investimentos', 'intl', 'Exterior', ext.map(ct => C().produto(ct.produto).nome).filter((x, i, a) => a.indexOf(x) === i).join(' · '), usd(ext.reduce((s, ct) => s + usdOf(ct), 0)), () => detExt(ext, usdOf, cons));
+    const prev = ativos(cli, 'previdencia');
+    if (prev.length) add('Investimentos', 'previdencia', 'Previdência', prev.map(x => x.tipo).filter(Boolean).join(' e ') || 'Planos de previdência', brl(prev.reduce((s, x) => s + (+x.saldo || 0), 0)), () => detPrev(prev));
+    const zen = ativos(cli, 'zentis');
+    if (zen.length) add('Investimentos', 'zentis', 'Zentis', U.plural(zen.length, 'operação', 'operações'), brl(zen.reduce((s, x) => s + (+x.valor || 0), 0)), () => detZen(zen));
+    const vida = ativos(cli, 'vida');
+    if (vida.length) add('Proteção', 'vida', 'Seguro de vida', vida.map(x => x.seguradora).filter(Boolean).join(' · ') || U.plural(vida.length, 'apólice', 'apólices'), brl(vida.reduce((s, x) => s + (+x.capital || 0), 0)), () => detVida(vida));
+    const auto = ativos(cli, 'auto');
+    if (auto.length) add('Proteção', 'auto', 'Seguro auto', auto.map(x => x.veiculo || x.seguradora).filter(Boolean).join(' · ') || '', brl(auto.reduce((s, x) => s + (+x.premio || 0), 0)) + '/ano', () => detAuto(auto));
+    const re = ativos(cli, 're').concat(ativos(cli, 'rc'), ativos(cli, 'saude'));
+    const tiposRE = {}; re.forEach(ct => { const t = ct.tipo || (ct.produto === 'saude' ? 'Plano de saúde' : ct.produto === 'rc' ? 'RC pessoal' : 'Outros seguros'); (tiposRE[t] = tiposRE[t] || []).push(ct); });
+    Object.entries(tiposRE).forEach(([t, cts]) => add('Proteção', 're:' + t, t, cts.map(x => x.seguradora || x.operadora).filter(Boolean).join(' · '), brl(cts.reduce((s, x) => s + (+x.cobertura || +x.mensalidade || 0), 0)), () => detRE(t, cts)));
+    const cn = ativos(cli, 'consorcio');
+    if (cn.length) add('Planejamento', 'consorcio', 'Consórcio', cn.map(x => x.administradora).filter(Boolean).join(' · ') || U.plural(cn.length, 'cota', 'cotas'), brl(cn.reduce((s, x) => s + (+x.carta || 0), 0)), () => detCons(cn));
+    const cr = ativos(cli, 'credito');
+    if (cr.length) add('Planejamento', 'credito', 'Crédito', cr.map(x => x.tipo).filter(Boolean).join(' · '), brl(cr.reduce((s, x) => s + (+x.valor || 0), 0)), () => detCred(cr));
+    return { cons, itens };
+  };
+
+  /* ---------- peças do detalhe ---------- */
+  const kpis = arr => `<div class="ap-kpis">${arr.filter(Boolean).map(k => `<div><span>${U.esc(k.l)}</span><b>${k.v}</b>${k.n ? `<small>${k.n}</small>` : ''}</div>`).join('')}</div>`;
+  const barras = (titulo, itens, cor) => { if (!itens.length) return ''; const mx = Math.max(...itens.map(x => x.p)); return `<div class="ap-sec"><h3>${U.esc(titulo)}</h3>${itens.map(x => `<div class="ap-bar"><span>${U.esc(x.l)}</span><div class="ap-bt"><i style="width:${Math.max(2, Math.round(x.p / (x.rel ? mx : 100) * 100))}%;background:${cor}"></i></div><b>${x.v}${x.ps ? ` <em>${x.ps}</em>` : ''}</b></div>`).join('')}</div>`; };
+  const tabela = (titulo, cols, linhas) => !linhas.length ? '' : `<div class="ap-sec"><h3>${U.esc(titulo)}</h3><div class="ap-tw"><table class="ap-t"><thead><tr>${cols.map(c => `<th>${U.esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  const nota = t => t ? `<p class="ap-nota">${U.esc(t)}</p>` : '';
+  const cab = (familia, titulo, sub, quando, cor) => `<div class="ap-dh"><div><span class="ap-fam" style="color:${cor}"><i style="background:${cor}"></i>${U.esc(familia)}</span><h2>${U.esc(titulo)}</h2>${sub ? `<p>${U.esc(sub)}</p>` : ''}</div>${quando ? `<span class="ap-qd">${U.esc(quando)}</span>` : ''}</div>`;
+  const partTotal = (v, cons) => cons.total > 0 ? pct(v / cons.total * 100, 1) + ' do total' : '';
+
+  const detXP = (cli, xh, cons) => {
+    const Pt = P(), at = xh[0], ant = xh[1];
+    let r12 = at.ref; if (Pt) for (let i = 0; i < 12; i++) r12 = Pt.mesAnt(r12);
+    const a12 = Pt ? xh.find(x => x.ref <= r12) : null;
+    const dif = (a, b) => (a >= b ? '+' : '−') + brl(Math.abs(a - b));
+    return cab('Investimentos', 'Carteira XP', 'Patrimônio total na XP', 'Informado: ' + (Pt ? Pt.nomeMes(at.ref) : at.ref), COR.xp)
+      + kpis([{ l: 'Patrimônio', v: v$(brl(at.pl)), n: partTotal(at.pl, cons) },
+        ant ? { l: 'No mês', v: v$(dif(+at.pl, +ant.pl)), n: at.cap ? 'com ' + brl(at.cap) + ' de aportes' : '' } : null,
+        a12 ? { l: 'Em 12 meses', v: v$(dif(+at.pl, +a12.pl)), n: 'aportes e rendimentos' } : null])
+      + tabela('Mês a mês', ['Mês', 'Patrimônio', 'Aportes líquidos', 'Variação'], xh.slice(0, 6).map((x, i) => { const p = xh[i + 1]; return [Pt ? Pt.nomeMes(x.ref) : x.ref, v$(brl(x.pl)), x.cap != null && x.cap !== '' ? v$(brl(x.cap)) : '—', p && +p.pl ? pct((x.pl - p.pl) / p.pl * 100, 1) : '—']; }))
+      + nota('O detalhe por ativo fica no app da XP; aqui aparece o patrimônio total e a evolução mês a mês.');
+  };
+  const NOMES_MB = { rf: 'Renda fixa digital', usd: 'Dólar digital', cripto: 'Cripto', caixa: 'Caixa', rv: 'Renda variável', cestas: 'Cestas' };
+  const detMB = (cli, m, cons) => {
+    const rec = C().mbAtual(), ids = Store.all('contratos').filter(ct => ct.produto === 'mb' && ct.clienteId === cli.id && ct.mbId != null).map(ct => String(ct.mbId));
+    const ps = rec ? (rec.positions || []).filter(p => ids.includes(String(p.cid))) : [];
+    const cats = Object.entries(m.cats || {}).filter(([, v]) => +v > 0).sort((a, b) => b[1] - a[1]), tot = cats.reduce((s, [, v]) => s + +v, 0) || +m.pl || 1;
+    const hoje = U.today(), prox = ps.map(p => ({ ...p, vi: vencISO(p.venc) })).filter(p => p.vi && p.vi >= hoje).sort((a, b) => a.vi.localeCompare(b.vi)).slice(0, 5);
+    return cab('Investimentos', 'Carteira no Mercado Bitcoin', 'Renda fixa digital, dólar e cripto', rec ? 'Relatório de ' + (rec.ref || rec.id) : '', COR.mb)
+      + kpis([{ l: 'Saldo', v: v$(brl(m.pl)), n: partTotal(+m.pl, cons) },
+        m.rm != null ? { l: 'Rendeu no mês', v: pct(m.rm), n: m.rm_cdi != null ? pct(m.rm_cdi, 0) + ' do CDI' : '' } : null,
+        m.r12 != null ? { l: 'Em 12 meses', v: pct(m.r12), n: m.r12_cdi != null ? pct(m.r12_cdi, 0) + ' do CDI' : '' } : null])
+      + barras('Por tipo de investimento', cats.map(([k, v]) => ({ l: NOMES_MB[k] || k, v: v$(brl(v)), ps: pct(v / tot * 100, 0), p: v / tot * 100 })), COR.mb)
+      + tabela('Próximos vencimentos', ['Data', 'Ativo', 'Valor', 'Taxa'], prox.map(p => [U.fmtDate(p.vi), U.esc(p.ativo || '—'), v$(brl(p.saldo)), U.esc([p.taxa, p.idx].filter(Boolean).join(' ') || '—')]))
+      + tabela('Todas as posições', ['Ativo', 'Tipo', 'Saldo', 'Vencimento'], ps.slice().sort((a, b) => (+b.saldo || 0) - (+a.saldo || 0)).map(p => [U.esc(p.ativo || '—'), U.esc(NOMES_MB[p.classe] || p.classe || '—'), v$(brl(p.saldo)), U.esc(p.venc || '—')]));
+  };
+  const detEq = eq => {
+    const por = {}; eq.forEach(x => { const k = x.startup || 'Investimento'; (por[k] = por[k] || { nome: k, v: 0, d: x.data || '', sit: x.situacao || '' }); por[k].v += +x.valor || 0; if (x.data && x.data < por[k].d) por[k].d = x.data; });
+    const l = Object.values(por).sort((a, b) => b.v - a.v), tot = l.reduce((s, x) => s + x.v, 0), anos = eq.map(x => (x.data || '').slice(0, 4)).filter(Boolean).sort();
+    return cab('Investimentos', 'Investimentos em empresas', 'Participações via Eqseed', 'Valores investidos', COR.eqseed)
+      + kpis([{ l: 'Investido', v: v$(brl(tot)), n: U.plural(l.length, 'empresa', 'empresas') }, anos.length ? { l: 'Desde', v: anos[0], n: 'primeiro aporte' } : null])
+      + tabela('Empresas na carteira', ['Empresa', 'Investido', 'Desde', 'Situação'], l.map(x => [U.esc(x.nome), v$(brl(x.v)), x.d ? dataBR(x.d) : '—', U.esc(x.sit || '—')]))
+      + nota('Investimento de longo prazo: o valor só muda quando a empresa recebe nova rodada ou é vendida.');
+  };
+  const detExt = (ext, usdOf, cons) => {
+    const cot = cons.cot, tot = ext.reduce((s, ct) => s + usdOf(ct), 0);
+    return cab('Investimentos', 'Patrimônio no exterior', 'Contas e planos em dólar', cot ? 'Dólar de ' + U.brlC(cot.v).replace('R$ ', 'R$ ') : '', COR.intl)
+      + kpis([{ l: 'Em dólar', v: v$(usd(tot)), n: cot ? '≈ ' + v$(brl(tot * cot.v)) : '' }, cons.total && cot ? { l: 'Participação', v: pct(tot * cot.v / cons.total * 100, 1), n: 'do patrimônio' } : null])
+      + barras('Por conta', ext.map(ct => ({ l: C().produto(ct.produto).nome + (ct.plano ? ' · ' + ct.plano.split('·')[0].trim() : ''), v: v$(usd(usdOf(ct))), ps: tot ? pct(usdOf(ct) / tot * 100, 0) : '', p: tot ? usdOf(ct) / tot * 100 : 0 })), COR.intl)
+      + tabela('Detalhes', ['Conta', 'Valor', 'Posição em', 'Contribuição'], ext.map(ct => [U.esc(C().produto(ct.produto).nome), v$(usd(usdOf(ct))), ct.dataPosicao ? dataBR(ct.dataPosicao) : '—', ct.contribuicao ? v$(usd(ct.contribuicao)) + '/ano' : '—']));
+  };
+  const detPrev = prev => cab('Investimentos', 'Previdência privada', 'Planos para a aposentadoria', '', COR.previdencia)
+    + kpis([{ l: 'Saldo', v: v$(brl(prev.reduce((s, x) => s + (+x.saldo || 0), 0))), n: U.plural(prev.length, 'plano', 'planos') },
+      prev.some(x => +x.contribuicao) ? { l: 'Contribuição', v: v$(brl(prev.reduce((s, x) => s + (+x.contribuicao || 0), 0))), n: 'por mês' } : null])
+    + tabela('Planos', ['Plano', 'Tipo', 'Saldo', 'Contribuição'], prev.map(x => [U.esc(x.seguradora || '—'), U.esc(x.tipo || '—'), v$(brl(x.saldo)), x.contribuicao ? v$(brl(x.contribuicao)) + '/mês' : '—']));
+  const detZen = zen => cab('Investimentos', 'Zentis', 'Operações', '', COR.zentis)
+    + kpis([{ l: 'Total', v: v$(brl(zen.reduce((s, x) => s + (+x.valor || 0), 0))), n: U.plural(zen.length, 'operação', 'operações') }])
+    + tabela('Operações', ['Operação', 'Valor', 'Data', 'Vencimento'], zen.map(x => [U.esc(x.operacao || '—'), v$(brl(x.valor)), dataBR(x.data), dataBR(x.vencimento)]));
+  const detVida = vida => vida.map((ct, i) => {
+    const cob = ct.coberturas || [], ben = ct.beneficiarios || [], fim = ct.fimVigencia || ct.renovacao;
+    const premio = +ct.premioMensal || +ct.premio || 0;
+    return (i ? '<hr class="ap-hr">' : '') + cab('Proteção', vida.length > 1 ? 'Seguro de vida · ' + (ct.seguradora || 'apólice ' + (i + 1)) : 'Seguro de vida', [ct.seguradora, ct.apolice ? 'apólice ' + ct.apolice : ''].filter(Boolean).join(' · '), fim ? 'Vigência até ' + dataBR(fim) : '', COR.vida)
+      + kpis([{ l: 'Capital principal', v: v$(brl(ct.capital)), n: 'em caso de morte' }, premio ? { l: 'Investimento mensal', v: v$(U.brlC(premio)), n: ct.diaCobranca ? 'débito todo dia ' + ct.diaCobranca : '' } : null, cob.length ? { l: 'Coberturas', v: String(cob.length), n: 'ativas' } : null])
+      + tabela('O que está coberto', ['Cobertura', 'Capital', 'Custo por mês'], cob.map(x => [U.esc(x.tipo || '—'), v$(brl(x.capital)), x.premio != null ? v$(U.brlC(x.premio)) : '—']))
+      + barras('Beneficiários', ben.map(b => ({ l: [b.nome, b.parentesco ? '(' + b.parentesco + ')' : ''].filter(Boolean).join(' '), v: pct(+b.percentual || 0, 0), p: +b.percentual || 0 })), COR.vida);
+  }).join('');
+  const detAuto = auto => cab('Proteção', 'Seguro auto', auto.map(x => [x.seguradora, x.veiculo].filter(Boolean).join(' · ')).join(' / '), '', COR.auto)
+    + kpis([{ l: 'Prêmio', v: v$(brl(auto.reduce((s, x) => s + (+x.premio || 0), 0))), n: 'por ano' }])
+    + tabela('Apólices', ['Veículo', 'Seguradora', 'Prêmio anual', 'Renova em'], auto.map(x => [U.esc(x.veiculo || '—'), U.esc(x.seguradora || '—'), v$(brl(x.premio)), dataBR(x.fimVigencia)]));
+  const detRE = (t, cts) => cab('Proteção', t, '', '', COR.re)
+    + tabela('Contratos', ['Seguradora', 'Cobertura', 'Custo', 'Renova em'], cts.map(x => [U.esc(x.seguradora || x.operadora || '—'), +x.cobertura ? v$(brl(x.cobertura)) : (x.vidas ? U.plural(+x.vidas, 'vida', 'vidas') : '—'), (+x.premio || +x.mensalidade) ? v$(brl(+x.premio || +x.mensalidade)) + (x.periodicidade === 'Anual' ? '/ano' : '/mês') : '—', dataBR(x.fimVigencia || x.reajuste)]));
+  const detCons = cn => cab('Planejamento', 'Consórcio', cn.map(x => [x.administradora, x.grupo ? 'grupo ' + x.grupo : '', x.cota ? 'cota ' + x.cota : ''].filter(Boolean).join(' · ')).join(' / '), '', COR.consorcio)
+    + kpis([{ l: 'Cartas de crédito', v: v$(brl(cn.reduce((s, x) => s + (+x.carta || 0), 0))), n: U.plural(cn.length, 'cota', 'cotas') },
+      cn.length === 1 && cn[0].pagas && cn[0].prazo ? { l: 'Parcelas pagas', v: cn[0].pagas + ' de ' + cn[0].prazo, n: pct(cn[0].pagas / cn[0].prazo * 100, 0) + ' do plano' } : null,
+      cn.some(x => +x.parcela) ? { l: 'Parcela', v: v$(brl(cn.reduce((s, x) => s + (+x.parcela || 0), 0))), n: 'por mês' } : null])
+    + tabela('Cotas', ['Administradora', 'Carta', 'Parcelas', 'Situação'], cn.map(x => [U.esc(x.administradora || '—'), v$(brl(x.carta)), x.pagas ? x.pagas + (x.prazo ? ' de ' + x.prazo : '') : '—', x.contemplado === true || x.contemplado === 'sim' ? 'Contemplada' : 'Aguardando contemplação']));
+  const detCred = cr => cab('Planejamento', 'Crédito', '', '', COR.credito)
+    + tabela('Operações', ['Tipo', 'Instituição', 'Valor', 'Taxa'], cr.map(x => [U.esc(x.tipo || '—'), U.esc(x.instituicao || '—'), v$(brl(x.valor)), U.esc(x.taxa || '—')]));
+
+  /* ---------- crescimento: desde a última reunião (contato tipo 'reuniao' com patrimônio) ou no mês ---------- */
+  const crescimento = (cli, cons) => {
+    const hoje = U.today(), r = (cli.contatos || []).filter(x => x.tipo === 'reuniao' && +x.patrimonio > 0 && x.em < hoje).sort((a, b) => b.em.localeCompare(a.em))[0];
+    if (r && cons.total) { const d = cons.total - r.patrimonio; return `${d >= 0 ? '+' : '−'}${v$(brl(Math.abs(d)))} desde a última reunião, em ${U.fmtDate(r.em)}`; }
+    const Pt = P(); if (!Pt || !cons.total) return '';
+    const ant = Pt.doCliente(cli, Pt.mesAnt(cons.ref)); if (!ant || !ant.total) return '';
+    const d = cons.total - ant.total; return `${d >= 0 ? '+' : '−'}${v$(brl(Math.abs(d)))} no mês de ${Pt.nomeMes(cons.ref).toLowerCase()}`;
+  };
+
+  /* ---------- oportunidades nas anotações (palavras dos produtos) ---------- */
+  const PALAVRAS = [
+    ['saude', /plano de saude|saude|convenio medico/], ['vidagrupo', /vida em grupo/], ['vida', /seguro de vida|seguro vida/],
+    ['auto', /seguro (do |de )?(auto|carro|veiculo)|seguro auto/], ['residencial', /residencial|seguro (da |de )?casa/], ['rc', /responsabilidade civil|seguro rc|\brc\b/],
+    ['previdencia', /previdencia|pgbl|vgbl|aposentadoria/], ['consorcio', /consorcio/], ['internacional', /exterior|internacional|offshore|investors trust|dolarizar/],
+    ['cripto', /cripto|bitcoin/], ['startups', /startup|eqseed/], ['cambio', /cambio|remessa/], ['credito', /credito|emprestimo|financiamento|home equity/]
+  ];
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const sugestoes = (cli, notas) => {
+    const txt = norm(notas.map(n => n.texto).join(' \n ')), achou = [];
+    PALAVRAS.forEach(([aid, re]) => {
+      if (!re.test(txt)) return; const a = C().area(aid); if (!a || !C().areaVisivel(a)) return;
+      const m = C().mapa(cli, aid); if (m.sit === 'comigo' || m.sit === 'na') return;
+      if (aid === 'vida' && achou.includes('vidagrupo') && !/seguro de vida|seguro vida/.test(txt.replace(/vida em grupo/g, ''))) return;
+      const frase = notas.find(n => re.test(norm(n.texto)));
+      achou.push(aid); achou[aid] = { a, m, frase: frase ? frase.texto : '' };
+    });
+    return achou.map(aid => ({ aid, ...achou[aid] }));
+  };
+
+  /* ---------- tela ---------- */
+  Ap.abrir = cid => {
+    const cli = C().cliente(cid); if (!cli) return;
+    let { cons, itens } = montar(cli);
+    let sel = (itens[0] || {}).id || null, oculto = false, notasOn = false, notas = lerRasc(cid);
+    const el = document.createElement('div'); el.className = 'ap'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Apresentação para ' + cli.nome);
+    document.body.appendChild(el); document.body.classList.add('ap-aberta');
+    try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+    const desdeTxt = cli.clienteDesde ? 'Cliente desde ' + U.fmtDate(cli.clienteDesde) : '';
+    const grupos = ['Investimentos', 'Proteção', 'Planejamento'];
+    const fechar = () => { salvarRasc(cid, notas); el.remove(); document.body.classList.remove('ap-aberta'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} App.render && App.render(); };
+    const nomeSel = () => (itens.find(i => i.id === sel) || {}).nome || 'Visão geral';
+    const desenhar = () => {
+      const segs = (cons.plats || []).filter(p => p.v > 0), it = itens.find(i => i.id === sel);
+      el.className = 'ap' + (oculto ? ' ap-oculto' : '');
+      el.innerHTML = `<div class="ap-in">
+        <header class="ap-top"><div><span class="ap-k">Reunião de relacionamento</span><h1>${U.esc(cli.nome)}</h1><p>${[desdeTxt, 'Reunião de ' + new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).map(U.esc).join(' · ')}</p></div>
+          <div class="ap-acts"><button type="button" class="ap-b" data-ocultar>${UI.icon('olho')}${oculto ? 'Mostrar valores' : 'Ocultar valores'}</button><button type="button" class="ap-b dark" data-encerrar>Encerrar reunião</button></div></header>
+        <section class="ap-hero"><div class="ap-hrow"><div><span class="ap-hl">Patrimônio investido conosco</span><b class="ap-tot">${v$(brl(cons.total))}</b><span class="ap-cres">${crescimento(cli, cons)}</span></div>
+          <div class="ap-hx">${cons.capital ? `<div><span>Proteção da família</span><b>${v$(brl(cons.capital))}</b><small>capital segurado</small></div>` : ''}${cons.consorcio ? `<div><span>Projetos em andamento</span><b>${v$(brl(cons.consorcio))}</b><small>cartas de consórcio</small></div>` : ''}</div></div>
+          ${segs.length && cons.total ? `<div class="ap-seg">${segs.map(p => `<i style="width:${p.v / cons.total * 100}%;background:${p.cor}" title="${U.esc(p.nome)}"></i>`).join('')}</div>
+          <div class="ap-leg">${segs.map(p => `<span><i style="background:${p.cor}"></i>${U.esc(p.nome)} · ${pct(p.v / cons.total * 100, 1)}</span>`).join('')}</div>` : ''}</section>
+        <div class="ap-cols">
+          <nav class="ap-nav" aria-label="Produtos">${itens.length ? grupos.map(g => { const gi = itens.filter(i => i.grupo === g); return gi.length ? `<div class="ap-g"><span class="ap-gh">${g}</span>${gi.map(i => `<button type="button" class="ap-it${i.id === sel ? ' on' : ''}" data-sel="${U.esc(i.id)}" aria-pressed="${i.id === sel}"><i style="background:${i.cor}"></i><span><b>${U.esc(i.nome)}</b><small>${U.esc(i.sub || '')}</small></span><em>${v$(i.valor)}</em></button>`).join('')}</div>` : ''; }).join('') : '<p class="muted">Nenhum produto cadastrado para este cliente ainda.</p>'}</nav>
+          <section class="ap-det" aria-live="polite">${it ? it.det() : '<p class="muted">Escolha um produto à esquerda.</p>'}</section>
+        </div>
+        <footer class="ap-rod"><span>Posições de ${P() ? P().nomeMes(cons.ref).toLowerCase() : 'referência'}, informadas pelas plataformas e seguradoras. Este resumo não substitui os extratos oficiais.</span><span>Donna AI</span></footer>
+      </div>
+      ${notasOn ? `<aside class="ap-notas" aria-label="Anotações da reunião"><div class="ap-nh"><div><h2>Anotações da reunião</h2><p>Só você vê. Ao encerrar, vão para a linha do tempo de ${U.esc(C().apelido(cli))}.</p></div><button type="button" class="icon-btn" data-notas aria-label="Fechar anotações">${UI.icon('x')}</button></div>
+        <ul class="ap-nl">${notas.map((n, i) => `<li><span>${U.esc(n.hora)} · ${U.esc(n.onde)}<button type="button" class="link" data-del-nota="${i}" aria-label="Apagar anotação">apagar</button></span><p>${U.esc(n.texto)}</p></li>`).join('') || '<li class="vz">Nada anotado ainda.</li>'}</ul>
+        <label class="ap-nlbl">Nova anotação<textarea id="apNota" rows="3" maxlength="600" placeholder="Ex.: vou verificar o plano de saúde para ela"></textarea></label>
+        <div class="ap-nf"><span>Ctrl+Enter adiciona</span><button type="button" class="ap-b primary" data-add-nota>Adicionar</button></div></aside>` : ''}
+      <button type="button" class="ap-fab" data-notas aria-expanded="${notasOn}">${UI.icon('editar')}Anotações<span>${notas.length}</span></button>`;
+      el.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { sel = b.dataset.sel; desenhar(); });
+      el.querySelector('[data-ocultar]').onclick = () => { oculto = !oculto; desenhar(); };
+      el.querySelectorAll('[data-notas]').forEach(b => b.onclick = () => { notasOn = !notasOn; desenhar(); if (notasOn) { const t = el.querySelector('#apNota'); if (t) t.focus(); } });
+      el.querySelector('[data-encerrar]').onclick = () => encerrar();
+      const ta = el.querySelector('#apNota');
+      const add = () => { const t = ta.value.trim(); if (!t) return; const d = new Date(); notas.push({ hora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), onde: nomeSel(), texto: t }); salvarRasc(cid, notas); desenhar(); const n = el.querySelector('#apNota'); if (n) n.focus(); };
+      if (ta) { ta.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); add(); } if (e.key === 'Escape') { e.stopPropagation(); notasOn = false; desenhar(); } }; el.querySelector('[data-add-nota]').onclick = add; }
+      el.querySelectorAll('[data-del-nota]').forEach(b => b.onclick = () => { notas.splice(+b.dataset.delNota, 1); salvarRasc(cid, notas); desenhar(); });
+    };
+    /* ---------- encerrar: o que ficou da reunião ---------- */
+    const encerrar = () => {
+      const pend = (el.querySelector('#apNota') || {}).value; if (pend && pend.trim()) { const d = new Date(); notas.push({ hora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), onde: nomeSel(), texto: pend.trim() }); salvarRasc(cid, notas); }
+      const sg = sugestoes(cli, notas), apel = C().apelido(cli);
+      const sitTxt = m => m.sit === 'mapeado' ? 'Com outro' + (m.onde ? ' (' + m.onde + ')' : '') : m.sit === 'nao' ? 'Não tem' : 'Não perguntado';
+      UI.modal({
+        title: 'O que ficou da reunião', size: 'md',
+        body: `<p class="muted" style="margin:0 0 12px">${U.esc(cli.nome)} · reunião de relacionamento de ${U.fmtDate(U.today())}. Desmarque o que não quiser gravar.</p>
+          <label class="ap-ok"><input type="checkbox" id="apReg" checked><span><b>Registrar na linha do tempo de ${U.esc(apel)}</b><small>Conta como contato de hoje na régua${cons.total ? ' e guarda o patrimônio de hoje (' + brl(cons.total) + ') para a próxima reunião' : ''}.</small></span></label>
+          ${notas.length ? `<ul class="ap-okl">${notas.map(n => `<li>${U.esc(n.hora)} · ${U.esc(n.onde)}: ${U.esc(n.texto)}</li>`).join('')}</ul>` : '<p class="muted small" style="margin:6px 0 0 32px">Sem anotações: fica registrada só a reunião.</p>'}
+          ${sg.length ? `<h3 class="ap-okh">Encontrei nas anotações</h3>${sg.map((s, i) => `<div class="ap-sg"><label class="ap-ok"><input type="checkbox" data-sg-mapa="${i}" checked><span><b>${U.esc(s.a.nome)} vira oportunidade</b><small>Mapa 360 · ${U.esc(s.a.nome)}: ${U.esc(sitTxt(s.m))} · etapa A abordar</small>${s.frase ? `<small class="ap-por">porque você escreveu “${U.esc(s.frase.length > 90 ? s.frase.slice(0, 90) + '…' : s.frase)}”</small>` : ''}</span></label>
+              <label class="ap-ok"><input type="checkbox" data-sg-atv="${i}" checked><span><b>Criar atividade</b><span class="ap-atv"><input data-sg-tit="${i}" value="${U.esc('Verificar ' + s.a.nome.toLowerCase() + ' · ' + apel)}" maxlength="120" aria-label="Título da atividade"><input type="date" data-sg-prz="${i}" value="${U.addDays(U.today(), 7)}" aria-label="Prazo"></span></span></label></div>`).join('')}` : ''}`,
+        footer: `<button class="btn ghost" data-close>Voltar para a apresentação</button><span class="grow"></span><button class="btn ghost" id="apSair">Sair sem registrar</button><button class="btn primary" id="apSalvar">Salvar e fechar</button>`,
+        onMount(m, api) {
+          m.querySelector('#apSair').onclick = () => { api.close(); fechar(); UI.toast(notas.length ? 'Anotações guardadas neste aparelho para a próxima apresentação' : 'Apresentação fechada'); };
+          m.querySelector('#apSalvar').onclick = () => {
+            const atual = C().cliente(cid), feitos = [];
+            if (m.querySelector('#apReg').checked) {
+              const texto = 'Reunião de relacionamento' + (notas.length ? ':\n' + notas.map(n => `• ${n.onde}: ${n.texto}`).join('\n') : '');
+              const cs = (atual.contatos || []).filter(x => !(x.tipo === 'reuniao' && x.em === U.today()));
+              const contatos = [{ em: U.today(), nota: texto, tipo: 'reuniao', patrimonio: Math.round(cons.total || 0) || null }].concat(cs).sort((a, b) => b.em.localeCompare(a.em)).slice(0, 30);
+              Store.update('clientes', cid, { ultimoContato: contatos.map(x => x.em).sort().pop(), contatos }, { silent: true }); feitos.push('reunião na linha do tempo');
+            }
+            const resp = App.Ren ? App.Ren.respRenovacao() : ((App.M && App.M.respAtivas()[0]) || {});
+            sg.forEach((s, i) => {
+              if (m.querySelector(`[data-sg-mapa="${i}"]`).checked) {
+                const c2 = C().cliente(cid), reg = (c2.mapa || {})[s.aid] || {};
+                C().salvarMapa(cid, s.aid, { ...reg, sit: reg.sit === 'mapeado' ? 'mapeado' : 'nao', etapa: 'a_abordar', obs: [reg.obs, s.frase ? 'Reunião ' + U.fmtDate(U.today()) + ': ' + s.frase : ''].filter(Boolean).join(' · ').slice(0, 400) });
+                feitos.push(s.a.nome + ' no Mapa 360');
+              }
+              if (m.querySelector(`[data-sg-atv="${i}"]`).checked && App.M) {
+                const tit = m.querySelector(`[data-sg-tit="${i}"]`).value.trim() || 'Verificar ' + s.a.nome.toLowerCase();
+                App.M.criarAtividade({ titulo: tit, prazo: m.querySelector(`[data-sg-prz="${i}"]`).value || null, cliente: cli.nome, clienteId: cid, responsabilidadeId: resp.id || null, respIds: [], prioridade: 'media', observacoes: 'Da reunião de relacionamento de ' + U.fmtDate(U.today()) + (s.frase ? ': ' + s.frase : '') }, { semCommit: true });
+                feitos.push('atividade “' + tit + '”');
+              }
+            });
+            Store.commit();
+            notas = []; salvarRasc(cid, notas);
+            api.close(); fechar(); UI.toast(feitos.length ? 'Gravado: ' + feitos.join(', ') : 'Apresentação fechada');
+          };
+        }
+      });
+    };
+    desenhar();
+  };
+
+  Ap.ligar = el => el.querySelectorAll('[data-apresentar]').forEach(b => b.onclick = () => Ap.abrir(b.dataset.apresentar));
+  App.Apres = Ap;
 })(window.App = window.App || {});
 
 </script>
@@ -8047,6 +8493,13 @@ App.ICONES = {
           <div class="btns">${App.Seg.ativo() ? '<button class="btn ghost" id="mfaOff">Desativar</button>' : '<button class="btn primary" id="mfaOn">Ativar</button>'}</div>
           <p class="note">Perdeu o celular? Peça ao Claude num chat para remover o código; depois é só ativar de novo com o celular novo.</p>
         </section>` : ''}
+        ${App.Seg && App.Seg.nuvem() ? `<section class="card cnx-card" id="cnxCard">
+          <div class="card-h"><h2>Conectar ao Claude</h2><span class="tag" id="cnxTag">…</span></div>
+          <p class="small">Liga o <b>seu</b> Claude (app do celular ou computador) à Donna: você fala com o Claude, por texto ou voz, e ele anota, cria e conclui atividades, registra contatos, acompanhamentos e renovações aqui. A chave só abre os <b>seus</b> dados.</p>
+          <p class="small muted" id="cnxInfo"></p>
+          <div class="btns"><button class="btn primary" id="cnxGerar">Gerar chave</button><button class="btn ghost" id="cnxRevogar" hidden>Desligar</button></div>
+          <p class="note">Gerar uma chave nova desliga a anterior. Não mande a chave para ninguém: quem tiver a chave acessa seus dados pelo Claude.</p>
+        </section>` : ''}
         <section class="card">
           <div class="card-h"><h2>Restaurar backup</h2></div>
           <p class="small">Substitui <b>todos</b> os dados atuais pelos do arquivo. Você confirma antes.</p>
@@ -8081,6 +8534,7 @@ App.ICONES = {
     const sa = el.querySelector('#segAdd'); if (sa) sa.onsubmit = e => { e.preventDefault(); const v = sa.nome.value.trim(); if (!v) return; App.Cli.salvarSeguradoras(App.Cli.seguradoras().concat(v)); V.render(el); setTimeout(() => { const n = el.querySelector('#segAdd input'); if (n) n.focus(); }); };
     const bs = el.querySelector('#bkSem'); if (bs) bs.onclick = async () => { const m = await Backup.semanal(); if (m) UI.toast(m); V.render(el); };
     const bp = el.querySelector('#bkPasta'); if (bp) bp.onclick = async () => { try { const n = await Backup.escolherPasta(); UI.toast('Pasta escolhida: ' + n); V.render(el); } catch (e) {} };
+    if (el.querySelector('#cnxCard')) V.conector(el);
     const m1 = el.querySelector('#mfaOn'); if (m1) m1.onclick = () => App.Seg.ativar();
     const m0 = el.querySelector('#mfaOff'); if (m0) m0.onclick = () => App.Seg.desativar();
     if (App.Seg && App.Seg.nuvem() && App.Seg.ativo() == null) App.Seg.atualizar().then(v => { if (v != null && el.isConnected) V.render(el); });
@@ -8109,6 +8563,52 @@ App.ICONES = {
 
   App.Views = App.Views || {};
   App.Views.dados = V;
+
+  /* Conector Donna (desde 2026.12.05): chave pessoal para o Claude do assessor. A chave aparece uma vez; o banco guarda só o hash. */
+  V.conector = async el => {
+    const sb = App.Cloud && App.Cloud.sb && App.Cloud.sb(); if (!sb) return;
+    const tag = el.querySelector('#cnxTag'), info = el.querySelector('#cnxInfo'), bG = el.querySelector('#cnxGerar'), bR = el.querySelector('#cnxRevogar');
+    const url = (window.HORUS_CONFIG.supabaseUrl || '').replace(/\/$/, '') + '/functions/v1/donna-conector';
+    let ativo = null;
+    try {
+      const { data } = await sb.from('conector_tokens').select('criado_em, ultimo_uso').is('revogado_em', null).order('criado_em', { ascending: false }).limit(1);
+      ativo = (data || [])[0] || null;
+      const desde = new Date(Date.now() - 7 * 864e5).toISOString();
+      const { count } = ativo ? await sb.from('conector_uso').select('id', { count: 'exact', head: true }).gte('em', desde) : { count: 0 };
+      tag.textContent = ativo ? 'Ligado' : 'Desligado'; tag.className = 'tag ' + (ativo ? 't-ok' : '');
+      info.textContent = ativo ? `Chave criada em ${U.fmtDate(ativo.criado_em.slice(0, 10))}` + (ativo.ultimo_uso ? ` · último uso ${U.fmtDateTime(ativo.ultimo_uso)}` : ' · ainda não usada') + ` · ${count || 0} ações nos últimos 7 dias` : '';
+      bG.textContent = ativo ? 'Gerar chave nova' : 'Gerar chave'; bR.hidden = !ativo;
+    } catch (e) { tag.textContent = ''; }
+    bG.onclick = async () => {
+      if (ativo && !(await UI.confirm({ title: 'Gerar chave nova?', text: 'A chave atual para de funcionar. Depois, troque a chave no conector do Claude.', ok: 'Gerar nova', danger: false }))) return;
+      const { data: chave, error } = await sb.rpc('gerar_token_conector');
+      if (error || !chave) { UI.toast(error && /2 etapas/.test(error.message) ? 'Entre com as 2 etapas para gerar a chave.' : 'Não foi possível gerar a chave agora.', 'erro'); return; }
+      V.mostrarChave(url, chave); V.conector(el);
+    };
+    bR.onclick = async () => {
+      if (!(await UI.confirm({ title: 'Desligar o Claude da Donna?', text: 'O conector para de funcionar até você gerar uma chave nova.', ok: 'Desligar' }))) return;
+      const { error } = await sb.rpc('revogar_token_conector');
+      UI.toast(error ? 'Não foi possível desligar agora.' : 'Conector desligado', error ? 'erro' : 'ok'); V.conector(el);
+    };
+  };
+  V.mostrarChave = (url, chave) => {
+    const campo = (id, v) => `<div class="cnx-campo"><code id="${id}">${U.esc(v)}</code><button class="btn ghost sm" data-copiar="${id}">Copiar</button></div>`;
+    const m = UI.modal({ title: 'Sua chave do Conector Donna', size: 'md', body: `
+      <p class="small"><b>Copie agora:</b> por segurança, a chave só aparece desta vez.</p>
+      <p class="small muted">Endereço do conector</p>${campo('cnxUrl', url)}
+      <p class="small muted">Chave</p>${campo('cnxKey', chave)}
+      <ol class="small cnx-passos">
+        <li>No Claude (claude.ai no computador): <b>Configurações → Conectores → Adicionar conector personalizado</b>.</li>
+        <li>Nome: <b>Donna AI</b>. Endereço: o de cima.</li>
+        <li>Em <b>Cabeçalhos da requisição</b> (Request headers), adicione <code>Authorization</code> com o valor <code>Bearer </code> + a chave. Se não houver essa opção, use como endereço: endereço + <code>?k=</code> + a chave.</li>
+        <li>Salve e ligue o conector numa conversa. Peça: “o que tenho hoje na Donna?”.</li>
+      </ol>`,
+      footer: '<button class="btn primary" data-close>Pronto, copiei</button>',
+      onMount: me => me.querySelectorAll('[data-copiar]').forEach(b => b.onclick = async () => {
+        try { await navigator.clipboard.writeText(me.querySelector('#' + b.dataset.copiar).textContent); b.textContent = 'Copiado'; } catch (e) { UI.toast('Selecione e copie à mão.', 'aviso'); }
+      }) });
+    return m;
+  };
 })(window.App = window.App || {});
 
 </script>
@@ -9356,7 +9856,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <div class="cl-hero-id"><span class="cl-av lg">${U.esc((Cli.apelido(c) || '?').slice(0, 2).toUpperCase())}</span><div><h1>${U.esc(c.nome)}</h1>
           <p>${[c.telefone, c.email, c.nascimento && 'Aniversário ' + U.fmtDate(c.nascimento).replace(/ \d{4}$/, '')].filter(Boolean).map(U.esc).join(' · ') || 'Sem contato cadastrado'}</p>
           <div class="cl-hero-tags">${pids.map(pid => `<span style="--pc:${prodF(pid).cor}">${U.esc(prodF(pid).nome)}</span>`).join('')}</div></div></div>
-        <div class="cl-hero-act">${App.FP ? `<button class="btn ghost-d" data-fp-fazer="${c.id}">${UI.icon('arquivo')}Fazer FP</button>` : ''}<button class="btn ghost-d" id="clEd">${UI.icon('editar')}Editar</button><button class="btn primary" data-novo-ct data-cid="${c.id}">${UI.icon('mais')}Produto</button></div>
+        <div class="cl-hero-act">${App.Apres ? `<button class="btn ghost-d" data-apresentar="${c.id}" title="Tela de frente para o cliente, para a reunião de relacionamento">${UI.icon('tela')}Apresentar</button>` : ''}${App.FP ? `<button class="btn ghost-d" data-fp-fazer="${c.id}">${UI.icon('arquivo')}Fazer FP</button>` : ''}<button class="btn ghost-d" id="clEd">${UI.icon('editar')}Editar</button><button class="btn primary" data-novo-ct data-cid="${c.id}">${UI.icon('mais')}Produto</button></div>
         <div class="cl-hero-kpis">
           <button class="kp-btn" id="clXp" title="Atualizar o PL da XP"><small>Investido com você</small><b>${totPat ? U.brl(totPat) : '—'}</b><em>${plXp != null ? 'XP ' + U.brlShort(plXp) + ' em ' + U.fmtDate(c.xp.em) + ' · atualizar ›' : (totPat ? 'MB + Eqseed · + PL da XP ›' : 'lançar o PL da XP ›')}${!App.Pat && itaUsd ? ' · + ' + usd(itaUsd) + ' no exterior' : ''}</em></button>
           <div><small>Produtos</small><b>${pids.length}</b><em>${(n => n ? U.plural(n, 'contrato ativo', 'contratos ativos') : 'nenhum produto ainda')(cts.filter(x => (x.status || 'ativo') === 'ativo').length + (m ? 1 : 0))}</em></div>
@@ -9386,6 +9886,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (App.PatView) App.PatView.ligarFicha(el, c, ir);
     if (App.Agenda) App.Agenda.ligar(el);
     if (App.Acomp) App.Acomp.ligar(el);
+    if (App.Apres) App.Apres.ligar(el);
     if (App.FP) App.FP.ligar(el);
     el.querySelectorAll('[data-m360]').forEach(b => b.onclick = () => editarArea(c, b.dataset.m360));
     const md = el.querySelector('#m360d'); if (md) md.addEventListener('toggle', () => { try { localStorage.setItem('donna-m360', md.open ? '1' : '0'); } catch (e) {} });
