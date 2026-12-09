@@ -2209,7 +2209,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.08 · Central';
+window.DONNA_VERSAO = '2026.12.09 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -6290,6 +6290,9 @@ App.ICONES = {
   A.proximoDia = () => { const hoje = U.today(), e = A.eventos().find(x => dia(x.inicio) > hoje); return e ? dia(e.inicio) : null; };
   A.doCliente = cid => A.eventos().filter(e => e.clienteId === cid && dia(e.inicio) >= U.today());
 
+  /* 2026.12.09: o resumo pode chegar com recado/itens como texto (linhas separadas por \n) em vez de lista; aceita os dois */
+  const linhas = v => Array.isArray(v) ? v.map(String) : typeof v === 'string' ? v.split(/\n+/).map(x => x.trim()).filter(Boolean) : [];
+
   /* 2026.12.08: feito = { em, nota, contato, atividadeId } marcado no "Como foi?"; _cancel e _fantasma só na janela do dia (histórico) */
   const item = e => {
     const passou = !e.diaTodo && (e.fim || e.inicio) < agora(), agoraJa = !e.diaTodo && e.inicio <= agora() && (e.fim || e.inicio) >= agora();
@@ -6515,14 +6518,14 @@ App.ICONES = {
       <div class="card-h"><h2>${U.esc(r.titulo || (semana ? 'Revisão da semana' : 'Resumo do dia'))}</h2><span class="grow"></span>
         ${(r.blocos || []).length ? '<button class="link" data-rsver>Ver completo</button>' : ''}
         <button class="link" data-rsok>${fechado ? 'Mostrar' : 'Ok, li'}</button></div>
-      ${fechado ? '' : `<ul class="rs-rec">${(r.recado || []).map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>`}</section>`;
+      ${fechado ? '' : `<ul class="rs-rec">${linhas(r.recado).map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>`}</section>`;
   };
   R.ligar = el => {
     const r = R.atual(); if (!r) return;
     const ok = el.querySelector('[data-rsok]'); if (ok) ok.onclick = () => { const chave = r.id + '|' + (r.geradoEm || ''); let lido = ''; try { lido = localStorage.getItem(LIDO) || ''; localStorage.setItem(LIDO, lido === chave ? '' : chave); } catch (e) {} App.render && App.render(); };
     const v = el.querySelector('[data-rsver]'); if (v) v.onclick = () => UI.modal({
       title: r.titulo || 'Resumo', size: 'md',
-      body: `${(r.recado || []).length ? `<ul class="rs-rec">${r.recado.map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>` : ''}${(r.blocos || []).map(b => `<h3 class="ag-h3">${U.esc(b.titulo || '')}</h3><ul class="ag-ul">${(b.itens || []).map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>`).join('')}
+      body: `${linhas(r.recado).length ? `<ul class="rs-rec">${linhas(r.recado).map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>` : ''}${(Array.isArray(r.blocos) ? r.blocos : []).map(b => `<h3 class="ag-h3">${U.esc(b.titulo || '')}</h3><ul class="ag-ul">${linhas(b.itens).map(x => `<li>${U.esc(x)}</li>`).join('')}</ul>`).join('')}
         ${r.geradoEm ? `<p class="muted small" style="margin-top:12px">Gerado pelo Claude em ${U.fmtDateTime(r.geradoEm)}.</p>` : ''}`,
       footer: '<button class="btn primary" data-close>Fechar</button>'
     });
