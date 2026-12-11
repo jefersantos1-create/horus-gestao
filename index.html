@@ -9778,7 +9778,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const venc = Cli.vencimentos(60).filter(v => !v.aviso && v.data > U.today() && !(App.Ren && abertas.some(r => r.data === v.data && ((v.ct && r.ctId === v.ct.id) || (v.mapa && r.origem === 'mapa' && r.clienteId === (v.cli && v.cli.id)) || (v.mb && r.origem === 'mb' && r.nomeMB === v.nomeMB)))));
     const grupos = grupoVenc(venc);
     const ind = Store.all('clientes').filter(c => c.indicadoPor || c.geracao > 1), nRod = ind.filter(Cli.converteu).length;
-    const nTodos = Store.all('clientes').length;
+    const nTodos = Store.all('clientes').filter(c => !c.saiu && (Cli.ehCliente(c) || Cli.contratos({ clienteId: c.id }).length > 0)).length;
     el.innerHTML = `
       <div class="page-h gs-h"><div><h1>Gestão</h1><p class="muted">Sua carteira: patrimônio, renovações e o que cada cliente tem com você.</p></div>
         <div class="page-act">${App.FP ? `<button class="btn ghost" data-fp-novo>${UI.icon('arquivo')}Novo FP</button>` : ''}<button class="btn ghost" data-novo-cli>${UI.icon('mais')}Novo cliente</button><button class="btn primary" data-novo-ct>${UI.icon('mais')}Adicionar produto</button></div></div>
@@ -9812,9 +9812,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   /* Lista completa (antes ficava na tela inicial) */
   function todos(el) {
     const q = Cli.norm(busca);
-    const clis = Store.all('clientes').filter(c => !q || Cli.norm(c.nome + ' ' + (c.apelido || '')).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    const base = Store.all('clientes').filter(c => !c.saiu && (Cli.ehCliente(c) || Cli.contratos({ clienteId: c.id }).length > 0)); /* 11/12: só clientes; prospects ficam em Indicações/Oportunidades e ex-clientes na árvore */
+    const clis = base.filter(c => !q || Cli.norm(c.nome + ' ' + (c.apelido || '')).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     el.innerHTML = `${voltar('Gestão', {})}
-      <div class="page-h"><div><h1>Todos os clientes</h1><p class="muted">${Store.all('clientes').length} pessoas na base (clientes, prospects e ex-clientes).</p></div>
+      <div class="page-h"><div><h1>Todos os clientes</h1><p class="muted">${U.plural(base.length, 'cliente', 'clientes')} na base. Prospects ficam em Indicações e Oportunidades; ex-clientes, na árvore de indicações.</p></div>
         <div class="page-act"><button class="btn ghost" data-novo-cli>${UI.icon('mais')}Novo cliente</button></div></div>
       <section class="card"><label class="search">${UI.icon('busca')}<input id="clBuscaT" placeholder="Filtrar pelo nome" value="${U.esc(busca)}"></label>
         ${clis.length ? `<ul class="cl-list gs-todos">${clis.map(c => { const cts = Cli.contratos({ clienteId: c.id });
