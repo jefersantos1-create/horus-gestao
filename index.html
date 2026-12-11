@@ -2167,6 +2167,102 @@ body.ap-aberta { overflow: hidden; }
 .modal-f:has(.det-del) .btn { padding-inline: 12px; }
 @media (min-width: 700px) { .modal-f:has(.det-del) { flex-wrap: nowrap; } }
 
+/* ---------- Consórcio redesenhado (2026.12.11, modelo aprovado em 11/12) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-head { align-items: center; }
+.cs-head > div:nth-child(2) { flex: 1 1 260px; min-width: 0; }
+.cs-ico { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.cs-ico svg { width: 24px; height: 24px; }
+.cs-lab { display: block; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.cs-hero { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+.cs-main { flex: 1.4 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.cs-big { display: block; font-family: var(--display); font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; color: var(--ink); }
+.cs-main em, .cs-k em, .cs-t em { display: block; font-style: normal; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.cs-bar { display: flex; height: 14px; gap: 3px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.cs-seg { display: block; height: 100%; }
+.cs-imovel { background: var(--accent); } .cs-auto { background: #BEA9F8; } .cs-outro { background: #D8D2E6; }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 13.5px var(--body); cursor: pointer; transition: border-color .15s, background .15s; }
+.cs-chip:hover { border-color: var(--accent); }
+.cs-chip span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cs-chip i { width: 10px; height: 10px; border-radius: 3px; }
+.cs-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cs-chip.on span { color: rgba(255,255,255,.75); }
+.cs-side { flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.cs-k { border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.cs-k b, .cs-t b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+.cs-k-anel { display: flex; align-items: center; gap: 14px; }
+.cs-k-w { grid-column: 1 / -1; }
+.cs-anel { width: 64px; height: 64px; flex: none; }
+.cs-anel circle { fill: none; stroke: var(--track); stroke-width: 4; }
+.cs-anel circle.v { stroke: var(--ok); stroke-linecap: round; }
+.cs-anel text { font-family: var(--display); font-size: 10px; font-weight: 700; fill: var(--ink); }
+.cs-aviso { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 1px dashed #D9D1EE; background: #FBFAFE; border-radius: 14px; padding: 14px 16px; }
+.cs-aviso > div { flex: 1 1 220px; min-width: 0; }
+.cs-aviso p { margin: 3px 0 0; font-size: 14px; color: var(--ink); }
+.cs-aviso .link { font-weight: 700; white-space: nowrap; min-height: 44px; }
+.cs-duo { display: flex; flex-wrap: wrap; gap: 20px; }
+.cs-card { flex: 1 1 420px; min-width: 0; padding: 22px 24px; }
+.cs-card h2 { font-family: var(--display); font-size: 16px; font-weight: 700; margin: 0 0 16px; background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
+.cs-adm { display: flex; flex-direction: column; gap: 16px; }
+.cs-ab { display: grid; grid-template-columns: minmax(80px, 140px) minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 14px; }
+.cs-ab > b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-ab > span.num { color: var(--muted); text-align: right; white-space: nowrap; }
+.cs-ab > span.num b { font-family: var(--display); color: var(--ink); }
+.cs-trk { display: block; height: 10px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.cs-trk i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.cs-anos { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.cs-cols { display: flex; align-items: flex-end; gap: 18px; height: 96px; margin-top: 10px; }
+.cs-cols > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cs-cols b { font-size: 13px; }
+.cs-cols i { display: block; width: 100%; max-width: 56px; border-radius: 6px 6px 2px 2px; background: #BEA9F8; }
+.cs-cols small { font-size: 12.5px; color: var(--muted); }
+.cs-cols .on i { background: var(--accent); } .cs-cols .on small { color: var(--ink); font-weight: 700; }
+.cs-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cs-t { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.cs-t b { font-size: 24px; }
+.cs-mini { display: block; height: 6px; border-radius: 999px; background: #E1DAF2; margin: 8px 0 2px; overflow: hidden; }
+.cs-mini i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.cs-pos { color: var(--ok); } .cs-neg { color: var(--late); } .cs-sl { color: var(--faint); font-size: .8em; }
+.cs-cotas { padding: 20px 24px; }
+.cs-th { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.cs-th h2 { margin: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 8px; }
+.cs-th .search { min-width: 220px; }
+.cs-tw { overflow-x: auto; position: relative; }
+.cs-tb { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; }
+.cs-tb th { text-align: left; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cs-tb td { padding: 11px 12px; border-bottom: 1px solid #F0ECF7; vertical-align: middle; }
+.cs-tb tbody tr { cursor: pointer; transition: background .12s; }
+.cs-tb tbody tr:hover { background: #FAF8FE; }
+.cs-tb tr.off { opacity: .55; }
+.cs-tb .r { text-align: right; }
+.cs-nm { font-weight: 600; }
+.cs-v { font-family: var(--display); font-weight: 600; white-space: nowrap; }
+.cs-st { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; color: var(--muted); background: #F1EEF7; white-space: nowrap; }
+.cs-st.ok { color: var(--ok); background: var(--ok-soft); }
+.cs-st.off { color: var(--faint); }
+@media (max-width: 640px) {
+  .cs-big { font-size: 36px; }
+  .cs-side, .cs-tiles { grid-template-columns: minmax(0, 1fr); }
+  .cs-ab { grid-template-columns: minmax(0, 1fr) auto; } .cs-ab .cs-trk { grid-column: 1 / -1; grid-row: 2; }
+  .cs-th .search { min-width: 0; flex: 1 1 100%; }
+}
+.cs-t > small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+/* Consórcio no celular: cada cota vira um cartão (nome e carta em cima; administradora, tipo e situação embaixo) */
+@media (max-width: 640px) {
+  .cs-tw { overflow: visible; }
+  .cs-tb { min-width: 0; }
+  .cs-tb thead { display: none; }
+  .cs-tb tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 4px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0ECF7; }
+  .cs-tb td { padding: 0; border: 0; }
+  .cs-tb td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .cs-tb td:nth-child(5) { grid-column: 2; grid-row: 1; }
+  .cs-tb td:nth-child(8) { grid-column: 3; grid-row: 1 / span 2; }
+  .cs-tb td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: 13.5px; color: var(--muted); }
+  .cs-tb td:nth-child(7) { grid-column: 2; grid-row: 2; text-align: right; }
+  .cs-tb td:nth-child(3), .cs-tb td:nth-child(4), .cs-tb td:nth-child(6) { display: none; }
+}
+
 </style>
 
 <div class="app">
@@ -2209,7 +2305,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.09 · Central';
+window.DONNA_VERSAO = '2026.12.11 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4434,6 +4530,7 @@ App.ICONES = {
     voltar: '<path d="M15 18l-6-6 6-6"/>',
     dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
     negocio: '<path d="M3 12l4-4 4 3 3-3 7 6"/><path d="M14 14l3 3M11 17l2 2M7 13l-4 4"/>',
+    casa: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
     nota: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     historico: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
     calendario: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -7624,6 +7721,54 @@ App.ICONES = {
     const k = RP.comum(pid), esp = ESP[pid] ? ESP[pid](k, o) : '';
     return `<section class="card pq-card" style="--pc:${C().produto(pid).cor}">${esp ? `<div class="pq-esp">${esp}</div>` : ''}<div class="pq-strip">${htmlComum(pid, k)}</div></section>`;
   };
+  /* 2026.12.11 · Consórcio redesenhado (modelo aprovado em 11/12): paleta do app (roxo de ação), cor do produto fora dos blocos grandes.
+     Destaque (carta total + Imóvel × Auto + contempladas / a contemplar + aviso de dados), Por administradora + adesões por ano, Na sua carteira. */
+  const MES3c = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  RP.mesAno = d => { d = String(d || ''); return /^\d{4}-\d{2}/.test(d) ? MES3c[+d.slice(5, 7) - 1] + '/' + d.slice(2, 4) : '—'; };
+  RP.contemplada = c => c.contemplado === true || c.contemplado === 'sim' || c.contemplado === 'Sim' || c.contemplado === 'true';
+  RP.consorcio = (o = {}) => {
+    const Cl = C(), k = RP.comum('consorcio'), at = k.at, f = o.tipoCons || '', esc = U.esc;
+    const total = soma(at, 'carta'), g = { imovel: at.filter(c => RP.tipoCons(c) === 'imovel'), auto: at.filter(c => RP.tipoCons(c) === 'auto'), outro: at.filter(c => RP.tipoCons(c) === 'outro') };
+    const cont = at.filter(RP.contemplada), aCont = at.filter(c => !RP.contemplada(c));
+    const nomeCli = c => Cl.apelido(Cl.cliente(c.clienteId) || {}) || 'cliente';
+    const incomp = at.filter(c => !(+c.parcela) || !(+c.prazo) || c.pagas == null || c.pagas === '');
+    const comParc = at.filter(c => +c.parcela);
+    /* anel das contempladas: circunferência 2π·15 ≈ 94,2 */
+    const fr = at.length ? cont.length / at.length : 0, anel = `<svg class="cs-anel" viewBox="0 0 36 36" role="img" aria-label="${cont.length} de ${at.length} cotas contempladas"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(fr * 94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle">${cont.length}/${at.length}</text></svg>`;
+    const seg = (id, l) => l.length ? `<span class="cs-seg cs-${id}" style="flex:${Math.max(soma(l, 'carta') / (total || 1) * 100, 3)}"></span>` : '';
+    const chip = (id, rot, l) => `<button class="cs-chip${f === id ? ' on' : ''}" data-pq-tipo="${id}">${id ? `<i class="cs-${id}"></i>` : ''}${rot} <span>${id ? U.brlShort(soma(l, 'carta')) + ' · ' + l.length : U.plural(l.length, 'cota', 'cotas')}</span></button>`;
+    /* administradoras */
+    const adm = {}; at.forEach(c => { const a = c.administradora || 'Sem administradora'; (adm[a] = adm[a] || { n: 0, v: 0 }).n++; adm[a].v += +c.carta || 0; });
+    const admL = Object.entries(adm).sort((a, b) => b[1].v - a[1].v);
+    /* adesões por ano (todas as cotas, inclusive encerradas) */
+    const anos = {}; k.todos.forEach(c => { const d = String(c.adesao || c.inicio || '').slice(0, 4); if (/^\d{4}$/.test(d)) anos[d] = (anos[d] || 0) + 1; });
+    const anosL = Object.entries(anos).sort((a, b) => a[0].localeCompare(b[0])).slice(-5), mxA = Math.max(...anosL.map(x => x[1]), 1), y = ano();
+    const tile = (rot, val, sub, extra = '') => `<div class="cs-t"><small>${rot}</small><b class="num">${val}</b>${extra}<em>${sub}</em></div>`;
+    return `<section class="card cs-hero">
+      <div class="cs-main"><div><small class="cs-lab">Carta total sob gestão</small><b class="cs-big num">${U.brlShort(total)}</b>
+        <em>${U.plural(at.length, 'cota ativa', 'cotas ativas')}${at.length ? ' · carta média de ' + U.brlShort(total / at.length) : ''}</em></div>
+        ${at.length ? `<div class="cs-bar">${seg('imovel', g.imovel)}${seg('auto', g.auto)}${seg('outro', g.outro)}</div>` : ''}
+        <div class="cs-chips">${chip('', 'Todas', at)}${g.imovel.length ? chip('imovel', 'Imóvel', g.imovel) : ''}${g.auto.length ? chip('auto', 'Auto', g.auto) : ''}${g.outro.length ? chip('outro', 'Sem tipo', g.outro) : ''}</div></div>
+      <div class="cs-side">
+        <div class="cs-k cs-k-anel">${anel}<div><small class="cs-lab">Contempladas</small><b class="num">${U.brlShort(soma(cont, 'carta'))}</b><em>${cont.length ? U.plural(cont.length, 'cota', 'cotas') + ' · ' + cont.slice(0, 2).map(c => esc(nomeCli(c))).join(', ') + (cont.length > 2 ? '…' : '') : 'nenhuma ainda'}</em></div></div>
+        <div class="cs-k"><small class="cs-lab">A contemplar</small><b class="num">${U.brlShort(soma(aCont, 'carta'))}</b><em>${U.plural(aCont.length, 'cota aguardando', 'cotas aguardando')} lance ou sorteio</em></div>
+        ${incomp.length ? `<div class="cs-aviso"><div><small class="cs-lab">Parcela mensal e prazo</small><p>${incomp.length === at.length ? (at.length > 1 ? 'Nenhuma das ' + at.length + ' cotas tem' : 'A cota não tem') : U.plural(incomp.length, 'cota está', 'cotas estão') + ' sem'} parcela, prazo ou parcelas pagas.${comParc.length ? ` Parcela somada até agora: <b>${U.brlShort(soma(comParc, 'parcela'))}/mês</b>.` : ' Com esses dados aparecem a parcela somada e o andamento de cada cota.'}</p></div><button class="link" data-cs-comp="${incomp[0].id}">Completar dados ›</button></div>`
+          : `<div class="cs-k cs-k-w"><small class="cs-lab">Parcela somada</small><b class="num">${U.brlShort(soma(at, 'parcela'))}/mês</b><em>${U.plural(at.length, 'cota', 'cotas')} com parcela e prazo</em></div>`}
+      </div></section>
+    <div class="cs-duo">
+      <section class="card cs-card"><h2>Por administradora</h2>
+        ${admL.length ? `<div class="cs-adm">${admL.map(([a, x]) => `<div class="cs-ab"><b>${Cl.mkDot(a, true)}${esc(a)}</b><span class="cs-trk"><i style="width:${total ? x.v / total * 100 : 0}%"></i></span><span class="num"><b>${U.brlShort(x.v)}</b> · ${U.plural(x.n, 'cota', 'cotas')} · ${total ? Math.round(x.v / total * 100) : 0}%</span></div>`).join('')}</div>` : '<p class="muted">Nenhuma cota ativa.</p>'}
+        ${anosL.length ? `<div class="cs-anos"><small class="cs-lab">Adesões por ano</small><div class="cs-cols">${anosL.map(([a, n]) => `<div class="${a === y ? 'on' : ''}"><b class="num">${n}</b><i style="height:${Math.max(8, n / mxA * 60)}px"></i><small>${a}</small></div>`).join('')}</div></div>` : ''}
+      </section>
+      <section class="card cs-card"><h2>Na sua carteira</h2><div class="cs-tiles">
+        ${tile('Penetração', k.base.length ? Math.round(k.comCli / k.base.length * 100) + '%' : '—', k.base.length ? `${k.comCli} de ${k.base.length} clientes têm consórcio` : 'base vazia', `<span class="cs-mini"><i style="width:${k.base.length ? k.comCli / k.base.length * 100 : 0}%"></i></span>`)}
+        ${tile('Movimento em ' + y, `<span class="cs-pos">+${k.novos}</span> <span class="cs-sl">/</span> <span class="${k.enc ? 'cs-neg' : 'cs-sl'}">−${k.enc}</span>`, `${U.plural(k.novos, 'cota nova', 'cotas novas')} · ${U.plural(k.enc, 'encerrada', 'encerradas')}${k.semData ? ' · ' + k.semData + ' sem data' : ''}`)}
+        ${tile('Receita ' + y, k.rec.n ? U.brlShort(k.rec.doAno) : '—', k.rec.n ? (k.rec.aRec ? '+ ' + U.brlShort(k.rec.aRec) + ' a receber' : 'nada a receber') : 'sem lançamento no Faturamento')}
+        ${tile('Oportunidades', String(k.outro + k.nao), k.outro + k.nao ? `${k.outro} com outro · ${k.nao} não têm` : 'Marque “Não tem” no Mapa 360')}
+      </div></section>
+    </div>`;
+  };
+
   /* Filtro Imóvel × Auto do consórcio */
   RP.tipoCons = ct => /im[óo]v/i.test(ct.tipo || '') ? 'imovel' : /auto|ve[íi]c/i.test(ct.tipo || '') ? 'auto' : 'outro';
 
@@ -9937,6 +10082,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const r = Cli.resumo(p.id), cols = p.campos.filter(cp => cp.lista);
     /* investimentos: a tela do produto usa a cor da marca (ResumoProd.corInv) */
     const corT = (App.ResumoProd && App.ResumoProd.corInv(p.id)) || p.cor;
+    if (p.id === 'consorcio' && App.ResumoProd && App.ResumoProd.consorcio) { consorcioTela(el, p, todos, lista, cols); return; }
     el.innerHTML = `${voltar('Gestão', {})}
       <div class="page-h"><div><h1><i class="pdot" style="background:${corT}"></i>${U.esc(p.nome)}</h1><p class="muted">${U.esc(p.sub || '')}${p.sub ? ' · ' : ''}${U.plural(r.n, 'cliente', 'clientes')}${r.valor ? ' · ' + U.brl(r.valor) : ''}${r.linhas.length ? ' · ' + r.linhas.map(U.esc).join(' · ') : ''}</p></div>
         <div class="page-act"><button class="btn primary" data-novo-ct="${p.id}">${UI.icon('mais')}Adicionar ${U.esc(p.nome)}</button></div></div>
@@ -9956,6 +10102,38 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelectorAll('[data-pq-tipo]').forEach(b => b.onclick = () => { tipoCons = b.dataset.pqTipo; produto(el); });
     el.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { busca = Cli.norm(busca) === Cli.norm(b.dataset.grp) ? '' : b.dataset.grp; produto(el); });
     el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.ed));
+    ligarPot(el);
+    const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
+    const inp = el.querySelector('#clBusca');
+    inp.oninput = () => { busca = inp.value; const pos = inp.selectionStart; produto(el); const n = el.querySelector('#clBusca'); n.focus(); n.setSelectionRange(pos, pos); };
+    ligarComum(el);
+  }
+
+  /* 2026.12.11 · Consórcio com o layout novo (modelo aprovado em 11/12): resumo do ResumoProd.consorcio + tabela de cotas */
+  function consorcioTela(el, p, todos, lista, cols) {
+    const RPc = App.ResumoProd, at = todos.filter(c => (c.status || 'ativo') === 'ativo');
+    const clis = new Set(at.map(c => c.clienteId)), adms = [...new Set(at.map(c => c.administradora).filter(Boolean))];
+    const tipoTxt = c => ({ imovel: 'Imóvel', auto: 'Auto', outro: c.tipo || '—' })[RPc.tipoCons(c)];
+    const ord = lista.slice().sort((a, b) => (+b.ct.carta || 0) - (+a.ct.carta || 0) || a.cli.nome.localeCompare(b.cli.nome, 'pt-BR'));
+    const sit = ct => (ct.status || 'ativo') === 'encerrado' ? '<span class="cs-st off">Encerrada</span>' : RPc.contemplada(ct) ? '<span class="cs-st ok">Contemplada</span>' : '<span class="cs-st">Aguardando</span>';
+    el.innerHTML = `${voltar('Gestão', {})}
+      <div class="page-h cs-head"><div class="cs-ico" aria-hidden="true">${UI.icon('casa') || ''}</div><div><h1>${U.esc(p.nome)}</h1><p class="muted">${U.plural(clis.size, 'cliente', 'clientes')} · ${U.plural(at.length, 'cota ativa', 'cotas ativas')}${adms.length ? ' · ' + adms.map(U.esc).join(' e ') : ''}</p></div>
+        <div class="page-act"><button class="btn primary" data-novo-ct="${p.id}">${UI.icon('mais')}Adicionar ${U.esc(p.nome).toLowerCase()}</button></div></div>
+      ${RPc.consorcio({ tipoCons })}
+      <section class="card cs-card cs-cotas"><div class="cs-th"><h2>Cotas <span class="count">${lista.length}</span></h2>
+        <div class="seg-tabs">${[['ativo', 'Ativas'], ['encerrado', 'Encerradas'], ['todos', 'Todas']].map(([k, l]) => `<button class="${filtro === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+        <label class="search">${UI.icon('busca')}<input id="clBusca" placeholder="Buscar cliente, administradora…" value="${U.esc(busca)}"></label></div>
+        ${ord.length ? `<div class="cs-tw"><table class="cs-tb"><thead><tr><th>Cliente</th><th>Administradora</th><th>Grupo / cota</th><th>Tipo</th><th class="r">Carta</th><th>Adesão</th><th>Situação</th><th><span class="sr-only">Editar</span></th></tr></thead><tbody>
+          ${ord.map(({ ct, cli }) => `<tr data-cli="${cli.id}" class="${(ct.status || 'ativo') === 'encerrado' ? 'off' : ''}"><td class="cs-nm">${U.esc(cli.nome)}</td><td>${ct.administradora ? Cli.mk(ct.administradora, true) : '—'}</td>
+            <td class="num muted">${U.esc([ct.grupo, ct.cota].filter(Boolean).join(' / ') || '—')}</td><td>${U.esc(tipoTxt(ct))}</td><td class="num r cs-v">${ct.carta ? U.brl(+ct.carta).replace(/,00$/, '') : '—'}</td>
+            <td class="num muted">${RPc.mesAno(ct.adesao)}</td><td>${sit(ct)}</td><td class="r"><button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar cota de ${U.esc(cli.nome)}">${UI.icon('editar')}</button></td></tr>`).join('')}
+          </tbody></table></div>`
+        : `<div class="empty"><b>${todos.length ? 'Nada com esse filtro.' : 'Nenhuma cota cadastrada ainda.'}</b><p>${todos.length ? '' : 'Use “Adicionar consórcio” para cadastrar.'}</p></div>`}</section>
+      ${potenciaisHTML(p.id)}`;
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; produto(el); });
+    el.querySelectorAll('[data-pq-tipo]').forEach(b => b.onclick = () => { tipoCons = b.dataset.pqTipo; produto(el); });
+    el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.ed));
+    el.querySelectorAll('[data-cs-comp]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.csComp));
     ligarPot(el);
     const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
     const inp = el.querySelector('#clBusca');
