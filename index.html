@@ -2354,6 +2354,95 @@ body.ap-aberta { overflow: hidden; }
   .vd-mc i { font-style: normal; font-size: 11.5px; font-weight: 700; color: #5A2FD6; background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
   .vd-mc i.no { color: var(--muted); background: #F1EEF7; }
 }
+/* ---------- Gestão redesenhada (2026.12.12): patrimônio no roxo do app, prazos lado a lado, produtos e base em cartões ---------- */
+.gs-pat { background: linear-gradient(135deg, #1D1630 0%, #2B1B57 60%, #3A2378 100%); border-radius: 18px; padding: 22px 24px; gap: 16px; box-shadow: 0 14px 34px rgba(43, 27, 87, .28); }
+.gs-pat .pt-stack { height: 10px; gap: 3px; }
+.gs-pat .gs-plat { border: 1px solid rgba(255, 255, 255, .12); border-left: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; background: rgba(255, 255, 255, .06); padding: 14px 16px; gap: 6px; }
+.gs-pat .gs-plat:hover { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .24); }
+.gs-pat .gs-plat b { font-size: 20px; }
+.gs-pat .gs-plat small { color: rgba(255, 255, 255, .7); }
+.gs-pat .gs-plat span i:not(.mk-d) { color: #C9B8FF; }
+.gs-ptr { display: block; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.gs-ptr i { display: block; height: 100%; border-radius: 999px; background: #A98BFF; }
+.gs-pat .gs-link { background: rgba(255, 255, 255, .1); }
+.gz-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.gz-duo > .card { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.gz-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.gz-h h2 { margin: 0; flex: 1; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.gz-tabs { font-size: 13px; }
+.gz-body { max-height: 440px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
+.gz-list { margin: 0; }
+.gz-grp { list-style: none; }
+.gz-grp details { border: 1px solid #EEE9F8; border-radius: 12px; overflow: hidden; margin: 4px 0 6px; }
+.gz-grp summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto 18px; gap: 12px; align-items: center; padding: 12px 14px; background: #FBF9FF; cursor: pointer; }
+.gz-grp summary::-webkit-details-marker { display: none; }
+.gz-grp summary > div b { display: block; font-size: 14.5px; }
+.gz-grp summary > div small { color: var(--muted); font-size: 13px; }
+.gz-grp summary > .ic { width: 18px; height: 18px; color: var(--accent); transform: rotate(90deg); transition: transform .15s; }
+.gz-grp details[open] summary > .ic { transform: rotate(-90deg); }
+.gz-rl { list-style: none; margin: 0; padding: 4px; }
+.gz-rl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+.gz-rl li:hover, .gz-rl li:focus-visible { background: #FAF8FE; }
+.gz-rl li b { font-size: 14.5px; font-weight: 600; }
+.gz-rl li span b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gz-rl li small { color: var(--muted); font-size: 12.5px; }
+.gz-rl li > b.num { font-weight: 700; font-size: 14px; }
+.gz-duo .ac-card .card-h { margin-bottom: 12px; }
+.gz-duo .ac-list { gap: 10px; max-height: 440px; overflow-y: auto; }
+.gz-duo .ac-it { border: 1px solid #EEE9F8; border-top: 1px solid #EEE9F8; border-radius: 12px; padding: 14px; align-items: start; }
+.gz-duo .ac-it:hover { background: #FAF8FE; }
+.gz-prods .gz-h { align-items: baseline; }
+.gz-pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gz-pc, .gz-bc { text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gz-pc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; transition: border-color .15s, box-shadow .15s; }
+.gz-pc:hover, .gz-bc:hover, .gz-bc.on { border-color: var(--accent); }
+.gz-pc.vazio { background: #FBFAFE; border: 1px dashed #D9D1EE; }
+.gz-pc.vazio .gz-pv b { color: var(--muted); font-size: 19px; }
+.gz-pc > small { color: var(--muted); font-size: 13px; }
+.gz-pc > small em { font-style: normal; color: var(--accent); font-weight: 700; }
+.gz-pt { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gz-pt > b, .gz-pt > span:not(.gz-ic) { flex: 1; min-width: 0; }
+.gz-pt > b { font-size: 15px; }
+.gz-pt > span b { display: block; font-family: var(--display); font-size: 16px; }
+.gz-pt > span small { color: var(--muted); font-size: 13px; }
+.gz-pt > .ic { width: 16px; height: 16px; color: var(--accent); flex: none; }
+.gz-pc.vazio .gz-pt > .ic { color: #B9B3CC; }
+.gz-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.gz-ic.vazio { background: #F1EEF7; color: #8F88A6; }
+.gz-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gz-pv b { font-family: var(--display); font-size: 22px; }
+.gz-pv small { color: var(--muted); font-size: 13px; }
+.gz-base { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gz-bc { margin: 0; padding: 20px 22px; gap: 12px; border: 1px solid var(--line); }
+.gz-ml { display: flex; flex-direction: column; gap: 8px; }
+.gz-ml > span { display: grid; grid-template-columns: 124px minmax(0, 1fr) 30px; gap: 10px; align-items: center; font-size: 13.5px; }
+.gz-ml b { text-align: right; }
+.gz-mn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gz-nota { background: #F4F1FA; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.gz-nota b { color: var(--ink); }
+.gz-ir { display: flex; align-items: center; gap: 14px; }
+.gz-ir .cs-anel { width: 64px; height: 64px; }
+.gz-ir b { font-family: var(--display); font-size: 22px; display: block; }
+.gz-ir small { color: var(--muted); font-size: 13px; }
+.gz-bc > .cs-lab { margin-bottom: -4px; }
+.gz-il { display: flex; flex-direction: column; gap: 8px; }
+.gz-il > span { display: flex; align-items: center; gap: 10px; font-size: 13.5px; min-width: 0; }
+.gz-il > span > i { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-style: normal; font-weight: 700; font-size: 11px; display: grid; place-items: center; flex: none; }
+.gz-il .gz-mn { flex: 1; min-width: 0; }
+.gz-il small { color: var(--muted); white-space: nowrap; }
+.gz-il small b { color: var(--ink); }
+.gz-tot b { font-family: var(--display); font-size: 30px; }
+.gz-tot small { color: var(--muted); font-size: 14px; }
+.gz-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gz-tl > span { background: #F4F1FA; border-radius: 10px; padding: 10px 12px; }
+.gz-tl b { display: block; font-family: var(--display); font-size: 18px; }
+.gz-tl small { color: var(--muted); font-size: 12.5px; }
+.gz-bc > small.muted { font-size: 13px; }
+.gz-mapa > .card { margin: 0; }
+@media (max-width: 1100px) { .gz-pg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gz-base { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .gz-duo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .gz-pg { grid-template-columns: minmax(0, 1fr); } .gz-ml > span { grid-template-columns: 110px minmax(0, 1fr) 28px; } .gz-grp summary { grid-template-columns: auto minmax(0, 1fr) 18px; } .gz-grp summary .ren-st { display: none; } }
+.gz-ir .cs-anel .v { stroke: var(--accent); }
 
 </style>
 
@@ -2397,7 +2486,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.12 · Central';
+window.DONNA_VERSAO = '2026.12.12b · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -10088,6 +10177,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       <ul class="cl-vlist sub">${gr.itens.map(vencItem).join('')}</ul></details></li>`;
   };
 
+  const TONS_PAT = ['#8B5CF6', '#BEA9F8', '#D9CCFB', '#A98BFF', '#EFE9FE', '#7C5CE0'];
   function patFaixa() {
     if (!App.Pat) return '';
     const P = App.Pat, ref = P.mesPadrao(), r = P.retrato(ref), capAno = P.capAno(ref);
@@ -10097,15 +10187,15 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const prods = P.produtosInvest(ref);
     return `<section class="gs-pat" aria-label="Patrimônio da carteira">
       <div class="gs-pat-top">
-        <div><small>Patrimônio com você · ${U.esc(P.nomeMes(ref).toLowerCase())}</small><b class="gs-big">${U.brlShort(r.total)}</b><em>${U.plural(r.linhas.length, 'cliente', 'clientes')}</em></div>
+        <div><small>Patrimônio com você · ${U.esc(P.nomeMes(ref).toLowerCase())}</small><b class="gs-big">${U.brlShort(r.total)}</b><em>${U.plural(r.linhas.length, 'cliente', 'clientes')} · ${U.plural(prods.filter(x => x.valor || x.usd).length, 'plataforma', 'plataformas')}</em></div>
         <div><small>Captação no mês</small><b class="${cls(r.cap)}">${sinal(r.cap)}</b></div>
         <div><small>Captação no ano</small><b class="${cls(capAno)}">${sinal(capAno)}</b></div>
         <button class="gs-link" id="clPat">Mês a mês ›</button></div>
-      <div class="pt-stack">${P.PLATS.map(p => r.total && r.plats[p.id].pl ? `<span style="width:${r.plats[p.id].pl / r.total * 100}%;background:${p.cor}" title="${p.nome}"></span>` : '').join('')}</div>
+      <div class="pt-stack">${prods.filter(x => x.noTotal && x.valor).map((x, i) => `<span style="width:${x.valor / (r.total || 1) * 100}%;background:${TONS_PAT[i % TONS_PAT.length]}" title="${U.esc(x.nome)}"></span>`).join('')}</div>
       <div class="gs-car">
         <button class="gs-arr" data-car="-1" aria-label="Plataformas anteriores">${UI.icon('voltar')}</button>
         <div class="gs-plats" id="gsPlats">${prods.map(x => `<button class="gs-plat" ${x.pid === 'xp' ? 'id="clXpBase"' : `data-prod="${x.pid}"`} style="--pc:${x.cor}"><span>${Cli.mkDot(x.nome)}${U.esc(x.nome)}${x.pid === 'xp' ? ' <i>atualizar PL</i>' : ''}</span>
-          <b>${x.usd ? usd(x.usd) : x.valor ? U.brlShort(x.valor) : '—'}</b><small>${x.usd ? (x.semCot ? 'sem cotação · ' : '≈ ' + U.brlShort(x.valor) + ' · ') : ''}${U.plural(x.n, 'cliente', 'clientes')}${x.noTotal ? (x.pct ? ' · ' + Math.round(x.pct * 100) + '%' : '') : x.valor ? ' · fora do total' : ''}</small></button>`).join('')}</div>
+          <b>${x.usd ? usd(x.usd) : x.valor ? U.brlShort(x.valor) : '—'}</b><span class="gs-ptr"><i style="width:${x.noTotal && x.pct ? Math.max(x.pct * 100, 1.5) : 0}%"></i></span><small>${x.usd ? (x.semCot ? 'sem cotação · ' : '≈ ' + U.brlShort(x.valor) + ' · ') : ''}${U.plural(x.n, 'cliente', 'clientes')}${x.noTotal ? (x.pct ? ' · ' + Math.round(x.pct * 100) + '%' : '') : x.valor ? ' · fora do total' : ''}</small></button>`).join('')}</div>
         <button class="gs-arr" data-car="1" aria-label="Próximas plataformas">${UI.icon('seta')}</button>
       </div>
     </section>`;
@@ -10168,6 +10258,104 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     inp.onfocus = () => { if (inp.value.trim()) desenhar(); };
   }
 
+
+  /* ---------- 2026.12.12 · Gestão redesenhada (modelo aprovado em 12/12) ---------- */
+  const ICG = {
+    vida: '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.3 8.8 10.4 8.8 10.4s8.8-5.1 8.8-10.4z"/>',
+    re: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    consorcio: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5M10 20v-5h4v5"/>',
+    auto: '<path d="M5 16h14M6.5 16l1.5-5h8l1.5 5M4 16v3h3v-2M17 17v2h3v-3"/>',
+    outro: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>',
+    mapa: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    ind: '<circle cx="6" cy="15" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 13.5l6.8-4M8.6 16.5l6.8 2"/>',
+    cli: '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 20c.6-3.3 3-5.5 6-5.5s5.4 2.2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M18 14.5c1.7.6 2.8 2.4 3 5.5"/>'
+  };
+  const icg = (k, vazio) => `<span class="gz-ic${vazio ? ' vazio' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICG[k] || ICG.outro}</svg></span>`;
+  const valorRen = r => r.valor != null ? +r.valor : (m => m ? +m[1].replace(/\./g, '').replace(',', '.') : 0)(/R\$\s?([\d.]+(?:,\d{1,2})?)/.exec(r.rotulo || ''));
+
+  /* Renovações e vencimentos: abas "A tratar" (renovações em aberto) e "Próximos 60 dias"; o que vence no mesmo dia e na mesma origem vira um grupo que abre e fecha, com uma linha por cliente */
+  function renCard(venc) {
+    const R = App.Ren, abertas = R ? R.abertas() : [], extras = Cli.avisosConsorcio(), grupos = grupoVenc(venc);
+    const g = {}; abertas.forEach(r => { const o = r.origem === 'mb' ? 'MB' : r.produto ? (Cli.produto(r.produto) || {}).nome || 'Outros' : 'Outros', k = r.data + '|' + o; (g[k] = g[k] || { data: r.data, origem: o, itens: [] }).itens.push(r); });
+    const gl = Object.values(g).sort((a, b) => a.data.localeCompare(b.data));
+    const dia = d => { const dd = U.diff(d, U.today()); return `<span class="cl-vd ${dd < 0 ? 'venc' : dd <= 7 ? 'perto' : ''}"><b>${+d.slice(8, 10)}</b>${MES3[+d.slice(5, 7) - 1]}</span>`; };
+    const grupo = gr => {
+      if (gr.itens.length === 1) return R.item(gr.itens[0]);
+      const tot = gr.itens.reduce((s, r) => s + valorRen(r), 0), pc = {};
+      gr.itens.forEach(r => { const k = r.clienteId || 'mb:' + (r.nomeMB || ''); (pc[k] = pc[k] || { nome: R.nome(r), its: [], v: 0 }).its.push(r); pc[k].v += valorRen(r); });
+      const linhas = Object.values(pc).sort((a, b) => b.v - a.v), sts = [...new Set(gr.itens.map(r => R.rotStatus(r)))];
+      const venc = gr.itens.some(R.vencida);
+      return `<li class="gz-grp"><details${gl.length <= 2 ? ' open' : ''}><summary>${dia(gr.data)}
+          <div><b>${gr.itens.length} ${gr.origem === 'MB' ? 'títulos vencem no MB' : 'renovações de ' + U.esc(gr.origem)}</b><small>${U.plural(linhas.length, 'cliente', 'clientes')}${tot ? ' · ' + U.brlShort(tot) : ''} · <span class="${venc ? 'late' : ''}">${R.rel(gr.data)}</span></small></div>
+          <span class="ren-st rs-${sts.length === 1 ? gr.itens[0].status : 'misto'}">${sts.length === 1 ? U.esc(sts[0]) : gr.itens.filter(r => !r.status || r.status === 'aberta' || R.rotStatus(r) === 'A tratar').length + ' a tratar'}</span>${UI.icon('seta')}</summary>
+        <ul class="gz-rl">${linhas.map(x => `<li data-gz-ren="${x.its.map(r => U.esc(r.id)).join(',')}" tabindex="0" role="button"><span><b>${U.esc(x.nome)}</b><small>${U.esc(x.its.map(r => r.ativo || r.rotulo).join(', '))}${x.its.length === 1 && x.its[0].status && R.rotStatus(x.its[0]) !== 'A tratar' ? ' · ' + U.esc(R.rotStatus(x.its[0])) : ''}</small></span><b class="num">${x.v ? U.brl(x.v).replace(/,\d\d$/, '') : ''}</b></li>`).join('')}</ul></details></li>`;
+    };
+    const nAt = abertas.length + extras.length, aba = nAt || !grupos.length ? 'at' : 'px';
+    return `<section class="card gz-pz" aria-label="Renovações e vencimentos"><div class="gz-h"><h2>Renovações e vencimentos${nAt ? ` <span class="count">${nAt}</span>` : ''}</h2>
+        <div class="seg-tabs gz-tabs" role="tablist"><button role="tab" class="${aba === 'at' ? 'on' : ''}" data-gz-aba="at">A tratar ${nAt}</button><button role="tab" class="${aba === 'px' ? 'on' : ''}" data-gz-aba="px">Próximos 60 dias ${venc.length}</button></div></div>
+      <div class="gz-body" data-gz-pane="at"${aba === 'at' ? '' : ' hidden'}>${nAt ? `<ul class="cl-vlist ren-list gz-list">${gl.map(grupo).join('')}${extras.map(vencItem).join('')}</ul>` : `<div class="empty sm"><b>Nenhuma renovação em aberto.</b><p>Quando um vencimento chegar perto, ele aparece aqui para você tratar.</p></div>`}</div>
+      <div class="gz-body" data-gz-pane="px"${aba === 'px' ? '' : ' hidden'}>${grupos.length ? `<ul class="cl-vlist gz-list">${grupos.slice(0, 12).map(grupoItem).join('')}</ul>` : `<div class="empty sm"><b>Nada mais vencendo nos próximos 60 dias.</b><p>Seguros entram em “A tratar” ${R ? R.antec('seguros') : 30} dias antes e a renda fixa ${R ? R.antec('rf') : 15} dias antes. Os prazos ficam em Ajustes.</p></div>`}</div>
+    </section>`;
+  }
+  function ligarRenCard(el) {
+    el.querySelectorAll('[data-gz-aba]').forEach(b => b.onclick = () => {
+      el.querySelectorAll('[data-gz-aba]').forEach(x => x.classList.toggle('on', x === b));
+      el.querySelectorAll('[data-gz-pane]').forEach(p => p.hidden = p.dataset.gzPane !== b.dataset.gzAba); });
+    el.querySelectorAll('[data-gz-ren]').forEach(li => { const ids = li.dataset.gzRen.split(',');
+      const abrir = () => { if (ids.length === 1) return App.Ren.abrir(ids[0]);
+        const rs = ids.map(id => Store.get('renovacoes', id)).filter(Boolean);
+        UI.modal({ title: App.Ren.nome(rs[0] || {}), size: 'sm', body: `<ul class="cl-vlist ren-list">${rs.map(r => App.Ren.item(r, { semNome: true })).join('')}</ul>`,
+          onMount(m, api) { m.querySelectorAll('[data-ren]').forEach(x => x.onclick = () => { api.close(); App.Ren.abrir(x.dataset.ren); }); } }); };
+      li.onclick = abrir; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } }; });
+  }
+
+  /* Proteção e outros produtos: cartões brancos com ícone lilás e o número principal de cada produto */
+  function produtosCards() {
+    const ids = Cli.PRODUTOS.filter(p => !['mb', 'eqseed', 'ita', 'stonex', 'avenue', 'dominion', 'zentis', 'previdencia'].includes(p.id) && (Cli.visivel(p.id) || (p.oculto && Cli.contratos({ produto: p.id, todos: true }).length)));
+    const RP = App.ResumoProd, soma = (l, k) => l.reduce((t, c) => t + (+c[k] || 0), 0);
+    const info = p => { const cts = Cli.contratos({ produto: p.id }), nCli = new Set(cts.map(c => c.clienteId)).size, cl = U.plural(nCli, 'cliente', 'clientes');
+      if (p.id === 'vida') { const cap = soma(cts, 'capital'), pr = soma(cts, 'premio'); return { n: cts.length, v: cap ? U.brlShort(cap) : '', l: 'capital segurado', sub: cl + (pr ? ' · ' + U.brl(Math.round(pr)).replace(/,00$/, '') + '/mês' : '') }; }
+      if (p.id === 're' && RP && RP.contratosRE) { const at = Cli.contratos({ produto: 're' }), an = at.reduce((t, c) => t + RP.premioAno(c), 0), nl = new Set(at.map(RP.linhaRE)).size;
+        return { n: at.length, v: an ? U.brlShort(an) : '', l: 'prêmio por ano', sub: U.plural(new Set(at.map(c => c.clienteId)).size, 'cliente', 'clientes') + ' · ' + nl + ' de ' + (RP.LINHAS_RE.length - 1) + ' linhas' }; }
+      if (p.id === 'consorcio') { const cont = RP && RP.contemplada ? cts.filter(RP.contemplada).length : 0, carta = soma(cts, 'carta');
+        return { n: cts.length, v: carta ? U.brlShort(carta) : '', l: 'carta sob gestão', sub: cl + ' · ' + U.plural(cts.length, 'cota', 'cotas') + (cont ? ' · ' + U.plural(cont, 'contemplada', 'contempladas') : '') }; }
+      const r = Cli.resumo(p.id); return { n: r.n, v: r.valor ? U.brlShort(r.valor) : r.n ? U.plural(r.n, 'contrato', 'contratos') : '', l: '', sub: cl }; };
+    const pub = { auto: 'quem tem carro e cota de consórcio auto', vida: 'quem tem dependentes ou renda a proteger', re: 'RC, residencial, saúde e vida em grupo', consorcio: 'quem planeja imóvel ou carro' };
+    const card = (p, x) => { const pot = Cli.potenciais(p.id).length, k = ICG[p.id] ? p.id : 'outro';
+      return x.n ? `<button class="gz-pc" data-prod="${p.id}">${`<span class="gz-pt">${icg(k)}<b>${U.esc(p.nome)}</b>${UI.icon('seta')}</span>`}
+          <span class="gz-pv"><b class="num">${x.v || '—'}</b>${x.l ? ` <small>${x.l}</small>` : ''}</span><small>${x.sub}${pot ? ` · <em>${pot} potencia${pot === 1 ? 'l' : 'is'}</em>` : ''}</small></button>`
+        : `<button class="gz-pc vazio" data-prod="${p.id}"><span class="gz-pt">${icg(k, true)}<b>${U.esc(p.nome)}</b>${UI.icon('seta')}</span><span class="gz-pv"><b>Oportunidade</b></span><small>${pot ? pot + (pot === 1 ? ' potencial' : ' potenciais') + ' no Mapa 360' : U.esc(pub[p.id] || 'nenhum cliente ainda')}</small></button>`; };
+    const l = ids.map((p, i) => ({ p, i, x: info(p) })).sort((a, b) => (b.x.n > 0) - (a.x.n > 0) || a.i - b.i);
+    return `<section class="card gz-prods"><div class="gz-h"><h2>Proteção e outros produtos</h2><span class="muted small">toque para abrir a tela do produto</span></div>
+      <div class="gz-pg">${l.map(({ p, x }) => card(p, x)).join('')}</div></section>`;
+  }
+
+  /* Sua base: Mapa 360 (resumo), Indicações e Todos os clientes, com conteúdo; o Mapa 360 completo abre logo abaixo */
+  function baseCards(ind, nRod, nTodos) {
+    const base = Cli.base360(), t = base.length || 1;
+    const ar = Cli.areasVisiveis().map(a => ({ a, r: Cli.resumoArea(a.id) })), top = ar.filter(x => x.r.comigo).sort((x, y) => y.r.comigo - x.r.comigo).slice(0, 5);
+    const poucas = ar.filter(x => x.r.sem > t / 2).length, umCli = ar.filter(x => x.r.comigo === 1).map(x => x.a.nome);
+    const fr = ind.length ? nRod / ind.length : 0;
+    const quem = {}; ind.forEach(c => { if (!c.indicadoPor) return; (quem[c.indicadoPor] = quem[c.indicadoPor] || { n: 0, v: 0 }).n++; if (Cli.converteu(c)) quem[c.indicadoPor].v++; });
+    const topI = Object.entries(quem).map(([id, x]) => ({ c: Cli.cliente(id), ...x })).filter(x => x.c).sort((a, b) => b.n - a.n || b.v - a.v).slice(0, 3);
+    const ini = n => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    let comPat = 0; try { if (App.Pat) comPat = App.Pat.retrato(App.Pat.mesPadrao()).linhas.length; } catch (e) {}
+    return `<div class="gz-base">
+      <button class="card gz-bc" id="clMapaBtn" aria-expanded="false" aria-controls="clMapaBox"><span class="gz-pt">${icg('mapa')}<span><b>Mapa 360 da base</b><small>clientes com você por área</small></span>${UI.icon('seta')}</span>
+        ${top.length ? `<span class="gz-ml">${top.map(x => `<span><span class="gz-mn">${U.esc(x.a.nome)}</span><span class="cs-trk"><i style="width:${x.r.comigo / t * 100}%"></i></span><b class="num">${x.r.comigo}</b></span>`).join('')}</span>` : '<small class="muted">Nenhum cliente com produto ainda.</small>'}
+        ${poucas ? `<span class="gz-nota">${umCli.length ? `<b>${U.esc(umCli.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' e $1'))}</b> com 1 cliente${umCli.length > 1 ? ' cada' : ''} · ` : ''}${U.plural(poucas, 'área', 'áreas')} ainda sem informação para a maioria</span>` : ''}</button>
+      <button class="card gz-bc" id="clInd"><span class="gz-pt">${icg('ind')}<span><b>Indicações</b><small>árvore e ranking</small></span>${UI.icon('seta')}</span>
+        <span class="gz-ir"><svg class="cs-anel" viewBox="0 0 36 36" role="img" aria-label="${nRod} de ${ind.length} indicações viraram cliente"><circle cx="18" cy="18" r="15"/>${fr ? `<circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(fr * 94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/>` : ''}<text x="18" y="21.5" text-anchor="middle">${Math.round(fr * 100)}%</text></svg>
+          <span><b class="num">${nRod} de ${ind.length}</b><small>indicações viraram cliente</small></span></span>
+        ${topI.length ? `<small class="cs-lab">Quem mais indica</small><span class="gz-il">${topI.map(x => `<span><i>${U.esc(ini(x.c.nome))}</i><span class="gz-mn">${U.esc(x.c.nome)}</span><small><b>${x.n}</b> ${x.n === 1 ? 'indicação' : 'indicações'} · ${x.v} ${x.v === 1 ? 'virou' : 'viraram'}</small></span>`).join('')}</span>` : ''}</button>
+      <button class="card gz-bc" id="clTodos2"><span class="gz-pt">${icg('cli')}<span><b>Todos os clientes</b><small>lista com busca e filtros</small></span>${UI.icon('seta')}</span>
+        <span class="gz-tot"><b class="num">${nTodos}</b> <small>clientes na base</small></span>
+        <span class="gz-tl"><span><b class="num">${comPat}</b><small>com patrimônio com você</small></span><span><b class="num">${Math.max(nTodos - comPat, 0)}</b><small>sem patrimônio registrado</small></span></span>
+        <small class="muted">Prospects ficam em Indicações; ex-clientes, na árvore.</small></button>
+    </div>
+    <div id="clMapaBox" class="gz-mapa" hidden>${mapaBase()}</div>`;
+  }
+
   function inicio(el) {
     /* Renovações em aberto (com status) + o que vem depois da antecedência, até 60 dias */
     const abertas = App.Ren ? App.Ren.abertas() : [];
@@ -10176,28 +10364,25 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const ind = Store.all('clientes').filter(c => c.indicadoPor || c.geracao > 1), nRod = ind.filter(Cli.converteu).length;
     const nTodos = Store.all('clientes').filter(c => !c.saiu && (Cli.ehCliente(c) || Cli.contratos({ clienteId: c.id }).length > 0)).length;
     el.innerHTML = `
-      <div class="page-h gs-h"><div><h1>Gestão</h1><p class="muted">Sua carteira: patrimônio, renovações e o que cada cliente tem com você.</p></div>
+      <div class="page-h gs-h"><div><h1>Gestão</h1><p class="muted">Sua carteira: patrimônio, prazos e o que cada cliente tem com você.</p></div>
         <div class="page-act">${App.FP ? `<button class="btn ghost" data-fp-novo>${UI.icon('arquivo')}Novo FP</button>` : ''}<button class="btn ghost" data-novo-cli>${UI.icon('mais')}Novo cliente</button><button class="btn primary" data-novo-ct>${UI.icon('mais')}Adicionar produto</button></div></div>
       <div class="gs-buscarow">${buscaHTML()}<button class="link" id="clTodos">Ver todos (${nTodos}) ›</button></div>
       ${patFaixa()}
-      <div class="grid-2 gs-ren">
-        <div class="ren-col">${(App.Ren && App.Ren.card({ titulo: 'Renovações em aberto', max: 8, extras: Cli.avisosConsorcio(), link: false })) || `<section class="card ren-card"><div class="card-h"><h2>Renovações em aberto</h2></div><div class="empty sm"><b>Nenhuma renovação em aberto.</b><p>Quando um vencimento chegar perto, ele aparece aqui para você tratar.</p></div></section>`}</div>
-        <section class="card gs-venc"><div class="card-h"><h2>Próximos vencimentos</h2><span class="muted small">até 60 dias</span></div>
-          ${grupos.length ? `<ul class="cl-vlist">${grupos.slice(0, 10).map(grupoItem).join('')}</ul>` : `<div class="empty sm"><b>Nada mais vencendo.</b><p>Seguros entram em Renovações ${App.Ren ? App.Ren.antec('seguros') : 30} dias antes e a renda fixa ${App.Ren ? App.Ren.antec('rf') : 15} dias antes. Os prazos ficam em Ajustes.</p></div>`}</section>
+      <div class="gz-duo">
+        ${renCard(venc)}
+        ${App.Acomp ? App.Acomp.card() : ''}
       </div>
-      ${App.Acomp ? App.Acomp.card() : ''}
-      ${outrosProdutos()}
-      <div class="gs-mais">
-        <details class="card gs-det" id="clMapa"><summary><span class="gs-dt"><b>Mapa 360 da base</b><small>com você, com outros e onde não têm nada</small></span>${UI.icon('seta')}</summary>${mapaBase()}</details>
-        <button class="card gs-det gs-btn" id="clInd"><span class="gs-dt"><b>Indicações</b><small>${ind.length} indicadas · ${nRod} rodaram · árvore e ranking</small></span>${UI.icon('seta')}</button>
-        <button class="card gs-det gs-btn" id="clTodos2"><span class="gs-dt"><b>Todos os clientes</b><small>${nTodos} na base · lista com busca</small></span>${UI.icon('seta')}</button>
-      </div>`;
+      ${produtosCards()}
+      ${baseCards(ind, nRod, nTodos)}`;
     el.querySelector('#clInd').onclick = () => ir({ indicacoes: true });
     const bx = el.querySelector('#clXpBase'); if (bx) bx.onclick = () => ir({ xp: true });
     const bPat = el.querySelector('#clPat'); if (bPat) bPat.onclick = () => ir({ patrimonio: true });
     el.querySelector('#clTodos').onclick = el.querySelector('#clTodos2').onclick = () => ir({ todos: true });
     if (App.Ren) App.Ren.ligar(el);
     if (App.Acomp) App.Acomp.ligar(el);
+    ligarRenCard(el);
+    const mb = el.querySelector('#clMapaBtn'), mbox = el.querySelector('#clMapaBox');
+    if (mb && mbox) mb.onclick = () => { mbox.hidden = !mbox.hidden; mb.setAttribute('aria-expanded', String(!mbox.hidden)); mb.classList.toggle('on', !mbox.hidden); if (!mbox.hidden) mbox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     el.querySelectorAll('[data-area]').forEach(b => b.onclick = () => areaModal(b.dataset.area));
     ligarBusca(el);
     ligarCarrossel(el);
