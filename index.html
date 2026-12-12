@@ -2262,6 +2262,48 @@ body.ap-aberta { overflow: hidden; }
   .cs-tb td:nth-child(7) { grid-column: 2; grid-row: 2; text-align: right; }
   .cs-tb td:nth-child(3), .cs-tb td:nth-child(4), .cs-tb td:nth-child(6) { display: none; }
 }
+/* ---------- Ramos elementares redesenhado (2026.12.11): linhas de produto, próximas renovações, tabela de apólices ---------- */
+.re-prox { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.re-prox li { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+.re-prox li b { font-family: var(--display); width: 64px; flex: none; }
+.re-prox li i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.re-prox li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.re-prox li em { margin: 0; white-space: nowrap; }
+.re-prox li:hover span { color: var(--accent); }
+.re-lh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.re-lh h2 { margin: 0; flex: 1; }
+.re-linhas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .re-linhas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .re-linhas { grid-template-columns: minmax(0, 1fr); } }
+.re-ln { text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.re-ln:hover { border-color: var(--lc); }
+.re-ln.on { border-color: var(--lc); box-shadow: 0 0 0 2px var(--ls); }
+.re-ln.vazio { background: #FBFAFE; border: 1px dashed #D9D1EE; cursor: default; }
+.re-ln.vazio .re-v { color: var(--muted); font-size: 16px; }
+.re-lt { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.re-lt > span:last-child { min-width: 0; }
+.re-lt b { display: block; font-size: 15px; }
+.re-lt small, .re-ln > small { color: var(--muted); font-size: 13px; }
+.re-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--ls); color: var(--lc); flex: none; }
+.re-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.re-v { font-family: var(--display); font-size: 20px; font-weight: 700; }
+.re-tr { display: block; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.re-tr i { display: block; height: 100%; border-radius: 999px; background: var(--lc); }
+.re-tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.re-tb td small { display: block; color: var(--muted); font-size: 12.5px; }
+.re-tb .re-quase { color: var(--warn); font-weight: 700; }
+.re-fil { margin-left: 6px; font: 600 13px var(--body); border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+@media (max-width: 640px) {
+  .re-tb td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .re-tb td:nth-child(5) { grid-column: 2; grid-row: 1; display: block; text-align: right; }
+  .re-tb td:nth-child(7) { grid-column: 3; grid-row: 1 / span 2; }
+  .re-tb td:nth-child(2) { grid-column: 1; grid-row: 2; display: block; font-size: 13px; }
+  .re-tb td:nth-child(6) { grid-column: 2; grid-row: 2; display: block; text-align: right; font-size: 13px; }
+  .re-tb td:nth-child(3), .re-tb td:nth-child(4) { display: none; }
+  .re-prox li b { width: 54px; }
+}
+.cs-k .re-prox li b { display: inline; font-size: 14px; margin: 0; width: 56px; }
+.cs-k .re-prox li em { display: inline; margin: 0; }
 
 </style>
 
@@ -2305,7 +2347,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.11 · Central';
+window.DONNA_VERSAO = '2026.12.11b · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4530,6 +4572,7 @@ App.ICONES = {
     voltar: '<path d="M15 18l-6-6 6-6"/>',
     dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
     negocio: '<path d="M3 12l4-4 4 3 3-3 7 6"/><path d="M14 14l3 3M11 17l2 2M7 13l-4 4"/>',
+    escudo: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
     casa: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
     nota: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     historico: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
@@ -7769,6 +7812,87 @@ App.ICONES = {
     </div>`;
   };
 
+  /* 2026.12.11 · Ramos elementares redesenhado (modelo aprovado em 11/12): mesmo padrão do consórcio + "Linhas de produto".
+     As apólices do produto Seguro auto entram como a linha Auto (a tela própria do Seguro auto continua existindo). */
+  const IC_RE = {
+    saude: '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.3 8.8 10.4 8.8 10.4s8.8-5.1 8.8-10.4z"/><path d="M7 11h3l1.5-2.5L14 13l1.5-2H17"/>',
+    grupo: '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 20c.6-3.3 3-5.5 6-5.5s5.4 2.2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M18 14.5c1.7.6 2.8 2.4 3 5.5"/>',
+    rcprof: '<path d="M4 8h16v11H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/>',
+    resid: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5M10 20v-5h4v5"/>',
+    auto: '<path d="M5 16h14M6.5 16l1.5-5h8l1.5 5M4 16v3h3v-2M17 17v2h3v-3"/>',
+    rcpes: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M12 8v4M12 15h.01"/>',
+    outros: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>'
+  };
+  RP.LINHAS_RE = [
+    { id: 'saude', nome: 'Plano de saúde', cor: '#6E3FF0', soft: '#EFE9FE', vazio: 'quem tem família ou empresa sem plano' },
+    { id: 'grupo', nome: 'Vida em grupo', cor: '#4361EE', soft: '#E7EBFD', vazio: 'empresários com funcionários' },
+    { id: 'rcprof', nome: 'RC profissional', cor: '#0E9AA7', soft: '#E2F4F5', vazio: 'médicos, engenheiros, advogados' },
+    { id: 'resid', nome: 'Residencial', cor: '#B0409F', soft: '#F6E6F3', vazio: 'quem tem imóvel próprio' },
+    { id: 'auto', nome: 'Seguro auto', cor: '#D63E7A', soft: '#FBE7EF', vazio: 'quem tem carro e cota de consórcio auto' },
+    { id: 'rcpes', nome: 'RC pessoal', cor: '#5B7C99', soft: '#E9EEF3', vazio: 'quem tem patrimônio e ainda não tem RC' },
+    { id: 'outros', nome: 'Outros', cor: '#7C879A', soft: '#EEF0F3', vazio: '' }
+  ];
+  RP.linhaRE = c => c.produto === 'auto' ? 'auto' : /sa[úu]de/i.test(c.tipo || '') ? 'saude' : /grupo/i.test(c.tipo || '') ? 'grupo'
+    : /\bRC\b/i.test(c.tipo || '') ? (/prof/i.test(c.tipo || '') ? 'rcprof' : 'rcpes') : /resid/i.test(c.tipo || '') ? 'resid' : 'outros';
+  /* prêmio por ano: mensal × 12; anual (ou Seguro auto, cujo prêmio é anual) como está; sem forma de pagamento conta como anual e é avisado */
+  RP.premioAno = c => { const p = +c.premio || 0; return /mens/i.test(c.periodicidade || '') ? p * 12 : p; };
+  RP.contratosRE = (todos = false) => C().contratos({ produto: 're', todos: true }).concat(C().contratos({ produto: 'auto', todos: true })).filter(c => todos || ativo(c));
+  RP.re = (o = {}) => {
+    const Cl = C(), esc = U.esc, y = ano(), hoje = U.today(), f = o.linha || '';
+    const todosC = RP.contratosRE(true), at = todosC.filter(ativo);
+    const base = Cl.base360().filter(Cl.ehCliente), clis = new Set(at.map(c => c.clienteId)), comCli = base.filter(c => clis.has(c.id)).length;
+    const total = at.reduce((s, c) => s + RP.premioAno(c), 0), vidas = soma(at, 'vidas'), cob = soma(at, 'cobertura');
+    const semPer = at.filter(c => c.produto !== 'auto' && +c.premio && !/mens|anu/i.test(c.periodicidade || '')).length;
+    const L = RP.LINHAS_RE.map(l => { const cs = at.filter(c => RP.linhaRE(c) === l.id), v = cs.reduce((s, c) => s + RP.premioAno(c), 0);
+      return { ...l, cs, v, n: cs.length, vid: soma(cs, 'vidas'), cob: soma(cs, 'cobertura'), prox: cs.map(c => Cl.proxData(c)).filter(d => d && d >= hoje).sort()[0] || null }; })
+      .filter(l => l.n || l.id !== 'outros').sort((a, b) => (b.n ? 1 : 0) - (a.n ? 1 : 0) || b.v - a.v);
+    const comLinha = L.filter(l => l.n);
+    /* renovação no ano: baixas das renovações dessas apólices */
+    const ren = Store.all('renovacoes').filter(r => todosC.some(c => c.id === r.ctId) && String(r.baixaEm || '').slice(0, 4) === y);
+    const ok = ren.filter(r => r.status === 'renovado' || r.status === 'migrado').length, perd = ren.filter(r => r.status === 'perdido').length, tx = ok + perd ? ok / (ok + perd) : null;
+    const anel = `<svg class="cs-anel" viewBox="0 0 36 36" role="img" aria-label="Taxa de renovação ${tx == null ? 'sem baixas' : Math.round(tx * 100) + '%'}"><circle cx="18" cy="18" r="15"/>${tx ? `<circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(tx * 94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/>` : ''}<text x="18" y="21.5" text-anchor="middle" style="font-size:${tx === 1 ? 8.5 : 10}px">${tx == null ? '—' : Math.round(tx * 100) + '%'}</text></svg>`;
+    const prox = at.map(c => ({ c, d: Cl.proxData(c) })).filter(x => x.d && x.d >= hoje).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
+    const linhaDe = c => L.find(l => l.id === RP.linhaRE(c)) || RP.LINHAS_RE[6];
+    const meses = d => { const n = Math.round(U.diff(d, hoje) / 30.4); return n <= 0 ? 'este mês' : n === 1 ? 'em 1 mês' : 'em ' + n + ' meses'; };
+    const chip = l => `<button class="cs-chip${f === l.id ? ' on' : ''}" data-re-linha="${l.id}"><i style="background:${l.cor}"></i>${esc(l.nome)} <span>${total ? Math.round(l.v / total * 100) + '%' : l.n}</span></button>`;
+    /* seguradoras pela marca (Bradesco Seguros + Bradesco Vida = Bradesco) */
+    const seg = {}; at.forEach(c => { const m = Cl.marca(c.seguradora || ''), nm = m ? m.n : (c.seguradora || 'Sem seguradora'); (seg[nm] = seg[nm] || { n: 0, v: 0, raw: c.seguradora || nm }).n++; seg[nm].v += RP.premioAno(c); });
+    const segL = Object.entries(seg).sort((a, b) => b[1].v - a[1].v);
+    const tile = (rot, val, sub, extra = '') => `<div class="cs-t"><small>${rot}</small><b class="num">${val}</b>${extra}<em>${sub}</em></div>`;
+    const novos = todosC.filter(c => String(c.inicio || '').slice(0, 4) === y).length, semData = at.filter(c => !c.inicio).length;
+    const enc = todosC.filter(c => !ativo(c) && String(encerradoEm(c) || '').slice(0, 4) === y).length;
+    const rec = RP.receita('re'), recA = RP.receita('auto'), recAno = rec.doAno + recA.doAno, recN = rec.n + recA.n, recAR = rec.aRec + recA.aRec;
+    let outro = 0, nao = 0; const areas = Cl.areasDoProduto('re').concat(Cl.areasDoProduto('auto'));
+    Store.all('clientes').filter(c => !c.saiu).forEach(c => areas.some(a => { const m = Cl.mapa(c, a.id); if (m.sit === 'mapeado') { outro++; return true; } if (m.sit === 'nao') { nao++; return true; } return false; }));
+    return `<section class="card cs-hero">
+      <div class="cs-main"><div><small class="cs-lab">Prêmio anualizado</small><b class="cs-big num">${U.brlShort(total)}</b>
+        <em>≈ ${U.brl(Math.round(total / 12)).replace(/,00$/, '')} por mês · ${U.plural(at.length, 'apólice', 'apólices')}${vidas ? ' · ' + U.plural(vidas, 'vida coberta', 'vidas cobertas') : ''}${semPer ? ` · ${semPer} sem forma de pagamento (contada como anual)` : ''}</em></div>
+        ${total ? `<div class="cs-bar">${comLinha.filter(l => l.v).map(l => `<span class="cs-seg" title="${esc(l.nome)}: ${U.brlShort(l.v)}/ano" style="flex:${Math.max(l.v / total * 100, 2)};background:${l.cor}"></span>`).join('')}</div>` : ''}
+        <div class="cs-chips"><button class="cs-chip${!f ? ' on' : ''}" data-re-linha="">Todas <span>${U.plural(at.length, 'apólice', 'apólices')}</span></button>${comLinha.map(chip).join('')}</div></div>
+      <div class="cs-side">
+        <div class="cs-k cs-k-anel">${anel}<div><small class="cs-lab">Renovação ${y}</small><b class="num">${ok + perd ? ok + ' de ' + (ok + perd) : '—'}</b><em>${ok + perd ? U.plural(ok, 'renovada', 'renovadas') + ' · ' + U.plural(perd, 'perdida', 'perdidas') : 'nenhuma baixa no ano'}</em></div></div>
+        <div class="cs-k"><small class="cs-lab">Capital e cobertura</small><b class="num">${cob ? U.brlShort(cob) : '—'}</b><em>${cob ? 'somando ' + comLinha.filter(l => l.cob).map(l => l.nome).join(', ') : 'cadastre a cobertura das apólices'}</em></div>
+        <div class="cs-k cs-k-w"><small class="cs-lab">Próximas renovações</small>${prox.length ? `<ul class="re-prox">${prox.map(x => { const l = linhaDe(x.c); return `<li data-cli="${x.c.clienteId}"><b class="num">${+x.d.slice(8, 10)} ${MES3c[+x.d.slice(5, 7) - 1]}</b><i style="background:${l.cor}"></i><span>${esc(l.nome)} · ${esc(Cl.apelido(Cl.cliente(x.c.clienteId) || {}))}</span><em>${meses(x.d)}</em></li>`; }).join('')}</ul>` : '<em>nenhuma data de renovação cadastrada</em>'}</div>
+      </div></section>
+    <section class="card cs-card"><div class="re-lh"><h2>Linhas de produto</h2><span class="muted small">toque numa linha para filtrar as apólices</span></div>
+      <div class="re-linhas">${L.map(l => l.n ? `<button class="re-ln${f === l.id ? ' on' : ''}" data-re-linha="${f === l.id ? '' : l.id}" style="--lc:${l.cor};--ls:${l.soft}">
+          <span class="re-lt"><span class="re-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC_RE[l.id]}</svg></span><span><b>${esc(l.nome)}</b><small>${U.plural(l.n, 'apólice', 'apólices')}${l.vid ? ' · ' + U.plural(l.vid, 'vida', 'vidas') : ''}</small></span></span>
+          <b class="re-v num">${l.v ? U.brlShort(l.v) + '/ano' : 'sem prêmio'}</b><span class="re-tr"><i style="width:${total ? l.v / total * 100 : 0}%"></i></span>
+          <small>${[l.cob ? (l.id === 'grupo' ? 'capital ' : 'cobertura ') + U.brlShort(l.cob) : '', l.prox ? 'renova ' + U.fmtDate(l.prox) : (l.id === 'saude' ? 'reajuste sem data' : '')].filter(Boolean).join(' · ') || '&nbsp;'}</small></button>`
+        : `<div class="re-ln vazio" style="--lc:#8F88A6;--ls:#F1EEF7"><span class="re-lt"><span class="re-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC_RE[l.id]}</svg></span><span><b>${esc(l.nome)}</b><small>nenhum cliente ainda</small></span></span><b class="re-v">Oportunidade</b><span class="re-tr"></span><small>${esc(l.vazio)}</small></div>`).join('')}</div></section>
+    <div class="cs-duo">
+      <section class="card cs-card"><h2>Por seguradora</h2>
+        ${segL.length ? `<div class="cs-adm">${segL.map(([nm, x]) => `<div class="cs-ab"><b>${Cl.mkDot(x.raw, true)}${esc(nm)}</b><span class="cs-trk"><i style="width:${total ? x.v / total * 100 : 0}%"></i></span><span class="num"><b>${U.brlShort(x.v)}</b> · ${x.n} · ${total ? Math.round(x.v / total * 100) : 0}%</span></div>`).join('')}</div>` : '<p class="muted">Nenhuma apólice ativa.</p>'}
+      </section>
+      <section class="card cs-card"><h2>Na sua carteira</h2><div class="cs-tiles">
+        ${tile('Penetração', base.length ? Math.round(comCli / base.length * 100) + '%' : '—', base.length ? `${comCli} de ${base.length} clientes têm RE` : 'base vazia', `<span class="cs-mini"><i style="width:${base.length ? comCli / base.length * 100 : 0}%"></i></span>`)}
+        ${tile('Movimento em ' + y, `<span class="cs-pos">+${novos}</span> <span class="cs-sl">/</span> <span class="${enc ? 'cs-neg' : 'cs-sl'}">−${enc}</span>`, `${U.plural(novos, 'nova', 'novas')} · ${U.plural(enc, 'encerrada', 'encerradas')}${semData ? ' · ' + semData + ' sem data de início' : ''}`)}
+        ${tile('Receita ' + y, recN ? U.brlShort(recAno) : '—', recN ? (recAR ? '+ ' + U.brlShort(recAR) + ' a receber' : 'nada a receber') : 'sem lançamento no Faturamento')}
+        ${tile('Oportunidades', String(outro + nao), outro + nao ? `${outro} com outro · ${nao} não têm` : 'Marque “Não tem” no Mapa 360')}
+      </div></section>
+    </div>`;
+  };
+
   /* Filtro Imóvel × Auto do consórcio */
   RP.tipoCons = ct => /im[óo]v/i.test(ct.tipo || '') ? 'imovel' : /auto|ve[íi]c/i.test(ct.tipo || '') ? 'auto' : 'outro';
 
@@ -9792,8 +9916,8 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 (function (App) {
   const { U, M, UI, Store, Cli } = App;
   const V = { titulo: 'Gestão' };
-  let P = {}, busca = '', filtro = 'ativo', mesMB = null, tipoCons = '';
-  V.setParams = p => { const ant = P.produto; P = p || {}; if (!P.produto) busca = ''; if (P.produto !== ant) tipoCons = ''; };
+  let P = {}, busca = '', filtro = 'ativo', mesMB = null, tipoCons = '', linhaRE = '';
+  V.setParams = p => { const ant = P.produto; P = p || {}; if (!P.produto) busca = ''; if (P.produto !== ant) { tipoCons = ''; linhaRE = ''; } };
   const ir = p => { App.go('clientes', p); };
   const av = c => `<span class="cl-av">${U.esc((Cli.apelido(c) || '?').slice(0, 2).toUpperCase())}</span>`;
   const voltar = (rot, p) => `<button class="back" data-cl-volta='${U.esc(JSON.stringify(p || {}))}'>${UI.icon('voltar')}${U.esc(rot)}</button>`;
@@ -10083,6 +10207,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     /* investimentos: a tela do produto usa a cor da marca (ResumoProd.corInv) */
     const corT = (App.ResumoProd && App.ResumoProd.corInv(p.id)) || p.cor;
     if (p.id === 'consorcio' && App.ResumoProd && App.ResumoProd.consorcio) { consorcioTela(el, p, todos, lista, cols); return; }
+    if (p.id === 're' && App.ResumoProd && App.ResumoProd.re) { reTela(el, p); return; }
     el.innerHTML = `${voltar('Gestão', {})}
       <div class="page-h"><div><h1><i class="pdot" style="background:${corT}"></i>${U.esc(p.nome)}</h1><p class="muted">${U.esc(p.sub || '')}${p.sub ? ' · ' : ''}${U.plural(r.n, 'cliente', 'clientes')}${r.valor ? ' · ' + U.brl(r.valor) : ''}${r.linhas.length ? ' · ' + r.linhas.map(U.esc).join(' · ') : ''}</p></div>
         <div class="page-act"><button class="btn primary" data-novo-ct="${p.id}">${UI.icon('mais')}Adicionar ${U.esc(p.nome)}</button></div></div>
@@ -10134,6 +10259,45 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelectorAll('[data-pq-tipo]').forEach(b => b.onclick = () => { tipoCons = b.dataset.pqTipo; produto(el); });
     el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.ed));
     el.querySelectorAll('[data-cs-comp]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.csComp));
+    ligarPot(el);
+    const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
+    const inp = el.querySelector('#clBusca');
+    inp.oninput = () => { busca = inp.value; const pos = inp.selectionStart; produto(el); const n = el.querySelector('#clBusca'); n.focus(); n.setSelectionRange(pos, pos); };
+    ligarComum(el);
+  }
+
+  /* 2026.12.11 · Ramos elementares com o layout novo (modelo aprovado em 11/12): resumo do ResumoProd.re + tabela de apólices (inclui Seguro auto) */
+  function reTela(el, p) {
+    const RPr = App.ResumoProd, q = Cli.norm(busca), todos = RPr.contratosRE(true), at = todos.filter(c => (c.status || 'ativo') === 'ativo');
+    const linhas = RPr.LINHAS_RE, linhaDe = c => linhas.find(l => l.id === RPr.linhaRE(c));
+    const comLinha = new Set(at.map(RPr.linhaRE)), nLinhas = linhas.filter(l => l.id !== 'outros').length;
+    const lista = todos.filter(c => (filtro === 'todos' || (c.status || 'ativo') === filtro) && (!linhaRE || RPr.linhaRE(c) === linhaRE))
+      .map(ct => ({ ct, cli: Cli.cliente(ct.clienteId) })).filter(x => x.cli && (!q || Cli.norm([x.cli.nome, x.ct.seguradora, x.ct.tipo, linhaDe(x.ct).nome].join(' ')).includes(q)))
+      .sort((a, b) => RPr.premioAno(b.ct) - RPr.premioAno(a.ct) || a.cli.nome.localeCompare(b.cli.nome, 'pt-BR'));
+    const premio = ct => { const v = +ct.premio; if (!v) return '<span class="muted">—</span>'; const mens = /mens/i.test(ct.periodicidade || ''), an = ct.produto === 'auto' || /anu/i.test(ct.periodicidade || '');
+      return `<b class="cs-v">${U.brl(v).replace(/,00$/, '')}</b><small>${mens ? 'por mês' : an ? 'por ano' : 'sem forma de pagamento'}</small>`; };
+    const cobV = ct => [+ct.cobertura ? U.brlShort(+ct.cobertura) : '', +ct.vidas > 1 || RPr.linhaRE(ct) === 'saude' ? (+ct.vidas ? U.plural(+ct.vidas, 'vida', 'vidas') : '') : '', ct.veiculo ? U.esc(ct.veiculo) : ''].filter(Boolean).join(' · ') || '—';
+    const renov = ct => { if ((ct.status || 'ativo') === 'encerrado') return '<span class="cs-st off">Encerrada</span>'; const d = Cli.proxData(ct);
+      if (!d) return `<span class="muted">—</span><small>${RPr.linhaRE(ct) === 'saude' ? 'reajuste sem data' : 'sem data'}</small>`;
+      const dd = U.diff(d, U.today()); return `<span class="num">${d.split('-').reverse().join('/').replace(/^(\d\d\/\d\d\/)\d\d(\d\d)$/, '$1$2')}</span><small class="${dd < 0 ? 'cs-neg' : dd <= 30 ? 're-quase' : ''}">${dd < 0 ? 'venceu' : dd <= 30 ? U.relDue(d) : 'em ' + Math.max(1, Math.round(dd / 30.4)) + (Math.round(dd / 30.4) > 1 ? ' meses' : ' mês')}</small>`; };
+    el.innerHTML = `${voltar('Gestão', {})}
+      <div class="page-h cs-head"><div class="cs-ico" aria-hidden="true">${UI.icon('escudo') || ''}</div><div><h1>${U.esc(p.nome)}</h1><p class="muted">${U.plural(new Set(at.map(c => c.clienteId)).size, 'cliente', 'clientes')} · ${U.plural(at.length, 'apólice ativa', 'apólices ativas')} · ${[...comLinha].filter(x => x !== 'outros').length} de ${nLinhas} linhas com cliente</p></div>
+        <div class="page-act"><button class="btn primary" data-novo-ct="re">${UI.icon('mais')}Adicionar seguro</button></div></div>
+      ${RPr.re({ linha: linhaRE })}
+      <section class="card cs-card cs-cotas"><div class="cs-th"><h2>Apólices <span class="count">${lista.length}</span>${linhaRE ? `<button class="re-fil" data-re-linha="">${U.esc((linhas.find(l => l.id === linhaRE) || {}).nome || '')} ×</button>` : ''}</h2>
+        <div class="seg-tabs">${[['ativo', 'Ativas'], ['encerrado', 'Encerradas'], ['todos', 'Todas']].map(([k, l]) => `<button class="${filtro === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+        <label class="search">${UI.icon('busca')}<input id="clBusca" placeholder="Buscar cliente, seguradora…" value="${U.esc(busca)}"></label></div>
+        ${lista.length ? `<div class="cs-tw"><table class="cs-tb re-tb"><thead><tr><th>Cliente</th><th>Linha</th><th>Seguradora</th><th>Cobertura / vidas</th><th class="r">Prêmio</th><th>Renovação</th><th><span class="sr-only">Editar</span></th></tr></thead><tbody>
+          ${lista.map(({ ct, cli }) => { const l = linhaDe(ct); return `<tr data-cli="${cli.id}" class="${(ct.status || 'ativo') === 'encerrado' ? 'off' : ''}"><td class="cs-nm">${U.esc(cli.nome)}</td>
+            <td><span class="re-tag" style="color:${l.cor};background:${l.soft}">${U.esc(l.id === 'outros' ? (ct.tipo || 'Outros') : l.nome)}</span></td><td>${ct.seguradora ? Cli.mk(ct.seguradora, true) : '—'}</td>
+            <td class="num muted">${cobV(ct)}</td><td class="num r re-pr">${premio(ct)}</td><td class="re-rn">${renov(ct)}</td>
+            <td class="r"><button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar apólice de ${U.esc(cli.nome)}">${UI.icon('editar')}</button></td></tr>`; }).join('')}
+          </tbody></table></div>`
+        : `<div class="empty"><b>${todos.length ? 'Nada com esse filtro.' : 'Nenhuma apólice cadastrada ainda.'}</b><p>${todos.length ? '' : 'Use “Adicionar seguro” para cadastrar.'}</p></div>`}</section>
+      ${potenciaisHTML(p.id)}`;
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; produto(el); });
+    el.querySelectorAll('[data-re-linha]').forEach(b => b.onclick = () => { linhaRE = b.dataset.reLinha; produto(el); });
+    el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.ed));
     ligarPot(el);
     const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
     const inp = el.querySelector('#clBusca');
