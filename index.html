@@ -2304,6 +2304,56 @@ body.ap-aberta { overflow: hidden; }
 }
 .cs-k .re-prox li b { display: inline; font-size: 14px; margin: 0; width: 56px; }
 .cs-k .re-prox li em { display: inline; margin: 0; }
+/* ---------- Seguro de vida redesenhado (2026.12.12): coberturas da carteira, beneficiários, tabela "Apólices e coberturas" ---------- */
+.vd-prox li .mk-d { flex: none; }
+.cs-k .vd-prox li b { width: 82px; white-space: nowrap; }
+.cs-k-anel .link { display: inline-block; margin-top: 2px; font-weight: 700; }
+.vd-cobs { display: flex; flex-wrap: wrap; gap: 24px; }
+.vd-cl { flex: 1.4 1 460px; min-width: 0; }
+.vd-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.vd-bars { display: flex; flex-direction: column; gap: 4px; }
+.vd-b { display: grid; grid-template-columns: 170px minmax(0, 1fr) 72px; gap: 14px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 10px; padding: 7px 8px; cursor: pointer; }
+.vd-b:hover { background: #FAF8FE; }
+.vd-b.on { background: var(--accent-soft); }
+.vd-b > span:first-child { font-weight: 600; font-size: 14.5px; }
+.vd-b > span:last-child { text-align: right; font-size: 14px; color: var(--muted); }
+.vd-b > span:last-child b { font-family: var(--display); color: var(--ink); }
+.vd-alerta, .vd-info { border-radius: 14px; padding: 16px 18px; }
+.vd-alerta { background: #FCEDEA; }
+.vd-alerta .cs-lab { color: #A3321F; }
+.vd-info { background: #F4F1FA; }
+.vd-alerta b, .vd-info b { display: block; font-family: var(--display); font-size: 17px; margin-top: 4px; line-height: 1.3; }
+.vd-alerta p, .vd-info p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.vd-tb { min-width: 1080px; font-size: 14px; }
+.vd-tb th, .vd-tb td { padding-left: 8px; padding-right: 8px; }
+.vd-tb th.vd-ch { text-align: center; font-size: 11px; letter-spacing: .04em; white-space: normal; line-height: 1.2; width: 78px; }
+.vd-tb th.vd-ch span { display: block; color: var(--accent); letter-spacing: 0; margin-top: 2px; }
+.vd-tb th[aria-sort] { color: var(--accent); }
+.vd-tb .cs-nm b { display: block; font-weight: 600; }
+.vd-tb .cs-nm small { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+.vd-tb td small { display: block; color: var(--muted); font-size: 12px; }
+.vd-tb .re-quase { color: var(--warn); font-weight: 700; }
+.vd-cc { text-align: center; }
+.vd-c { display: inline-block; min-width: 58px; border-radius: 8px; padding: 4px 6px; font-size: 12.5px; font-weight: 700; background: var(--accent-soft); color: #5A2FD6; white-space: nowrap; }
+.vd-c.no { background: transparent; color: #C9C2DA; font-weight: 400; }
+.vd-mc { display: none; }
+.vd-nota { margin: 12px 0 0; }
+@media (max-width: 640px) {
+  .vd-b { grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 10px; }
+  .vd-b .cs-trk { grid-column: 1 / -1; grid-row: 2; }
+  .vd-tb { min-width: 0; }
+  .vd-tb tbody tr { grid-template-columns: minmax(0, 1fr) auto 44px; }
+  .vd-tb td:nth-child(1) { grid-column: 1; grid-row: 1 / span 3; display: block; }
+  .vd-tb td:nth-child(2) { grid-column: 2; grid-row: 1; display: block; text-align: right; font-size: 14.5px; color: var(--ink); }
+  .vd-tb td:nth-child(3) { grid-column: 2; grid-row: 2; display: block; text-align: right; font-size: 13px; }
+  .vd-tb td:nth-child(11) { grid-column: 2; grid-row: 3; display: block; text-align: right; font-size: 13px; }
+  .vd-tb td:nth-child(12) { grid-column: 3; grid-row: 1 / span 3; display: block; }
+  .vd-tb td:nth-child(n+4):nth-child(-n+10) { display: none; }
+  .vd-tb .cs-nm small { display: block; }
+  .vd-mc { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .vd-mc i { font-style: normal; font-size: 11.5px; font-weight: 700; color: #5A2FD6; background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+  .vd-mc i.no { color: var(--muted); background: #F1EEF7; }
+}
 
 </style>
 
@@ -2347,7 +2397,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.11b · Central';
+window.DONNA_VERSAO = '2026.12.12 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4572,6 +4622,7 @@ App.ICONES = {
     voltar: '<path d="M15 18l-6-6 6-6"/>',
     dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
     negocio: '<path d="M3 12l4-4 4 3 3-3 7 6"/><path d="M14 14l3 3M11 17l2 2M7 13l-4 4"/>',
+    coracao: '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.3 8.8 10.4 8.8 10.4s8.8-5.1 8.8-10.4z"/>',
     escudo: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
     casa: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
     nota: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
@@ -7893,6 +7944,82 @@ App.ICONES = {
     </div>`;
   };
 
+  /* 2026.12.12 · Seguro de vida redesenhado (modelo aprovado em 12/12): capital segurado no destaque, coberturas da carteira,
+     beneficiários, vigências e tabela "Apólices e coberturas" (uma coluna por cobertura). Coberturas vêm de dados.coberturas (gravadas pelo chat). */
+  RP.COB_VIDA = [
+    { id: 'morte', nome: 'Morte', curto: 'Morte', alerta: true },
+    { id: 'morteAc', nome: 'Morte acidental', curto: 'Morte acid.' },
+    { id: 'inval', nome: 'Invalidez', curto: 'Invalidez' },
+    { id: 'dg', nome: 'Doenças graves', curto: 'Doenças graves' },
+    { id: 'rit', nome: 'Renda temporária', curto: 'Renda temp.', dia: true },
+    { id: 'dih', nome: 'Diária de internação', curto: 'Diária intern.', dia: true },
+    { id: 'fun', nome: 'Funeral', curto: 'Funeral' }
+  ];
+  RP.tipoCobVida = t => { t = String(t || ''); return /funeral/i.test(t) ? 'fun' : /morte/i.test(t) ? (/acid/i.test(t) ? 'morteAc' : 'morte') : /invalidez/i.test(t) ? 'inval'
+    : /doen/i.test(t) ? 'dg' : /renda|incapacidade tempor|\bDIT\b|\bRIT\b/i.test(t) ? 'rit' : /di[áa]ria|interna/i.test(t) ? 'dih' : 'outra'; };
+  /* {id: {cap, dia}} das coberturas de uma apólice (mesma cobertura duas vezes, ex.: invalidez majorada + estendida: vale a maior) */
+  RP.cobVida = ct => { const r = {}; (Array.isArray(ct.coberturas) ? ct.coberturas : []).forEach(x => { if (!x || !(x.tipo || x.capital || x.capitalDiaria)) return;
+    const id = RP.tipoCobVida(x.tipo), def = RP.COB_VIDA.find(c => c.id === id), d = +x.capitalDiaria || (def && def.dia && +x.capital && +x.capital < 5000 ? +x.capital : 0);
+    const o = r[id] = r[id] || { cap: 0, dia: 0, nomes: [] }; if (d) o.dia = Math.max(o.dia, d); else o.cap = Math.max(o.cap, +x.capital || 0); o.nomes.push(x.tipo || ''); }); return r; };
+  RP.temBenefVida = ct => Array.isArray(ct.beneficiarios) && ct.beneficiarios.some(x => x && x.nome);
+  RP.segVida = ct => { const m = C().marca(ct.seguradora || ''); return m ? m.n : (ct.seguradora || 'Sem seguradora'); };
+  RP.idade = nasc => { if (!/^\d{4}-\d{2}-\d{2}/.test(nasc || '')) return null; const h = U.today(); let a = +h.slice(0, 4) - +nasc.slice(0, 4); if (h.slice(5, 10) < nasc.slice(5, 10)) a--; return a >= 0 && a < 120 ? a : null; };
+  RP.vida = (o = {}) => {
+    const Cl = C(), esc = U.esc, y = ano(), hoje = U.today(), k = RP.comum('vida'), at = k.at, fs = o.seg || '', fc = o.cob || '';
+    const total = soma(at, 'capital'), premio = soma(at, 'premio'), nCli = k.clis.size;
+    const idades = [...k.clis].map(id => RP.idade((Cl.cliente(id) || {}).nascimento)).filter(x => x != null);
+    const idadeM = idades.length ? Math.round(idades.reduce((a, b) => a + b, 0) / idades.length) : null;
+    /* seguradoras */
+    const seg = {}; at.forEach(c => { const nm = RP.segVida(c); (seg[nm] = seg[nm] || { n: 0, v: 0, p: 0, raw: c.seguradora || nm }).n++; seg[nm].v += +c.capital || 0; seg[nm].p += +c.premio || 0; });
+    const segL = Object.entries(seg).sort((a, b) => b[1].v - a[1].v), tons = ['#6E3FF0', '#BEA9F8', '#9A7BF3', '#D9CCFB', '#5A2FD6'];
+    const chip = ([nm, x]) => `<button class="cs-chip${fs === nm ? ' on' : ''}" data-vd-seg="${esc(nm)}">${Cl.mkDot(x.raw, true)}${esc(nm)} <span>${x.n} · ${total ? Math.round(x.v / total * 100) : 0}%</span></button>`;
+    /* beneficiários */
+    const comBen = at.filter(RP.temBenefVida).length, fr = at.length ? comBen / at.length : 0;
+    const anel = `<svg class="cs-anel" viewBox="0 0 36 36" role="img" aria-label="${comBen} de ${at.length} apólices com beneficiário"><circle cx="18" cy="18" r="15"/>${fr ? `<circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(fr * 94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/>` : ''}<text x="18" y="21.5" text-anchor="middle">${comBen}/${at.length}</text></svg>`;
+    /* próximas vigências: agrupa a mesma data e seguradora */
+    const vg = {}; at.forEach(c => { const d = Cl.proxData(c); if (!d || d < hoje) return; const key = d + '|' + RP.segVida(c); (vg[key] = vg[key] || { d, seg: RP.segVida(c), raw: c.seguradora, nomes: [] }).nomes.push(Cl.apelido(Cl.cliente(c.clienteId) || {}) || 'cliente'); });
+    const prox = Object.values(vg).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
+    const quando = d => { const m = Math.round(U.diff(d, hoje) / 30.4); return m <= 0 ? 'este mês' : m < 24 ? (m === 1 ? 'em 1 mês' : 'em ' + m + ' meses') : 'em ' + Math.floor(m / 12) + ' anos'; };
+    const nomesE = l => l.length > 2 ? l.slice(0, -1).join(', ') + ' e ' + l.slice(-1) : l.join(' e ');
+    /* coberturas */
+    const cobs = at.map(RP.cobVida), comCob = cobs.filter(x => Object.keys(x).length).length;
+    const nCob = id => cobs.filter(x => x[id]).length, semCob = at.filter((c, i) => !Object.keys(cobs[i]).length);
+    const mt = nCob('morte'), den = comCob || at.length;
+    /* adesões por ano */
+    const anos = {}; k.todos.forEach(c => { const d = String(c.inicio || '').slice(0, 4); if (/^\d{4}$/.test(d)) anos[d] = (anos[d] || 0) + 1; });
+    const anosL = Object.entries(anos).sort((a, b) => a[0].localeCompare(b[0])).slice(-5), mxA = Math.max(...anosL.map(x => x[1]), 1);
+    const novosN = k.todos.filter(c => String(c.inicio || '').slice(0, 4) === y).map(c => Cl.apelido(Cl.cliente(c.clienteId) || {})).filter(Boolean);
+    const tile = (rot, val, sub, extra = '') => `<div class="cs-t"><small>${rot}</small><b class="num">${val}</b>${extra}<em>${sub}</em></div>`;
+    return `<section class="card cs-hero">
+      <div class="cs-main"><div><small class="cs-lab">Capital segurado</small><b class="cs-big num">${total ? U.brlShort(total) : '—'}</b>
+        <em>${at.length ? (total ? 'capital médio ' + U.brlShort(total / at.length) + ' por apólice' : 'cadastre o capital das apólices') : 'nenhuma apólice ativa'}${idadeM != null ? ' · idade média ' + idadeM + ' anos' : ''}</em></div>
+        ${total && segL.length ? `<div class="cs-bar">${segL.map(([nm, x], i) => `<span class="cs-seg" title="${esc(nm)}: ${U.brlShort(x.v)}" style="flex:${Math.max(x.v / total * 100, 3)};background:${tons[i % tons.length]}"></span>`).join('')}</div>` : ''}
+        <div class="cs-chips"><button class="cs-chip${!fs ? ' on' : ''}" data-vd-seg="">Todas <span>${U.plural(at.length, 'apólice', 'apólices')}</span></button>${segL.length > 1 ? segL.map(chip).join('') : ''}</div></div>
+      <div class="cs-side">
+        <div class="cs-k"><small class="cs-lab">Prêmio mensal</small><b class="num">${premio ? U.brl(Math.round(premio)).replace(/,00$/, '') : '—'}</b><em>${premio ? '≈ ' + U.brlShort(premio * 12) + ' por ano' : 'cadastre o prêmio'}</em></div>
+        <div class="cs-k cs-k-anel">${anel}<div><small class="cs-lab">Beneficiários</small><em>${at.length - comBen ? (at.length - comBen) + ' sem beneficiário cadastrado' : 'todas com beneficiário'}</em>${at.length - comBen ? `<button class="link" data-vd-cob="semben">Ver quais ›</button>` : ''}</div></div>
+        <div class="cs-k cs-k-w"><small class="cs-lab">Próximas vigências</small>${prox.length ? `<ul class="re-prox vd-prox">${prox.map(x => `<li><b class="num">${+x.d.slice(8, 10)} ${MES3c[+x.d.slice(5, 7) - 1]} ${x.d.slice(2, 4)}</b>${Cl.mkDot(x.raw || x.seg, true)}<span>${esc(x.seg)} · ${esc(nomesE(x.nomes))}</span><em>${quando(x.d)}</em></li>`).join('')}</ul>` : '<em>nenhuma data de renovação cadastrada</em>'}</div>
+      </div></section>
+    ${at.length ? `<section class="card cs-card vd-cobs"><div class="vd-cl"><div class="re-lh"><h2>O que a carteira cobre</h2><span class="muted small">apólices com cada cobertura · toque para filtrar</span></div>
+        <div class="vd-bars">${RP.COB_VIDA.map(c => { const n = nCob(c.id), al = c.alerta && n < den / 2; return `<button class="vd-b${fc === c.id ? ' on' : ''}" data-vd-cob="${fc === c.id ? '' : c.id}"><span>${c.nome}</span><span class="cs-trk"><i style="width:${den ? n / den * 100 : 0}%${al ? ';background:var(--late)' : ''}"></i></span><span class="num"><b>${n}</b> de ${den}</span></button>`; }).join('')}</div></div>
+      <div class="vd-side">
+        ${comCob && mt < comCob / 2 ? `<div class="vd-alerta"><small class="cs-lab">Para revisar</small><b>Morte por qualquer causa em ${mt ? 'só ' + mt : 'nenhuma'} de ${comCob} ${comCob > 1 ? 'apólices' : 'apólice'}</b><p>As outras protegem a renda (invalidez, doenças graves, diárias). Vale perguntar na próxima reunião quem depende da renda do cliente.</p></div>` : ''}
+        <div class="vd-info"><small class="cs-lab">Coberturas cadastradas</small><b>${comCob} de ${at.length} ${at.length > 1 ? 'apólices' : 'apólice'}</b><p>${semCob.length ? 'Falta' + (semCob.length > 1 ? 'm' : '') + ' ' + semCob.slice(0, 3).map(c => esc(RP.segVida(c) + ' de ' + (Cl.apelido(Cl.cliente(c.clienteId) || {}) || 'cliente'))).join(', ') + (semCob.length > 3 ? '…' : '') + '. Mande a apólice no chat para completar.' : 'Todas as apólices ativas têm coberturas.'}</p></div>
+      </div></section>` : ''}
+    <div class="cs-duo">
+      <section class="card cs-card"><h2>Por seguradora</h2>
+        ${segL.length ? `<div class="cs-adm">${segL.map(([nm, x]) => `<div class="cs-ab"><b>${Cl.mkDot(x.raw, true)}${esc(nm)}</b><span class="cs-trk"><i style="width:${total ? x.v / total * 100 : 0}%"></i></span><span class="num"><b>${U.brlShort(x.v)}</b> · ${x.n}${x.p ? ' · ' + U.brl(Math.round(x.p)).replace(/,00$/, '') + '/mês' : ''}</span></div>`).join('')}</div>` : '<p class="muted">Nenhuma apólice ativa.</p>'}
+        ${anosL.length ? `<div class="cs-anos"><small class="cs-lab">Adesões por ano</small><div class="cs-cols">${anosL.map(([a, n]) => `<div class="${a === y ? 'on' : ''}"><b class="num">${n}</b><i style="height:${Math.max(8, n / mxA * 60)}px"></i><small>${a}</small></div>`).join('')}</div></div>` : ''}
+      </section>
+      <section class="card cs-card"><h2>Na sua carteira</h2><div class="cs-tiles">
+        ${tile('Penetração', k.base.length ? Math.round(k.comCli / k.base.length * 100) + '%' : '—', k.base.length ? `${k.comCli} de ${k.base.length} clientes têm vida` : 'base vazia', `<span class="cs-mini"><i style="width:${k.base.length ? k.comCli / k.base.length * 100 : 0}%"></i></span>`)}
+        ${tile('Movimento em ' + y, `<span class="cs-pos">+${k.novos}</span> <span class="cs-sl">/</span> <span class="${k.enc ? 'cs-neg' : 'cs-sl'}">−${k.enc}</span>`, `${k.novos && novosN.length <= 3 ? esc(nomesE(novosN)) : U.plural(k.novos, 'nova', 'novas')} · ${k.enc ? U.plural(k.enc, 'cancelada', 'canceladas') : 'nenhum cancelamento'}${k.semData ? ' · ' + k.semData + ' sem data de início' : ''}`)}
+        ${tile('Receita ' + y, k.rec.n ? U.brlShort(k.rec.doAno) : '—', k.rec.n ? (k.rec.aRec ? '+ ' + U.brlShort(k.rec.aRec) + ' a receber' : 'nada a receber') : 'sem lançamento no Faturamento')}
+        ${tile('Oportunidades', String(k.outro + k.nao), k.outro + k.nao ? `${k.outro} com outro · ${k.nao} não têm` : 'Marque “Não tem” no Mapa 360')}
+      </div></section>
+    </div>`;
+  };
+
   /* Filtro Imóvel × Auto do consórcio */
   RP.tipoCons = ct => /im[óo]v/i.test(ct.tipo || '') ? 'imovel' : /auto|ve[íi]c/i.test(ct.tipo || '') ? 'auto' : 'outro';
 
@@ -9916,8 +10043,8 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 (function (App) {
   const { U, M, UI, Store, Cli } = App;
   const V = { titulo: 'Gestão' };
-  let P = {}, busca = '', filtro = 'ativo', mesMB = null, tipoCons = '', linhaRE = '';
-  V.setParams = p => { const ant = P.produto; P = p || {}; if (!P.produto) busca = ''; if (P.produto !== ant) { tipoCons = ''; linhaRE = ''; } };
+  let P = {}, busca = '', filtro = 'ativo', mesMB = null, tipoCons = '', linhaRE = '', segVida = '', cobVida = '';
+  V.setParams = p => { const ant = P.produto; P = p || {}; if (!P.produto) busca = ''; if (P.produto !== ant) { tipoCons = ''; linhaRE = ''; segVida = ''; cobVida = ''; } };
   const ir = p => { App.go('clientes', p); };
   const av = c => `<span class="cl-av">${U.esc((Cli.apelido(c) || '?').slice(0, 2).toUpperCase())}</span>`;
   const voltar = (rot, p) => `<button class="back" data-cl-volta='${U.esc(JSON.stringify(p || {}))}'>${UI.icon('voltar')}${U.esc(rot)}</button>`;
@@ -10208,6 +10335,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const corT = (App.ResumoProd && App.ResumoProd.corInv(p.id)) || p.cor;
     if (p.id === 'consorcio' && App.ResumoProd && App.ResumoProd.consorcio) { consorcioTela(el, p, todos, lista, cols); return; }
     if (p.id === 're' && App.ResumoProd && App.ResumoProd.re) { reTela(el, p); return; }
+    if (p.id === 'vida' && App.ResumoProd && App.ResumoProd.vida) { vidaTela(el, p); return; }
     el.innerHTML = `${voltar('Gestão', {})}
       <div class="page-h"><div><h1><i class="pdot" style="background:${corT}"></i>${U.esc(p.nome)}</h1><p class="muted">${U.esc(p.sub || '')}${p.sub ? ' · ' : ''}${U.plural(r.n, 'cliente', 'clientes')}${r.valor ? ' · ' + U.brl(r.valor) : ''}${r.linhas.length ? ' · ' + r.linhas.map(U.esc).join(' · ') : ''}</p></div>
         <div class="page-act"><button class="btn primary" data-novo-ct="${p.id}">${UI.icon('mais')}Adicionar ${U.esc(p.nome)}</button></div></div>
@@ -10298,6 +10426,54 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; produto(el); });
     el.querySelectorAll('[data-re-linha]').forEach(b => b.onclick = () => { linhaRE = b.dataset.reLinha; produto(el); });
     el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => App.Forms.contrato(b.dataset.ed));
+    ligarPot(el);
+    const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
+    const inp = el.querySelector('#clBusca');
+    inp.oninput = () => { busca = inp.value; const pos = inp.selectionStart; produto(el); const n = el.querySelector('#clBusca'); n.focus(); n.setSelectionRange(pos, pos); };
+    ligarComum(el);
+  }
+
+  /* 2026.12.12 · Seguro de vida com o layout novo (modelo aprovado em 12/12): resumo do ResumoProd.vida + tabela "Apólices e coberturas" */
+  function vidaTela(el, p) {
+    const RPv = App.ResumoProd, q = Cli.norm(busca), COB = RPv.COB_VIDA;
+    const todos = Cli.contratos({ produto: 'vida', todos: true }), at = todos.filter(c => (c.status || 'ativo') === 'ativo');
+    const segs = new Set(at.map(RPv.segVida));
+    const passa = ct => { if (segVida && RPv.segVida(ct) !== segVida) return false; if (!cobVida) return true;
+      if (cobVida === 'semben') return !RPv.temBenefVida(ct); return !!RPv.cobVida(ct)[cobVida]; };
+    const lista = todos.filter(c => (filtro === 'todos' || (c.status || 'ativo') === filtro) && passa(c))
+      .map(ct => ({ ct, cli: Cli.cliente(ct.clienteId) })).filter(x => x.cli && (!q || Cli.norm([x.cli.nome, x.ct.seguradora, x.ct.apolice].join(' ')).includes(q)))
+      .sort((a, b) => (+b.ct.capital || 0) - (+a.ct.capital || 0) || a.cli.nome.localeCompare(b.cli.nome, 'pt-BR'));
+    const nCol = id => at.filter(c => RPv.cobVida(c)[id]).length;
+    const curto = v => U.brlShort(v).replace(/^R\$\s?/, '');
+    const cel = (o, def) => !o ? '<span class="vd-c no">—</span>' : `<span class="vd-c num">${o.cap ? curto(o.cap) : ''}${o.cap && o.dia ? ' + ' : ''}${o.dia ? Math.round(o.dia).toLocaleString('pt-BR') + '/dia' : ''}${!o.cap && !o.dia ? 'sim' : ''}</span>`;
+    const vig = ct => { if ((ct.status || 'ativo') === 'encerrado') return '<span class="cs-st off">Encerrada</span>'; const d = Cli.proxData(ct);
+      if (!d) return '<span class="muted">—</span><small>sem data</small>'; const m = Math.round(U.diff(d, U.today()) / 30.4);
+      return `<span class="num">${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}</span><small class="${m < 0 ? 'cs-neg' : m <= 1 ? 're-quase' : ''}">${m < 0 ? 'venceu' : m <= 0 ? 'este mês' : m < 24 ? 'em ' + m + (m > 1 ? ' meses' : ' mês') : 'em ' + Math.floor(m / 12) + ' anos'}</small>`; };
+    const filtroNome = cobVida === 'semben' ? 'Sem beneficiário' : cobVida ? (COB.find(c => c.id === cobVida) || {}).nome : '';
+    el.innerHTML = `${voltar('Gestão', {})}
+      <div class="page-h cs-head"><div class="cs-ico" aria-hidden="true">${UI.icon('coracao') || ''}</div><div><h1>${U.esc(p.nome)}</h1><p class="muted">${U.plural(new Set(at.map(c => c.clienteId)).size, 'cliente', 'clientes')} · ${U.plural(at.length, 'apólice ativa', 'apólices ativas')}${segs.size ? ' · ' + [...segs].join(' e ').replace(/ e (?=.* e )/g, ', ') : ''}</p></div>
+        <div class="page-act"><button class="btn primary" data-novo-ct="vida">${UI.icon('mais')}Adicionar apólice</button></div></div>
+      ${RPv.vida({ seg: segVida, cob: cobVida })}
+      <section class="card cs-card cs-cotas"><div class="cs-th"><h2>Apólices e coberturas <span class="count">${lista.length}</span>${segVida ? `<button class="re-fil" data-vd-seg="">${U.esc(segVida)} ×</button>` : ''}${filtroNome ? `<button class="re-fil" data-vd-cob="">${U.esc(filtroNome)} ×</button>` : ''}</h2>
+        <div class="seg-tabs">${[['ativo', 'Ativas'], ['encerrado', 'Encerradas'], ['todos', 'Todas']].map(([k, l]) => `<button class="${filtro === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+        <label class="search">${UI.icon('busca')}<input id="clBusca" placeholder="Buscar cliente, seguradora…" value="${U.esc(busca)}"></label></div>
+        ${lista.length ? `<div class="cs-tw"><table class="cs-tb vd-tb"><thead><tr><th>Cliente</th><th class="r">Capital</th><th class="r">Prêmio</th>${COB.map(c => `<th class="vd-ch"${c.id === cobVida ? ' aria-sort="other"' : ''}>${c.curto}<span class="num">${nCol(c.id)}/${at.length}</span></th>`).join('')}<th>Vigência</th><th><span class="sr-only">Editar</span></th></tr></thead><tbody>
+          ${lista.map(({ ct, cli }) => { const cb = RPv.cobVida(ct), idade = RPv.idade(cli.nascimento), tem = Object.keys(cb).length, outras = (cb.outra || { nomes: [] }).nomes;
+            const sub = [idade != null ? idade + ' anos' : '', RPv.segVida(ct), /acidente/i.test(ct.ramo || '') ? 'acidentes pessoais' : '', !tem ? 'coberturas não cadastradas' : '', outras.length ? '+ ' + outras.join(', ').toLowerCase() : '', RPv.temBenefVida(ct) ? '' : 'sem beneficiário'].filter(Boolean).join(' · ');
+            return `<tr data-vd-ap="${cli.id}" class="${(ct.status || 'ativo') === 'encerrado' ? 'off' : ''}"><td class="cs-nm"><b>${U.esc(cli.nome)}</b><small>${Cli.mkDot(ct.seguradora || '', true)}${U.esc(sub)}</small>
+              <span class="vd-mc">${COB.filter(c => cb[c.id]).map(c => `<i>${c.curto}</i>`).join('') || '<i class="no">sem coberturas</i>'}</span></td>
+              <td class="num r"><b class="cs-v">${+ct.capital ? U.brlShort(+ct.capital) : '—'}</b></td><td class="num r re-pr">${+ct.premio ? `<b>${U.brl(+ct.premio)}</b><small>por mês</small>` : '<span class="muted">—</span>'}</td>
+              ${COB.map(c => `<td class="vd-cc">${cel(cb[c.id], c)}</td>`).join('')}
+              <td class="re-rn">${vig(ct)}</td>
+              <td class="r"><button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar apólice de ${U.esc(cli.nome)}">${UI.icon('editar')}</button></td></tr>`; }).join('')}
+          </tbody></table></div><p class="muted small vd-nota">Clique numa linha para ver a apólice com coberturas e beneficiários.</p>`
+        : `<div class="empty"><b>${todos.length ? 'Nada com esse filtro.' : 'Nenhuma apólice cadastrada ainda.'}</b><p>${todos.length ? '' : 'Use “Adicionar apólice” para cadastrar.'}</p></div>`}</section>
+      ${potenciaisHTML(p.id)}`;
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; produto(el); });
+    el.querySelectorAll('[data-vd-seg]').forEach(b => b.onclick = () => { segVida = segVida === b.dataset.vdSeg ? '' : b.dataset.vdSeg; produto(el); });
+    el.querySelectorAll('[data-vd-cob]').forEach(b => b.onclick = () => { cobVida = b.dataset.vdCob; if (cobVida) filtro = 'ativo'; produto(el); const t = el.querySelector('.vd-tb, .cs-cotas .empty'); if (cobVida && t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    el.querySelectorAll('[data-vd-ap]').forEach(tr => tr.onclick = e => { if (e.target.closest('[data-stop]')) return; const c = Cli.cliente(tr.dataset.vdAp); if (c) detalheProduto(c, 'vida'); });
+    el.querySelectorAll('[data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); App.Forms.contrato(b.dataset.ed); });
     ligarPot(el);
     const pd = el.querySelector('#potd'); if (pd) pd.addEventListener('toggle', () => { try { localStorage.setItem('donna-pot', pd.open ? '1' : '0'); } catch (e) {} });
     const inp = el.querySelector('#clBusca');
