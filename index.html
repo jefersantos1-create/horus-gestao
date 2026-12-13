@@ -2443,6 +2443,102 @@ body.ap-aberta { overflow: hidden; }
 @media (max-width: 860px) { .gz-duo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .gz-pg { grid-template-columns: minmax(0, 1fr); } .gz-ml > span { grid-template-columns: 110px minmax(0, 1fr) 28px; } .gz-grp summary { grid-template-columns: auto minmax(0, 1fr) 18px; } .gz-grp summary .ren-st { display: none; } }
 .gz-ir .cs-anel .v { stroke: var(--accent); }
+/* ---------- Meta 2027 · Médicos (2026.12.13): placar, árvore da campanha, ficha, ranking/funil/gerações ---------- */
+body.modo-janela .sidebar, body.modo-janela .topbar { display: none !important; }
+body.modo-janela .app { display: block; }
+body.modo-janela .view { margin: 0 !important; padding: 18px 22px 28px !important; max-width: none !important; }
+.mt { display: flex; flex-direction: column; gap: 18px; }
+.mt-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mt-top h1 { margin: 0; font-size: 24px; }
+.mt-placar { background: linear-gradient(135deg, #1D1630 0%, #2B1B57 60%, #3A2378 100%); color: #fff; border-radius: 18px; padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; box-shadow: 0 14px 34px rgba(43, 27, 87, .28); }
+.mt-pl { display: flex; align-items: center; gap: 18px; }
+.mt-anel { width: 124px; height: 124px; flex: none; }
+.mt-anel circle { fill: none; stroke-width: 3.2; }
+.mt-anel .t { stroke: rgba(255, 255, 255, .14); } .mt-anel .v { stroke: #A98BFF; stroke-linecap: round; } .mt-anel .e { stroke: rgba(255, 255, 255, .7); }
+.mt-anel .n { font-family: var(--display); font-size: 9px; font-weight: 700; fill: #fff; } .mt-anel .s { font-size: 3.4px; fill: rgba(255, 255, 255, .75); }
+.mt-pl small { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.mt-pl > div > b { display: block; font-family: var(--display); font-size: 28px; margin: 2px 0 4px; }
+.mt-pl p { margin: 2px 0 0; font-size: 14px; color: rgba(255, 255, 255, .8); }
+.mt-pl p b { color: #fff; } .mt-pl .late { color: #FF9C8A; font-weight: 700; } .mt-pl .ok { color: #6FD39B; font-weight: 700; }
+.mt-ks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mt-k { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mt-k small { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.mt-k b { font-family: var(--display); font-size: 21px; }
+.mt-k em { font-style: normal; font-size: 12.5px; color: rgba(255, 255, 255, .7); }
+.mt-meio { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+.mt-arv, .mt-ficha, .mt-b { margin: 0; }
+.mt-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.mt-h h2 { margin: 0; flex: 1; font-size: 16px; }
+.mt-leg { display: flex; gap: 6px; flex-wrap: wrap; }
+.mt-leg i, .mt-st { font-style: normal; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.mt-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(176px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+.mt-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mt-raiz { background: #F4F0FF; border: 1px solid #DCD0FA; border-radius: 14px; padding: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; cursor: pointer; }
+.mt-raiz.alt { background: #FFF8EC; border-color: #F3DDB4; }
+.mt-raiz b { display: block; font-family: var(--display); font-size: 14px; line-height: 1.25; }
+.mt-raiz small { font-size: 11.5px; color: var(--muted); }
+.mt-av { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.mt-raiz.alt .mt-av { background: #B0650F; }
+.mt-raiz .mt-rres { grid-column: 1 / -1; font-size: 12.5px; font-weight: 700; color: #5A2FD6; }
+.mt-raiz.alt .mt-rres { color: #8A4E0B; }
+.mt-no.sub { margin-left: 14px; padding-left: 12px; border-left: 2px solid #E1DAF2; }
+.mt-filhos { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.mt-c { width: 100%; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.mt-c:hover { border-color: var(--accent); }
+.mt-c.sel { border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); padding: 9px 11px; }
+.mt-c.morto { opacity: .6; }
+.mt-c > b { font-size: 13.5px; line-height: 1.25; }
+.mt-c > small { font-size: 12px; color: var(--muted); }
+.mt-c > small i { font-style: normal; color: #B0650F; font-weight: 700; }
+.mt-cl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mt-cl > b { margin-left: auto; font-size: 12.5px; }
+.mt-add { border: 1px dashed #CFC4EE; background: transparent; border-radius: 12px; padding: 8px; font: 600 13px var(--body); color: var(--accent); cursor: pointer; }
+.mt-add:hover { background: #FAF8FE; }
+.mt-addi { border: 1.5px dashed #CFC4EE; background: #FBFAFE; border-radius: 14px; padding: 18px 12px; font: 700 13.5px var(--body); color: var(--accent); cursor: pointer; min-height: 86px; }
+.mt-addi small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.mt-ficha { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+.mt-ficha.vazia { color: var(--muted); } .mt-ficha.vazia b { color: var(--ink); } .mt-ficha.vazia p { margin: 0; font-size: 13.5px; }
+.mt-fh { display: flex; align-items: flex-start; gap: 10px; }
+.mt-fh > span:first-child { flex: 1; min-width: 0; }
+.mt-fh b { display: block; font-family: var(--display); font-size: 17px; }
+.mt-fh small { font-size: 13px; color: var(--muted); }
+.mt-fh .link { font-weight: 700; padding: 0; }
+.mt-fg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mt-fg > span { display: flex; flex-direction: column; gap: 3px; }
+.mt-fg small { font-size: 12.5px; color: var(--muted); }
+.mt-fg b { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 13.5px; font-weight: 600; }
+.mt-prods { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.mt-prods i { font-style: normal; font-size: 12.5px; font-weight: 700; color: #5A2FD6; background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
+.mt-ind { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.mt-ind button { display: flex; justify-content: space-between; gap: 8px; font: inherit; font-size: 13.5px; background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--ink); text-align: left; }
+.mt-ind button b { font-size: 12.5px; white-space: nowrap; }
+.mt-nota { margin: 0; background: #F4F1FA; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
+.mt-fb { display: flex; gap: 8px; flex-wrap: wrap; }
+.mt-baixo { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+.mt-b h2 { margin: 0 0 12px; font-size: 15px; }
+.mt-b h2 small { font-family: var(--body); font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.mt-rk, .mt-fun { display: flex; flex-direction: column; gap: 9px; }
+.mt-rk > div { display: grid; grid-template-columns: 140px minmax(0, 1fr) 130px; gap: 10px; align-items: center; font-size: 13.5px; }
+.mt-rk > div > span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-rk > div > span:last-child { text-align: right; }
+.mt-fun > div { display: grid; grid-template-columns: 110px minmax(0, 1fr) 30px; gap: 10px; align-items: center; font-size: 13.5px; }
+.mt-fun b { text-align: right; }
+.mt-b > p { margin: 12px 0 0; }
+.mt-ger { display: flex; align-items: flex-end; gap: 22px; height: 110px; }
+.mt-ger > div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mt-ger i { display: block; width: 54px; border-radius: 8px 8px 0 0; }
+.mt-ger small { color: var(--muted); }
+.mt-pf { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; }
+.mt-pf legend { font-size: 13px; font-weight: 700; padding: 0 4px; }
+.mt-pf > label:not(.chk), .mt-pf > small { grid-column: 1 / -1; }
+@media (max-width: 1250px) { .mt-ks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .mt-meio { grid-template-columns: minmax(0, 1fr); } .mt-ficha { position: static; } .mt-baixo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .mt-placar { grid-template-columns: minmax(0, 1fr); } .mt-anel { width: 100px; height: 100px; } .mt-pl > div > b { font-size: 24px; } .mt-rk > div { grid-template-columns: 110px minmax(0, 1fr) 110px; } }
+.mt-placar { grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); }
+.mt-ks { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.mt-k b { white-space: nowrap; font-size: clamp(17px, 1.5vw, 21px); }
+@media (max-width: 760px) { .mt-placar { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .nav { grid-template-columns: repeat(5, 1fr) !important; } .nav a { font-size: 10.5px; } }
 
 </style>
 
@@ -2454,6 +2550,7 @@ body.ap-aberta { overflow: hidden; }
     <nav class="nav">
       <a href="#painel" data-go="painel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Painel</span></a>
       <a href="#clientes" data-go="clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.4 1.8 5 4.4"/></svg><span>Gestão</span></a>
+      <a href="#meta" data-go="meta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Meta 2027</span></a>
       <a href="#faturamento" data-go="faturamento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><span>Receitas</span></a>
       <a href="#dados" data-go="dados"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></a>
     </nav>
@@ -2486,7 +2583,7 @@ body.ap-aberta { overflow: hidden; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.12b · Central';
+window.DONNA_VERSAO = '2026.12.13 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -9677,6 +9774,286 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/views/meta.js */
+/* Tela: Meta 2027 · Médicos (2026.12.13, modelo aprovado em 13/12).
+   Campanha de abertura de contas por recomendação. Tudo fica nos próprios clientes, então alimenta a árvore de indicações:
+   - indicador (raiz da árvore da campanha): clientes.dados.ind27 = { em }
+   - pessoa indicada na campanha: indicadoPor (quem indicou) + clientes.dados.med27 = { medico, esp, etapa, indicadaEm, contaEm, pl, aporte, receita, produtos[], nota }
+     etapa: indicado | conversa | reuniao | conta | perdido. relacao/situacao/dataIndicacao da árvore são mantidos em sincronia.
+   - meta: configuracoes.dados.meta27 = { ano, alvo } (padrão 2027 e 50). Conta conta na meta: médico + etapa 'conta' + contaEm no ano.
+   Modo janela (#meta?janela=1): sem menu, para deixar aberta o dia todo numa janela própria. */
+(function (App) {
+  const { U, UI, Store } = App;
+  const Cli = () => App.Cli;
+  const V = { titulo: 'Meta 2027' };
+  let janela = false, sel = null;
+
+  V.setParams = q => { janela = !!(q && q.janela); if (q && q.sel) sel = q.sel; };
+
+  const ETAPAS = [
+    { id: 'indicado', label: 'Indicado', fg: '#615A77', bg: '#F1EEF7' },
+    { id: 'conversa', label: 'Em conversa', fg: '#B0650F', bg: '#FDF2E2' },
+    { id: 'reuniao', label: 'Reunião marcada', fg: '#6E3FF0', bg: '#EFE9FE' },
+    { id: 'conta', label: 'Conta aberta', fg: '#23864F', bg: '#E6F4EC' },
+    { id: 'perdido', label: 'Não avançou', fg: '#8F88A6', bg: '#F4F2F8' }
+  ];
+  const etapa = id => ETAPAS.find(e => e.id === id) || ETAPAS[0];
+  const SIT = { indicado: 'conversa', conversa: 'conversa', reuniao: 'conversa', conta: 'sim', perdido: 'nao' };
+  const PRODUTOS = ['Investimentos XP', 'Previdência', 'Seguro de vida', 'Consórcio', 'Plano de saúde', 'RC profissional', 'Câmbio', 'Conta internacional'];
+
+  const cfg = () => ({ ano: 2027, alvo: 50, ...(Store.config('meta27') || {}) });
+  const raizes = () => Store.all('clientes').filter(c => c.ind27).sort((a, b) => (a.ind27.ordem ?? 99) - (b.ind27.ordem ?? 99) || (a.ind27.em || '').localeCompare(b.ind27.em || '') || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const filhos = id => Store.all('clientes').filter(c => c.med27 && c.indicadoPor === id).sort((a, b) => (a.med27.indicadaEm || a.criadoEm || '').localeCompare(b.med27.indicadaEm || b.criadoEm || '') || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const pessoas = () => Store.all('clientes').filter(c => c.med27);
+  const rede = id => { const out = [], fila = [[id, 0]], vis = new Set([id]); while (fila.length) { const [x, d] = fila.shift(); filhos(x).forEach(f => { if (!vis.has(f.id)) { vis.add(f.id); out.push({ c: f, d: d + 1 }); fila.push([f.id, d + 1]); } }); } return out; };
+  const conta = c => { const m = c.med27 || {}, { ano } = cfg(); return m.medico !== false && m.etapa === 'conta' && String(m.contaEm || '').slice(0, 4) === String(ano); };
+  const num = v => { if (v == null || v === '') return 0; if (typeof v === 'number') return v; const s = String(v).replace(/[^\d,.-]/g, ''); return +(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : s) || 0; };
+  const curto = v => v ? U.brlShort(v) : '';
+  const primeiro = n => (String(n || '').split(/\s+/).find(w => w && !/^(dr|dra)\.?$/i.test(w)) || n);
+  const ini = n => String(n || '').split(/\s+/).filter(w => w && !/^(dr|dra|de|da|do|dos|das)\.?$/i.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const prodsDe = c => {
+    const auto = [...new Set(Cli().contratos({ clienteId: c.id }).map(ct => (Cli().produto(ct.produto) || {}).nome).filter(Boolean))];
+    if (Cli().plXp(c)) auto.unshift('Investimentos XP');
+    const man = (c.med27 && c.med27.produtos) || [];
+    return { auto, todos: [...new Set(auto.concat(man))] };
+  };
+  /* raiz da campanha acima de uma pessoa (para "indicada por" e geração) */
+  const cadeia = c => { const out = []; let x = c, vis = new Set(); while (x && x.indicadoPor && !vis.has(x.id)) { vis.add(x.id); const p = Cli().cliente(x.indicadoPor); if (!p) break; out.push(p); if (p.ind27 && !p.med27) break; x = p; } return out; };
+
+  /* ---------- números ---------- */
+  function placar() {
+    const { ano, alvo } = cfg(), hoje = U.today(), ps = pessoas(), contas = ps.filter(conta);
+    const ini0 = ano + '-01-01', fim0 = ano + '-12-31';
+    const frac = hoje < ini0 ? 0 : hoje > fim0 ? 1 : (U.diff(hoje, ini0) + 1) / (U.diff(fim0, ini0) + 1);
+    const esperado = Math.round(alvo * frac), falta = Math.max(alvo - contas.length, 0);
+    const mesesRest = hoje < ini0 ? 12 : hoje > fim0 ? 0 : 12 - (+hoje.slice(5, 7) - 1);
+    const pl = contas.reduce((s, c) => s + num(c.med27.pl), 0), aporte = contas.reduce((s, c) => s + num(c.med27.aporte), 0), rec = contas.reduce((s, c) => s + num(c.med27.receita), 0);
+    const cnt = {}; contas.forEach(c => prodsDe(c).todos.forEach(p => cnt[p] = (cnt[p] || 0) + 1));
+    const nProd = Object.values(cnt).reduce((a, b) => a + b, 0), topP = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    return { ano, alvo, contas, esperado, falta, mesesRest, comecou: hoje >= ini0, pl, aporte, rec, nProd, topP, ps };
+  }
+
+  /* ---------- cartões da árvore ---------- */
+  const cartao = (c, d) => {
+    const m = c.med27, e = etapa(m.etapa), fs = filhos(c.id);
+    return `<div class="mt-no${d ? ' sub' : ''}">
+      <button class="mt-c${sel === c.id ? ' sel' : ''}${m.etapa === 'perdido' ? ' morto' : ''}" data-mt-sel="${c.id}">
+        <b>${U.esc(c.nome)}</b><small>${U.esc(m.esp || (m.medico === false ? 'não médico' : 'especialidade?'))}${m.medico === false ? ' · <i>não conta</i>' : ''}</small>
+        <span class="mt-cl"><span class="mt-st" style="color:${e.fg};background:${e.bg}">${e.label}</span>${num(m.pl) ? `<b class="num">${curto(num(m.pl))}</b>` : ''}</span>
+      </button>
+      ${fs.length ? `<div class="mt-filhos">${fs.map(f => cartao(f, d + 1)).join('')}</div>` : ''}</div>`;
+  };
+  const coluna = r => {
+    const rd = rede(r.id), cts = rd.filter(x => conta(x.c)), pl = cts.reduce((s, x) => s + num(x.c.med27.pl), 0), naoMed = !Cli().ehCliente(r) || r.ind27.naoMedico;
+    return `<div class="mt-col">
+      <div class="mt-raiz${r.ind27.naoMedico ? ' alt' : ''}" data-mt-raiz="${r.id}" title="Editar indicador">
+        <span class="mt-av">${U.esc(ini(r.nome))}</span><span><b>${U.esc(r.nome)}</b><small>${Cli().ehCliente(r) ? 'cliente' : 'pessoa'} · ${r.ind27.naoMedico ? 'indicador não médico' : 'indicador'}</small></span>
+        <small class="num mt-rres">${cts.length ? `${U.plural(cts.length, 'conta', 'contas')}${pl ? ' · ' + U.brlShort(pl) : ''}` : rd.length ? U.plural(rd.length, 'indicação', 'indicações') : 'nenhuma indicação ainda'}</small></div>
+      ${filhos(r.id).map(f => cartao(f, 0)).join('')}
+      <button class="mt-add" data-mt-nova="${r.id}">+ indicação</button></div>`;
+  };
+
+  /* ---------- painel lateral ---------- */
+  function ficha(c) {
+    if (!c || !c.med27) return `<aside class="card mt-ficha vazia"><b>Clique numa pessoa da árvore</b><p class="muted">Aqui aparecem os dados dela: quando entrou, PL, aporte, produtos, receita e quem ela já indicou.</p></aside>`;
+    const m = c.med27, e = etapa(m.etapa), pr = prodsDe(c), ind = c.indicadoPor ? Cli().cliente(c.indicadoPor) : null, ger = cadeia(c).length, fs = filhos(c.id);
+    const campo = (r, v) => `<span><small>${r}</small><b class="num">${v || '—'}</b></span>`;
+    return `<aside class="card mt-ficha">
+      <div class="mt-fh"><span><b>${U.esc(c.nome)}</b><small>${U.esc(m.esp || (m.medico === false ? 'não médico' : ''))}${ind ? ` · indicad${/^dra\b/i.test(c.nome) ? 'a' : 'o'} por <button class="link" data-mt-sel="${ind.med27 ? ind.id : ''}" ${ind.med27 ? '' : 'disabled'}>${U.esc(ind.nome)}</button>` : ''} · ${ger}ª geração</small></span>
+        <span class="mt-st" style="color:${e.fg};background:${e.bg}">${e.label}</span></div>
+      <div class="mt-fg">${campo('Indicada em', m.indicadaEm ? U.fmtDate(m.indicadaEm) : '')}${campo('Conta aberta em', m.contaEm ? U.fmtDate(m.contaEm) : '')}${campo('PL de entrada', num(m.pl) ? U.brl(num(m.pl)).replace(/,00$/, '') : '')}${campo('Aporte mensal', num(m.aporte) ? U.brl(num(m.aporte)).replace(/,00$/, '') : '')}${campo('Receita estimada', num(m.receita) ? U.brl(num(m.receita)).replace(/,00$/, '') + '/ano' : '')}${campo('Conta na meta', conta(c) ? 'sim' : m.medico === false ? 'não (não médico)' : m.etapa === 'conta' ? 'não (fora de ' + cfg().ano + ')' : 'ainda não')}</div>
+      <div><small class="cs-lab">Produtos contratados</small><div class="mt-prods">${pr.todos.length ? pr.todos.map(p => `<i${pr.auto.includes(p) ? ' title="Vem da Allve"' : ''}>${U.esc(p)}</i>`).join('') : '<span class="muted small">nenhum ainda</span>'}</div>
+        ${pr.auto.length ? '<small class="muted">Os produtos cadastrados na Allve entram sozinhos.</small>' : ''}</div>
+      ${fs.length ? `<div><small class="cs-lab">Indicou</small><div class="mt-ind">${fs.map(f => { const fe = etapa(f.med27.etapa); return `<button data-mt-sel="${f.id}"><span>${U.esc(f.nome)}</span><b style="color:${fe.fg}">${fe.label}${num(f.med27.pl) ? ' · ' + curto(num(f.med27.pl)) : ''}</b></button>`; }).join('')}</div></div>` : ''}
+      ${m.nota ? `<p class="mt-nota">${U.esc(m.nota)}</p>` : ''}
+      <div class="mt-fb"><button class="btn primary sm" data-mt-nova="${c.id}">${UI.icon('mais')}Indicação de ${U.esc(primeiro(c.nome))}</button><button class="btn ghost sm" data-mt-ed="${c.id}">${UI.icon('editar')}Editar</button><button class="btn ghost sm" data-mt-ficha="${c.id}">Ficha na Allve</button></div>
+    </aside>`;
+  }
+
+  /* ---------- tela ---------- */
+  V.render = el => {
+    document.body.classList.toggle('modo-janela', janela);
+    const P = placar(), rs = raizes(), ps = P.ps;
+    if (sel && !(Cli().cliente(sel) || {}).med27) sel = null;
+    const frac = Math.min(P.contas.length / P.alvo, 1), pEsp = Math.min(P.esperado / P.alvo, 1), dif = P.contas.length - P.esperado;
+    const ritmo = !P.comecou ? `A campanha começa em 1º de janeiro de ${P.ano} · ${String((P.alvo / 12).toFixed(1)).replace('.', ',')} contas por mês`
+      : `Pelo ritmo da meta, hoje seriam <b>${P.esperado}</b> · ${dif >= 0 ? `<span class="ok">${dif ? dif + ' à frente' : 'no ritmo'}</span>` : `<span class="late">${-dif} atrás</span>`}`;
+    const porMes = P.mesesRest ? (P.falta / P.mesesRest) : 0;
+    const kpi = (r, v, s) => `<div class="mt-k"><small>${r}</small><b class="num">${v}</b><em>${s}</em></div>`;
+    /* ranking */
+    const rk = rs.map(r => { const rd = rede(r.id), ct = rd.filter(x => conta(x.c)); return { r, n: ct.length, pl: ct.reduce((s, x) => s + num(x.c.med27.pl), 0), ind: rd.length }; }).sort((a, b) => b.n - a.n || b.pl - a.pl || b.ind - a.ind);
+    const mxR = Math.max(1, ...rk.map(x => x.n));
+    /* funil e gerações */
+    const ord = { indicado: 0, conversa: 1, reuniao: 2, conta: 3 };
+    const fun = [['Indicados', ps.length, '#BEA9F8'], ['Em conversa', ps.filter(c => ord[c.med27.etapa] >= 1).length, '#B0650F'], ['Reunião', ps.filter(c => ord[c.med27.etapa] >= 2).length, '#6E3FF0'], ['Conta aberta', ps.filter(c => c.med27.etapa === 'conta').length, '#23864F']];
+    const ger = [0, 0, 0]; P.contas.forEach(c => { const g = Math.min(cadeia(c).length, 3); if (g >= 1) ger[g - 1]++; }); const mxG = Math.max(1, ...ger);
+    const conv = ps.length ? Math.round(fun[3][1] / ps.length * 100) : 0, perd = ps.filter(c => c.med27.etapa === 'perdido').length;
+    el.innerHTML = `<div class="mt">
+      <div class="mt-top"><h1>Meta ${P.ano} · Médicos</h1><span class="muted small">ligada à árvore de indicações da Allve</span><span class="grow"></span>
+        ${janela ? `<a class="btn ghost sm" href="${location.pathname}#painel" target="_blank" rel="noopener">Abrir a Allve</a>` : `<button class="btn ghost sm" id="mtJanela" title="Abre esta tela sozinha numa janela para deixar aberta o dia todo">${UI.icon('seta')}Abrir em janela própria</button>`}
+        <button class="btn ghost sm" id="mtCfg" title="Ano e quantidade de contas">${UI.icon('editar')}Meta</button>
+        <button class="btn primary sm" data-mt-nova="">${UI.icon('mais')}Nova indicação</button></div>
+
+      <section class="mt-placar">
+        <div class="mt-pl">
+          <svg viewBox="0 0 36 36" class="mt-anel" role="img" aria-label="${P.contas.length} de ${P.alvo} contas abertas"><circle cx="18" cy="18" r="15.5" class="t"/>${frac ? `<circle cx="18" cy="18" r="15.5" class="v" stroke-dasharray="${(frac * 97.4).toFixed(1)} 97.4" transform="rotate(-90 18 18)"/>` : ''}${P.comecou && pEsp ? `<circle cx="18" cy="18" r="15.5" class="e" stroke-dasharray="0.7 96.7" stroke-dashoffset="${(-pEsp * 97.4).toFixed(1)}" transform="rotate(-90 18 18)"/>` : ''}<text x="18" y="18.6" text-anchor="middle" class="n">${P.contas.length}</text><text x="18" y="24" text-anchor="middle" class="s">de ${P.alvo} contas</text></svg>
+          <div><small>Contas de médico abertas em ${P.ano}</small><b>${P.falta ? 'Faltam ' + P.falta : 'Meta batida!'}</b><p>${ritmo}</p>${P.comecou && P.falta && P.mesesRest ? `<p>Para fechar ${P.alvo}: <b>${String(porMes.toFixed(1)).replace('.', ',')} por mês</b> até dezembro</p>` : ''}</div></div>
+        <div class="mt-ks">
+          ${kpi('PL trazido', P.pl ? U.brlShort(P.pl) : 'R$ 0', P.contas.length && P.pl ? 'média ' + U.brlShort(P.pl / P.contas.length) + ' por conta' : 'soma do PL de entrada')}
+          ${kpi('Aporte mensal', P.aporte ? U.brlShort(P.aporte) : 'R$ 0', P.contas.length ? 'somando ' + U.plural(P.contas.length, 'novo cliente', 'novos clientes') : 'compromisso mensal dos novos')}
+          ${kpi('Produtos contratados', String(P.nProd), P.topP.length ? P.topP.slice(0, 3).map(([p, n]) => U.esc(p.toLowerCase()) + ' ' + n).join(' · ') : 'investimentos, seguros, previdência…')}
+          ${kpi('Receita estimada', P.rec ? U.brlShort(P.rec) + '/ano' : 'R$ 0', P.rec ? '≈ ' + U.brlShort(P.rec / 12) + ' por mês' : 'o que você estima ganhar por ano')}
+        </div>
+      </section>
+
+      <div class="mt-meio">
+        <section class="card mt-arv"><div class="mt-h"><h2>Árvore de recomendações</h2><span class="mt-leg">${ETAPAS.map(e => `<i style="color:${e.fg};background:${e.bg}">${e.label}</i>`).join('')}</span></div>
+          <div class="mt-cols">${rs.map(coluna).join('')}<div class="mt-col"><button class="mt-addi" id="mtAddInd">+ Adicionar indicador<small>cliente da base ou pessoa nova</small></button></div></div>
+          ${!rs.length ? '<p class="muted small">Comece adicionando quem te recomenda (ex.: Vitor, Lídia, Júlio, Bruna e Gabriel). Depois, em cada um, use “+ indicação”.</p>' : ''}</section>
+        ${ficha(sel && Cli().cliente(sel))}
+      </div>
+
+      <div class="mt-baixo">
+        <section class="card mt-b"><h2>Quem mais gera contas <small>(conta as camadas de baixo)</small></h2>
+          ${rk.length ? `<div class="mt-rk">${rk.map(x => `<div><span>${U.esc(x.r.nome)}</span><span class="cs-trk"><i style="width:${x.n / mxR * 100}%${x.r.ind27.naoMedico ? ';background:#B0650F' : ''}"></i></span><span class="num"><b>${x.n}</b> ${x.n === 1 ? 'conta' : 'contas'}${x.pl ? ' · ' + U.brlShort(x.pl) : x.ind ? ' · ' + U.plural(x.ind, 'indicação', 'indicações') : ''}</span></div>`).join('')}</div>` : '<p class="muted small">Sem indicadores ainda.</p>'}</section>
+        <section class="card mt-b"><h2>Funil das indicações</h2>
+          <div class="mt-fun">${fun.map(([l, n, c]) => `<div><span>${l}</span><span class="cs-trk"><i style="width:${ps.length ? n / ps.length * 100 : 0}%;background:${c}"></i></span><b class="num">${n}</b></div>`).join('')}</div>
+          <p class="muted small">${ps.length ? `<b>${conv}%</b> das indicações viraram conta${perd ? ' · ' + U.plural(perd, 'não avançou', 'não avançaram') : ''}` : 'Ainda sem indicações na campanha.'}</p></section>
+        <section class="card mt-b"><h2>De qual camada vieram</h2>
+          <div class="mt-ger">${ger.map((n, i) => `<div><b class="num">${n}</b><i style="height:${Math.max(4, n / mxG * 64)}px;background:${['#6E3FF0', '#BEA9F8', '#D9CCFB'][i]}"></i><small>${i + 1}ª geração${i === 2 ? '+' : ''}</small></div>`).join('')}</div>
+          <p class="muted small">Cada camada nova mostra se a rede está se multiplicando sozinha.</p></section>
+      </div></div>`;
+    ligar(el);
+  };
+
+  function ligar(el) {
+    el.querySelectorAll('[data-mt-sel]').forEach(b => b.onclick = () => { if (!b.dataset.mtSel) return; sel = b.dataset.mtSel; V.render(el); const f = el.querySelector('.mt-ficha'); if (f && window.innerWidth < 1100) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    el.querySelectorAll('[data-mt-nova]').forEach(b => b.onclick = () => pessoaForm(null, { indicadoPor: b.dataset.mtNova }));
+    el.querySelectorAll('[data-mt-ed]').forEach(b => b.onclick = () => pessoaForm(b.dataset.mtEd));
+    el.querySelectorAll('[data-mt-ficha]').forEach(b => b.onclick = () => { if (janela) window.open(location.pathname + '#clientes?cliente=' + encodeURIComponent(b.dataset.mtFicha), '_blank', 'noopener'); else App.go('clientes', { cliente: b.dataset.mtFicha }, { origem: true }); });
+    el.querySelectorAll('[data-mt-raiz]').forEach(b => b.onclick = () => indicadorForm(b.dataset.mtRaiz));
+    const ai = el.querySelector('#mtAddInd'); if (ai) ai.onclick = () => indicadorForm(null);
+    const jn = el.querySelector('#mtJanela'); if (jn) jn.onclick = () => { const w = window.open(location.pathname + '#meta?janela=1', 'allve-meta', 'popup=yes,width=1520,height=960'); if (!w) UI.toast('O navegador bloqueou a janela. Libere pop-ups para a Allve.'); };
+    const cf = el.querySelector('#mtCfg'); if (cf) cf.onclick = metaForm;
+  }
+  const rerender = () => { const v = document.getElementById('view'); if (v && App.Views.meta) V.render(v); };
+
+  /* ---------- formulários ---------- */
+  const opcoesIndicador = atual => { const rs = raizes(), ps = pessoas().filter(c => c.id !== atual);
+    return `<optgroup label="Indicadores">${rs.map(r => `<option value="${r.id}">${U.esc(r.nome)}</option>`).join('')}</optgroup>${ps.length ? `<optgroup label="Indicados da campanha">${ps.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map(c => `<option value="${c.id}">${U.esc(c.nome)}</option>`).join('')}</optgroup>` : ''}`; };
+
+  function pessoaForm(id, preset = {}) {
+    const c = id ? Cli().cliente(id) : null, m = (c && c.med27) || { medico: true, etapa: 'indicado', indicadaEm: U.today(), produtos: [] };
+    if (!raizes().length) { UI.toast('Adicione primeiro um indicador'); return indicadorForm(null); }
+    const indPor = c ? c.indicadoPor : (preset.indicadoPor || (raizes()[0] || {}).id);
+    const base = Store.all('clientes').filter(x => !x.med27 && !x.ind27).map(x => x.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const fmtV = v => num(v) ? String(num(v)).replace('.', ',') : '';
+    UI.modal({
+      title: c ? 'Editar indicação' : 'Nova indicação', size: 'md',
+      body: `<form class="form mt-form" id="mtF">
+        <div class="row2"><label>Nome<input name="nome" required list="mtBase" value="${U.esc(c ? c.nome : '')}" placeholder="Ex.: Dra. Camila Rezende" autocomplete="off"></label>
+          <label>Especialidade<input name="esp" value="${U.esc(m.esp || '')}" placeholder="Ex.: Cardiologia" list="mtEsp"></label></div>
+        <datalist id="mtBase">${base.map(n => `<option value="${U.esc(n)}">`).join('')}</datalist>
+        <datalist id="mtEsp">${['Anestesiologia', 'Cardiologia', 'Cirurgia geral', 'Clínica médica', 'Dermatologia', 'Endocrinologia', 'Ginecologia', 'Neurologia', 'Oftalmologia', 'Ortopedia', 'Pediatria', 'Psiquiatria', 'Radiologia', 'Urologia'].map(n => `<option value="${n}">`).join('')}</datalist>
+        <label class="chk"><input type="checkbox" name="medico" ${m.medico !== false ? 'checked' : ''}> É médico (conta para a meta de ${cfg().alvo})</label>
+        <div class="row2"><label>Indicado por<select name="indicadoPor">${opcoesIndicador(id)}</select></label>
+          <label>Situação<select name="etapa">${ETAPAS.map(e => `<option value="${e.id}" ${m.etapa === e.id ? 'selected' : ''}>${e.label}</option>`).join('')}</select></label></div>
+        <div class="row2"><label>Indicada em<input type="date" name="indicadaEm" value="${U.esc(m.indicadaEm || '')}"></label>
+          <label>Conta aberta em<input type="date" name="contaEm" value="${U.esc(m.contaEm || '')}"></label></div>
+        <div class="row3"><label>PL de entrada (R$)<input name="pl" inputmode="decimal" value="${fmtV(m.pl)}" placeholder="0"></label>
+          <label>Aporte mensal (R$)<input name="aporte" inputmode="decimal" value="${fmtV(m.aporte)}" placeholder="0"></label>
+          <label>Receita estimada (R$/ano)<input name="receita" inputmode="decimal" value="${fmtV(m.receita)}" placeholder="0"></label></div>
+        <fieldset class="mt-pf"><legend>Produtos contratados</legend>${PRODUTOS.map(p => `<label class="chk"><input type="checkbox" name="prod" value="${p}" ${(m.produtos || []).includes(p) ? 'checked' : ''}> ${p}</label>`).join('')}
+          <label>Outros<input name="outros" value="${U.esc((m.produtos || []).filter(p => !PRODUTOS.includes(p)).join(', '))}" placeholder="separe por vírgula"></label>
+          <small class="muted">Seguros, consórcio e outros produtos cadastrados na Allve entram sozinhos.</small></fieldset>
+        <label>Anotação<textarea name="nota" rows="2">${U.esc(m.nota || '')}</textarea></label>
+      </form>`,
+      footer: `${c ? '<button class="btn ghost det-del" data-del title="Tirar da campanha" aria-label="Tirar da campanha">' + UI.icon('lixo') + '</button>' : ''}<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>Salvar</button>`,
+      onMount(el, api) {
+        const f = el.querySelector('#mtF'); f.indicadoPor.value = indPor || '';
+        f.etapa.onchange = () => { if (f.etapa.value === 'conta' && !f.contaEm.value) f.contaEm.value = U.today(); };
+        el.querySelector('[data-close]').onclick = () => api.close();
+        const del = el.querySelector('[data-del]');
+        if (del) del.onclick = async () => {
+          if (filhos(c.id).length) return UI.toast('Mova ou tire antes as indicações que vieram desta pessoa.');
+          if (!(await UI.confirm({ title: 'Tirar da campanha?', text: 'A pessoa continua na sua base e na árvore de indicações; só deixa de aparecer na Meta ' + cfg().ano + '.', ok: 'Tirar', danger: false }))) return;
+          Store.update('clientes', c.id, { med27: null }); if (sel === c.id) sel = null; api.close(); UI.toast('Tirado da campanha'); rerender();
+        };
+        el.querySelector('[data-ok]').onclick = () => {
+          if (!f.reportValidity()) return;
+          const nome = f.nome.value.trim(), prods = [...f.querySelectorAll('[name=prod]:checked')].map(x => x.value).concat(f.outros.value.split(',').map(s => s.trim()).filter(Boolean));
+          const et = f.etapa.value, med = { medico: f.medico.checked, esp: f.esp.value.trim(), etapa: et, indicadaEm: f.indicadaEm.value || '', contaEm: et === 'conta' ? (f.contaEm.value || U.today()) : f.contaEm.value || '', pl: num(f.pl.value), aporte: num(f.aporte.value), receita: num(f.receita.value), produtos: [...new Set(prods)], nota: f.nota.value.trim() };
+          const ip = f.indicadoPor.value;
+          if (c && ip === c.id) return UI.toast('A pessoa não pode indicar a si mesma');
+          const arv = { indicadoPor: ip, dataIndicacao: med.indicadaEm || undefined, situacao: SIT[et] };
+          let alvo = c;
+          if (!alvo) { const ja = Store.all('clientes').find(x => !x.med27 && !x.ind27 && Cli().norm(x.nome) === Cli().norm(nome)); if (ja) alvo = ja; }
+          if (alvo) {
+            const patch = { nome, med27: med, ...arv };
+            if (et === 'conta' && alvo.relacao === 'prospect') patch.relacao = 'cliente';
+            Store.update('clientes', alvo.id, patch);
+          } else {
+            alvo = Store.insert('clientes', { nome, relacao: et === 'conta' ? 'cliente' : 'prospect', med27: med, ...arv, observacoes: 'Indicação da campanha Meta ' + cfg().ano });
+          }
+          sel = alvo.id; api.close(); UI.toast(c ? 'Indicação atualizada' : 'Indicação adicionada'); rerender();
+        };
+      }
+    });
+  }
+
+  function indicadorForm(id) {
+    const c = id ? Cli().cliente(id) : null, base = Store.all('clientes').filter(x => !x.ind27).map(x => x.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    UI.modal({
+      title: c ? 'Indicador' : 'Adicionar indicador', size: 'sm',
+      body: `<form class="form" id="mtI">
+        ${c ? `<p><b>${U.esc(c.nome)}</b><br><span class="muted small">${filhos(c.id).length ? U.plural(filhos(c.id).length, 'indicação direta', 'indicações diretas') + ' na campanha' : 'nenhuma indicação ainda'}</span></p>`
+          : `<label>Nome<input name="nome" required list="mtBaseI" placeholder="Busque um cliente ou escreva um nome novo" autocomplete="off"></label><datalist id="mtBaseI">${base.map(n => `<option value="${U.esc(n)}">`).join('')}</datalist>
+          <small class="muted">Se o nome for de alguém da base, ele é usado; senão, a pessoa é cadastrada.</small>`}
+        <label class="chk"><input type="checkbox" name="naoMedico" ${c && c.ind27.naoMedico ? 'checked' : ''}> Indicador não médico (ex.: família com patrimônio)</label>
+      </form>`,
+      footer: `${c ? '<button class="btn ghost det-del" data-del title="Tirar da campanha" aria-label="Tirar da campanha">' + UI.icon('lixo') + '</button><button class="btn ghost" data-ficha>Ficha na Allve</button>' : ''}<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>Salvar</button>`,
+      onMount(el, api) {
+        const f = el.querySelector('#mtI');
+        el.querySelector('[data-close]').onclick = () => api.close();
+        const fi = el.querySelector('[data-ficha]'); if (fi) fi.onclick = () => { api.close(); App.go('clientes', { cliente: c.id }, { origem: true }); };
+        const del = el.querySelector('[data-del]');
+        if (del) del.onclick = async () => {
+          if (filhos(c.id).length) return UI.toast('Este indicador já tem indicações na campanha.');
+          if (!(await UI.confirm({ title: 'Tirar da campanha?', text: c.nome + ' continua na sua base; só sai da árvore da Meta ' + cfg().ano + '.', ok: 'Tirar', danger: false }))) return;
+          Store.update('clientes', c.id, { ind27: null }); api.close(); rerender();
+        };
+        el.querySelector('[data-ok]').onclick = () => {
+          if (c) { Store.update('clientes', c.id, { ind27: { ...c.ind27, naoMedico: f.naoMedico.checked } }); api.close(); return rerender(); }
+          if (!f.reportValidity()) return;
+          const nome = f.nome.value.trim(), ja = Store.all('clientes').find(x => Cli().norm(x.nome) === Cli().norm(nome));
+          const ind = { em: U.today(), ordem: raizes().length, naoMedico: f.naoMedico.checked };
+          if (ja) { if (ja.ind27) return UI.toast('Já é indicador'); Store.update('clientes', ja.id, { ind27: ind }); }
+          else Store.insert('clientes', { nome, relacao: 'prospect', ind27: ind, observacoes: 'Indicador da campanha Meta ' + cfg().ano });
+          api.close(); UI.toast('Indicador adicionado'); rerender();
+        };
+      }
+    });
+  }
+
+  function metaForm() {
+    const k = cfg();
+    UI.modal({
+      title: 'Meta da campanha', size: 'sm',
+      body: `<form class="form" id="mtM"><div class="row2"><label>Ano<input type="number" name="ano" min="2025" max="2035" value="${k.ano}"></label><label>Contas de médico<input type="number" name="alvo" min="1" max="999" value="${k.alvo}"></label></div></form>`,
+      footer: `<span class="grow"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>Salvar</button>`,
+      onMount(el, api) {
+        el.querySelector('[data-close]').onclick = () => api.close();
+        el.querySelector('[data-ok]').onclick = () => { const f = el.querySelector('#mtM'); Store.config('meta27', { ano: +f.ano.value || 2027, alvo: Math.max(1, +f.alvo.value || 50) }); api.close(); rerender(); };
+      }
+    });
+  }
+
+  App.Meta27 = { contaNaMeta: conta, placar };
+  (App.Views = App.Views || {}).meta = V;
+})(window.App = window.App || {});
+
+</script>
+<script>
 /* js/ui/xp.js */
 /* Carteira XP (26/11/2026): painel da custódia na XP a partir do positivador (clientes.dados.xpHist[].carteira).
    Mostra: total e variação do PL desde o mês anterior, evolução, alocação por classe (clicável: filtra o ranking),
@@ -11084,7 +11461,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 /* Inicialização, navegação entre telas e botão "+ Nova atividade". */
 (function (App) {
   const { Store, UI, Demo } = App;
-  const ROTAS = ['painel', 'clientes', 'atividades', 'negocios', 'funil', 'emails', 'metas', 'faturamento', 'responsabilidades', 'dados'];
+  const ROTAS = ['painel', 'clientes', 'meta', 'atividades', 'negocios', 'funil', 'emails', 'metas', 'faturamento', 'responsabilidades', 'dados'];
   let atual = 'painel';
   const main = () => document.getElementById('view');
 
@@ -11110,6 +11487,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const v = App.Views[rota];
     if (rota === 'clientes' && params && params.cliente && App.Busca) App.Busca.lembrar(params.cliente);
     if (v.setParams) v.setParams(params || null);
+    document.body.classList.toggle('modo-janela', rota === 'meta' && !!(params && params.janela));
     atual = rota;
     const h = hashDe(rota, params); ultimoHash = h;
     try { if (location.hash !== h) history[opts.replace ? 'replaceState' : 'pushState']({ origem: App.origem }, '', h); else if (opts.replace) history.replaceState({ origem: App.origem }, '', h); } catch (e) {}
