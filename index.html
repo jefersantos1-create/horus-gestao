@@ -2856,6 +2856,10 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .mt-arv .ot ul { padding-left: 30px; } .mt-arv .ot ul::before, .mt-arv .ot ul > li::before { width: 30px; }
 @media (max-width: 640px) { .mt-arv .otn { width: 150px; } .mt-arv .otn.raiz { width: 160px; } .mt-arv .mt-h .btn { flex: 1 1 auto; } }
 .mt-arv .mt-h h2 { white-space: nowrap; }
+/* 2026.12.20: linha da Meta 2027 · Médicos no quadro de Metas do Painel */
+.m27-row { display: grid; gap: 6px; text-decoration: none; color: inherit; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; background: var(--accent-soft); border: 1px solid #E2D8FD; }
+.m27-row:hover { border-color: var(--accent); }
+.m27-row .mname { font-weight: 700; }
 
 </style>
 
@@ -2899,7 +2903,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.19 · Central';
+window.DONNA_VERSAO = '2026.12.20 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -8698,10 +8702,15 @@ App.ICONES = {
     const atrIds = Store.all('atividades').filter(a => M.atrasada(a) && ok(a)).map(a => a.id), nAtr = atrIds.length;
 
     const negLink = negs.length ? ` · <a class="link" href="#funil" data-go="funil" data-q="modo=lista">${negs.length} negócio${negs.length === 1 ? '' : 's'} em andamento</a>` : '';
+    /* 2026.12.20: a campanha Meta 2027 · Médicos aparece no quadro de Metas (abre #meta) */
+    const linhaMeta27 = () => { if (!App.Meta27) return ''; const P = App.Meta27.placar(), n = P.contas.length, dif = n - P.esperado;
+      const tag = !P.comecou ? ['neutro', 'Começa em jan'] : n >= P.alvo ? ['ok', 'Meta batida'] : dif >= 0 ? ['ok', 'No ritmo'] : ['aviso', 'Abaixo do ritmo'];
+      return `<a class="m27-row" href="#meta" data-go="meta"><div class="mrow"><span class="mname">Meta ${P.ano} · Médicos</span><span class="tag t-${tag[0]}">${tag[1]}</span></div>${UI.bar(n / P.alvo)}<div class="mrow muted small"><span>${n} de ${P.alvo} contas${P.ps && P.ps.length ? ' · ' + U.plural(P.ps.length, 'pessoa', 'pessoas') + ' na campanha' : ''}</span><span>${Math.round(n / P.alvo * 100)}%</span></div></a>`; };
     const cardMetas = `<section class="card metas-card">
             <div class="card-h"><h2>Metas</h2><a class="link" href="#metas" data-go="metas">Ver todas</a></div>
+            ${linhaMeta27()}
             ${metas.length ? `<ul class="mlist">${metas.slice(0, 5).map(m => { const p = M.metaPct(m), s = M.metaSituacao(m); return `<li><div class="mrow"><span class="mname">${U.esc(m.nome)}</span><span class="tag t-${s.id}">${s.label}</span></div>${UI.bar(p, M.respCor(m.responsabilidadeId))}<div class="mrow small muted"><span>${U.num(M.metaAtual(m))} de ${U.num(m.alvo)} ${U.esc(m.unidade || '')}</span><span>${U.pct(p)}</span></div>${M.podeRenovar(m) ? `<button class="link mt-ren" data-renova="${m.id}">${UI.icon('adiar')}Renovar para ${U.esc(M.rotPeriodo(M.proxPeriodo(m)))}</button>` : ''}</li>`; }).join('')}</ul>`
-              : `<div class="empty sm"><p>Nenhuma meta ativa.</p><a class="btn ghost" href="#metas" data-go="metas">Criar meta</a></div>`}
+              : App.Meta27 ? '' : `<div class="empty sm"><p>Nenhuma meta ativa.</p><a class="btn ghost" href="#metas" data-go="metas">Criar meta</a></div>`}
           </section>`;
     const temRes = !!(App.Resumo && App.Resumo.atual());
     el.innerHTML = `
@@ -8754,6 +8763,7 @@ App.ICONES = {
         </div>
 
         <aside class="side-col">
+          ${cardMetas}
           ${App.Agenda ? App.Agenda.card() : ''}
           ${App.Regua ? App.Regua.card(filtroResp) : ''}
           ${App.Ren && App.Views.clientes ? App.Ren.card({ max: 5, extras: App.Cli.avisosConsorcio() }) : ''}
@@ -8764,7 +8774,6 @@ App.ICONES = {
               <p class="muted small">${exec == null ? 'Nenhuma atividade venceu nos últimos 7 dias.' : `Últimos 7 dias: <b class="ink">${r.feitas7} de ${r.planejadas7}</b> atividades com prazo foram concluídas (${U.pct(exec)}).`}</p>
               <p class="small"><a class="link" href="#atividades" data-go="atividades" data-q="status=concluida${qr}">${r.concluidas} concluída${r.concluidas === 1 ? '' : 's'}</a></p></div></div>
           </details>
-          ${cardMetas}
         </aside>
       </div>
 
