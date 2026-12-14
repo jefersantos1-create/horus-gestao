@@ -2952,6 +2952,97 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
   .pnd .grid-main :is(.prio-card, .mail-card, .rg-card, .ren-card, .exec, .metas-card, .ag-card), .pnd .desemp-card { padding: 16px !important; }
 }
 
+/* ---------- Oportunidades: Perdidos, filtros, cartões e arrastar (2026.12.23) ---------- */
+.fu-k { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.fu-k .op-modo button b { font-size: 12px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+.fu-busca { margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; height: 40px; min-width: 260px; color: var(--muted); }
+.fu-busca .ic { width: 16px; height: 16px; flex: none; }
+.fu-busca input { border: 0; outline: 0; background: none; font: inherit; font-size: 14px; color: var(--ink); width: 100%; min-width: 0; }
+.fu-busca:focus-within { border-color: var(--accent); }
+.fu-kpis .kpi { text-align: left; font: inherit; color: inherit; cursor: default; }
+.fu-kpis button.kpi { cursor: pointer; }
+.fu-kpis .fu-kw { background: #FFF8EC; border-color: #F3E2C4; } .fu-kpis .fu-kw span { color: #8A4E0B; }
+.fu-kpis .fu-kg { background: #F2FAF5; border-color: #CBEBD7; } .fu-kpis .fu-kg span { color: var(--ok); }
+.fu-fl { margin-top: 14px; align-items: center; } .fu-fl .grow { flex: 1; }
+.fu-fl .tchip .ic { width: 14px; height: 14px; align-self: center; }
+.fu-board.fu-b5 { grid-template-columns: repeat(4, minmax(0, 1fr)) 220px; }
+.fu-board.fu-b5.g-off { grid-template-columns: repeat(4, minmax(0, 1fr)) 52px; }
+.fu-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.fu-age { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.fu-age .ic { width: 11px; height: 11px; } .fu-age.w { background: #FFF1E2; color: #9A4B0B; }
+.fu-vm { font-size: 12px; color: var(--muted); }
+.fu-nx { display: block; font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 7px; margin-top: 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fu-nx em { font-style: normal; font-weight: 700; color: var(--ink); } .fu-nx.late em { color: var(--late); }
+button.fu-nx.sem { display: flex; align-items: center; gap: 5px; width: calc(100% - 24px); margin: 0 12px 8px; padding: 7px 0 0; border: 0; border-top: 1px dashed var(--line); background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--late); cursor: pointer; text-align: left; }
+button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
+.fu-ctt { color: var(--ink); } .fu-ctt:hover { border-color: var(--accent); color: var(--accent); }
+.fu-it[draggable="true"] { cursor: grab; } .fu-it.arrastando { opacity: .45; }
+.fu-col.solta { outline: 2px dashed #BEA9F8; outline-offset: -2px; background: #F6F2FF; }
+@media (min-width: 721px) and (pointer: fine) { .fu-acts select { display: none; } .fu-acts button { flex: 1; justify-content: center; } .fu-acts .fu-ctt { flex: 0 0 34px; padding: 5px 0; } }
+.fu-ctt .ic { width: 14px !important; height: 14px !important; }
+.fu-gan { background: linear-gradient(180deg, #E9F6EF, #F4FBF7); border: 1px solid #CBEBD7; border-radius: 14px; padding: 10px; min-width: 0; }
+.fu-gan .fu-ch b { color: var(--ok); }
+.fu-gi { border-color: #CBEBD7; cursor: default; }
+.fu-gv { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: var(--ok); } .fu-gv .ic { width: 12px; height: 12px; }
+.fu-gan-x { margin: 8px 4px 0; font-size: 12.5px; }
+.fu-gan.off { padding: 0; }
+.fu-gan-t { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 12px 0; border: 0; background: none; font: inherit; color: var(--ok); cursor: pointer; }
+.fu-gan-t b { font-family: var(--display); font-size: 18px; } .fu-gan-t span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 700; font-size: 13px; } .fu-gan-t .ic { width: 14px; height: 14px; transform: rotate(180deg); }
+.fu-dica { margin: 10px 2px 0; }
+@media (max-width: 1100px) { .fu-board.fu-b5, .fu-board.fu-b5.g-off { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fu-gan.off { grid-column: 1 / -1; } .fu-gan-t { flex-direction: row; justify-content: center; } .fu-gan-t span { writing-mode: initial; transform: none; } .fu-gan-t .ic { transform: none; } }
+@media (max-width: 720px) { .fu-board.fu-b5, .fu-board.fu-b5.g-off { grid-template-columns: 1fr; } .fu-busca { margin-left: 0; min-width: 0; width: 100%; } .fu-k .op-modo { max-width: 100%; overflow-x: auto; } .fu-dica { display: none; } .fu-fl .grow { display: none; } }
+/* janelas do Perdeu / Voltar ao funil */
+.pr-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; } .pr-sub b { color: var(--ink); }
+.pr-lab { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.pr-lab em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.pr-ch { margin-bottom: 16px; }
+.pr-ch .tchip { cursor: pointer; font-family: inherit; }
+.pr-data { display: block; margin: -6px 0 16px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.pr-nota { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; resize: vertical; }
+.pr-prev { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.pr-cx { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+/* aba Perdidos */
+.pdx { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.pdx > * { min-width: 0; }
+.pdx-main .tchips { align-items: center; margin-bottom: 8px; } .pdx-main .tchips .grow { flex: 1; } .pdx-main .tchip .ic { width: 14px; height: 14px; align-self: center; }
+.pdx-tw { overflow-x: auto; }
+.pdx-tb { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pdx-tb th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px; border-bottom: 1px solid var(--line); font-weight: 700; white-space: nowrap; }
+.pdx-tb td { padding: 10px; border-bottom: 1px solid #F2EFF8; vertical-align: middle; }
+.pdx-tb tr:hover td { background: #FBFAFE; }
+.pdx-nm { display: grid; gap: 2px; text-align: left; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+.pdx-nm:hover b { color: var(--accent); } .pdx-nm small, .pdx-nt { font-size: 12.5px; color: var(--muted); } .pdx-nt { display: block; margin-top: 3px; font-style: italic; }
+.pdx-ed { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; text-align: left; }
+.pdx-mot { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pdx-mot.m-momento, .pdx-mot.m-dinheiro { background: #FFF3DF; color: #8A4E0B; } .pdx-mot.m-interesse, .pdx-mot.m-resposta { background: #FCEDEA; color: #A3321F; } .pdx-mot.m-outro_lugar { background: #E5EEFD; color: #2F5FB4; }
+.pdx-ed:hover .pdx-mot { box-shadow: 0 0 0 2px var(--accent-soft); }
+.pdx-rt { color: var(--ink); white-space: nowrap; } .pdx-rt.mes { color: var(--accent); }
+.pdx-vz { color: var(--faint, #9A94AE); font-weight: 600; white-space: nowrap; } .pdx-ed:hover .pdx-vz, .pdx-ed:hover .pdx-rt { text-decoration: underline; }
+.pdx-ac { text-align: right; }
+.pdx-vb { display: inline-flex; align-items: center; gap: 4px; height: 32px; border-radius: 999px; border: 1px solid #D9CCFB; background: #F6F2FF; color: #5A2FD6; font: inherit; font-size: 13px; font-weight: 700; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+.pdx-vb .ic { width: 14px; height: 14px; transform: scaleX(-1); } .pdx-vb:hover { background: var(--accent-soft); border-color: var(--accent); }
+.pdx-dica { margin: 12px 2px 0; }
+.pdx-side { display: grid; gap: 18px; }
+.pdx-side .card-h h2 { font-size: 15.5px; }
+.pdx-br { display: grid; gap: 2px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #F0ECF7; background: none; padding: 9px 0; font: inherit; color: var(--ink); cursor: pointer; }
+.pdx-br small { font-size: 12.5px; color: var(--muted); } .pdx-br:hover b { color: var(--accent); }
+.pdx-bars { display: grid; gap: 10px; } .pdx-bh { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px; } .pdx-bh span { color: var(--muted); }
+.pdx-mots { margin-top: 14px; padding-top: 12px; border-top: 1px solid #F0ECF7; } .pdx-mots > b { font-size: 13.5px; } .pdx-mots > div { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.pdx-mots p { margin: 8px 0 0; }
+@media (max-width: 1100px) { .pdx { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .pdx-tb thead { display: none; }
+  .pdx-tb, .pdx-tb tbody, .pdx-tb tr, .pdx-tb td { display: block; width: 100%; box-sizing: border-box; }
+  .pdx-tb tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .pdx-tb td { border: 0; padding: 0; }
+  .pdx-tb td.pdx-p, .pdx-tb td.pdx-ac { grid-column: 1 / -1; }
+  .pdx-tb td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .pdx-ac { text-align: left; } .pdx-vb { width: 100%; justify-content: center; }
+  .pdx-main .tchips .grow { display: none; }
+}
+
+.pdx-bars .bar { height: 7px; border-radius: 999px; background: #ECE7F6; overflow: hidden; } .pdx-bars .bar i { display: block; height: 100%; border-radius: 999px; }
+
 </style>
 
 <div class="app">
@@ -2994,7 +3085,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.22 · Central';
+window.DONNA_VERSAO = '2026.12.23 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -5219,6 +5310,8 @@ App.ICONES = {
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     tela: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    tel: '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    alerta: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
     busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     seta: '<path d="M9 6l6 6-6 6"/>',
     voltar: '<path d="M15 18l-6-6 6-6"/>',
@@ -9195,6 +9288,9 @@ App.ICONES = {
   /* ---------- Itens do funil ---------- */
   Fu.itens = () => {
     const Cl = C(), out = [], comNegocio = new Set(), areaComNeg = new Set();
+    /* 2026.12.23: próximo passo de indicação/Mapa 360 = atividade aberta do cliente com o prazo mais perto */
+    const passoDe = {};
+    Store.all('atividades').filter(a => a.clienteId && M.aberta(a)).forEach(a => { const x = passoDe[a.clienteId]; if (!x || (a.prazo || '9999') < (x.prazo || '9999')) passoDe[a.clienteId] = a; });
     M.negItensAbertos().forEach(({ a, n }) => {
       const cli = a.clienteId ? Cl.cliente(a.clienteId) : null;
       const ren = n.renId && App.Ren ? Store.get('renovacoes', n.renId) : null;
@@ -9207,14 +9303,14 @@ App.ICONES = {
         key: 'n:' + a.id + ':' + n.id, fonte: 'negocio', origem: ren ? 'renovacao' : 'negocio',
         etapa: n.etapa || (ren ? 'proposta' : 'reuniao'), nome: a.cliente || a.titulo, clienteId: cli ? cli.id : null,
         produto: M.tipoNeg(n.tipo).label, valor: n.valor != null ? +n.valor * x12 : null, mensal: !!n.mensal, valorMes: n.mensal ? n.valor : null,
-        liq: lq != null ? lq * x12 : null, prox: a.titulo, prazo: a.prazo, atrasada: M.atrasada(a),
+        liq: lq != null ? lq * x12 : null, prox: a.titulo, prazo: a.prazo, atrasada: M.atrasada(a), desde: n.etapaEm || (a.criadoEm || '').slice(0, 10), passo: a,
         origemTxt: ren ? 'Renovação' : ind ? 'Indicação de ' + nomeCurto(ind) : 'Negócio', a, n, resp: a
       });
     });
     Store.all('clientes').filter(c => c.situacao === 'conversa' && !comNegocio.has(c.id)).forEach(c => {
       const i = Cl.indicador(c);
       out.push({ key: 'i:' + c.id, fonte: 'indicacao', origem: 'indicacao', etapa: c.funilEtapa || 'contato', nome: c.nome, clienteId: c.id,
-        produto: 'Abertura de relacionamento', valor: null, liq: null, prox: c.observacoes || '', prazo: null,
+        produto: 'Abertura de relacionamento', valor: null, liq: null, prox: c.observacoes || '', prazo: null, desde: c.funilEm || c.dataIndicacao || '', passo: passoDe[c.id] || null,
         origemTxt: i ? 'Indicação de ' + nomeCurto(i) : 'Indicação', c });
     });
     Store.all('clientes').filter(c => !c.saiu).forEach(c => Object.entries(c.mapa || {}).forEach(([aid, reg]) => {
@@ -9224,10 +9320,13 @@ App.ICONES = {
       out.push({ key: 'm:' + c.id + ':' + aid, fonte: 'mapa', origem: 'mapa', etapa: DO_MAPA[reg.etapa] || 'lead', nome: c.nome, clienteId: c.id,
         produto: ar.nome, valor: reg.valor != null && reg.valor !== '' ? +reg.valor : null, liq: null,
         prox: [reg.sit === 'mapeado' ? 'Tem com ' + (reg.onde || 'outro') : 'Não tem', reg.venc && 'vence ' + U.fmtDate(reg.venc), reg.obs].filter(Boolean).join(' · '),
-        prazo: reg.venc || null, origemTxt: reg.sit === 'mapeado' ? 'Mapa 360 · mapeado' : 'Mapa 360 · cross-sell', c, area: aid, reg });
+        prazo: reg.venc || null, desde: reg.etapaEm || reg.em || '', passo: passoDe[c.id] || null, origemTxt: reg.sit === 'mapeado' ? 'Mapa 360 · mapeado' : 'Mapa 360 · cross-sell', c, area: aid, reg });
     }));
+    const hoje = U.today();
+    out.forEach(it => { it.dias = it.desde ? Math.max(0, U.diff(hoje, it.desde)) : null; it.parado = it.dias != null && it.dias >= Fu.DIAS_PARADO; it.semPasso = !it.passo; });
     return out;
   };
+  Fu.DIAS_PARADO = 14;
   Fu.ordem = (a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.valor || 0) - (a.valor || 0) || String(a.nome).localeCompare(String(b.nome), 'pt-BR');
   Fu.etapaRot = id => (Fu.ETAPAS.find(e => e.id === id) || {}).label || id;
 
@@ -9236,39 +9335,161 @@ App.ICONES = {
     if (it.etapa === etapa) return;
     if (it.fonte === 'negocio') {
       const a = Store.get('atividades', it.a.id); if (!a) return;
-      Store.update('atividades', a.id, M.espelhoNeg(M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, etapa } : n)), { silent: true });
+      Store.update('atividades', a.id, M.espelhoNeg(M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, etapa, etapaEm: U.today() } : n)), { silent: true });
       M.log(a.id, 'editada', 'Funil: ' + M.tipoNeg(it.n.tipo).label + ' de ' + Fu.etapaRot(it.etapa) + ' para ' + Fu.etapaRot(etapa));
       Store.commit();
     }
-    if (it.fonte === 'mapa') C().salvarMapa(it.c.id, it.area, { ...it.reg, etapa: PARA_MAPA[etapa] });
+    if (it.fonte === 'mapa') C().salvarMapa(it.c.id, it.area, { ...it.reg, etapa: PARA_MAPA[etapa], etapaEm: U.today() });
     if (it.fonte === 'indicacao') Store.update('clientes', it.c.id, { funilEtapa: etapa, funilEm: U.today() });
     UI.toast(it.nome.split(' ')[0] + ' · ' + Fu.etapaRot(etapa));
   };
   Fu.fechar = async (it, ganhou) => {
     const Cl = C();
-    if (it.fonte === 'negocio') {
-      if (ganhou) return App.Forms.concluirNegocio(it.a.id);
-      const ok = await UI.confirm({ title: 'Não fechou?', text: `<b>${U.esc(it.produto)}</b> · ${U.esc(it.nome)} sai do funil como negócio que não fechou.`, ok: 'Não fechou', danger: false });
-      if (!ok) return;
-      const a = Store.get('atividades', it.a.id), negs = M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, resultado: 'perdido' } : n);
-      Store.update('atividades', a.id, M.espelhoNeg(negs), { silent: true });
-      if (negs.every(n => n.resultado)) { if (App.Ren && a.renovacaoId) App.Ren.segurar(a.id); M.concluir(a.id, { nota: M.tipoNeg(it.n.tipo).label + ': não fechou (funil)' }); if (App.Ren && a.renovacaoId) App.Ren.aoConcluir(a.id); setTimeout(() => App.Forms.tratado(a.id), 80); }
-      else { M.log(a.id, 'editada', M.tipoNeg(it.n.tipo).label + ': não fechou (funil)'); Store.commit(); }
-      UI.toast('Negócio encerrado');
-      return;
-    }
-    if (it.fonte === 'indicacao') {
-      Cl.registrarIndicacao({ indicadorId: it.c.indicadoPor, situacao: ganhou ? 'sim' : 'nao', data: it.c.dataIndicacao, observacoes: it.c.observacoes, existenteId: it.c.id });
-      UI.toast(ganhou ? nomeCurto(it.c) + ' rodou! Agora conta como cliente.' : nomeCurto(it.c) + ' foi para "Não rodaram".');
-      return;
-    }
-    if (it.fonte === 'mapa') {
-      if (!ganhou) { Cl.salvarMapa(it.c.id, it.area, { ...it.reg, etapa: 'perdido' }); UI.toast('Mapa 360: "Não quis agora"'); return; }
-      const mp = { ...it.reg, sit: 'comigo' }; delete mp.etapa; Cl.salvarMapa(it.c.id, it.area, mp);
+    if (ganhou) {
+      if (it.fonte === 'negocio') return App.Forms.concluirNegocio(it.a.id);
+      if (it.fonte === 'indicacao') {
+        Cl.registrarIndicacao({ indicadorId: it.c.indicadoPor, situacao: 'sim', data: it.c.dataIndicacao, observacoes: it.c.observacoes, existenteId: it.c.id });
+        UI.toast(nomeCurto(it.c) + ' rodou! Agora conta como cliente.');
+        return;
+      }
+      const mp = { ...it.reg, sit: 'comigo' }; delete mp.etapa; delete mp.etapaEm; Cl.salvarMapa(it.c.id, it.area, mp);
       const ok = await UI.confirm({ title: 'Fechou!', text: `No Mapa 360, ${U.esc(nomeCurto(it.c))} passou a ter ${U.esc(it.produto.toLowerCase())} com você. Cadastrar o contrato agora?`, ok: 'Cadastrar contrato', danger: false });
       if (ok) { const ar = Cl.area(it.area), pid = (ar.prods[0] || '').split(':')[0], tipo = (ar.prods[0] || '').split(':')[1]; App.Forms.contrato(null, { produto: pid !== 'mb' ? pid : undefined, clienteId: it.c.id, ...(tipo ? { tipo } : {}) }); }
+      return;
     }
+    /* 2026.12.23: Perdeu → motivo + quando retomar; vai para Perdidos (nada some) e dá para desfazer */
+    const r = await Fu.dialogoPerda(it); if (!r) return;
+    const snap = Fu.foto(it);
+    const perda = { em: U.today(), motivo: r.motivo || null, retomar: r.retomar || null, nota: r.nota || null };
+    const lb = Fu.lembrete(it, perda); if (lb) perda.lembreteId = lb.id;
+    if (it.fonte === 'negocio') {
+      const a = Store.get('atividades', it.a.id), negs = M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, resultado: 'perdido', perda } : n);
+      Store.update('atividades', a.id, M.espelhoNeg(negs), { silent: true });
+      if (negs.every(n => n.resultado)) { if (App.Ren && a.renovacaoId) App.Ren.segurar(a.id); M.concluir(a.id, { nota: M.tipoNeg(it.n.tipo).label + ': não fechou (funil)' + (perda.motivo ? ' · ' + Fu.motivoRot(perda.motivo) : '') }); if (App.Ren && a.renovacaoId) App.Ren.aoConcluir(a.id); }
+      else { M.log(a.id, 'editada', M.tipoNeg(it.n.tipo).label + ': não fechou (funil)'); Store.commit(); }
+    }
+    if (it.fonte === 'indicacao') {
+      Cl.registrarIndicacao({ indicadorId: it.c.indicadoPor, situacao: 'nao', data: it.c.dataIndicacao, observacoes: it.c.observacoes, existenteId: it.c.id });
+      Store.update('clientes', it.c.id, { perda });
+    }
+    if (it.fonte === 'mapa') Cl.salvarMapa(it.c.id, it.area, { ...it.reg, etapa: 'perdido', perda });
+    UI.toast(it.nome.split(' ')[0] + ' foi para Perdidos' + (perda.retomar ? ' · retomar em ' + U.fmtDate(perda.retomar) : ''), 'ok', { label: 'Desfazer', fn: () => { Fu.restaurar(snap); if (lb) Store.remove('atividades', lb.id); Store.commit(); UI.toast('Desfeito'); } });
   };
+
+  /* ---------- Perdidos (2026.12.23) ----------
+     Nada some: negócio "não fechou" (extras.negocios[i].resultado = 'perdido'), indicação "não rodou" (situacao = 'nao')
+     e Mapa 360 "Não quis agora" (mapa[area].etapa = 'perdido') ficam juntos na aba Perdidos.
+     perda = { em, motivo, retomar (data), nota, lembreteId (atividade "Retomar" na data), retomadoEm } */
+  Fu.MOTIVOS = [['momento', 'Momento errado'], ['dinheiro', 'Sem dinheiro agora'], ['outro_lugar', 'Já tem com outro'], ['interesse', 'Sem interesse'], ['resposta', 'Não respondeu'], ['outro', 'Outro']];
+  Fu.motivoRot = id => (Fu.MOTIVOS.find(m => m[0] === id) || [])[1] || '';
+  const maisMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return U.iso(d); };
+  Fu.perdidos = () => {
+    const Cl = C(), out = [];
+    Store.all('atividades').forEach(a => M.negociosDa(a).forEach(n => {
+      if (n.resultado !== 'perdido' || (n.perda && n.perda.retomadoEm)) return;
+      const cli = a.clienteId ? Cl.cliente(a.clienteId) : null;
+      out.push({ key: 'n:' + a.id + ':' + n.id, fonte: 'negocio', origem: a.renovacaoId ? 'renovacao' : 'negocio', nome: a.cliente || (cli && cli.nome) || a.titulo, clienteId: cli ? cli.id : null,
+        produto: M.tipoNeg(n.tipo).label, valor: n.valor != null ? +n.valor : null, em: (n.perda && n.perda.em) || (a.concluidaEm || a.atualizadoEm || '').slice(0, 10), perda: n.perda || {},
+        origemTxt: a.renovacaoId ? 'Renovação' : 'Negócio', a, n });
+    }));
+    Store.all('clientes').filter(c => !c.saiu).forEach(c => {
+      if (c.situacao === 'nao') { const i = Cl.indicador(c);
+        out.push({ key: 'i:' + c.id, fonte: 'indicacao', origem: 'indicacao', nome: c.nome, clienteId: c.id, produto: 'Abertura de relacionamento', valor: null,
+          em: (c.perda && c.perda.em) || (c.atualizadoEm || '').slice(0, 10), perda: c.perda || {}, origemTxt: i ? 'Indicação de ' + nomeCurto(i) : 'Indicação', c }); }
+      Object.entries(c.mapa || {}).forEach(([aid, reg]) => {
+        if (!reg || reg.etapa !== 'perdido') return; const ar = Cl.area(aid); if (!ar) return;
+        out.push({ key: 'm:' + c.id + ':' + aid, fonte: 'mapa', origem: 'mapa', nome: c.nome, clienteId: c.id, produto: ar.nome, valor: reg.valor != null && reg.valor !== '' ? +reg.valor : null,
+          em: (reg.perda && reg.perda.em) || reg.em || '', perda: reg.perda || {}, origemTxt: 'Mapa 360', c, area: aid, reg });
+      });
+    });
+    return out.sort((a, b) => (b.em || '').localeCompare(a.em || '') || String(a.nome).localeCompare(String(b.nome), 'pt-BR'));
+  };
+  /* Foto dos registros que a ação mexe, para o Desfazer */
+  Fu.foto = it => {
+    const recs = it.fonte === 'negocio' ? [['atividades', it.a.id], ...(it.a.renovacaoId ? [['renovacoes', it.a.renovacaoId]] : []), ...(it.clienteId ? [['clientes', it.clienteId]] : [])] : [['clientes', it.c.id]];
+    return recs.map(([t, id]) => [t, id, JSON.parse(JSON.stringify(Store.get(t, id) || null))]).filter(x => x[2]);
+  };
+  Fu.restaurar = snap => snap.forEach(([t, id, antes]) => {
+    const agora = Store.get(t, id) || {}, patch = { ...antes };
+    Object.keys(agora).forEach(k => { if (!(k in antes)) patch[k] = null; });
+    delete patch.id; Store.update(t, id, patch, { silent: true });
+  });
+  /* Atividade "Retomar" na data escolhida: aparece no Painel em Para hoje */
+  Fu.lembrete = (it, perda) => {
+    if (!perda.retomar) return null;
+    return M.criarAtividade({ titulo: 'Retomar · ' + it.nome + ' · ' + it.produto, prazo: perda.retomar, prioridade: 'media', categoria: 'Negócios',
+      responsabilidadeId: assessoria().id, respIds: [], clienteId: it.clienteId || null, cliente: it.clienteId ? it.nome : (it.fonte === 'negocio' ? it.a.cliente || null : null),
+      descricao: 'Perdido em ' + U.fmtDate(perda.em) + (perda.motivo ? ' · ' + Fu.motivoRot(perda.motivo) : '') + (perda.nota ? '\n' + perda.nota : '') + '\nEm Oportunidades › Perdidos, use "Voltar ao funil".' }, { semCommit: true });
+  };
+  const gravarPerda = (it, perda) => {
+    if (it.fonte === 'negocio') { const a = Store.get('atividades', it.a.id); Store.update('atividades', a.id, M.espelhoNeg(M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, perda } : n)), { silent: true }); }
+    if (it.fonte === 'indicacao') Store.update('clientes', it.c.id, { perda }, { silent: true });
+    if (it.fonte === 'mapa') { const c = C().cliente(it.c.id), mapa = { ...(c.mapa || {}) }; mapa[it.area] = { ...mapa[it.area], perda }; Store.update('clientes', c.id, { mapa }, { silent: true }); }
+  };
+  const lembreteAberto = p => { const a = p && p.lembreteId ? Store.get('atividades', p.lembreteId) : null; return a && M.aberta(a) ? a : null; };
+  /* Editar motivo / retomar de um perdido (inclusive os antigos, sem motivo) */
+  Fu.editarPerda = async it => {
+    const r = await Fu.dialogoPerda(it, { editar: true }); if (!r) return;
+    const antes = it.perda || {}, perda = { ...antes, em: it.em || antes.em || U.today(), motivo: r.motivo || null, retomar: r.retomar || null, nota: r.nota || null };
+    const lb = lembreteAberto(antes);
+    if (lb && perda.retomar) Store.update('atividades', lb.id, { prazo: perda.retomar }, { silent: true });
+    else if (lb) { Store.remove('atividades', lb.id, { silent: true }); delete perda.lembreteId; }
+    else if (perda.retomar && perda.retomar !== antes.retomar) { const n = Fu.lembrete(it, perda); if (n) perda.lembreteId = n.id; }
+    gravarPerda(it, perda); Store.commit();
+    UI.toast('Perdido atualizado' + (perda.retomar ? ' · retomar em ' + U.fmtDate(perda.retomar) : ''));
+  };
+  /* Voltar ao funil: escolhe a etapa e (opcional) cria a atividade para hoje */
+  Fu.voltar = it => new Promise(res => {
+    const pad = it.fonte === 'negocio' ? 'reuniao' : it.fonte === 'mapa' ? 'lead' : 'contato';
+    let et = pad;
+    const m = UI.modal({ title: 'Voltar ao funil', size: 'sm',
+      body: `<p class="pr-sub"><b>${U.esc(it.nome)}</b> · ${U.esc(it.produto)}</p>
+        <div class="pr-lab">Em qual etapa?</div><div class="tchips pr-ch" data-g="et">${Fu.ETAPAS.map(e => `<button type="button" class="tchip${e.id === et ? ' on' : ''}" data-v="${e.id}" aria-pressed="${e.id === et}">${e.label}</button>`).join('')}</div>
+        <label class="pr-cx"><input type="checkbox" id="prAt" ${it.fonte === 'negocio' ? '' : 'checked'}> Criar atividade para hoje: <b>Retomar contato</b></label>`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>Voltar ao funil</button>`,
+      onMount: (el, api) => {
+        el.querySelectorAll('[data-g="et"] .tchip').forEach(b => b.onclick = () => { et = b.dataset.v; el.querySelectorAll('[data-g="et"] .tchip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); });
+        el.querySelector('[data-ok]').onclick = () => {
+          const criar = el.querySelector('#prAt').checked, snap = Fu.foto(it), hoje = U.today(); let nova = null;
+          const lb = lembreteAberto(it.perda);
+          if (lb) snap.push(['atividades', lb.id, JSON.parse(JSON.stringify(lb))]);
+          if (it.fonte === 'negocio') {
+            const a = Store.get('atividades', it.a.id), fechada = !M.aberta(a);
+            Store.update('atividades', a.id, { ...M.espelhoNeg(M.negociosDa(a).map(n => n.id === it.n.id ? { ...n, resultado: null, etapa: et, etapaEm: hoje, perda: { ...(n.perda || {}), retomadoEm: hoje } } : n)), ...(fechada ? { prazo: hoje } : {}) }, { silent: true });
+            if (fechada) M.reabrir(a.id); else M.log(a.id, 'editada', 'Voltou ao funil: ' + M.tipoNeg(it.n.tipo).label);
+          }
+          if (it.fonte === 'indicacao') Store.update('clientes', it.c.id, { situacao: 'conversa', funilEtapa: et, funilEm: hoje, perda: null }, { silent: true });
+          if (it.fonte === 'mapa') { const rg = { ...it.reg, etapa: PARA_MAPA[et], etapaEm: hoje }; delete rg.perda; C().salvarMapa(it.c.id, it.area, rg); }
+          if (lb) M.concluir(lb.id, { nota: 'Voltou ao funil' });
+          if (criar) nova = M.criarAtividade({ titulo: 'Retomar contato · ' + it.nome + ' · ' + it.produto, prazo: hoje, prioridade: 'alta', categoria: 'Negócios', responsabilidadeId: assessoria().id, respIds: [], clienteId: it.clienteId || null, cliente: it.clienteId ? it.nome : null }, { semCommit: true });
+          Store.commit(); api.close(); res(true);
+          UI.toast(it.nome.split(' ')[0] + ' voltou ao funil · ' + Fu.etapaRot(et), 'ok', { label: 'Desfazer', fn: () => { Fu.restaurar(snap); if (nova) Store.remove('atividades', nova.id); Store.commit(); UI.toast('Desfeito'); } });
+        };
+      }, onClose: () => res(false) });
+  });
+  /* Janela do "Perdeu": motivo, retomar em, anotação */
+  Fu.dialogoPerda = (it, { editar } = {}) => new Promise(res => {
+    const p = it.perda || {}; let mot = p.motivo || '', ret = editar ? (p.retomar ? 'data' : 'nao') : '3';
+    const nome1 = String(it.nome).split(' ')[0], RET = [['nao', 'Não retomar'], ['3', '3 meses'], ['6', '6 meses'], ['12', '1 ano'], ['data', 'Escolher data']];
+    let ok = false;
+    const m = UI.modal({ title: editar ? 'Motivo e retomada' : 'Não fechou com ' + nome1 + '?', size: 'sm',
+      body: `<p class="pr-sub">${U.esc(it.produto)} · ${U.esc(it.origemTxt || '')}.${editar ? '' : ` Vai para <b>Perdidos</b>, não some.`}</p>
+        <div class="pr-lab">Motivo</div><div class="tchips pr-ch" data-g="mot">${Fu.MOTIVOS.map(([id, l]) => `<button type="button" class="tchip${id === mot ? ' on' : ''}" data-v="${id}" aria-pressed="${id === mot}">${l}</button>`).join('')}</div>
+        <div class="pr-lab">Retomar em</div><div class="tchips pr-ch" data-g="ret">${RET.map(([id, l]) => `<button type="button" class="tchip${id === ret ? ' on' : ''}" data-v="${id}" aria-pressed="${id === ret}">${l}</button>`).join('')}</div>
+        <input type="date" class="pr-data" id="prData" value="${p.retomar || maisMeses(3)}" min="${U.addDays(U.today(), 1)}"${ret === 'data' ? '' : ' hidden'}>
+        <label class="pr-lab" for="prNota">Anotação <em>opcional</em></label><textarea id="prNota" class="pr-nota" rows="2" maxlength="500" placeholder="Ex.: vai trocar de emprego em março, pediu para voltar a falar depois.">${U.esc(p.nota || '')}</textarea>
+        <p class="pr-prev" id="prPrev"></p>`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn ${editar ? 'primary' : 'danger'}" data-ok>${editar ? 'Salvar' : 'Marcar como perdida'}</button>`,
+      onMount: (el, api) => {
+        const data = () => ret === 'nao' ? null : ret === 'data' ? (el.querySelector('#prData').value || null) : maisMeses(+ret);
+        const prev = () => { const d = data(); el.querySelector('#prPrev').textContent = d ? `Em ${U.fmtDate(d)} ${nome1} aparece no Painel (em Para hoje) para você retomar.` : 'Sem lembrete. Fica em Perdidos.'; };
+        const grupo = (g, set) => el.querySelectorAll(`[data-g="${g}"] .tchip`).forEach(b => b.onclick = () => { set(b.dataset.v === (g === 'mot' ? mot : ret) && g === 'mot' ? '' : b.dataset.v); el.querySelectorAll(`[data-g="${g}"] .tchip`).forEach(x => { const on = x.dataset.v === (g === 'mot' ? mot : ret); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); el.querySelector('#prData').hidden = ret !== 'data'; prev(); });
+        grupo('mot', v => { mot = v; }); grupo('ret', v => { ret = v; });
+        el.querySelector('#prData').onchange = prev; prev();
+        el.querySelector('[data-ok]').onclick = () => { ok = true; const r = { motivo: mot || null, retomar: data(), nota: el.querySelector('#prNota').value.trim() || null }; api.close(); res(r); };
+      }, onClose: () => { if (!ok) res(null); } });
+  });
+
   Fu.abrir = it => {
     if (it.fonte === 'negocio') return App.Forms.detalhes(it.a.id);
     if (it.fonte === 'indicacao' && !C().ehCliente(it.c)) return App.Forms.indicacao({ existenteId: it.c.id });
@@ -9292,54 +9513,146 @@ App.ICONES = {
   /* ---------- Tela ---------- */
   const V = { titulo: 'Oportunidades' };
   let fOrig = '', fEtapaMob = null;
-  /* Varredura 26/11 (T5): Negócios e Funil viraram uma tela só ("Oportunidades"), com Funil ⇄ Lista */
-  let modo = 'funil';
-  V.setParams = p => { if (p && p.etapa) fEtapaMob = p.etapa; modo = p && p.modo === 'lista' ? 'lista' : 'funil'; };
-  const cabecalho = (sub, botao) => `<div class="page-h"><div><h1>Oportunidades</h1><p class="muted">${sub}</p></div>
-      <div class="page-act"><div class="seg op-modo" role="group" aria-label="Ver como"><button data-fm="funil" aria-pressed="${modo === 'funil'}">Funil</button><button data-fm="lista" aria-pressed="${modo === 'lista'}">Lista de negócios</button></div>${botao}</div></div>`;
+  /* Varredura 26/11 (T5): Negócios e Funil viraram uma tela só ("Oportunidades"), com Funil ⇄ Lista.
+     2026.12.23: + aba Perdidos, busca, filtros Só paradas / Sem próximo passo, cartão com dias na etapa e próximo passo,
+     arrastar entre colunas (computador) e coluna "Fechados no mês". */
+  let modo = 'funil', fParado = false, fSemPasso = false, fPerd = '', busca = '';
+  const CH_G = 'allve-fu-ganhos-fechado';
+  let ganhosFechado = (() => { try { return localStorage.getItem(CH_G) === '1'; } catch (e) { return false; } })();
+  V.setParams = p => { if (p && p.etapa) fEtapaMob = p.etapa; modo = p && (p.modo === 'lista' || p.modo === 'perdidos') ? p.modo : 'funil'; };
+  const cabecalho = (sub, botao, nAb, nPerd) => `<div class="page-h"><div><h1>Oportunidades</h1><p class="muted">${sub}</p></div>
+      <div class="page-act">${botao}</div></div>
+      <div class="fu-k"><div class="seg op-modo" role="group" aria-label="Ver como"><button data-fm="funil" aria-pressed="${modo === 'funil'}">Funil${nAb != null ? ` <b>${nAb}</b>` : ''}</button><button data-fm="lista" aria-pressed="${modo === 'lista'}">Lista de negócios</button><button data-fm="perdidos" aria-pressed="${modo === 'perdidos'}">Perdidos${nPerd != null ? ` <b>${nPerd}</b>` : ''}</button></div>
+      ${modo !== 'lista' ? `<label class="fu-busca">${UI.icon('busca')}<input type="search" id="fuBusca" placeholder="Buscar pessoa ou produto" value="${U.esc(busca)}" aria-label="Buscar pessoa ou produto"></label>` : ''}</div>`;
   const ligarModo = el => el.querySelectorAll('[data-fm]').forEach(b => b.onclick = e => { e.preventDefault(); modo = b.dataset.fm; V.render(el); });
-  const cartao = it => `<li class="fu-it${it.atrasada ? ' is-late' : ''}" data-k="${U.esc(it.key)}">
-      <button class="fu-main" data-fa="abrir"><b>${U.esc(it.nome)}</b><span class="fu-prod">${U.esc(it.produto)}</span>
-        <span class="fu-org o-${it.origem}">${U.esc(it.origemTxt)}</span>
-        ${it.valor != null ? `<span class="fu-val">${U.brl(it.valor)}${it.mensal ? ` <small>(${U.brl(it.valorMes)}/mês × 12)</small>` : ''}${it.liq != null ? `<small>fica ≈ ${U.brlC(it.liq)}</small>` : ''}</span>` : ''}
-        ${it.prox || it.prazo ? `<span class="fu-prox">${it.prazo && it.fonte === 'negocio' ? `<em class="${it.atrasada ? 'late' : ''}">${U.relDue(it.prazo)}</em> ` : ''}${U.esc(it.prox || '')}</span>` : ''}</button>
+  const ligarBusca = el => { const i = el.querySelector('#fuBusca'); if (!i) return; const ap = () => { const q = M.norm(busca); el.querySelectorAll('[data-txt]').forEach(x => { x.hidden = !!q && !x.dataset.txt.includes(q); }); }; i.oninput = () => { busca = i.value; ap(); }; ap(); };
+  const txt = it => M.norm([it.nome, it.produto, it.origemTxt].join(' '));
+  const diasTxt = it => it.dias == null ? '' : it.dias === 0 ? 'entrou hoje' : it.dias + (it.dias === 1 ? ' dia' : ' dias') + ' na etapa';
+  const passoTxt = it => { const a = it.passo; if (!a) return ''; const late = M.atrasada(a); return `<span class="fu-nx${late ? ' late' : ''}"><em>${late ? 'Atrasado ' + ddmm(a.prazo) : U.relDue(a.prazo)}</em> ${U.esc(a.titulo)}</span>`; };
+  const cartao = it => `<li class="fu-it${it.atrasada ? ' is-late' : ''}" data-k="${U.esc(it.key)}" data-txt="${U.esc(txt(it))}" draggable="true">
+      <button class="fu-main" data-fa="abrir"><b>${U.esc(it.nome)}</b><span class="fu-prod">${U.esc(it.produto)}${it.valor != null ? ` · <span class="num">${U.brl(it.valor)}</span>` : ''}</span>
+        <span class="fu-tags"><span class="fu-org o-${it.origem}">${U.esc(it.origemTxt)}</span>${it.dias != null ? `<span class="fu-age${it.parado ? ' w' : ''}">${UI.icon('adiar')}${diasTxt(it)}</span>` : ''}</span>
+        ${it.mensal ? `<small class="fu-vm">${U.brl(it.valorMes)}/mês × 12${it.liq != null ? ' · fica ≈ ' + U.brlC(it.liq) : ''}</small>` : it.liq != null ? `<small class="fu-vm">fica ≈ ${U.brlC(it.liq)}</small>` : ''}
+        ${it.semPasso ? '' : passoTxt(it)}</button>
+      ${it.semPasso ? `<button class="fu-nx sem" data-fa="passo">${UI.icon('alerta')}Sem próximo passo · <u>criar</u></button>` : ''}
       <div class="fu-acts"><select data-fa="etapa" aria-label="Etapa">${Fu.ETAPAS.map(e => `<option value="${e.id}"${e.id === it.etapa ? ' selected' : ''}>${e.label}</option>`).join('')}</select>
+        ${it.clienteId ? `<button class="fu-ctt" data-fa="contato" title="Registrar contato" aria-label="Registrar contato">${UI.icon('tel')}</button>` : ''}
         <button class="fu-ok" data-fa="ganhou" title="Fechou">${UI.icon('check')}Fechou</button><button class="fu-no" data-fa="perdeu" title="Perdeu">Perdeu</button></div></li>`;
+  const ganhosDoMes = () => {
+    const mesIni = U.today().slice(0, 8) + '01';
+    return Store.all('atividades').filter(a => a.status === 'concluida' && (a.concluidaEm || '').slice(0, 10) >= mesIni)
+      .flatMap(a => M.negociosDa(a).filter(n => n.resultado === 'ganho').map(n => ({ a, n, nome: a.cliente || a.titulo, produto: M.tipoNeg(n.tipo).label, valor: n.valor != null ? +n.valor * (n.mensal ? 12 : 1) : null, em: (a.concluidaEm || '').slice(0, 10) })))
+      .sort((x, y) => y.em.localeCompare(x.em));
+  };
+  const ddmm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   V.render = el => {
-    if (modo === 'lista' && App.Views.negocios) { App.Views.negocios.render(el, { cab: (botao) => cabecalho('Cada negócio aparece separado, mesmo quando vários estão no mesmo card.', botao) }); ligarModo(el); return; }
-    const todos = Fu.itens(), lista = todos.filter(it => !fOrig || it.origem === fOrig);
+    const perdidos = Fu.perdidos();
+    if (modo === 'lista' && App.Views.negocios) { App.Views.negocios.render(el, { cab: (botao) => cabecalho('Cada negócio aparece separado, mesmo quando vários estão no mesmo card.', botao, Fu.itens().length, perdidos.length) }); ligarModo(el); return; }
+    if (modo === 'perdidos') return renderPerdidos(el, perdidos);
+    const todos = Fu.itens(), base = todos.filter(it => !fOrig || it.origem === fOrig);
+    const lista = base.filter(it => (!fParado || it.parado) && (!fSemPasso || it.semPasso));
     const cont = o => todos.filter(it => it.origem === o).length;
-    const tot = lista.reduce((s, x) => s + (x.valor || 0), 0), liq = lista.reduce((s, x) => s + (x.liq || 0), 0);
-    const mesIni = U.today().slice(0, 8) + '01';
-    const ganhosMes = Store.all('atividades').filter(a => a.status === 'concluida' && (a.concluidaEm || '').slice(0, 10) >= mesIni).flatMap(a => M.negociosDa(a).filter(n => n.resultado === 'ganho'));
+    const tot = base.reduce((s, x) => s + (x.valor || 0), 0), liq = base.reduce((s, x) => s + (x.liq || 0), 0), comValor = base.filter(x => x.valor != null).length;
+    const parados = base.filter(x => x.parado), semPasso = base.filter(x => x.semPasso);
+    const ganhos = ganhosDoMes(), vGanhos = ganhos.reduce((s, g) => s + (g.valor || 0), 0);
+    const nomes = l => l.slice(0, 2).map(x => String(x.nome).split(' ')[0]).join(' e ') + (l.length > 2 ? ' e mais ' + (l.length - 2) : '');
     if (!fEtapaMob || !Fu.ETAPAS.some(e => e.id === fEtapaMob)) fEtapaMob = (Fu.ETAPAS.find(e => lista.some(x => x.etapa === e.id)) || Fu.ETAPAS[0]).id;
     el.innerHTML = `
-      ${cabecalho('Negócios das atividades, indicações em conversa e o Mapa 360 num lugar só. Mudar a etapa aqui atualiza a origem.', `<button class="btn primary" id="fuNova">${UI.icon('mais')}Nova oportunidade</button>`)}
-      <section class="kpis k4">
-        <div class="kpi"><span>Em aberto</span><b>${lista.length}</b></div>
-        <div class="kpi"><span>Valor estimado</span><b>${U.brlShort(tot)}</b>${liq ? `<em>≈ ${U.brlShort(liq)} ficam com você</em>` : ''}</div>
-        <div class="kpi"><span>Em proposta</span><b>${lista.filter(x => x.etapa === 'proposta').length}</b></div>
-        <a class="kpi" href="#funil" data-fm="lista"><span>Fechados no mês</span><b>${ganhosMes.length}</b><em>${ganhosMes.length ? U.brlShort(ganhosMes.reduce((s, n) => s + (+n.valor || 0), 0)) : 'negócios ganhos'}</em></a>
+      ${cabecalho('Negócios, indicações em conversa e Mapa 360 num lugar só. Nada some: o que não fechou fica em Perdidos.', `<button class="btn primary" id="fuNova">${UI.icon('mais')}Nova oportunidade</button>`, todos.length, perdidos.length)}
+      <section class="kpis k4 fu-kpis">
+        <div class="kpi"><span>Em aberto</span><b>${base.length}</b><em>${semPasso.length ? semPasso.length + ' sem próximo passo' : 'todas com próximo passo'}</em></div>
+        <div class="kpi"><span>Valor estimado</span><b>${U.brlShort(tot)}</b><em>${liq ? '≈ ' + U.brlShort(liq) + ' ficam com você' : comValor < base.length ? (comValor ? 'só ' + comValor + ' com valor preenchido' : 'nenhuma com valor preenchido') : ''}</em></div>
+        <button class="kpi${parados.length ? ' fu-kw' : ''}" data-fl="parado"><span>Paradas há +${Fu.DIAS_PARADO} dias</span><b>${parados.length}</b><em>${parados.length ? U.esc(nomes(parados)) : 'nada parado'}</em></button>
+        <a class="kpi fu-kg" href="#funil" data-fm="lista"><span>Fechados no mês</span><b>${ganhos.length}</b><em>${ganhos.length ? U.brlShort(vGanhos) : 'negócios ganhos'}</em></a>
       </section>
-      <div class="tchips"><button class="tchip${!fOrig ? ' on' : ''}" data-o="">Todas <b>${todos.length}</b></button>${Fu.ORIGENS.filter(o => cont(o.id)).map(o => `<button class="tchip${fOrig === o.id ? ' on' : ''}" data-o="${o.id}">${o.label} <b>${cont(o.id)}</b></button>`).join('')}</div>
+      <div class="tchips fu-fl"><button class="tchip${!fOrig ? ' on' : ''}" data-o="">Todas <b>${todos.length}</b></button>${Fu.ORIGENS.filter(o => cont(o.id)).map(o => `<button class="tchip${fOrig === o.id ? ' on' : ''}" data-o="${o.id}">${o.label} <b>${cont(o.id)}</b></button>`).join('')}
+        <span class="grow"></span><button class="tchip${fParado ? ' on' : ''}" data-fl="parado" aria-pressed="${fParado}">${UI.icon('adiar')}Só paradas</button><button class="tchip${fSemPasso ? ' on' : ''}" data-fl="sempasso" aria-pressed="${fSemPasso}">${UI.icon('alerta')}Sem próximo passo</button></div>
       <div class="fu-tabs" role="tablist">${Fu.ETAPAS.map(e => `<button role="tab" data-et="${e.id}" aria-selected="${e.id === fEtapaMob}">${e.label}<b>${lista.filter(x => x.etapa === e.id).length}</b></button>`).join('')}</div>
-      <div class="fu-board">${Fu.ETAPAS.map(e => { const xs = lista.filter(x => x.etapa === e.id).sort(Fu.ordem), v = xs.reduce((s, x) => s + (x.valor || 0), 0);
+      <div class="fu-board fu-b5${ganhosFechado ? ' g-off' : ''}">${Fu.ETAPAS.map(e => { const xs = lista.filter(x => x.etapa === e.id).sort(Fu.ordem), v = xs.reduce((s, x) => s + (x.valor || 0), 0);
         return `<section class="fu-col${e.id === fEtapaMob ? ' on' : ''}" data-col="${e.id}"><div class="fu-ch"><b>${e.label}</b><span class="count">${xs.length}</span><span class="grow"></span><small>${v ? U.brlShort(v) : ''}</small></div>
-          ${xs.length ? `<ul class="fu-list">${xs.map(cartao).join('')}</ul>` : '<p class="fu-vazio">Nada nesta etapa.</p>'}</section>`; }).join('')}</div>
-      ${!todos.length ? `<div class="empty card"><b>Nenhuma oportunidade aberta.</b><p>Crie um negócio, registre uma indicação em conversa ou marque "Não tem" / "Mapeado" no Mapa 360 de um cliente.</p></div>` : ''}`;
-    ligarModo(el);
+          ${xs.length ? `<ul class="fu-list">${xs.map(cartao).join('')}</ul>` : `<p class="fu-vazio">${fParado || fSemPasso ? 'Nada com este filtro.' : 'Nada nesta etapa.'}</p>`}</section>`; }).join('')}
+        <section class="fu-gan${ganhosFechado ? ' off' : ''}">${ganhosFechado
+          ? `<button class="fu-gan-t" data-gan aria-label="Abrir fechados no mês"><b>${ganhos.length}</b><span>Fechados</span>${UI.icon('seta')}</button>`
+          : `<div class="fu-ch"><b>Fechados em ${MESES[+U.today().slice(5, 7) - 1]}</b><span class="count">${ganhos.length}</span></div>
+          ${ganhos.length ? `<ul class="fu-list">${ganhos.map(g => `<li class="fu-it fu-gi" data-txt="${U.esc(txt(g))}"><button class="fu-main" data-gid="${g.a.id}"><b>${U.esc(g.nome)}</b><span class="fu-prod">${U.esc(g.produto)}</span><small class="fu-gv">${UI.icon('check')}ganho ${ddmm(g.em)}${g.valor != null ? ' · ' + U.brl(g.valor) : ''}</small></button></li>`).join('')}</ul>` : '<p class="fu-vazio">Nenhum fechado ainda este mês.</p>'}
+          <button class="link fu-gan-x" data-gan>Recolher</button>`}</section></div>
+      ${!todos.length ? `<div class="empty card"><b>Nenhuma oportunidade aberta.</b><p>Crie um negócio, registre uma indicação em conversa ou marque "Não tem" / "Mapeado" no Mapa 360 de um cliente.</p></div>` : ''}
+      <p class="muted small fu-dica">No computador, arraste o cartão para outra coluna para mudar a etapa.</p>`;
+    ligarModo(el); ligarBusca(el);
     el.querySelector('#fuNova').onclick = Fu.nova;
     el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { fOrig = b.dataset.o; V.render(el); });
+    el.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => { if (b.dataset.fl === 'parado') fParado = !fParado; else fSemPasso = !fSemPasso; V.render(el); });
+    el.querySelectorAll('[data-gan]').forEach(b => b.onclick = () => { ganhosFechado = !ganhosFechado; try { localStorage.setItem(CH_G, ganhosFechado ? '1' : '0'); } catch (e) {} V.render(el); });
+    el.querySelectorAll('[data-gid]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.gid));
     el.querySelectorAll('[data-et]').forEach(b => b.onclick = () => { fEtapaMob = b.dataset.et; el.querySelectorAll('[data-et]').forEach(x => x.setAttribute('aria-selected', x === b)); el.querySelectorAll('.fu-col').forEach(c => c.classList.toggle('on', c.dataset.col === fEtapaMob)); });
     const porKey = Object.fromEntries(lista.map(x => [x.key, x]));
-    el.querySelectorAll('.fu-it').forEach(li => {
+    el.querySelectorAll('.fu-it[data-k]').forEach(li => {
       const it = porKey[li.dataset.k];
       li.querySelector('[data-fa="abrir"]').onclick = () => Fu.abrir(it);
       li.querySelector('[data-fa="etapa"]').onchange = e => { fEtapaMob = e.target.value; Fu.mover(it, e.target.value); };
       li.querySelector('[data-fa="ganhou"]').onclick = () => Fu.fechar(it, true);
       li.querySelector('[data-fa="perdeu"]').onclick = () => Fu.fechar(it, false);
+      const ct = li.querySelector('[data-fa="contato"]'); if (ct) ct.onclick = () => App.Regua && App.Regua.falei(it.clienteId);
+      const ps = li.querySelector('[data-fa="passo"]'); if (ps) ps.onclick = () => App.Forms.atividade(null, { titulo: 'Próximo passo · ' + it.produto, clienteId: it.clienteId, cliente: it.nome, categoria: 'Negócios', prioridade: 'alta', responsabilidadeId: assessoria().id, respIds: [], prazo: U.addDays(U.today(), 1) });
+      li.ondragstart = e => { e.dataTransfer.setData('text/plain', it.key); e.dataTransfer.effectAllowed = 'move'; li.classList.add('arrastando'); };
+      li.ondragend = () => { li.classList.remove('arrastando'); el.querySelectorAll('.fu-col.solta').forEach(c => c.classList.remove('solta')); };
     });
+    el.querySelectorAll('.fu-col').forEach(col => {
+      col.ondragover = e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; col.classList.add('solta'); };
+      col.ondragleave = e => { if (!col.contains(e.relatedTarget)) col.classList.remove('solta'); };
+      col.ondrop = e => { e.preventDefault(); col.classList.remove('solta'); const it = porKey[e.dataTransfer.getData('text/plain')]; if (it && it.etapa !== col.dataset.col) { fEtapaMob = col.dataset.col; Fu.mover(it, col.dataset.col); } };
+    });
+  };
+
+  /* ---------- Aba Perdidos ---------- */
+  const renderPerdidos = (el, todos) => {
+    const hoje = U.today(), mesFim = hoje.slice(0, 8) + '31', seisM = U.addDays(hoje, -182);
+    const doMes = x => x.perda.retomar && x.perda.retomar <= mesFim;
+    const lista = todos.filter(x => !fPerd || (fPerd === 'mes' ? doMes(x) : x.origem === fPerd || (fPerd === 'negocio' && x.fonte === 'negocio')));
+    const cont = o => todos.filter(x => x.origem === o || (o === 'negocio' && x.fonte === 'negocio')).length;
+    const ORG = [['indicacao', 'Indicações'], ['negocio', 'Negócios'], ['mapa', 'Mapa 360']];
+    const breve = todos.filter(x => x.perda.retomar && x.perda.retomar >= hoje).sort((a, b) => a.perda.retomar.localeCompare(b.perda.retomar)).slice(0, 5);
+    const ult = todos.filter(x => (x.em || '') >= seisM), mots = {};
+    ult.forEach(x => { const k = x.perda.motivo || ''; mots[k] = (mots[k] || 0) + 1; });
+    const corO = { indicacao: 'var(--ok)', negocio: 'var(--accent)', mapa: '#2B6CB0' };
+    const ret = x => x.perda.retomar ? `<b class="pdx-rt${x.perda.retomar <= mesFim ? ' mes' : ''}">${U.fmtDate(x.perda.retomar)}</b>` : '<span class="pdx-vz">Escolher data</span>';
+    const mot = x => x.perda.motivo ? `<span class="pdx-mot m-${x.perda.motivo}">${U.esc(Fu.motivoRot(x.perda.motivo))}</span>` : '<span class="pdx-mot">Sem motivo</span>';
+    el.innerHTML = `
+      ${cabecalho('Tudo o que não fechou fica aqui, com o motivo e quando retomar. "Voltar ao funil" devolve a oportunidade para a etapa escolhida.', `<button class="btn primary" id="fuNova">${UI.icon('mais')}Nova oportunidade</button>`, Fu.itens().length, todos.length)}
+      <div class="pdx">
+        <section class="card pdx-main">
+          <div class="tchips"><button class="tchip${!fPerd ? ' on' : ''}" data-pf="">Todos <b>${todos.length}</b></button>${ORG.filter(([o]) => cont(o)).map(([o, l]) => `<button class="tchip${fPerd === o ? ' on' : ''}" data-pf="${o}">${l} <b>${cont(o)}</b></button>`).join('')}
+            <span class="grow"></span><button class="tchip${fPerd === 'mes' ? ' on' : ''}" data-pf="mes">${UI.icon('calendario')}Retomar este mês <b>${todos.filter(doMes).length}</b></button></div>
+          ${lista.length ? `<div class="pdx-tw"><table class="pdx-tb"><thead><tr><th>Pessoa</th><th>Origem</th><th>Perdido em</th><th>Motivo</th><th>Retomar em</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>
+            ${lista.map(x => `<tr data-k="${U.esc(x.key)}" data-txt="${U.esc(txt(x))}"><td class="pdx-p"><button class="pdx-nm" data-pa="abrir"><b>${U.esc(x.nome)}</b><small>${U.esc(x.produto)}${x.valor != null ? ' · ' + U.brl(x.valor) : ''}</small></button>${x.perda.nota ? `<small class="pdx-nt">${U.esc(x.perda.nota)}</small>` : ''}</td>
+              <td data-l="Origem"><span class="fu-org o-${x.origem}">${U.esc(x.origemTxt)}</span></td><td data-l="Perdido em" class="num">${x.em ? U.fmtDate(x.em) : '—'}</td>
+              <td data-l="Motivo"><button class="pdx-ed" data-pa="editar" title="Mudar motivo">${mot(x)}</button></td><td data-l="Retomar em"><button class="pdx-ed" data-pa="editar" title="Mudar data">${ret(x)}</button></td>
+              <td class="pdx-ac"><button class="pdx-vb" data-pa="voltar">${UI.icon('seta')}Voltar ao funil</button></td></tr>`).join('')}</tbody></table></div>`
+            : `<p class="fu-vazio">${todos.length ? 'Nada com este filtro.' : 'Nenhuma oportunidade perdida. Quando marcar "Perdeu" no funil, ela aparece aqui.'}</p>`}
+          <p class="muted small pdx-dica">Clique no nome para ver o histórico. Motivo e data podem ser preenchidos também nos perdidos antigos.</p>
+        </section>
+        <aside class="pdx-side">
+          <section class="card"><div class="card-h"><h2>Retomar em breve</h2></div>
+            ${breve.length ? breve.map(x => `<button class="pdx-br" data-k="${U.esc(x.key)}"><b>${U.esc(x.nome)} · ${U.esc(x.produto)}</b><small>${U.fmtDate(x.perda.retomar)}${x.perda.nota ? ' · ' + U.esc(x.perda.nota) : ''}</small></button>`).join('') : '<p class="muted small">Nenhum perdido com data para retomar.</p>'}
+            <p class="muted small pdx-dica">Na data marcada, a pessoa aparece no Painel em Para hoje.</p></section>
+          <section class="card"><div class="card-h"><h2>Onde perdemos · 6 meses</h2></div>
+            ${ult.length ? `<div class="pdx-bars">${ORG.map(([o, l]) => { const n = ult.filter(x => x.origem === o || (o === 'negocio' && x.fonte === 'negocio')).length; return n ? `<div><div class="pdx-bh"><b>${l}</b><span class="num">${n} de ${ult.length}</span></div><div class="bar"><i style="width:${Math.round(n / ult.length * 100)}%;background:${corO[o]}"></i></div></div>` : ''; }).join('')}</div>
+            <div class="pdx-mots"><b>Motivos</b><div>${Object.entries(mots).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="pdx-mot${k ? ' m-' + k : ''}">${k ? U.esc(Fu.motivoRot(k)) : 'Sem motivo'} ${n}</span>`).join('')}</div>
+            ${mots[''] ? '<p class="muted small">As perdas antigas não têm motivo. A partir de agora ele é pedido ao marcar "Perdeu".</p>' : ''}</div>` : '<p class="muted small">Nenhuma perda nos últimos 6 meses.</p>'}</section>
+        </aside>
+      </div>`;
+    ligarModo(el); ligarBusca(el);
+    el.querySelector('#fuNova').onclick = Fu.nova;
+    el.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { fPerd = b.dataset.pf; V.render(el); });
+    const porKey = Object.fromEntries(todos.map(x => [x.key, x]));
+    const abrir = x => x.fonte === 'negocio' ? App.Forms.detalhes(x.a.id) : App.go('clientes', { cliente: x.clienteId }, { origem: true });
+    el.querySelectorAll('tr[data-k]').forEach(tr => { const x = porKey[tr.dataset.k];
+      tr.querySelector('[data-pa="abrir"]').onclick = () => abrir(x);
+      tr.querySelectorAll('[data-pa="editar"]').forEach(b => b.onclick = () => Fu.editarPerda(x));
+      tr.querySelector('[data-pa="voltar"]').onclick = () => Fu.voltar(x); });
+    el.querySelectorAll('.pdx-br').forEach(b => b.onclick = () => Fu.editarPerda(porKey[b.dataset.k]));
   };
 
   App.Funil = Fu;
