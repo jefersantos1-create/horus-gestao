@@ -2848,8 +2848,8 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .mt-arv .otn.raiz b { font-size: 15.5px; }
 .mt-arv .otn.mt-nm-r { background: linear-gradient(135deg, #B0650F, #D98A2B); }
 .mt-ac { display: inline-flex; flex-direction: column; gap: 4px; }
-.mt-pl, .mt-tg { min-width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: inherit; font-weight: 800; font-size: 15px; line-height: 1; cursor: pointer; padding: 0 6px; }
-.mt-pl:hover, .mt-tg:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mt-mais, .mt-tg { min-width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: inherit; font-weight: 800; font-size: 15px; line-height: 1; cursor: pointer; padding: 0 6px; }
+.mt-mais:hover, .mt-tg:hover { border-color: var(--accent); background: var(--accent-soft); }
 .mt-tg { font-size: 12.5px; color: var(--muted); }
 .mt-tg.fe { background: var(--accent); color: #fff; border-color: var(--accent); }
 .mt-arv .ot li { padding-left: 30px; } .mt-arv .ot > li { padding-left: 0; }
@@ -2899,7 +2899,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.18 · Central';
+window.DONNA_VERSAO = '2026.12.19 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -10304,7 +10304,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       const m = c.med27, e = etapa(m.etapa);
       no = `<button class="otn mt-otn" data-mt-sel="${c.id}" style="--sc:${e.fg}" title="${U.esc(c.nome)}${m.esp ? ' · ' + U.esc(m.esp) : ''}"><b>${U.esc(nomeArv(c.nome))}</b><small><i></i>${e.label}${m.medico === false ? ' · não médico' : num(m.pl) ? ' · ' + curto(num(m.pl)) : ''}</small></button>`;
     }
-    const acoes = `<span class="mt-ac">${fs.length ? `<button class="mt-tg${fe ? ' fe' : ''}" data-mt-tg="${c.id}" aria-expanded="${!fe}" aria-label="${fe ? 'Abrir' : 'Recolher'} as indicações de ${U.esc(c.nome)}">${fe ? rede(c.id).length + ' ›' : '‹'}</button>` : ''}<button class="mt-pl" data-mt-nova="${c.id}" aria-label="Nova indicação de ${U.esc(c.nome)}" title="Nova indicação de ${U.esc(primeiro(c.nome))}">+</button></span>`;
+    const acoes = `<span class="mt-ac">${fs.length ? `<button class="mt-tg${fe ? ' fe' : ''}" data-mt-tg="${c.id}" aria-expanded="${!fe}" aria-label="${fe ? 'Abrir' : 'Recolher'} as indicações de ${U.esc(c.nome)}">${fe ? rede(c.id).length + ' ›' : '‹'}</button>` : ''}<button class="mt-mais" data-mt-nova="${c.id}" aria-label="Nova indicação de ${U.esc(c.nome)}" title="Nova indicação de ${U.esc(primeiro(c.nome))}">+</button></span>`;
     return `<li><span class="mt-nw">${no}${acoes}</span>${fs.length && !fe ? `<ul>${fs.map(f => noMt(f, vis, false)).join('')}</ul>` : ''}</li>`;
   };
   const arvoreHTML = rs => {
