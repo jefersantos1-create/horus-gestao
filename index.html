@@ -2711,6 +2711,100 @@ body.modo-janela .view { margin: 0 !important; padding: 18px 22px 28px !importan
 @media (max-width: 640px) { .mt-rk > div { grid-template-columns: minmax(0, 1fr) auto; } }
 .mt-rk > div { grid-template-columns: minmax(120px, 200px) minmax(80px, 1fr) auto; } @media (max-width: 640px) { .mt-rk > div { grid-template-columns: minmax(0, 1fr) auto; } }
 
+/* ---------- Painel de carteira MB e Avenue (2026.12.16): padrão aprovado em 13/12 ---------- */
+.pc-pos { color: var(--ok); } .pc-neg { color: var(--late); } .pc-av { color: #8A4E0B; font-weight: 700; }
+.pc-hero { display: flex; flex-wrap: wrap; gap: 24px; background: linear-gradient(135deg, #1D1630 0%, #2B1B57 55%, #3A2378 100%); color: #fff; border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; }
+.pc-hm { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.pc-hl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.pc-hv { display: block; font-family: var(--display); font-size: clamp(32px, 5vw, 46px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+.pc-hs { display: block; font-style: normal; font-size: 14.5px; color: rgba(255,255,255,.8); margin-top: 4px; }
+.pc-hb { display: flex; align-items: flex-end; gap: 6px; height: 74px; }
+.pc-hb i { flex: 1; min-width: 0; background: rgba(190,169,248,.45); border-radius: 4px 4px 2px 2px; }
+.pc-hb i.on { background: #BEA9F8; } .pc-hb i.vz { background: rgba(190,169,248,.15); }
+.pc-hbr { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: rgba(255,255,255,.62); margin-top: 6px; }
+.pc-hal { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 3px; background: rgba(255,255,255,.12); }
+.pc-hall { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13.5px; color: rgba(255,255,255,.84); }
+.pc-hall i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.pc-hks { flex: 1.2 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.pc-hk { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.pc-hk small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.pc-hk b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; margin-top: 4px; }
+.pc-hk b.pc-hneg { color: #FFB4A6; }
+.pc-hk em { display: block; font-style: normal; font-size: 13px; color: rgba(255,255,255,.74); margin-top: 2px; }
+@media (max-width: 560px) { .pc-hero { padding: 20px; } .pc-hks { grid-template-columns: minmax(0, 1fr); flex-basis: 100%; } .pc-hm { flex-basis: 100%; } }
+.pc-c { padding: 22px 24px; min-width: 0; margin-bottom: 20px; }
+.pc-ch { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.pc-ch h2, .pc-h2 { margin: 0; font-family: var(--display); font-size: 16px; font-weight: 700; flex: 1; color: var(--ink); background: none; -webkit-text-fill-color: currentColor; }
+.pc-h2 { margin-bottom: 10px; }
+.pc-h3 { margin: 18px 0 8px; font-family: var(--display); font-size: 14.5px; }
+.pc-lab { display: block; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.pc-nota { margin: 12px 0 0; }
+.pc-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.pc-duo-w { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+@media (max-width: 960px) { .pc-duo, .pc-duo-w { grid-template-columns: minmax(0, 1fr); } }
+.pc-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; background: #ECE7F6; }
+.pc-al { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.pc-ali { display: grid; grid-template-columns: 14px minmax(0, 1fr) 64px minmax(90px, auto); gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; font-size: 14.5px; color: var(--ink); background: none; border: 0; border-radius: 10px; padding: 7px 8px; cursor: pointer; min-height: 36px; }
+.pc-ali:hover { background: #F6F3FD; } .pc-ali.on { background: var(--accent-soft); }
+.pc-ali i { width: 10px; height: 10px; border-radius: 50%; } .pc-ali .num { text-align: right; }
+.pc-limpa { margin-top: 8px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; padding: 4px 8px; }
+.pc-rk { display: flex; flex-direction: column; gap: 4px; }
+.pc-rki { display: grid; grid-template-columns: minmax(90px, 150px) minmax(60px, 1fr) 56px minmax(80px, auto); gap: 10px; align-items: center; font: inherit; font-size: 14.5px; color: var(--ink); background: none; border: 0; border-radius: 10px; padding: 7px 8px; text-align: left; width: 100%; }
+button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
+.pc-rkn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-rki .num { text-align: right; white-space: nowrap; }
+.pc-trk { display: block; height: 8px; border-radius: 999px; background: #ECE7F6; overflow: hidden; }
+.pc-trk i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.pc-cv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .pc-cv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pc-cv { grid-template-columns: minmax(0, 1fr); } .pc-rki { grid-template-columns: minmax(0, 1fr) 56px auto; } .pc-rki .pc-trk { grid-column: 1 / -1; grid-row: 2; } .pc-ali { grid-template-columns: 14px minmax(0, 1fr) 56px auto; } }
+.pc-cvi { background: #F4F1FA; border-radius: 14px; padding: 16px; min-width: 0; }
+.pc-cvi.al { background: #FCEDEA; } .pc-cvi.al .pc-lab { color: #A3321F; }
+.pc-cvi.av { background: #FFF3DF; } .pc-cvi.av .pc-lab { color: #8A4E0B; }
+.pc-cvi[data-pcab] { cursor: pointer; } .pc-cvi[data-pcab]:hover, .pc-cvi[data-avcli]:hover { box-shadow: inset 0 0 0 1px #D9D1EE; }
+.pc-cvi[data-avcli] { cursor: pointer; }
+.pc-cvi b { display: block; font-family: var(--display); font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+.pc-cvi p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.pc-tabs { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.pc-tl { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #F4F1FA; border-radius: 999px; padding: 4px; }
+.pc-tl button { min-height: 38px; border: 0; border-radius: 999px; padding: 0 16px; font: inherit; font-weight: 600; font-size: 14px; background: transparent; color: var(--muted); cursor: pointer; }
+.pc-tl button span { font-size: 12.5px; opacity: .75; }
+.pc-tl button.on { background: #1D1630; color: #fff; }
+.pc-bus { min-width: 220px; }
+@media (max-width: 640px) { .pc-bus { min-width: 0; flex: 1 1 100%; } .pc-tabs .grow { display: none; } }
+.pc-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pc-tb { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; }
+.pc-tbw { min-width: 900px; }
+.pc-tb th { text-align: left; color: var(--muted); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pc-tb th.pc-so { cursor: pointer; user-select: none; } .pc-tb th.pc-so:hover { color: var(--accent); }
+.pc-tb td { padding: 10px; border-bottom: 1px solid #F0ECF7; vertical-align: middle; }
+.pc-tb .r { text-align: right; } .pc-tb .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pc-tb tbody tr[data-mbcli], .pc-tb tbody tr[data-mbat], .pc-tb tbody tr[data-mbem], .pc-tb tbody tr[data-avcli], .pc-tb tbody tr[data-avat] { cursor: pointer; }
+.pc-tb tbody tr:not(.pc-gr):hover { background: #FAF8FE; }
+.pc-nm small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.pc-gr td { padding: 16px 10px 6px; font-weight: 700; font-size: 13px; color: #4B22B8; border-bottom: 0; }
+.pc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.pc-mini { display: flex; height: 8px; width: 110px; border-radius: 999px; overflow: hidden; gap: 2px; background: #ECE7F6; }
+.pc-chip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; background: #F4F1FA; color: #5A2FD6; margin: 1px 4px 1px 0; }
+.pc-chip.al { background: #FCEDEA; color: #A3321F; } .pc-chip.av { background: #FFF3DF; color: #8A4E0B; }
+.pc-ats { white-space: nowrap; }
+.pc-tbar { width: 160px; }
+.pc-lim { display: flex; justify-content: flex-end; margin: -4px 0 10px; font-size: 14px; color: var(--muted); }
+.pc-lim input { width: 56px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font: inherit; text-align: right; margin: 0 4px; }
+.pc-sem { display: flex; align-items: flex-end; gap: 10px; min-height: 170px; overflow-x: auto; padding-top: 6px; }
+.pc-sem > div { flex: 1 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.pc-sem b { font-size: 12px; } .pc-sem i { display: block; width: 100%; max-width: 70px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#8B66F5, #BEA9F8); } .pc-sem small { font-size: 12px; color: var(--muted); }
+.pc-bm { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; align-items: end; height: 150px; }
+.pc-bm > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; min-width: 0; }
+.pc-bm small { font-size: 11px; white-space: nowrap; } .pc-bm small.on { font-weight: 700; }
+.pc-bm i { display: block; width: 100%; background: #D9CCFB; border-radius: 5px 5px 2px 2px; } .pc-bm i.on { background: var(--accent); }
+.pc-bmr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 6px; font-size: 11.5px; text-align: center; color: var(--muted); }
+@media (max-width: 560px) { .pc-bm small { font-size: 9.5px; } }
+.pc-conv1 { background: #FFFBF5; border-color: #F3E2C4; }
+.pc-cl { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.pc-tb .pc-nm { min-width: 210px; }
+@media (max-width: 640px) { .pc-tb .pc-nm { min-width: 150px; } }
+
 </style>
 
 <div class="app">
@@ -2753,7 +2847,7 @@ body.modo-janela .view { margin: 0 !important; padding: 18px 22px 28px !importan
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.15 · Central';
+window.DONNA_VERSAO = '2026.12.16 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4978,6 +5072,7 @@ App.ICONES = {
     voltar: '<path d="M15 18l-6-6 6-6"/>',
     dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
     negocio: '<path d="M3 12l4-4 4 3 3-3 7 6"/><path d="M14 14l3 3M11 17l2 2M7 13l-4 4"/>',
+    carteira: '<path d="M4 7.5h15a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 7.5 6.5 5h10L19 7.5M15.5 13h2"/>',
     globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9z"/>',
     coracao: '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.3 8.8 10.4 8.8 10.4s8.8-5.1 8.8-10.4z"/>',
     escudo: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -10749,6 +10844,368 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/painel-cart.js */
+/* Painel de carteira (2026.12.16): peças comuns às telas do MB e da Avenue, no padrão aprovado em 13/12
+   (canvas "MB e Avenue · mesmo padrão"): placar escuro, alocação, ranking, "Para conversar", abas com busca, tabelas ordenáveis. */
+(function (App) {
+  const { U } = App;
+  const PC = {};
+  const esc = s => U.esc(s);
+  PC.TONS = ['#4B22B8', '#8B66F5', '#BEA9F8', '#DCCFFC', '#6E3FF0', '#A58BF2', '#7A5AE0'];
+  PC.brl = v => (v < 0 ? '−' : '') + 'R$ ' + Math.abs(Math.round(+v || 0)).toLocaleString('pt-BR');
+  PC.brlS = v => (v < 0 ? '−' : '') + U.brlShort(Math.abs(+v || 0));
+  PC.sinal = (v, f) => (v > 0 ? '+' : '') + f(v);
+  PC.pct = (v, d = 2) => v == null || isNaN(v) ? '—' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+  PC.cor = v => v > 0 ? 'pc-pos' : v < 0 ? 'pc-neg' : '';
+
+  /* Placar escuro. barras: [{v, rot, on}] · aloc: [{nome, v, cor}] · kpis: [{r, v, s, neg}] */
+  PC.hero = ({ lab, valor, sub, barras, rotBarras, aloc, kpis }) => {
+    let bar = '';
+    if (barras && barras.length) {
+      const vs = barras.map(b => b.v).filter(v => v != null), mx = Math.max(...vs, 0), mn = Math.min(...vs, mx);
+      const base = mn > 0 && mx > 0 ? mn - (mx - mn) * .35 : 0;
+      const h = v => v == null ? 6 : Math.max(8, (v - base) / ((mx - base) || 1) * 100);
+      bar = `<div><div class="pc-hb" role="img" aria-label="${esc(lab)} nos últimos meses">${barras.map(b => `<i class="${b.on ? 'on' : ''}${b.v == null ? ' vz' : ''}" style="height:${h(b.v).toFixed(0)}%" title="${esc(b.rot || '')}"></i>`).join('')}</div>
+        ${rotBarras ? `<div class="pc-hbr">${rotBarras.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div>`;
+    }
+    const al = aloc && aloc.length ? `<div><div class="pc-hal">${aloc.filter(a => a.v > 0).map(a => `<span style="flex:${a.v};background:${a.cor}"></span>`).join('')}</div>
+      <div class="pc-hall">${aloc.filter(a => a.v > 0).map(a => `<span><i style="background:${a.cor}"></i>${esc(a.nome)} ${a.txt || ''}</span>`).join('')}</div></div>` : '';
+    return `<section class="pc-hero">
+      <div class="pc-hm"><div><small class="pc-hl">${esc(lab)}</small><b class="pc-hv num">${valor}</b>${sub ? `<em class="pc-hs">${sub}</em>` : ''}</div>${bar}${al}</div>
+      <div class="pc-hks">${kpis.map(k => `<div class="pc-hk"><small>${k.r}</small><b class="num${k.neg ? ' pc-hneg' : ''}">${k.v}</b>${k.s ? `<em>${k.s}</em>` : ''}</div>`).join('')}</div></section>`;
+  };
+
+  /* Alocação por classe: cls [{id, nome, v, cor}] */
+  PC.aloc = ({ titulo = 'Alocação por classe', cls, total, fmt, filtro, dica = 'clique para filtrar' }) => `<section class="card pc-c">
+    <div class="pc-ch"><h2>${titulo}</h2>${dica ? `<span class="muted small">${dica}</span>` : ''}</div>
+    <div class="pc-bar">${cls.filter(c => c.v > 0).map(c => `<span style="flex:${c.v};background:${c.cor}" title="${esc(c.nome)}"></span>`).join('')}</div>
+    <div class="pc-al">${cls.map(c => `<button class="pc-ali${filtro === c.id ? ' on' : ''}" data-pccl="${esc(c.id)}"><i style="background:${c.cor}"></i><span>${esc(c.nome)}</span><span class="num muted">${PC.pct(c.v / (total || 1) * 100, 1)}</span><b class="num">${fmt(c.v)}</b></button>`).join('')}</div>
+    ${filtro ? `<button class="pc-limpa" data-pccl="">Mostrar todas as classes ×</button>` : ''}</section>`;
+
+  /* Ranking com barra: rows [{nome, pct, v, al, id}] */
+  PC.rank = ({ titulo, dica, rows, nota, attr }) => { const mx = Math.max(...rows.map(r => r.pct), 1);
+    return `<section class="card pc-c"><div class="pc-ch"><h2>${titulo}</h2>${dica ? `<span class="muted small">${dica}</span>` : ''}</div>
+    <div class="pc-rk">${rows.map(r => `<${attr ? 'button' : 'div'} class="pc-rki"${attr && r.id != null ? ` ${attr}="${esc(r.id)}"` : ''}><span class="pc-rkn">${esc(r.nome)}</span><span class="pc-trk"><i style="width:${(r.pct / mx * 100).toFixed(1)}%${r.al ? ';background:var(--late)' : ''}"></i></span><b class="num${r.al ? ' pc-neg' : ''}">${PC.pct(r.pct, 1)}</b><span class="num muted">${r.v}</span></${attr ? 'button' : 'div'}>`).join('') || '<p class="muted small">Nada para mostrar.</p>'}</div>
+    ${nota ? `<p class="muted small pc-nota">${nota}</p>` : ''}</section>`; };
+
+  /* Para conversar: items [{tipo: 'al'|'av'|'', rot, tit, txt, attr}] */
+  PC.conversar = (items, titulo = 'Para conversar', dica = 'a Allve aponta pelos números do mês') => `<section class="card pc-c">
+    <div class="pc-ch"><h2>${titulo}</h2><span class="muted small">${dica}</span></div>
+    <div class="pc-cv">${items.map(i => `<div class="pc-cvi ${i.tipo || ''}"${i.attr || ''}><small class="pc-lab">${i.rot}</small><b>${i.tit}</b>${i.txt ? `<p>${i.txt}</p>` : ''}</div>`).join('')}</div></section>`;
+
+  /* Abas + busca */
+  PC.abas = (abas, ativa, busca) => `<div class="pc-tabs"><div class="pc-tl" role="tablist">${abas.map(a => `<button role="tab" aria-selected="${a.id === ativa}" class="${a.id === ativa ? 'on' : ''}" data-pcab="${a.id}">${a.rot}${a.n != null ? ` <span>${a.n}</span>` : ''}</button>`).join('')}</div>
+    <span class="grow"></span><label class="search pc-bus">${App.UI.icon('busca')}<input id="pcBusca" placeholder="${busca.ph}" value="${esc(busca.v || '')}" aria-label="${busca.ph}"></label></div>`;
+
+  /* Tabela ordenável: cols [{id, rot, r, sort}] · ordem {k, d} */
+  PC.th = (cols, ordem) => `<thead><tr>${cols.map(c => `<th class="${c.r ? 'r' : ''}${c.sort ? ' pc-so' : ''}"${c.sort ? ` data-pcso="${c.id}"` : ''}>${c.rot}${ordem && ordem.k === c.id ? (ordem.d > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>`;
+  PC.ordenar = (rows, ordem, val) => { if (!ordem || !ordem.k) return rows; return rows.slice().sort((a, b) => { const x = val(a, ordem.k), y = val(b, ordem.k);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'pt-BR') : x - y) * ordem.d; }); };
+  PC.mini = cls => `<span class="pc-mini">${cls.filter(c => c.v > 0).map(c => `<i style="flex:${c.v};background:${c.cor}"></i>`).join('')}</span>`;
+  PC.chip = (t, tipo) => `<span class="pc-chip ${tipo || ''}">${t}</span>`;
+
+  /* Barras mês a mês (carteira do cliente): items [{rot, v, lbl, on}] */
+  PC.barrasMes = (items, nota) => { const vs = items.map(i => i.v).filter(v => v != null), mx = Math.max(...vs, 0), mn = Math.min(...vs, mx); const base = mn > 0 ? mn - (mx - mn) * .35 : 0;
+    return `<div class="pc-bm" style="--n:${items.length}">${items.map(i => `<div><small class="num${i.on ? ' on' : ''}">${i.lbl ?? ''}</small><i class="${i.on ? 'on' : ''}" style="height:${i.v == null ? 3 : Math.max(6, (i.v - base) / ((mx - base) || 1) * 100).toFixed(0)}%"></i></div>`).join('')}</div>
+      <div class="pc-bmr" style="--n:${items.length}">${items.map(i => `<span>${i.rot}</span>`).join('')}</div>${nota ? `<p class="muted small pc-nota">${nota}</p>` : ''}`; };
+
+  /* Liga abas, busca, ordenação e filtro de classe; st = objeto de estado do painel; redesenha com fn() */
+  PC.ligar = (el, st, fn) => {
+    el.querySelectorAll('[data-pcab]').forEach(b => b.onclick = () => { st.aba = b.dataset.pcab; st.ordem = null; fn(); });
+    el.querySelectorAll('[data-pccl]').forEach(b => b.onclick = () => { st.classe = st.classe === b.dataset.pccl ? '' : b.dataset.pccl; fn(); });
+    el.querySelectorAll('[data-pcso]').forEach(b => b.onclick = () => { const k = b.dataset.pcso; st.ordem = st.ordem && st.ordem.k === k ? { k, d: -st.ordem.d } : { k, d: -1 }; fn(); });
+    const bi = el.querySelector('#pcBusca');
+    if (bi) bi.oninput = () => { st.busca = bi.value; const pos = bi.selectionStart; fn(); const n = el.querySelector('#pcBusca'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+  };
+
+  App.PC = PC;
+})(window.App = window.App || {});
+
+</script>
+<script>
+/* js/ui/mb-painel.js */
+/* MB · painel nativo (2026.12.16): substitui o dashboard em iframe (mbsrc/template.html).
+   Dados: Store 'mb' (um registro por mês: { id 'AAAA-MM', ref, cdi [mês, ano, 12m], ipca, clients[], positions[], importadoEm }).
+   Cliente: { id (conta MB), nome, pl, si, ap[3], rg[3], res[3], rm, ra, r12, rm_cdi, ra_cdi, r12_cdi, cats{classe: R$}, hist [[ref, ini, ap, rg, fim, rent]], inicio }.
+   Posição: { cid, ativo, emissor, empresa, classe, taxa, venc 'dd/mm/aa', saldo, mes, ano, mes_bm, ano_bm, receb, pa, usd }.
+   Rotas: {produto:'mb'} carteira · {produto:'mb', foco:<conta MB>} cliente (deCliente = volta para a ficha). */
+(function (App) {
+  const { U, UI, Store } = App;
+  const PC = () => App.PC;
+  const C = () => App.Cli;
+  const esc = s => U.esc(s);
+  const MB = {};
+  const CLS = { rf: 'Renda fixa digital', usd: 'Renda fixa em dólar', cripto: 'Criptoativos', rv: 'Renda variável digital', cestas: 'Cestas inteligentes', caixa: 'Caixa em reais' };
+  const nomeCls = k => CLS[k] || k;
+  const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const refHist = s => { const m = /^([A-Za-zç]{3})\/(\d{2})$/.exec(String(s || '').trim()); if (!m) return null; const i = MES3.indexOf(m[1].toLowerCase()); return i < 0 ? null : '20' + m[2] + '-' + String(i + 1).padStart(2, '0'); };
+  const dataVenc = s => { const m = /^(\d{2})\/(\d{2})\/(\d{2,4})$/.exec(String(s || '').trim()); if (!m) return null; return (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + m[2] + '-' + m[1]; };
+  const fimDoMes = id => { const [y, m] = id.split('-').map(Number); return new Date(y, m, 0).toISOString().slice(0, 10); };
+  const somaMeses = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setMonth(d.getMonth() + n); return d.toISOString().slice(0, 10); };
+  const dBR = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(2, 4) : '—';
+  const mesNome = id => ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][+id.slice(5, 7) - 1];
+  const curto = n => { const w = String(n || '').split(' ').filter(x => !/^(de|da|do|dos|das|e)$/i.test(x)); return w.length > 1 ? w[0] + ' ' + w[w.length - 1] : w[0] || ''; };
+  const semRent = p => (p.classe === 'rf' || p.classe === 'usd') && p.mes == null && (+p.saldo || 0) > 0;
+
+  const st = { aba: 'cli', busca: '', classe: '', ordem: null, lim: 10 };
+  let mesSel = null;
+
+  /* ---------- números do mês ---------- */
+  function calc(m) {
+    const cl = m.clients || [], pos = m.positions || [], cdi = m.cdi || [];
+    const total = cl.reduce((s, c) => s + (+c.pl || 0), 0), si = cl.reduce((s, c) => s + (+c.si || 0), 0);
+    const cats = {}; cl.forEach(c => Object.entries(c.cats || {}).forEach(([k, v]) => cats[k] = (cats[k] || 0) + (+v || 0)));
+    const cls = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([id, v], i) => ({ id, nome: nomeCls(id), v, cor: PC().TONS[i % PC().TONS.length] }));
+    const corCls = id => (cls.find(c => c.id === id) || {}).cor || '#BEA9F8';
+    const pond = f => { const xs = cl.map(c => [f(c), +c.pl || 0]).filter(x => x[0] != null); const t = xs.reduce((s, x) => s + x[1], 0); return t ? xs.reduce((s, x) => s + x[0] * x[1], 0) / t : null; };
+    const res = cl.reduce((s, c) => s + ((c.res || [])[0] || 0), 0), ap = cl.reduce((s, c) => s + ((c.ap || [])[0] || 0), 0), rg = cl.reduce((s, c) => s + ((c.rg || [])[0] || 0), 0);
+    /* evolução: soma do saldo final de cada mês do histórico dos clientes */
+    const ev = {}; cl.forEach(c => (c.hist || []).forEach(h => { const r = refHist(h[0]); if (r) ev[r] = (ev[r] || 0) + (+h[4] || 0); }));
+    const evo = Object.keys(ev).sort().slice(-12).map(r => ({ ref: r, v: ev[r] }));
+    /* emissores */
+    const em = {}; pos.forEach(p => { const e = p.emissor || p.empresa; if (!e || p.classe === 'caixa' || p.classe === 'cripto') return; const x = em[e] = em[e] || { nome: e, v: 0, ativos: new Set(), cli: new Set() }; x.v += +p.saldo || 0; x.ativos.add(p.ativo); x.cli.add(String(p.cid)); });
+    const emis = Object.values(em).sort((a, b) => b.v - a.v);
+    /* ativos */
+    const at = {}; pos.forEach(p => { const k = p.ativo; const x = at[k] = at[k] || { ativo: k, emissor: p.emissor || p.empresa || '', classe: p.classe, taxa: p.taxa || '', venc: dataVenc(p.venc), v: 0, cli: new Set(), mes: [], receb: 0 }; x.v += +p.saldo || 0; x.cli.add(String(p.cid)); if (p.mes != null) x.mes.push([+p.mes, +p.saldo || 0]); x.receb += +p.receb || 0; });
+    const ativos = Object.values(at).map(a => { const t = a.mes.reduce((s, x) => s + x[1], 0); return { ...a, nCli: a.cli.size, rm: t ? a.mes.reduce((s, x) => s + x[0] * x[1], 0) / t : null, sem: !a.mes.length && (a.classe === 'rf' || a.classe === 'usd') }; }).sort((a, b) => b.v - a.v);
+    /* vencimentos */
+    const fim = fimDoMes(m.id), ate6 = somaMeses(fim, 6);
+    const vencs = pos.filter(p => dataVenc(p.venc)).map(p => ({ ...p, dv: dataVenc(p.venc) }));
+    const prox = vencs.filter(p => p.dv <= ate6).sort((a, b) => a.dv.localeCompare(b.dv));
+    const sem = pos.filter(semRent);
+    const caixa = cats.caixa || 0;
+    return { cl, pos, cdi, total, si, cls, corCls, res, ap, rg, evo, emis, ativos, fim, ate6, vencs, prox, sem, caixa,
+      rm: pond(c => c.rm), r12: pond(c => c.r12), cdiM: cdi[0], cdi12: cdi[2] };
+  }
+  const alertasCli = (c, k) => {
+    const a = [], pos = k.pos.filter(p => String(p.cid) === String(c.id));
+    const s = pos.filter(semRent); if (s.length) a.push(PC().chip(s.length + ' sem rentab.', 'al'));
+    if (c.r12_cdi != null && c.r12_cdi < 100) a.push(PC().chip('abaixo do CDI', ''));
+    const cx = (c.cats || {}).caixa || 0; if (c.pl && cx / c.pl >= .1) a.push(PC().chip('caixa ' + Math.round(cx / c.pl * 100) + '%', ''));
+    if (((c.rg || [])[0] || 0) > Math.max(1000, (+c.si || 0) * .1)) a.push(PC().chip('resgate grande', 'av'));
+    const v = pos.filter(p => { const d = dataVenc(p.venc); return d && d > k.fim && d <= somaMeses(k.fim, 2); }); if (v.length) a.push(PC().chip('vence em breve', 'av'));
+    return a;
+  };
+  const clsDoCli = (c, k) => Object.entries(c.cats || {}).sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ id, nome: nomeCls(id), v, cor: k.corCls(id) }));
+  const pctCdi = (r, cdi) => r != null && cdi ? Math.round(r / cdi * 100) + '% do CDI' : '';
+
+  /* ---------- tela ---------- */
+  MB.tela = (el, P, h) => {
+    const meses = C().mbMeses(); if (mesSel && !meses.some(m => m.id === mesSel)) mesSel = null;
+    const m = meses.find(x => x.id === mesSel) || meses[0];
+    if (P.foco && m) return telaCliente(el, P, h, meses, m);
+    const doCli = P.deCliente ? C().cliente(P.deCliente) : null;
+    const cab = `${doCli ? h.voltar('Voltar para ' + doCli.nome, { cliente: doCli.id }) : h.voltar('Gestão', {})}
+      <div class="page-h cs-head"><div class="cs-ico" aria-hidden="true">${UI.icon('carteira')}</div><div><h1>MB · Mercado Bitcoin</h1><p class="muted">${m ? `Renda fixa digital, dólar e cripto · ${U.plural((m.clients || []).length, 'cliente', 'clientes')} · posição de ${mesNome(m.id)}/${m.id.slice(0, 4)} · importado ${U.fmtDateTime(m.importadoEm)}` : 'Ainda sem nenhum mês importado.'}</p></div>
+        <div class="page-act">${meses.length > 1 ? `<select id="mbMes" class="sel" aria-label="Mês">${meses.map(x => `<option value="${x.id}"${x.id === m.id ? ' selected' : ''}>${esc(x.ref)}</option>`).join('')}</select>` : ''}
+          <label class="btn primary">${UI.icon('arquivo')}Importar mês<input type="file" id="mbArq" accept=".html,.htm,.json" hidden></label></div></div>`;
+    if (!m) { el.innerHTML = cab + `<section class="card empty"><b>Importe o primeiro mês da carteira.</b><p>Escolha o arquivo do mês que o Claude gerar a partir dos relatórios do MB. Os clientes do MB entram na sua base automaticamente.</p></section>`; return ligarImport(el, P, h); }
+    const k = calc(m), pc = PC();
+    const ev = k.evo, nEv = ev.length;
+    const delta = k.total - k.si, capt = k.ap - k.rg;
+    const proxV = k.prox.filter(p => p.dv > k.fim), totProx = proxV.reduce((s, p) => s + (+p.saldo || 0), 0);
+    const pDia = {}; proxV.forEach(p => { const key = p.dv + '|' + (p.emissor || p.empresa || p.ativo); (pDia[key] = pDia[key] || { dv: p.dv, em: p.emissor || p.empresa || p.ativo, v: 0, cli: new Set() }).v += +p.saldo || 0; pDia[key].cli.add(String(p.cid)); });
+    const maiorV = Object.values(pDia).sort((a, b) => b.v - a.v)[0];
+    const hero = pc.hero({
+      lab: 'Patrimônio no MB', valor: pc.brl(k.total),
+      sub: `${pc.sinal(delta, pc.brl)} no mês (resultado ${pc.sinal(k.res, pc.brl)} · captação ${pc.sinal(capt, pc.brl)})`,
+      barras: ev.map((x, i) => ({ v: x.v, rot: x.ref + ': ' + pc.brl(x.v), on: i === nEv - 1 })),
+      rotBarras: nEv ? [MES3[+ev[0].ref.slice(5) - 1] + '/' + ev[0].ref.slice(2, 4) + ' · ' + pc.brlS(ev[0].v), (() => { const p = ev.slice().sort((a, b) => b.v - a.v)[0]; return 'pico ' + MES3[+p.ref.slice(5) - 1] + '/' + p.ref.slice(2, 4) + ' · ' + pc.brlS(p.v); })(), MES3[+ev[nEv - 1].ref.slice(5) - 1] + '/' + ev[nEv - 1].ref.slice(2, 4)] : null,
+      kpis: [
+        { r: 'Resultado em ' + mesNome(m.id), v: pc.sinal(k.res, pc.brl), neg: k.res < 0, s: `${pc.pct(k.rm)}${k.rm != null && k.cdiM ? ' · ' + pctCdi(k.rm, k.cdiM) : ''}${k.cdiM ? ' (CDI ' + pc.pct(k.cdiM) + ')' : ''}` },
+        { r: 'Rentabilidade em 12 meses', v: pc.pct(k.r12), neg: k.r12 < 0, s: `${pctCdi(k.r12, k.cdi12)}${k.cdi12 ? ' (CDI ' + pc.pct(k.cdi12) + ')' : ''} · média ponderada` },
+        { r: 'Captação líquida no mês', v: pc.sinal(capt, pc.brl), neg: capt < 0, s: `aportes ${pc.brl(k.ap)} · resgates ${pc.brl(k.rg)}` },
+        { r: 'Vencimentos até ' + MES3[+k.ate6.slice(5, 7) - 1] + '/' + k.ate6.slice(2, 4), v: pc.brlS(totProx), s: maiorV ? `${pc.brlS(maiorV.v)} ${esc(maiorV.em)} em ${dBR(maiorV.dv).slice(0, 5)} · reinvestir` : 'nada vencendo' }
+      ]
+    });
+    /* emissores */
+    const emRows = k.emis.slice(0, 6).map(e => ({ id: e.nome, nome: e.nome, pct: e.v / k.total * 100, v: pc.brlS(e.v), al: e.v / k.total * 100 > st.lim }));
+    const acima = k.emis.filter(e => e.v / k.total * 100 > st.lim).length;
+    /* para conversar */
+    const semT = k.sem.reduce((s, p) => s + (+p.saldo || 0), 0), semA = [...new Set(k.sem.map(p => p.ativo))], semE = [...new Set(k.sem.map(p => p.emissor || p.empresa).filter(Boolean))];
+    const abaixo = k.cl.filter(c => c.r12_cdi != null && c.r12_cdi < 100).sort((a, b) => a.r12_cdi - b.r12_cdi);
+    const parados = k.cl.filter(c => c.pl && ((c.cats || {}).caixa || 0) / c.pl >= .1).sort((a, b) => b.cats.caixa / b.pl - a.cats.caixa / a.pl);
+    const conv = [
+      semA.length ? { tipo: 'al', rot: 'Sem rentabilidade', tit: `${U.plural(semA.length, 'ativo', 'ativos')} · ${pc.brlS(semT)}`, txt: `${semE.slice(0, 3).map(esc).join(' e ')} sem preço no mês. Cobrar o MB.`, attr: ' data-pcab="atv" role="button" tabindex="0"' } : { rot: 'Rentabilidade', tit: 'Todos os ativos com preço no mês', txt: '' },
+      maiorV ? { tipo: 'av', rot: 'Vencendo', tit: `${pc.brlS(maiorV.v)} em ${dBR(maiorV.dv).slice(0, 5)}`, txt: `${esc(maiorV.em)} em ${U.plural(maiorV.cli.size, 'cliente', 'clientes')}. Preparar o reinvestimento.`, attr: ' data-pcab="ven" role="button" tabindex="0"' } : { rot: 'Vencendo', tit: 'Nada nos próximos 6 meses', txt: '' },
+      { rot: 'Abaixo do CDI em 12 meses', tit: abaixo.length ? U.plural(abaixo.length, 'cliente', 'clientes') : 'Ninguém', txt: abaixo.slice(0, 4).map(c => esc(curto(c.nome).split(' ')[0]) + ' ' + Math.round(c.r12_cdi) + '%').join(' · ') || 'Todos acima do CDI em 12 meses.' },
+      { rot: 'Dinheiro parado', tit: `${pc.brlS(k.caixa)} em caixa`, txt: parados.length ? parados.slice(0, 3).map(c => esc(curto(c.nome).split(' ')[0]) + ' ' + Math.round(c.cats.caixa / c.pl * 100) + '% do PL').join(' · ') : 'Ninguém com 10% ou mais em caixa.' }
+    ];
+    el.innerHTML = cab + hero + `<div class="pc-duo">${pc.aloc({ cls: k.cls, total: k.cls.reduce((s, c) => s + c.v, 0), fmt: pc.brl, filtro: st.classe })}
+        ${pc.rank({ titulo: 'Maiores emissores', dica: `limite de ${String(st.lim).replace('.', ',')}% por emissor`, rows: emRows, attr: 'data-mbem', nota: `${acima ? `<b class="pc-neg">${U.plural(acima, 'emissor acima', 'emissores acima')} do limite.</b> ` : ''}Todos os emissores ficam na aba Emissores.` })}</div>
+      ${pc.conversar(conv)}
+      <section class="card pc-c" id="mbAbas">${abasHTML(k, m)}</section>`;
+    ligarCarteira(el, P, h, k, m);
+  };
+
+  function abasHTML(k, m) {
+    const pc = PC(), q = C().norm(st.busca || '');
+    const abas = [{ id: 'cli', rot: 'Clientes', n: k.cl.length }, { id: 'atv', rot: 'Ativos', n: k.ativos.length }, { id: 'emi', rot: 'Emissores', n: k.emis.length }, { id: 'ven', rot: 'Vencimentos' }];
+    let corpo = '';
+    if (st.aba === 'cli') {
+      let rows = k.cl.filter(c => (!st.classe || ((c.cats || {})[st.classe] || 0) > 0) && (!q || C().norm(c.nome).includes(q)));
+      const val = (c, key) => ({ nome: c.nome, pl: +c.pl, pct: +c.pl, rm: c.rm, r12: c.r12, capt: ((c.ap || [])[0] || 0) - ((c.rg || [])[0] || 0), cls: st.classe ? (c.cats || {})[st.classe] || 0 : null })[key];
+      rows = pc.ordenar(rows, st.ordem || { k: 'pl', d: -1 }, val);
+      const cols = [{ id: 'nome', rot: 'Cliente', sort: 1 }, { id: 'pl', rot: 'Patrimônio', r: 1, sort: 1 }, ...(st.classe ? [{ id: 'cls', rot: esc(nomeCls(st.classe)), r: 1, sort: 1 }] : []), { id: 'pct', rot: '% da carteira', r: 1, sort: 1 }, { id: 'rm', rot: 'Mês', r: 1, sort: 1 }, { id: 'r12', rot: '12 meses', r: 1, sort: 1 }, { id: 'capt', rot: 'Captação no mês', r: 1, sort: 1 }, { id: 'al', rot: 'Alocação' }, { id: 'at', rot: 'Atenção' }];
+      corpo = `<div class="pc-tw"><table class="pc-tb">${pc.th(cols, st.ordem || { k: 'pl', d: -1 })}<tbody>${rows.map(c => { const cp = ((c.ap || [])[0] || 0) - ((c.rg || [])[0] || 0);
+        return `<tr data-mbcli="${esc(c.id)}"><td class="pc-nm"><b>${esc(c.nome)}</b><small>conta ${esc(c.id)}</small></td><td class="num r"><b>${pc.brl(c.pl)}</b></td>${st.classe ? `<td class="num r">${pc.brl((c.cats || {})[st.classe] || 0)}</td>` : ''}<td class="num r">${pc.pct(c.pl / k.total * 100, 1)}</td>
+          <td class="num r ${pc.cor(c.rm)}">${pc.pct(c.rm)}${c.rm_cdi != null && c.rm > 0 ? ` <span class="muted">· ${Math.round(c.rm_cdi)}%</span>` : ''}</td><td class="num r ${c.r12_cdi != null && c.r12_cdi < 100 ? 'pc-neg' : ''}">${pc.pct(c.r12)}${c.r12_cdi != null ? ` <span class="muted">· ${Math.round(c.r12_cdi)}%</span>` : ''}</td>
+          <td class="num r ${pc.cor(cp)}">${cp ? pc.sinal(cp, pc.brl) : '<span class="muted">—</span>'}</td><td>${pc.mini(clsDoCli(c, k))}</td><td class="pc-ats">${alertasCli(c, k).join('')}</td></tr>`; }).join('') || `<tr><td colspan="9" class="muted">Ninguém com esse filtro.</td></tr>`}</tbody></table></div>
+        <p class="muted small pc-nota">Mês e 12 meses: rentabilidade e % do CDI. Clique num cliente para abrir a carteira dele.</p>`;
+    } else if (st.aba === 'atv') {
+      let rows = k.ativos.filter(a => (!st.classe || a.classe === st.classe) && (!q || C().norm([a.ativo, a.emissor, a.taxa].join(' ')).includes(q)));
+      const val = (a, key) => ({ ativo: a.ativo, emissor: a.emissor, venc: a.venc, v: a.v, nCli: a.nCli, rm: a.rm, receb: a.receb })[key];
+      rows = pc.ordenar(rows, st.ordem || { k: 'v', d: -1 }, val);
+      const cols = [{ id: 'ativo', rot: 'Ativo', sort: 1 }, { id: 'emissor', rot: 'Emissor', sort: 1 }, { id: 'cl', rot: 'Classe' }, { id: 'tx', rot: 'Taxa' }, { id: 'venc', rot: 'Vencimento', sort: 1 }, { id: 'v', rot: 'Na carteira', r: 1, sort: 1 }, { id: 'nCli', rot: 'Clientes', r: 1, sort: 1 }, { id: 'rm', rot: 'Mês', r: 1, sort: 1 }, { id: 'receb', rot: 'Recebido', r: 1, sort: 1 }];
+      corpo = `<div class="pc-tw"><table class="pc-tb">${pc.th(cols, st.ordem || { k: 'v', d: -1 })}<tbody>${rows.map(a => `<tr data-mbat="${esc(a.ativo)}"><td><b>${esc(a.ativo)}</b></td><td>${esc(a.emissor || '—')}</td><td><i class="pc-dot" style="background:${k.corCls(a.classe)}"></i>${esc(nomeCls(a.classe))}</td><td>${esc(a.taxa || '—')}</td><td class="num">${a.venc ? dBR(a.venc) : '—'}</td>
+        <td class="num r"><b>${pc.brl(a.v)}</b></td><td class="num r">${a.nCli}</td><td class="num r ${pc.cor(a.rm)}">${a.sem ? pc.chip('sem rentab.', 'al') : pc.pct(a.rm)}</td><td class="num r">${a.receb ? pc.brl(a.receb) : '<span class="muted">—</span>'}</td></tr>`).join('') || `<tr><td colspan="9" class="muted">Nenhum ativo com esse filtro.</td></tr>`}</tbody></table></div>
+        <p class="muted small pc-nota">Clique num ativo para ver os clientes que têm.</p>`;
+    } else if (st.aba === 'emi') {
+      let rows = k.emis.filter(e => !q || C().norm(e.nome).includes(q));
+      rows = pc.ordenar(rows, st.ordem || { k: 'v', d: -1 }, (e, key) => ({ nome: e.nome, v: e.v, nA: e.ativos.size, nC: e.cli.size })[key]);
+      const cols = [{ id: 'nome', rot: 'Emissor', sort: 1 }, { id: 'nA', rot: 'Ativos', r: 1, sort: 1 }, { id: 'nC', rot: 'Clientes', r: 1, sort: 1 }, { id: 'v', rot: 'Na carteira', r: 1, sort: 1 }, { id: 'p', rot: '% da carteira', r: 1 }, { id: 'b', rot: '' }];
+      const mx = Math.max(...k.emis.map(e => e.v), 1);
+      corpo = `<div class="pc-lim"><label>Limite de concentração <input id="mbLim" inputmode="decimal" value="${String(st.lim).replace('.', ',')}" aria-label="Limite de concentração em %"> % da carteira</label></div>
+        <div class="pc-tw"><table class="pc-tb">${pc.th(cols, st.ordem || { k: 'v', d: -1 })}<tbody>${rows.map(e => { const p = e.v / k.total * 100, al = p > st.lim;
+          return `<tr data-mbem="${esc(e.nome)}"><td><b>${esc(e.nome)}</b></td><td class="num r">${e.ativos.size}</td><td class="num r">${e.cli.size}</td><td class="num r"><b>${pc.brl(e.v)}</b></td><td class="num r ${al ? 'pc-neg' : ''}"><b>${pc.pct(p, 1)}</b></td><td class="pc-tbar"><span class="pc-trk"><i style="width:${(e.v / mx * 100).toFixed(1)}%${al ? ';background:var(--late)' : ''}"></i></span></td></tr>`; }).join('')}</tbody></table></div>
+        <p class="muted small pc-nota">Renda fixa digital e em dólar; caixa e cripto ficam fora. Clique num emissor para ver clientes e ativos.</p>`;
+    } else {
+      const sem = {}; k.vencs.forEach(p => { if (p.dv <= k.fim) return; const y = p.dv.slice(0, 4), s = +p.dv.slice(5, 7) <= 6 ? 1 : 2; const key = y + '-' + s; sem[key] = (sem[key] || 0) + (+p.saldo || 0); });
+      const ks = Object.keys(sem).sort(), mx = Math.max(...Object.values(sem), 1);
+      const lista = k.prox.filter(p => p.dv > k.fim && (!q || C().norm([p.ativo, p.emissor, (C().porMbId(p.cid) || {}).nome].join(' ')).includes(q)));
+      const vencidos = k.vencs.filter(p => p.dv <= k.fim);
+      corpo = `<div class="pc-sem">${ks.map(s => `<div title="${s}"><b class="num">${pc.brlS(sem[s])}</b><i style="height:${Math.max(4, sem[s] / mx * 120).toFixed(0)}px"></i><small>${s.slice(5)}S${s.slice(2, 4)}</small></div>`).join('') || '<p class="muted small">Nenhum vencimento futuro.</p>'}</div>
+        <p class="muted small pc-nota">Saldo atual por semestre do vencimento final (1S27 = 1º semestre de 2027). Ativos com amortização pagam parte antes.</p>
+        <h3 class="pc-h3">Próximos 6 meses · até ${dBR(k.ate6)}</h3>
+        <div class="pc-tw"><table class="pc-tb"><thead><tr><th>Vencimento</th><th>Ativo</th><th>Emissor</th><th>Cliente</th><th>Taxa</th><th class="r">Saldo</th></tr></thead><tbody>
+          ${lista.map(p => { const cl = k.cl.find(c => String(c.id) === String(p.cid)); return `<tr data-mbcli="${esc(p.cid)}"><td class="num"><b>${dBR(p.dv)}</b></td><td>${esc(p.ativo)}</td><td>${esc(p.emissor || p.empresa || '—')}</td><td>${esc(cl ? cl.nome : p.cid)}</td><td>${esc(p.taxa || '—')}</td><td class="num r"><b>${pc.brl(p.saldo)}</b></td></tr>`; }).join('') || '<tr><td colspan="6" class="muted">Nada vencendo nos próximos 6 meses.</td></tr>'}
+        </tbody></table></div>
+        ${vencidos.length ? `<p class="small pc-nota"><b class="pc-neg">${U.plural(vencidos.length, 'posição já vencida', 'posições já vencidas')}</b> ainda aparece${vencidos.length > 1 ? 'm' : ''} no relatório: ${[...new Set(vencidos.map(p => p.ativo))].slice(0, 5).map(esc).join(', ')}. Vale confirmar com o MB.</p>` : ''}`;
+    }
+    return pc.abas(abas, st.aba, { ph: st.aba === 'emi' ? 'Buscar emissor' : 'Buscar cliente ou ativo', v: st.busca }) + corpo;
+  }
+
+  function ligarCarteira(el, P, h, k, m) {
+    const redesenha = () => MB.tela(el, P, h);
+    const box = el.querySelector('#mbAbas');
+    const ligaAbas = () => {
+      const fn = () => { box.innerHTML = abasHTML(k, m); ligaAbas(); };
+      PC().ligar(box, st, fn);
+      box.querySelectorAll('[data-mbcli]').forEach(r => r.onclick = () => h.ir({ produto: 'mb', foco: r.dataset.mbcli }));
+      box.querySelectorAll('[data-mbat]').forEach(r => r.onclick = () => modalAtivo(r.dataset.mbat, k, h));
+      box.querySelectorAll('[data-mbem]').forEach(r => r.onclick = () => modalEmissor(r.dataset.mbem, k, h));
+      const li = box.querySelector('#mbLim'); if (li) li.onchange = () => { const v = U.parseNum(li.value); if (v > 0 && v < 100) { st.lim = v; redesenha(); } };
+    };
+    ligaAbas();
+    el.querySelectorAll('.pc-duo [data-pccl]').forEach(b => b.onclick = () => { st.classe = st.classe === b.dataset.pccl ? '' : b.dataset.pccl; if (st.aba !== 'cli' && st.aba !== 'atv') st.aba = 'cli'; redesenha(); });
+    el.querySelectorAll('.pc-duo [data-mbem]').forEach(b => b.onclick = () => modalEmissor(b.dataset.mbem, k, h));
+    el.querySelectorAll('.pc-cvi[data-pcab]').forEach(b => b.onclick = () => { st.aba = b.dataset.pcab; st.ordem = null; redesenha(); setTimeout(() => { const a = el.querySelector('#mbAbas'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); });
+    const sel = el.querySelector('#mbMes'); if (sel) sel.onchange = () => { mesSel = sel.value; redesenha(); };
+    ligarImport(el, P, h);
+  }
+
+  function modalAtivo(ativo, k, h) {
+    const ps = k.pos.filter(p => p.ativo === ativo).sort((a, b) => b.saldo - a.saldo), a = k.ativos.find(x => x.ativo === ativo), pc = PC();
+    UI.modal({ title: ativo, size: 'md', body: `<p class="muted" style="margin:0 0 12px">${esc(a.emissor || '')}${a.taxa ? ' · ' + esc(a.taxa) : ''}${a.venc ? ' · vence em ' + dBR(a.venc) : ''} · ${pc.brl(a.v)} na carteira</p>
+      <div class="pc-tw"><table class="pc-tb"><thead><tr><th>Cliente</th><th class="r">Saldo</th><th class="r">% da carteira dele</th><th class="r">Mês</th><th class="r">Ano</th><th>Desde</th></tr></thead><tbody>
+      ${ps.map(p => { const c = k.cl.find(x => String(x.id) === String(p.cid)); return `<tr data-mbcli="${esc(p.cid)}"><td><b>${esc(c ? c.nome : p.cid)}</b></td><td class="num r">${pc.brl(p.saldo)}</td><td class="num r">${c && c.pl ? pc.pct(p.saldo / c.pl * 100, 1) : '—'}</td><td class="num r">${semRent(p) ? pc.chip('sem rentab.', 'al') : pc.pct(p.mes)}</td><td class="num r">${pc.pct(p.ano)}</td><td>${esc(p.pa || '—')}</td></tr>`; }).join('')}</tbody></table></div>`,
+      footer: '<span class="grow"></span><button class="btn ghost" data-close>Fechar</button>',
+      onMount(el, api) { el.querySelectorAll('[data-mbcli]').forEach(r => r.onclick = () => { api.close(); h.ir({ produto: 'mb', foco: r.dataset.mbcli }); }); } });
+  }
+  function modalEmissor(nome, k, h) {
+    const ps = k.pos.filter(p => (p.emissor || p.empresa) === nome), pc = PC(), tot = ps.reduce((s, p) => s + (+p.saldo || 0), 0);
+    const porCli = {}; ps.forEach(p => { (porCli[p.cid] = porCli[p.cid] || { v: 0, a: new Set() }).v += +p.saldo || 0; porCli[p.cid].a.add(p.ativo); });
+    const ats = [...new Set(ps.map(p => p.ativo))].map(a => k.ativos.find(x => x.ativo === a)).filter(Boolean).sort((a, b) => b.v - a.v);
+    UI.modal({ title: nome, size: 'md', body: `<p class="muted" style="margin:0 0 12px">${pc.brl(tot)} · ${pc.pct(tot / k.total * 100, 1)} da carteira MB${tot / k.total * 100 > st.lim ? ' · <b class="pc-neg">acima do limite de ' + String(st.lim).replace('.', ',') + '%</b>' : ''}</p>
+      <h3 class="pc-h3">Clientes expostos</h3><div class="pc-tw"><table class="pc-tb"><thead><tr><th>Cliente</th><th class="r">Valor</th><th class="r">% da carteira dele</th><th>Ativos</th></tr></thead><tbody>
+      ${Object.entries(porCli).sort((a, b) => b[1].v - a[1].v).map(([cid, x]) => { const c = k.cl.find(y => String(y.id) === String(cid)); const p = c && c.pl ? x.v / c.pl * 100 : null; return `<tr data-mbcli="${esc(cid)}"><td><b>${esc(c ? c.nome : cid)}</b></td><td class="num r">${pc.brl(x.v)}</td><td class="num r ${p > 30 ? 'pc-neg' : ''}">${pc.pct(p, 1)}</td><td>${[...x.a].map(esc).join(', ')}</td></tr>`; }).join('')}</tbody></table></div>
+      <h3 class="pc-h3">Ativos</h3><div class="pc-tw"><table class="pc-tb"><thead><tr><th>Ativo</th><th>Taxa</th><th>Vencimento</th><th class="r">Na carteira</th><th class="r">Clientes</th></tr></thead><tbody>
+      ${ats.map(a => `<tr><td><b>${esc(a.ativo)}</b></td><td>${esc(a.taxa || '—')}</td><td class="num">${a.venc ? dBR(a.venc) : '—'}</td><td class="num r">${pc.brl(a.v)}</td><td class="num r">${a.nCli}</td></tr>`).join('')}</tbody></table></div>`,
+      footer: '<span class="grow"></span><button class="btn ghost" data-close>Fechar</button>',
+      onMount(el, api) { el.querySelectorAll('[data-mbcli]').forEach(r => r.onclick = () => { api.close(); h.ir({ produto: 'mb', foco: r.dataset.mbcli }); }); } });
+  }
+
+  function ligarImport(el, P, h) {
+    const arq = el.querySelector('#mbArq'); if (!arq) return h.ligarComum(el);
+    arq.onchange = async ev => {
+      const fl = ev.target.files[0]; if (!fl) return;
+      try {
+        const r = C().lerArquivoMB(await fl.text());
+        if (Store.get('mb', r.id) && !await UI.confirm({ title: 'Substituir ' + r.dados.ref + '?', text: 'Esse mês já foi importado. O arquivo novo vai substituir o anterior.', ok: 'Substituir', danger: false })) return;
+        const res = C().importarMB(r); mesSel = r.id;
+        UI.toast(`${r.dados.ref} importado · ${U.plural(r.dados.clients.length, 'cliente', 'clientes')}${res.novos ? ' · ' + U.plural(res.novos, 'cadastro novo', 'cadastros novos') : ''}`);
+        MB.tela(el, P, h);
+      } catch (e) { UI.toast(e.message || 'Não consegui ler este arquivo.', 'aviso'); }
+      ev.target.value = '';
+    };
+    h.ligarComum(el);
+  }
+
+  /* ---------- carteira do cliente ---------- */
+  function telaCliente(el, P, h, meses, m0) {
+    const mesesCli = meses.filter(x => (x.clients || []).some(c => String(c.id) === String(P.foco)));
+    const m = mesesCli.find(x => x.id === (P.mes || mesSel)) || mesesCli.find(x => x.id === m0.id) || mesesCli[0];
+    const alla = C().porMbId(P.foco);
+    const voltarP = P.deCliente ? h.voltar('Voltar para ' + (C().cliente(P.deCliente) || {}).nome, { cliente: P.deCliente }) : h.voltar('Carteira MB', { produto: 'mb' });
+    if (!m) { el.innerHTML = voltarP + `<section class="card empty"><b>Este cliente não aparece nos meses importados do MB.</b></section>`; return h.ligarComum(el); }
+    const k = calc(m), pc = PC(), c = k.cl.find(x => String(x.id) === String(P.foco));
+    const ps = k.pos.filter(p => String(p.cid) === String(c.id));
+    const cls = clsDoCli(c, k), delta = (+c.pl || 0) - (+c.si || 0);
+    const receb = ps.reduce((s, p) => s + (+p.receb || 0), 0), nReceb = ps.filter(p => +p.receb > 0).length;
+    const hist = (c.hist || []).slice().reverse().slice(-12);
+    const tri = (arr, i) => (arr || [])[i] || 0;
+    const kpi = (r, rent, cdiV, res) => ({ r, v: pc.pct(rent), neg: rent < 0, s: [rent != null && cdiV ? pctCdi(rent, cdiV) : '', res != null ? pc.sinal(res, pc.brl) : ''].filter(Boolean).join(' · ') });
+    const ini = (c.nome || '?').split(' ').filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    /* posições por classe */
+    const grupos = cls.map(g => ({ ...g, ps: ps.filter(p => p.classe === g.id).sort((a, b) => b.saldo - a.saldo) })).filter(g => g.ps.length);
+    const semP = ps.filter(semRent), vencP = ps.filter(p => { const d = dataVenc(p.venc); return d && d > k.fim && d <= k.ate6; }), cx = (c.cats || {}).caixa || 0;
+    const conv = [];
+    if (semP.length) conv.push(`${pc.chip('sem rentabilidade', 'al')} ${semP.map(p => esc(p.ativo)).join(', ')} (${pc.brlS(semP.reduce((s, p) => s + p.saldo, 0))}, ${pc.pct(semP.reduce((s, p) => s + p.saldo, 0) / c.pl * 100, 0)} do PL) sem preço no mês.`);
+    if (vencP.length) conv.push(`${pc.chip('vencendo', 'av')} ${vencP.map(p => esc(p.ativo) + ' em ' + dBR(dataVenc(p.venc))).join(', ')} · ${pc.brlS(vencP.reduce((s, p) => s + p.saldo, 0))} para reinvestir.`);
+    if (c.r12_cdi != null && c.r12_cdi < 100) conv.push(`${pc.chip('abaixo do CDI')} ${Math.round(c.r12_cdi)}% do CDI em 12 meses.`);
+    else if (c.ra_cdi != null && c.ra_cdi < 100) conv.push(`${pc.chip('no ano')} ${Math.round(c.ra_cdi)}% do CDI no ano; 12 meses ainda acima (${Math.round(c.r12_cdi)}%).`);
+    if (c.pl && cx / c.pl >= .1) conv.push(`${pc.chip('caixa')} ${pc.brl(cx)} parado (${pc.pct(cx / c.pl * 100, 0)} do PL).`);
+    if (tri(c.rg, 0) > 0) conv.push(`${pc.chip('resgate', 'av')} ${pc.brl(tri(c.rg, 0))} resgatado no mês.`);
+    el.innerHTML = `${voltarP}
+      <div class="page-h cs-head"><div class="cs-ico av-ini" aria-hidden="true">${esc(ini)}</div><div><h1>${esc(c.nome)}</h1><p class="muted">${C().mkDot('MB', true)} MB · conta ${esc(c.id)}${c.inicio ? ' · ' + (/anterior/i.test(c.inicio) ? 'cliente há mais de 12 meses' : 'desde ' + esc(c.inicio)) : ''} · posição de ${mesNome(m.id)}/${m.id.slice(0, 4)}</p></div>
+        <div class="page-act">${mesesCli.length > 1 ? `<select id="mbMesC" class="sel" aria-label="Mês">${mesesCli.map(x => `<option value="${x.id}"${x.id === m.id ? ' selected' : ''}>${esc(x.ref)}</option>`).join('')}</select>` : ''}
+          ${!P.deCliente ? `<button class="btn ghost" id="mbTudo">Carteira completa</button>` : ''}${alla ? `<button class="btn ghost" data-cli="${alla.id}">Ficha na Allve</button>` : ''}</div></div>
+      ${pc.hero({ lab: 'Patrimônio', valor: pc.brl(c.pl), sub: `${pc.sinal(delta, pc.brl)} no mês · ${pc.pct(c.pl / k.total * 100, 1)} da sua carteira MB`,
+        aloc: cls.map((g, i) => ({ nome: g.nome, v: g.v, cor: ['#BEA9F8', '#8B66F5', '#FFFFFF', '#DCCFFC', '#A58BF2'][i % 5], txt: pc.pct(g.v / c.pl * 100, 1) + ' · ' + pc.brl(g.v) })),
+        kpis: [kpi('No mês', c.rm, k.cdiM, tri(c.res, 0)), kpi('No ano', c.ra, (k.cdi || [])[1], tri(c.res, 1)), kpi('Em 12 meses', c.r12, k.cdi12, tri(c.res, 2)), { r: 'Recebido', v: pc.brl(receb), s: nReceb ? 'juros e amortizações de ' + U.plural(nReceb, 'ativo', 'ativos') : 'nenhum pagamento no período' }] })}
+      <div class="pc-duo pc-duo-w">
+        <section class="card pc-c"><div class="pc-ch"><h2>Patrimônio e rentabilidade mês a mês</h2><span class="muted small">últimos ${hist.length} meses</span></div>
+          ${pc.barrasMes(hist.map((x, i) => ({ rot: (x[0] || '').slice(0, 3).toLowerCase(), v: +x[4] || null, lbl: x[5] != null ? (+x[5]).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '', on: i === hist.length - 1 })),
+            hist.length ? `Barras: patrimônio no fim do mês (de ${pc.brlS(Math.min(...hist.map(x => +x[4] || 0)))} a ${pc.brlS(Math.max(...hist.map(x => +x[4] || 0)))}). Números: rentabilidade do mês em %.` : '')}</section>
+        <section class="card pc-c"><h2 class="pc-h2">Movimentações</h2>
+          <table class="av-mt"><thead><tr><th></th><th class="r">${mesNome(m.id).charAt(0).toUpperCase() + mesNome(m.id).slice(1)}</th><th class="r">No ano</th><th class="r">12 meses</th></tr></thead><tbody class="num">
+            <tr><td>Aportes</td>${[0, 1, 2].map(i => `<td class="r">${tri(c.ap, i) ? pc.brl(tri(c.ap, i)).replace('R$ ', '') : '0'}</td>`).join('')}</tr>
+            <tr><td>Resgates</td>${[0, 1, 2].map(i => `<td class="r">${tri(c.rg, i) ? '−' + pc.brl(tri(c.rg, i)).replace('R$ ', '') : '0'}</td>`).join('')}</tr>
+            <tr><td>Resultado</td>${[0, 1, 2].map(i => `<td class="r ${pc.cor(tri(c.res, i))}">${pc.sinal(tri(c.res, i), v => pc.brl(v).replace('R$ ', ''))}</td>`).join('')}</tr>
+            <tr><td>Rentabilidade</td>${[c.rm, c.ra, c.r12].map(v => `<td class="r">${pc.pct(v)}</td>`).join('')}</tr>
+            <tr class="t"><td>% do CDI</td>${[c.rm_cdi, c.ra_cdi, c.r12_cdi].map(v => `<td class="r ${v == null ? '' : v >= 100 ? 'pc-pos' : 'pc-neg'}">${v == null ? '—' : Math.round(v) + '%'}</td>`).join('')}</tr>
+          </tbody></table>
+          <p class="muted small pc-nota">Valores em R$.${(k.cdi || []).length ? ` CDI: mês ${pc.pct(k.cdi[0])} · ano ${pc.pct(k.cdi[1])} · 12 meses ${pc.pct(k.cdi[2])}.` : ''}</p></section>
+      </div>
+      <section class="card pc-c"><div class="pc-ch"><h2>Posições</h2><span class="muted small">${U.plural(ps.length, 'ativo', 'ativos')} · rentabilidade no mês e no ano · % do CDI no mês</span></div>
+        <div class="pc-tw"><table class="pc-tb pc-tbw"><thead><tr><th>Ativo</th><th>Taxa</th><th>Vencimento</th><th class="r">Saldo</th><th class="r">Peso</th><th class="r">Mês</th><th class="r">Ano</th><th class="r">Recebido</th></tr></thead><tbody>
+          ${grupos.map(g => `<tr class="pc-gr"><td colspan="8"><i class="pc-dot" style="background:${g.cor}"></i>${esc(g.nome)} · ${pc.brl(g.v)} · ${pc.pct(g.v / c.pl * 100, 1)}${g.ps.length > 1 ? ' · ' + g.ps.length + ' ativos' : ''}</td></tr>
+            ${g.ps.map(p => { const dv = dataVenc(p.venc); return `<tr data-mbat="${esc(p.ativo)}"><td class="pc-nm"><b>${esc(p.ativo)}</b><small>${[p.emissor || p.empresa, p.usd ? 'US$ ' + Math.round(p.usd).toLocaleString('pt-BR') : '', p.pa ? (/anterior/i.test(p.pa) ? 'há mais de 12 meses' : 'desde ' + p.pa) : ''].filter(Boolean).map(esc).join(' · ')}</small></td>
+              <td>${esc(p.taxa ? (/^\d+([.,]\d+)?%$/.test(p.taxa) ? p.taxa.replace('.', ',') + ' a.a.' : p.taxa) : '—')}</td><td class="num ${dv && dv <= k.ate6 ? 'pc-av' : ''}">${dv ? dBR(dv) : '—'}</td><td class="num r"><b>${pc.brl(p.saldo).replace('R$ ', '')}</b></td><td class="num r">${pc.pct(p.saldo / c.pl * 100, 1)}</td>
+              <td class="num r ${pc.cor(p.mes)}">${semRent(p) ? pc.chip('sem rentab.', 'al') : pc.pct(p.mes)}${p.classe === 'rf' && p.mes_bm != null && p.mes > 0 ? ` <span class="muted">· ${Math.round(p.mes_bm)}%</span>` : ''}</td><td class="num r">${pc.pct(p.ano)}</td><td class="num r">${+p.receb ? pc.brl(p.receb).replace('R$ ', '') : '<span class="muted">—</span>'}</td></tr>`; }).join('')}`).join('')}
+        </tbody></table></div></section>
+      ${conv.length ? `<section class="card pc-c pc-conv1"><h2 class="pc-h2">Para conversar com ${esc(curto(c.nome).split(' ')[0])}</h2><div class="pc-cl">${conv.map(t => `<div>${t}</div>`).join('')}</div></section>` : ''}`;
+    const sel = el.querySelector('#mbMesC'); if (sel) sel.onchange = () => { mesSel = sel.value; h.ir({ ...P, mes: sel.value }); };
+    const tudo = el.querySelector('#mbTudo'); if (tudo) tudo.onclick = () => h.ir({ produto: 'mb' });
+    el.querySelectorAll('[data-mbat]').forEach(r => r.onclick = () => modalAtivo(r.dataset.mbat, k, h));
+    h.ligarComum(el);
+  }
+
+  App.MBP = MB;
+})(window.App = window.App || {});
+
+</script>
+<script>
 /* js/ui/avenue.js */
 /* Avenue (2026.12.14): painel da carteira Avenue, no espírito do MB, a partir do PDF "Posição Consolidada" de cada cliente.
    Importação: o assessor escolhe um ou vários PDFs; a Allve lê o texto no navegador (pdf.js do jsDelivr, carregado só na hora),
@@ -11044,143 +11501,202 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   let mesAV = null, classeAV = '';
   AV.tela = (el, P, h) => { if (P.foco) return telaCliente(el, P, h); return telaCarteira(el, P, h); };
 
-  /* ---------- carteira completa ---------- */
+  /* ---------- carteira completa (2026.12.16: mesmo padrão do MB) ---------- */
+  const stA = { aba: 'cli', busca: '', classe: '', ordem: null };
+  const somaMov = (rs, k, i = 0) => rs.reduce((s, r) => s + ((r.mov[k] || [])[i] || 0), 0);
+  const eventosBonds = linhas => { const ev = []; linhas.forEach(x => { const bonds = (x.r.classes || []).flatMap(c => c.ativos).filter(a => /bond/i.test(a.tipo));
+    (x.r.juros || []).forEach(j => { if (j.v > 0) ev.push({ ref: j.ref, v: j.v, tipo: 'Juros', cli: x.cli, ativo: bonds.length === 1 ? ativoCurto(bonds[0]) : bonds.length ? U.plural(bonds.length, 'bond', 'bonds') : '' }); });
+    (x.r.venc || []).forEach(j => { if (j.v > 0) ev.push({ ref: j.ref, v: j.v, tipo: 'Vencimento', cli: x.cli, ativo: '' }); }); }); return ev.sort((a, b) => a.ref.localeCompare(b.ref)); };
+  const ativosDe = linhas => { const g = {}; linhas.forEach(x => (x.r.classes || []).forEach(c => c.ativos.forEach(a => { const k = a.cod || a.nome;
+    const o = g[k] = g[k] || { cod: a.cod, nome: ativoCurto(a), tipo: a.tipo, classe: c.nome, v: 0, custo: 0, cli: new Set(), sr: /bond/i.test(a.tipo) && semRating(x.r) }; o.v += a.vol || 0; if (a.pm != null && a.qtd != null) o.custo += a.pm * a.qtd; o.cli.add(x.cli.id); })));
+    return Object.values(g).map(o => ({ ...o, nCli: o.cli.size, varPct: o.custo ? (o.v / o.custo - 1) * 100 : null })).sort((a, b) => b.v - a.v); };
+  const tipoPt = t => /^ucits$/i.test(t) ? 'UCITS' : /^stocks?$/i.test(t) ? 'Ação' : /^bonds?$/i.test(t) ? 'Bond' : /etf/i.test(t) ? 'ETF' : t;
+
   function telaCarteira(el, P, h) {
-    const meses = AV.meses(); if (mesAV && !meses.includes(mesAV)) mesAV = null;
+    const pc = App.PC, meses = AV.meses(); if (mesAV && !meses.includes(mesAV)) mesAV = null;
     const ref = mesAV || meses[0] || null;
     const cts = AV.contratos();
     const linhas = ref ? cts.map(ct => ({ ct, cli: C().cliente(ct.clienteId), r: AV.retrato(ct, ref) })).filter(x => x.cli && x.r).sort((a, b) => b.r.bruto - a.r.bruto) : [];
     const semPdf = cts.filter(ct => !hist(ct).length).map(ct => ({ ct, cli: C().cliente(ct.clienteId) })).filter(x => x.cli);
-    const doMes = linhas.filter(x => x.r.ref === ref);
+    const doMes = linhas.filter(x => x.r.ref === ref), rs = doMes.map(x => x.r);
     const total = linhas.reduce((s, x) => s + x.r.bruto, 0);
     const cot = (App.Pat && ref && App.Pat.cotacao(ref)) || (linhas[0] && linhas[0].r.cot ? { v: linhas[0].r.cot } : null);
-    const cls = somaClasses(linhas.map(x => x.r)), nAt = linhas.reduce((s, x) => s + (x.r.classes || []).reduce((a, c) => a + c.ativos.length, 0), 0);
-    const somaMov = (k, i = 0) => doMes.reduce((s, x) => s + ((x.r.mov[k] || [])[i] || 0), 0);
-    const vm = somaMov('vm'), jd = somaMov('jd'), ap = somaMov('ap');
+    const cls = somaClasses(linhas.map(x => x.r)).map(c => ({ ...c, id: c.nome }));
+    const vm = somaMov(rs, 'vm'), jd = somaMov(rs, 'jd'), ap = somaMov(rs, 'ap'), ini = somaMov(rs, 'ini');
     const pond = f => { const xs = linhas.map(x => ({ v: f(x.r), p: x.r.bruto })).filter(x => x.v != null); const t = xs.reduce((s, x) => s + x.p, 0); return t ? xs.reduce((s, x) => s + x.v * x.p, 0) / t : null; };
-    const r12 = pond(r => r.rent && r.rent.cart ? r.rent.cart.total : null);
-    const bench = (linhas.find(x => x.r.rent) || {}).r; const rb = bench && bench.rent;
-    const ader = pond(r => r.ader ? r.ader.pct : null);
-    /* bonds: juros e vencimentos dos próximos 12 meses, por cliente */
-    const eventos = []; linhas.forEach(x => { const bonds = (x.r.classes || []).flatMap(c => c.ativos).filter(a => /bond/i.test(a.tipo));
-      (x.r.juros || []).forEach(j => { if (j.v > 0) eventos.push({ ref: j.ref, v: j.v, tipo: 'Juros', cli: x.cli, ativo: bonds.length === 1 ? ativoCurto(bonds[0]).split(' ').slice(0, 2).join(' ') : '' }); });
-      (x.r.venc || []).forEach(j => { if (j.v > 0) eventos.push({ ref: j.ref, v: j.v, tipo: 'Vencimento', cli: x.cli, ativo: '' }); }); });
-    eventos.sort((a, b) => a.ref.localeCompare(b.ref));
-    const totJ = eventos.filter(e => e.tipo === 'Juros').reduce((s, e) => s + e.v, 0), totV = eventos.filter(e => e.tipo !== 'Juros').reduce((s, e) => s + e.v, 0);
-    const bVol = linhas.map(x => ({ r: x.r, v: (x.r.bonds && x.r.bonds.faixas.reduce((s, f) => s + f.v, 0)) || 0 })).filter(x => x.v > 0 && x.r.bonds.yield != null);
-    const bT = bVol.reduce((s, x) => s + x.v, 0), yld = bT ? bVol.reduce((s, x) => s + x.r.bonds.yield * x.v, 0) / bT : null, dur = bT ? bVol.reduce((s, x) => s + (x.r.bonds.duration || 0) * x.v, 0) / bT : null;
-    const perfis = {}; linhas.forEach(x => { const p = x.r.perfil || '—'; perfis[p] = (perfis[p] || 0) + 1; });
-    /* para conversar */
+    const r12 = pond(r => r.rent && r.rent.cart ? r.rent.cart.total : null), rb = ((linhas.find(x => x.r.rent) || {}).r || {}).rent;
+    const ev = eventosBonds(linhas), totJ = ev.filter(e => e.tipo === 'Juros').reduce((s, e) => s + e.v, 0), totV = ev.filter(e => e.tipo !== 'Juros').reduce((s, e) => s + e.v, 0);
+    /* evolução: soma das posições de cada mês importado (até 12) */
+    const evo = meses.slice(0, 12).reverse().map(m => ({ ref: m, v: cts.reduce((s, ct) => { const r = AV.retrato(ct, m); return s + (r ? r.bruto : 0); }, 0) }));
+    const barras = Array.from({ length: Math.max(0, 12 - evo.length) }, () => ({ v: null })).concat(evo.map((x, i) => ({ v: x.v, rot: rotMes(x.ref) + ': ' + usd(x.v), on: i === evo.length - 1 })));
+    const at = ativosDe(linhas);
     const conc = linhas.map(x => ({ x, a: maiorAtivo(x.r) })).filter(o => o.a && o.a.peso >= 40).sort((a, b) => b.a.peso - a.a.peso);
     const gaps = linhas.flatMap(x => ((x.r.ader && x.r.ader.classes) || []).map(c => ({ x, c, g: c.sug - c.atual }))).filter(o => o.g >= 5).sort((a, b) => b.g - a.g);
     const parado = linhas.filter(x => (x.r.saldoBr || 0) > 0 || (x.r.saldoIntl || 0) > 0);
-    const ap1 = x => C().apelido(x.cli);
-    const fil = classeAV ? linhas.filter(x => (x.r.classes || []).some(c => c.nome === classeAV)) : linhas;
-    const doCls = (r, nm) => { const c = (r.classes || []).find(c => c.nome === nm); return c ? c.vol : 0; };
-
-    el.innerHTML = `${h.voltar('Gestão', {})}
+    const ap1 = x => C().apelido(x.cli).split(' ')[0];
+    const prox = ev[0];
+    const cab = `${h.voltar('Gestão', {})}
       <div class="page-h cs-head"><div class="cs-ico" aria-hidden="true">${UI.icon('globo')}</div><div><h1>Avenue</h1><p class="muted">Conta internacional · ${U.plural(linhas.length, 'cliente', 'clientes')}${ref ? ' · posição de ' + nomeMes(ref) + '/' + ref.slice(0, 4) : ''}${doMes.length ? ' · importado ' + U.fmtDateTime(doMes.map(x => x.r.importadoEm).sort().pop()) : ''}</p></div>
         <div class="page-act">${meses.length > 1 ? `<select id="avMes" class="sel" aria-label="Mês">${meses.map(m => `<option value="${m}"${m === ref ? ' selected' : ''}>${rotMes(m)}</option>`).join('')}</select>` : ''}
-          <button class="btn primary" id="avImp">${UI.icon('arquivo')}Importar posições (PDF)</button></div></div>
-      ${!linhas.length ? `<section class="card empty"><b>Importe a primeira posição da Avenue.</b><p>Baixe na Avenue o PDF "Posição Consolidada" de cada cliente e escolha todos de uma vez em "Importar posições". A Allve lê os PDFs aqui mesmo e mostra a prévia antes de gravar.</p></section>` : `
-      <section class="card cs-hero">
-        <div class="cs-main"><div><small class="cs-lab">Patrimônio na Avenue</small><b class="cs-big num">${usd(total)}</b>
-          <em>${cot ? '≈ ' + U.brlShort(total * cot.v) + ' (dólar a R$ ' + cot.v.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ') · ' : ''}${U.plural(linhas.length, 'cliente', 'clientes')} · ${U.plural(nAt, 'ativo', 'ativos')}</em></div>
-          ${barra(cls, cls.reduce((s, c) => s + c.v, 0))}
-          <div class="cs-chips"><button class="cs-chip${!classeAV ? ' on' : ''}" data-avcl="">Todas <span>${U.plural(nAt, 'ativo', 'ativos')}</span></button>${cls.map(c => `<button class="cs-chip${classeAV === c.nome ? ' on' : ''}" data-avcl="${esc(c.nome)}"><i style="background:${c.cor};border-radius:50%"></i>${esc(c.nome)} <span>${Math.round(c.v / (total || 1) * 100)}%</span></button>`).join('')}</div></div>
-        <div class="cs-side">
-          <div class="cs-k"><small class="cs-lab">Movimento em ${nomeMes(ref)}</small><b class="num ${cor(vm + jd)}">${usdSinal(vm + jd)}</b><em>variação de mercado${jd ? ' e juros' : ''} · aportes ${usd(ap)}${doMes.length < linhas.length ? ' · ' + (linhas.length - doMes.length) + ' sem o mês' : ''}</em></div>
-          <div class="cs-k"><small class="cs-lab">Rentabilidade em 12 meses</small><b class="num ${cor(r12)}">${r12 != null ? pctS(r12) : '—'}</b><em>${rb ? `S&amp;P 500 ${rb.sp ? pctS(rb.sp.total) : '—'} · S&amp;P Agg Bond ${rb.agg ? pctS(rb.agg.total) : '—'}` : ''}${linhas.length > 1 ? ' · média ponderada' : ''}</em></div>
-          <div class="cs-k cs-k-w"><div class="av-kh"><small class="cs-lab">Juros e vencimentos de bonds · 12 meses</small><b class="num">${usdS(totJ + totV)}</b></div>
-            ${eventos.length ? `<ul class="re-prox av-ev">${eventos.slice(0, 4).map(e => `<li data-avcli="${e.cli.id}"><b class="num">${MES[+e.ref.slice(5, 7) - 1].toLowerCase()} ${e.ref.slice(2, 4)}</b><span>${e.tipo} · ${esc(C().apelido(e.cli))}${e.ativo ? ' · ' + esc(e.ativo) : ''}</span><em class="num">${usdS(e.v)}</em></li>`).join('')}</ul>${eventos.length > 4 ? `<em>+ ${eventos.length - 4} outros</em>` : ''}` : '<em>Nenhum juro previsto.</em>'}
-            ${!totV ? '<em>Nenhum vencimento nos próximos 12 meses.</em>' : ''}</div>
-        </div></section>
-
-      <div class="av-kpis">
-        <div class="card av-kp av-kp-anel">${anel(ader, 'Aderência média ' + (ader != null ? Math.round(ader) + '%' : ''))}<div><small class="cs-lab">Aderência</small><em>à carteira recomendada pela Avenue${linhas.length === 1 && linhas[0].r.ader ? ' · ' + nivel(linhas[0].r.ader.nivel).toLowerCase() : linhas.length > 1 ? ' · média ponderada' : ''}</em></div></div>
-        <div class="card av-kp"><small class="cs-lab">Bonds</small><b class="num">${yld != null ? 'Yield ' + U.num(Math.round(yld * 10) / 10) + '% · ' + U.num(Math.round(dur * 10) / 10) + ' anos' : '—'}</b><em>${yld != null ? 'yield na compra e duration média' : 'nenhum bond na carteira'}</em></div>
-        <div class="card av-kp"><small class="cs-lab">Perfil dos clientes</small><b>${Object.entries(perfis).sort((a, b) => b[1] - a[1]).map(([p, n]) => esc(p) + ' ' + n).join(' · ')}</b><em>suitability que vem no relatório</em></div>
-        <div class="card av-kp"><small class="cs-lab">Atualização</small><b class="num">${doMes.length} de ${linhas.length + semPdf.length} em ${rotMes(ref).toLowerCase()}</b><em>clientes com a posição do mês importada</em></div>
-      </div>
-
-      <section class="card cs-card av-conv"><div class="re-lh"><h2>Para conversar</h2><span class="muted small">a Allve aponta pelos números do relatório</span></div>
-        <div class="av-cv">
-          ${conc.length ? `<div class="av-cvi ${conc[0].a.peso >= 50 ? 'al' : ''}" data-avcli="${conc[0].x.cli.id}"><small class="cs-lab">Concentração</small><b>${esc(ap1(conc[0].x))}: ${Math.round(conc[0].a.peso)}% num único ${/bond/i.test(conc[0].a.tipo) ? 'bond' : 'ativo'}${/bond/i.test(conc[0].a.tipo) && semRating(conc[0].x.r) ? ' sem rating' : ''}</b><p>${esc(ativoCurto(conc[0].a))}${conc[0].a.varPct != null ? ', ' + pct(Math.abs(conc[0].a.varPct), 1) + (conc[0].a.varPct < 0 ? ' abaixo' : ' acima') + ' do preço médio' : ''}.${conc.length > 1 ? ' Também: ' + conc.slice(1, 3).map(o => esc(ap1(o.x)) + ' ' + Math.round(o.a.peso) + '%').join(', ') + '.' : ''}</p></div>` : ''}
-          ${gaps.length ? `<div class="av-cvi" data-avcli="${gaps[0].x.cli.id}"><small class="cs-lab">Longe da carteira sugerida</small><b>${esc(nomeAd(gaps[0].c.nome))} ${Math.round(gaps[0].c.atual)}% × ${Math.round(gaps[0].c.sug)}% sugerido</b><p>${esc(ap1(gaps[0].x))}${gaps.filter(o => o.x === gaps[0].x).length > 1 ? ' · também abaixo em ' + gaps.filter(o => o.x === gaps[0].x).slice(1, 3).map(o => esc(nomeAd(o.c.nome).toLowerCase().replace(/^rf /, 'RF ')) + ' (' + Math.round(o.c.atual) + '% × ' + Math.round(o.c.sug) + '%)').join(' e ') : ''}${new Set(gaps.map(o => o.x)).size > 1 ? ' · mais ' + U.plural(new Set(gaps.map(o => o.x)).size - 1, 'cliente', 'clientes') + ' abaixo do sugerido' : ''}.</p></div>` : ''}
-          <div class="av-cvi"><small class="cs-lab">Dinheiro parado</small><b>${parado.length ? U.plural(parado.length, 'cliente', 'clientes') + ' com saldo sem investir' : 'Nenhum saldo em conta'}</b><p>${parado.length ? parado.slice(0, 3).map(x => esc(ap1(x)) + ' ' + [x.r.saldoIntl ? usdS(x.r.saldoIntl) : '', x.r.saldoBr ? U.brl(x.r.saldoBr) : ''].filter(Boolean).join(' + ')).join(' · ') : 'Aparece aqui quem tiver saldo no Brasil ou internacional sem investir.'}</p></div>
-        </div></section>
-
-      <section class="card cs-card"><div class="cs-th"><h2>Clientes na Avenue <span class="count">${fil.length}</span>${classeAV ? `<button class="re-fil" data-avcl="">${esc(classeAV)} ×</button>` : ''}</h2><span class="muted small">clique para abrir a carteira do cliente</span></div>
-        <div class="av-tw"><table class="av-tb"><thead><tr><th>Cliente</th><th>Perfil</th><th class="r">Patrimônio</th>${classeAV ? `<th class="r">Na classe</th>` : ''}<th class="r">No mês</th><th class="r">12 meses</th><th class="r">Aderência</th><th>Maior classe</th><th>Posição</th></tr></thead><tbody>
-          ${fil.map(x => { const r = x.r, mc = (r.classes || []).slice().sort((a, b) => b.vol - a.vol)[0], rm = r.rent && r.rent.cart ? r.rent.cart.m[r.rent.cart.m.length - 1] : null;
-            return `<tr data-avcli="${x.cli.id}"><td class="cs-nm"><b>${esc(x.cli.nome)}</b><small>${contaReal(r.conta) ? 'conta ' + esc(r.conta) : 'Avenue'}${r.ref !== ref ? ' · <span class="av-tag">mês anterior</span>' : ''}</small></td><td>${esc(r.perfil || '—')}</td>
-              <td class="num r"><b class="cs-v">${usd(r.bruto)}</b></td>${classeAV ? `<td class="num r">${usd(doCls(r, classeAV))}</td>` : ''}<td class="num r ${r.ref === ref ? cor(rm) : ''}">${r.ref === ref ? pctS(rm) : '—'}</td><td class="num r ${cor(r.rent && r.rent.cart && r.rent.cart.total)}">${r.rent && r.rent.cart ? pctS(r.rent.cart.total) : '—'}</td>
-              <td class="num r">${r.ader && r.ader.pct != null ? Math.round(r.ader.pct) + '% · ' + nivel(r.ader.nivel).toLowerCase() : '—'}</td><td>${mc ? esc(mc.nome) + ' ' + Math.round(mc.peso) + '%' : '—'}</td><td class="num">${dataBR(r.data)}</td></tr>`; }).join('')}
-          ${semPdf.map(x => `<tr data-cli="${x.cli.id}" class="off"><td class="cs-nm"><b>${esc(x.cli.nome)}</b><small>sem PDF importado</small></td><td>—</td><td class="num r">${x.ct.valor != null ? usd(+x.ct.valor) : '—'}</td>${classeAV ? '<td></td>' : ''}<td></td><td></td><td></td><td></td><td class="num">${x.ct.dataPosicao ? dataBR(x.ct.dataPosicao) : ''}</td></tr>`).join('')}
-        </tbody></table></div>
-        <p class="muted small av-nota">Quem não tiver a posição do mês aparece com a última conhecida e o selo "mês anterior".</p></section>`}
-
-      <section class="card av-imp"><div><h2>Como entra a posição do mês</h2><p>Baixe na Avenue o PDF "Posição Consolidada" de cada cliente e escolha todos de uma vez em "Importar posições". A Allve lê os PDFs no próprio navegador, reconhece o cliente pelo nome do arquivo e mostra a prévia antes de gravar. Cada mês fica guardado e o patrimônio entra no total da Gestão (Exterior).</p></div>
+          <button class="btn primary" id="avImp">${UI.icon('arquivo')}Importar posições (PDF)</button></div></div>`;
+    const comoEntra = `<section class="card av-imp"><div><h2>Como entra a posição do mês</h2><p>Baixe na Avenue o PDF "Posição Consolidada" de cada cliente e escolha todos de uma vez em "Importar posições". A Allve lê os PDFs no próprio navegador, reconhece o cliente pelo nome do arquivo e mostra a prévia antes de gravar. Cada mês fica guardado e o patrimônio entra no total da Gestão (Exterior).</p></div>
         <button class="btn ghost" id="avImp2">${UI.icon('arquivo')}Importar posições</button></section>`;
+    if (!linhas.length) { el.innerHTML = cab + `<section class="card empty"><b>Importe a primeira posição da Avenue.</b><p>Baixe na Avenue o PDF "Posição Consolidada" de cada cliente e escolha todos de uma vez em "Importar posições".</p></section>` + comoEntra; return ligarCart(el, P, h, null); }
+    const hero = pc.hero({ lab: 'Patrimônio na Avenue', valor: usd(total),
+      sub: `${cot ? '≈ ' + U.brlShort(total * cot.v) + ' (dólar a R$ ' + cot.v.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ') · ' : ''}${usdSinal(vm + jd + ap)} no mês`,
+      barras, rotBarras: evo.length > 1 ? [rotMes(evo[0].ref).toLowerCase() + ' · ' + usdS(evo[0].v), '', rotMes(ref).toLowerCase()] : ['a evolução vai se formando a cada PDF importado', rotMes(ref).toLowerCase()],
+      kpis: [
+        { r: 'Resultado em ' + nomeMes(ref), v: usdSinal(vm + jd), neg: vm + jd < 0, s: `${ini ? pctS((vm + jd) / ini * 100) + ' · ' : ''}variação de mercado${jd ? ' e juros' : ''}` },
+        { r: 'Rentabilidade em 12 meses', v: r12 != null ? pctS(r12) : '—', neg: r12 < 0, s: rb ? `S&amp;P 500 ${rb.sp ? pctS(rb.sp.total) : '—'} · Agg Bond ${rb.agg ? pctS(rb.agg.total) : '—'}${linhas.length > 1 ? ' · média ponderada' : ''}` : '' },
+        { r: 'Captação líquida no mês', v: ap ? usdSinal(ap) : 'US$ 0', neg: ap < 0, s: `aportes e resgates de ${U.plural(doMes.length, 'cliente', 'clientes')}` },
+        { r: 'Juros de bonds · 12 meses', v: usdS(totJ), s: `${prox ? MES[+prox.ref.slice(5, 7) - 1].toLowerCase() + '/' + prox.ref.slice(2, 4) + ' o próximo · ' : ''}${totV ? usdS(totV) + ' vencendo' : 'nenhum vencimento'}` }
+      ] });
+    const conv = [
+      conc.length ? { tipo: 'al', rot: 'Concentração', tit: `${esc(ap1(conc[0].x))}: ${Math.round(conc[0].a.peso)}% num ${/bond/i.test(conc[0].a.tipo) ? 'bond' : 'ativo'}${/bond/i.test(conc[0].a.tipo) && semRating(conc[0].x.r) ? ' sem rating' : ''}`, txt: `${esc(ativoCurto(conc[0].a))}${conc[0].a.varPct != null ? ' ' + pct(Math.abs(conc[0].a.varPct), 1) + (conc[0].a.varPct < 0 ? ' abaixo' : ' acima') + ' do preço médio' : ''}.${conc.length > 1 ? ' Também: ' + conc.slice(1, 3).map(o => esc(ap1(o.x)) + ' ' + Math.round(o.a.peso) + '%').join(', ') + '.' : ''}`, attr: ` data-avcli="${conc[0].x.cli.id}"` } : { rot: 'Concentração', tit: 'Nenhum ativo acima de 40%', txt: 'Ninguém com a carteira concentrada num ativo só.' },
+      prox ? { tipo: 'av', rot: 'Juros a receber', tit: `${usdS(prox.v)} em ${MES[+prox.ref.slice(5, 7) - 1].toLowerCase()}/${prox.ref.slice(2, 4)}`, txt: `${esc(ap1({ cli: prox.cli }))}${ev.length > 1 ? ' · ' + U.plural(ev.length - 1, 'outro pagamento', 'outros pagamentos') + ' em 12 meses' : ''}. ${totV ? usdS(totV) + ' vencendo.' : 'Nenhum vencimento em 12 meses.'}`, attr: ' data-pcab="jur" role="button" tabindex="0"' } : { rot: 'Juros a receber', tit: 'Nenhum nos próximos 12 meses', txt: '' },
+      gaps.length ? { rot: 'Longe da carteira sugerida', tit: `${esc(nomeAd(gaps[0].c.nome))} ${Math.round(gaps[0].c.atual)}% × ${Math.round(gaps[0].c.sug)}%`, txt: `${esc(ap1(gaps[0].x))}${gaps[0].x.r.ader && gaps[0].x.r.ader.pct != null ? ' · aderência ' + Math.round(gaps[0].x.r.ader.pct) + '% (' + nivel(gaps[0].x.r.ader.nivel).toLowerCase() + ')' : ''}${new Set(gaps.map(o => o.x)).size > 1 ? ' · mais ' + U.plural(new Set(gaps.map(o => o.x)).size - 1, 'cliente', 'clientes') : ''}.`, attr: ` data-avcli="${gaps[0].x.cli.id}"` } : { rot: 'Carteira sugerida', tit: 'Todos perto da sugerida', txt: '' },
+      { rot: 'Dinheiro parado', tit: parado.length ? U.plural(parado.length, 'cliente', 'clientes') + ' com saldo' : 'Nenhum saldo em conta', txt: parado.length ? parado.slice(0, 3).map(x => esc(ap1(x)) + ' ' + [x.r.saldoIntl ? usdS(x.r.saldoIntl) : '', x.r.saldoBr ? U.brl(x.r.saldoBr) : ''].filter(Boolean).join(' + ')).join(' · ') : 'Aparece aqui quem tiver saldo sem investir.' }
+    ];
+    el.innerHTML = cab + hero + `<div class="pc-duo">${pc.aloc({ cls, total: cls.reduce((s, c) => s + c.v, 0), fmt: v => usd(v), filtro: stA.classe })}
+        ${pc.rank({ titulo: 'Maiores ativos', dica: 'peso na carteira Avenue', rows: at.slice(0, 6).map(a => ({ id: a.cod, nome: a.nome, pct: a.v / total * 100, v: usdS(a.v), al: a.v / total * 100 > 10 })), attr: 'data-avat', nota: 'Vermelho: acima de 10% da carteira num ativo só.' })}</div>
+      ${pc.conversar(conv, 'Para conversar', 'a Allve aponta pelos números do relatório')}
+      <section class="card pc-c" id="avAbas"></section>${comoEntra}`;
+    ligarCart(el, P, h, { linhas, semPdf, ref, total, at, ev, cls });
+  }
 
+  function abasAV(d) {
+    const pc = App.PC, q = C().norm(stA.busca || ''), { linhas, semPdf, ref, total, at, ev, cls } = d;
+    const abas = [{ id: 'cli', rot: 'Clientes', n: linhas.length + semPdf.length }, { id: 'atv', rot: 'Ativos', n: at.length }, { id: 'cls', rot: 'Classes', n: cls.length }, { id: 'jur', rot: 'Juros e vencimentos' }];
+    const naCls = (r, nm) => { const c = (r.classes || []).find(c => c.nome === nm); return c ? c.vol : 0; };
+    let corpo = '';
+    if (stA.aba === 'cli') {
+      let rows = linhas.filter(x => (!stA.classe || naCls(x.r, stA.classe) > 0) && (!q || C().norm(x.cli.nome).includes(q)));
+      const rmes = r => r.rent && r.rent.cart ? r.rent.cart.m[r.rent.cart.m.length - 1] : null;
+      rows = pc.ordenar(rows, stA.ordem || { k: 'pl', d: -1 }, (x, k) => ({ nome: x.cli.nome, pl: x.r.bruto, pct: x.r.bruto, rm: rmes(x.r), r12: x.r.rent && x.r.rent.cart ? x.r.rent.cart.total : null, capt: (x.r.mov.ap || [])[0] || 0, cls: naCls(x.r, stA.classe) })[k]);
+      const cols = [{ id: 'nome', rot: 'Cliente', sort: 1 }, { id: 'pl', rot: 'Patrimônio', r: 1, sort: 1 }, ...(stA.classe ? [{ id: 'cls', rot: esc(stA.classe), r: 1, sort: 1 }] : []), { id: 'pct', rot: '% da carteira', r: 1, sort: 1 }, { id: 'rm', rot: 'Mês', r: 1, sort: 1 }, { id: 'r12', rot: '12 meses', r: 1, sort: 1 }, { id: 'capt', rot: 'Captação no mês', r: 1, sort: 1 }, { id: 'al', rot: 'Alocação' }, { id: 'at', rot: 'Atenção' }];
+      corpo = `<div class="pc-tw"><table class="pc-tb">${pc.th(cols, stA.ordem || { k: 'pl', d: -1 })}<tbody>${rows.map(x => { const r = x.r, rm = rmes(r), cp = (r.mov.ap || [])[0] || 0, ma = maiorAtivo(r);
+        const cl = (r.classes || []).slice().sort((a, b) => b.vol - a.vol).map((c, i) => ({ v: c.vol, cor: TONS[i % TONS.length] }));
+        const chips = []; if (ma && ma.peso >= 40) chips.push(pc.chip('concentração ' + Math.round(ma.peso) + '%', 'al')); if ((r.saldoBr || 0) + (r.saldoIntl || 0) > 0) chips.push(pc.chip('saldo parado', 'av')); if (r.ader && r.ader.pct != null && r.ader.pct < 60) chips.push(pc.chip('aderência ' + Math.round(r.ader.pct) + '%'));
+        return `<tr data-avcli="${x.cli.id}"><td class="pc-nm"><b>${esc(x.cli.nome)}</b><small>${esc(r.perfil || 'Avenue')}${r.ader && r.ader.pct != null ? ' · aderência ' + Math.round(r.ader.pct) + '%' : ''}${r.ref !== ref ? ' · <span class="av-tag">mês anterior</span>' : ''}</small></td><td class="num r"><b>${usd(r.bruto)}</b></td>${stA.classe ? `<td class="num r">${usd(naCls(r, stA.classe))}</td>` : ''}<td class="num r">${pct(r.bruto / total * 100, 1)}</td>
+          <td class="num r ${r.ref === ref ? cor(rm) : ''}">${r.ref === ref ? pctS(rm) : '—'}</td><td class="num r ${cor(r.rent && r.rent.cart && r.rent.cart.total)}">${r.rent && r.rent.cart ? pctS(r.rent.cart.total) : '—'}${r.rent && r.rent.sp ? ` <span class="muted">· S&amp;P ${pctS(r.rent.sp.total)}</span>` : ''}</td>
+          <td class="num r ${cor(cp)}">${cp ? usdSinal(cp) : '<span class="muted">—</span>'}</td><td>${pc.mini(cl)}</td><td class="pc-ats">${chips.join('')}</td></tr>`; }).join('')}
+        ${semPdf.filter(x => !q || C().norm(x.cli.nome).includes(q)).map(x => `<tr data-cli="${x.cli.id}" class="av-off"><td class="pc-nm"><b>${esc(x.cli.nome)}</b><small>sem PDF importado</small></td><td class="num r">${x.ct.valor != null ? usd(+x.ct.valor) : '—'}</td>${stA.classe ? '<td></td>' : ''}<td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
+        </tbody></table></div><p class="muted small pc-nota">Quem não tiver a posição do mês aparece com a última conhecida e o selo "mês anterior". Clique num cliente para abrir a carteira dele.</p>`;
+    } else if (stA.aba === 'atv') {
+      let rows = at.filter(a => (!stA.classe || a.classe === stA.classe) && (!q || C().norm([a.nome, a.cod, a.classe].join(' ')).includes(q)));
+      rows = pc.ordenar(rows, stA.ordem || { k: 'v', d: -1 }, (a, k) => ({ nome: a.nome, v: a.v, nCli: a.nCli, varPct: a.varPct })[k]);
+      const cols = [{ id: 'nome', rot: 'Ativo', sort: 1 }, { id: 't', rot: 'Tipo' }, { id: 'c', rot: 'Classe' }, { id: 'v', rot: 'Na carteira', r: 1, sort: 1 }, { id: 'p', rot: 'Peso', r: 1 }, { id: 'nCli', rot: 'Clientes', r: 1, sort: 1 }, { id: 'varPct', rot: 'Sobre o preço médio', r: 1, sort: 1 }];
+      corpo = `<div class="pc-tw"><table class="pc-tb">${pc.th(cols, stA.ordem || { k: 'v', d: -1 })}<tbody>${rows.map(a => `<tr data-avat="${esc(a.cod)}"><td class="pc-nm"><b>${esc(a.nome)}</b><small>${esc(a.cod || '')}${a.sr ? ' · sem rating' : ''}</small></td><td>${esc(tipoPt(a.tipo))}</td><td><i class="pc-dot" style="background:${(cls.find(c => c.nome === a.classe) || {}).cor || '#BEA9F8'}"></i>${esc(a.classe)}</td><td class="num r"><b>${usd(a.v)}</b></td><td class="num r ${a.v / total * 100 > 10 ? 'pc-neg' : ''}">${pct(a.v / total * 100, 1)}</td><td class="num r">${a.nCli}</td><td class="num r ${cor(a.varPct)}">${a.varPct != null ? pctS(a.varPct, 1) : 'n/d'}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nenhum ativo com esse filtro.</td></tr>'}</tbody></table></div>
+        <p class="muted small pc-nota">Clique num ativo para ver os clientes que têm.</p>`;
+    } else if (stA.aba === 'cls') {
+      const rows = cls.filter(c => !q || C().norm(c.nome).includes(q));
+      corpo = `<div class="pc-tw"><table class="pc-tb"><thead><tr><th>Classe</th><th class="r">Ativos</th><th class="r">Clientes</th><th class="r">Na carteira</th><th class="r">% da carteira</th><th></th></tr></thead><tbody>${rows.map(c => `<tr data-pccl="${esc(c.nome)}" style="cursor:pointer"><td><i class="pc-dot" style="background:${c.cor}"></i><b>${esc(c.nome)}</b></td><td class="num r">${c.n}</td><td class="num r">${c.clis}</td><td class="num r"><b>${usd(c.v)}</b></td><td class="num r">${pct(c.v / total * 100, 1)}</td><td class="pc-tbar"><span class="pc-trk"><i style="width:${(c.v / (cls[0] || { v: 1 }).v * 100).toFixed(1)}%;background:${c.cor}"></i></span></td></tr>`).join('')}</tbody></table></div>
+        <p class="muted small pc-nota">Clique numa classe para filtrar clientes e ativos.</p>`;
+    } else {
+      const rows = ev.filter(e => !q || C().norm([e.cli.nome, e.ativo].join(' ')).includes(q));
+      const porMes = {}; ev.forEach(e => porMes[e.ref] = (porMes[e.ref] || 0) + e.v); const ks = Object.keys(porMes).sort(), mx = Math.max(...Object.values(porMes), 1);
+      corpo = `${ks.length ? `<div class="pc-sem">${ks.map(k => `<div><b class="num">${usdS(porMes[k])}</b><i style="height:${Math.max(4, porMes[k] / mx * 110).toFixed(0)}px"></i><small>${rotMes(k).toLowerCase()}</small></div>`).join('')}</div>` : ''}
+        <h3 class="pc-h3">Próximos 12 meses</h3><div class="pc-tw"><table class="pc-tb"><thead><tr><th>Mês</th><th>Tipo</th><th>Cliente</th><th>Ativo</th><th class="r">Valor</th></tr></thead><tbody>
+        ${rows.map(e => `<tr data-avcli="${e.cli.id}"><td class="num"><b>${rotMes(e.ref).toLowerCase()}</b></td><td>${e.tipo}</td><td>${esc(e.cli.nome)}</td><td>${esc(e.ativo || '—')}</td><td class="num r"><b>${usd(e.v)}</b></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nenhum juro ou vencimento nos próximos 12 meses.</td></tr>'}</tbody></table></div>
+        <p class="muted small pc-nota">O relatório da Avenue traz juros e vencimentos de bonds por mês, para os 12 meses seguintes à posição.</p>`;
+    }
+    return pc.abas(abas, stA.aba, { ph: 'Buscar cliente ou ativo', v: stA.busca }) + corpo;
+  }
+
+  function modalAtivo(cod, d, h) {
+    const a = d.at.find(x => x.cod === cod); if (!a) return;
+    const rows = d.linhas.flatMap(x => (x.r.classes || []).flatMap(c => c.ativos.filter(y => y.cod === cod).map(y => ({ x, y }))));
+    UI.modal({ title: a.nome, size: 'md', body: `<p class="muted" style="margin:0 0 12px">${esc(a.cod || '')} · ${esc(tipoPt(a.tipo))} · ${esc(a.classe)} · ${usd(a.v)} na carteira Avenue</p>
+      <div class="pc-tw"><table class="pc-tb"><thead><tr><th>Cliente</th><th class="r">Qtd.</th><th class="r">P. médio</th><th class="r">P. atual</th><th class="r">Volume</th><th class="r">Peso na carteira dele</th><th class="r">Variação</th></tr></thead><tbody>
+      ${rows.map(({ x, y }) => `<tr data-avcli="${x.cli.id}" style="cursor:pointer"><td><b>${esc(x.cli.nome)}</b></td><td class="num r">${y.qtd != null ? y.qtd.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : '—'}</td><td class="num r">${y.pm != null ? usd(y.pm) : 'n/d'}</td><td class="num r">${y.pa != null ? usd(y.pa) : '—'}</td><td class="num r"><b>${usd(y.vol || 0)}</b></td><td class="num r">${pct(y.peso, 1)}</td><td class="num r ${cor(y.varPct)}">${y.varPct != null ? pctS(y.varPct, 1) : 'n/d'}</td></tr>`).join('')}</tbody></table></div>`,
+      footer: '<span class="grow"></span><button class="btn ghost" data-close>Fechar</button>',
+      onMount(el, api) { el.querySelectorAll('[data-avcli]').forEach(r => r.onclick = () => { api.close(); h.ir({ produto: 'avenue', foco: r.dataset.avcli }); }); } });
+  }
+
+  function ligarCart(el, P, h, d) {
     const recarrega = r => { if (r) mesAV = r; telaCarteira(el, P, h); };
     el.querySelector('#avImp').onclick = () => AV.escolherArquivos(recarrega);
-    el.querySelector('#avImp2').onclick = () => AV.escolherArquivos(recarrega);
+    const i2 = el.querySelector('#avImp2'); if (i2) i2.onclick = () => AV.escolherArquivos(recarrega);
     const sel = el.querySelector('#avMes'); if (sel) sel.onchange = () => { mesAV = sel.value; telaCarteira(el, P, h); };
-    el.querySelectorAll('[data-avcl]').forEach(b => b.onclick = () => { classeAV = classeAV === b.dataset.avcl ? '' : b.dataset.avcl; telaCarteira(el, P, h); });
-    el.querySelectorAll('[data-avcli]').forEach(b => b.onclick = () => h.ir({ produto: 'avenue', foco: b.dataset.avcli }));
+    if (d) {
+      const box = el.querySelector('#avAbas');
+      const liga = () => {
+        box.innerHTML = abasAV(d);
+        App.PC.ligar(box, stA, liga);
+        box.querySelectorAll('[data-pccl]').forEach(b => b.onclick = () => { stA.classe = stA.classe === b.dataset.pccl ? '' : b.dataset.pccl; stA.aba = 'cli'; telaCarteira(el, P, h); });
+        box.querySelectorAll('[data-avcli]').forEach(r => r.onclick = () => h.ir({ produto: 'avenue', foco: r.dataset.avcli }));
+        box.querySelectorAll('[data-avat]').forEach(r => r.onclick = () => modalAtivo(r.dataset.avat, d, h));
+      };
+      liga();
+      el.querySelectorAll('.pc-duo [data-pccl]').forEach(b => b.onclick = () => { stA.classe = stA.classe === b.dataset.pccl ? '' : b.dataset.pccl; if (stA.aba !== 'cli' && stA.aba !== 'atv') stA.aba = 'cli'; telaCarteira(el, P, h); });
+      el.querySelectorAll('.pc-duo [data-avat]').forEach(b => b.onclick = () => modalAtivo(b.dataset.avat, d, h));
+      el.querySelectorAll('.pc-cvi[data-avcli]').forEach(b => b.onclick = () => h.ir({ produto: 'avenue', foco: b.dataset.avcli }));
+      el.querySelectorAll('.pc-cvi[data-pcab]').forEach(b => b.onclick = () => { stA.aba = b.dataset.pcab; stA.ordem = null; liga(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    }
     h.ligarComum(el);
   }
 
-  /* ---------- carteira de um cliente ---------- */
+  /* ---------- carteira de um cliente (mesmo padrão do MB) ---------- */
   function telaCliente(el, P, h) {
-    const cli = C().cliente(P.foco), ct = cli && AV.doCliente(cli);
+    const pc = App.PC, cli = C().cliente(P.foco), ct = cli && AV.doCliente(cli);
     if (!cli || !ct) { el.innerHTML = `${h.voltar('Carteira Avenue', { produto: 'avenue' })}<section class="card empty"><b>Sem posição da Avenue para este cliente.</b><p>Importe o PDF "Posição Consolidada" dele na carteira Avenue.</p></section>`; return h.ligarComum(el); }
     const refs = hist(ct).map(x => x.ref).sort().reverse();
     const ref = refs.includes(P.mes) ? P.mes : refs.includes(mesAV) ? mesAV : refs[0];
     const r = AV.retrato(ct, ref);
     const cot = (App.Pat && App.Pat.cotacao(r.ref)) || (r.cot ? { v: r.cot } : null);
     const cls = (r.classes || []).slice().sort((a, b) => b.vol - a.vol).map((c, i) => ({ ...c, v: c.vol, cor: TONS[i % TONS.length] }));
-    const corDe = nm => (cls.find(c => c.nome === nm) || {}).cor || '#BEA9F8';
     const mv = r.mov || {}, M3 = k => mv[k] || [null, null, null];
     const movL = [['Saldo inicial', 'ini'], ['Aportes e resgates', 'ap'], ['Juros e dividendos', 'jd'], ['Variação de mercado', 'vm']];
     const fmtM = (v, k) => v == null ? '—' : `<span class="${k === 'ini' ? '' : cor(v)}">${k === 'ini' ? usd(v).replace('US$ ', '') : (v > 0 ? '+' : '') + usd(v).replace('US$ ', '')}</span>`;
     const rent = r.rent, nRent = rent ? rent.meses.length : 0;
     const juros = r.juros || [], mxJ = Math.max(...juros.map(j => j.v), 0), totJ = juros.reduce((s, j) => s + j.v, 0), totV = (r.venc || []).reduce((s, j) => s + j.v, 0);
     const ad = r.ader;
+    const totCart = AV.contratos().reduce((s, c) => { const x = AV.retrato(c, r.ref); return s + (x ? x.bruto : 0); }, 0);
+    const resM = (M3('vm')[0] || 0) + (M3('jd')[0] || 0), delta = resM + (M3('ap')[0] || 0);
+    const rm = rent && rent.cart ? rent.cart.m[rent.cart.m.length - 1] : null;
+    const h12 = hist(ct).slice().sort((a, b) => a.ref.localeCompare(b.ref)).slice(-12);
+    const ma = maiorAtivo(r), parado = (r.saldoBr || 0) + (r.saldoIntl || 0);
+    const conv = [];
+    if (ma && ma.peso >= 40) conv.push(`${pc.chip('concentração', 'al')} ${Math.round(ma.peso)}% em ${esc(ativoCurto(ma))}${/bond/i.test(ma.tipo) && semRating(r) ? ' (sem rating)' : ''}${ma.varPct != null ? ', ' + pct(Math.abs(ma.varPct), 1) + (ma.varPct < 0 ? ' abaixo' : ' acima') + ' do preço médio' : ''}.`);
+    if (ad) { const gs = ad.classes.filter(c => c.sug - c.atual >= 5).sort((a, b) => (b.sug - b.atual) - (a.sug - a.atual)); if (gs.length) conv.push(`${pc.chip('carteira sugerida')} abaixo do sugerido em ${gs.slice(0, 3).map(c => esc(nomeAd(c.nome).toLowerCase().replace(/^rf /, 'RF ')) + ' (' + Math.round(c.atual) + '% × ' + Math.round(c.sug) + '%)').join(', ')}.`); }
+    if (parado > 0) conv.push(`${pc.chip('saldo parado', 'av')} ${[r.saldoIntl ? usd(r.saldoIntl) : '', r.saldoBr ? U.brl(r.saldoBr) : ''].filter(Boolean).join(' + ')} sem investir.`);
+    if (juros.some(j => j.v > 0)) { const j = juros.find(x => x.v > 0); conv.push(`${pc.chip('juros', 'av')} ${usd(j.v)} em ${rotMes(j.ref).toLowerCase()}; ${usdS(totJ)} em 12 meses.`); }
     const voltarP = P.deCliente ? h.voltar('Voltar para ' + cli.nome, { cliente: cli.id }) : h.voltar('Carteira Avenue', { produto: 'avenue' });
     el.innerHTML = `${voltarP}
       <div class="page-h cs-head"><div class="cs-ico av-ini" aria-hidden="true">${esc((cli.nome || '?').split(' ').filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</div><div><h1>${esc(cli.nome)}</h1><p class="muted">${C().mkDot('Avenue', true)} Avenue${contaReal(r.conta) ? ' · conta ' + esc(r.conta) : ''}${r.perfil ? ' · perfil ' + esc(r.perfil) : ''} · posição de ${dataBR(r.data)}</p></div>
         <div class="page-act">${refs.length > 1 ? `<select id="avMesC" class="sel" aria-label="Mês">${refs.map(m => `<option value="${m}"${m === r.ref ? ' selected' : ''}>${rotMes(m)}</option>`).join('')}</select>` : ''}
-          <button class="btn ghost" data-cli="${cli.id}">Ficha na Allve</button></div></div>
-
-      <section class="card cs-hero">
-        <div class="cs-main"><div><small class="cs-lab">Patrimônio bruto</small><b class="cs-big num">${usd(r.bruto)}</b>
-          <em>${cot ? '≈ ' + U.brlShort(r.bruto * cot.v) : ''}${(r.saldoBr || 0) + (r.saldoIntl || 0) ? (cot ? ' · ' : '') + 'tem saldo sem investir' : (cot ? ' · ' : '') + 'tudo investido, sem saldo parado'}</em></div>
-          <div class="av-saldos"><div><small>Saldo no Brasil</small><b class="num">${U.brl(r.saldoBr || 0).replace(/^R\$ /, 'R$ ')}</b></div><div><small>Saldo internacional</small><b class="num">${usd(r.saldoIntl || 0)}</b></div><div><small>Total investido</small><b class="num">${usd(r.investido != null ? r.investido : r.bruto)}</b></div></div>
-          ${cls.length ? barra(cls, cls.reduce((s, c) => s + c.v, 0)) + `<div class="av-leg">${cls.map(c => `<span><i style="background:${c.cor}"></i><span>${esc(c.nome)}</span><b class="num">${usd(c.v)}</b></span>`).join('')}</div>` : ''}</div>
-        <div class="cs-side av-mov"><div class="cs-k-w"><small class="cs-lab">Movimentações</small>
+          ${!P.deCliente ? `<button class="btn ghost" id="avTudo">Carteira completa</button>` : ''}<button class="btn ghost" data-cli="${cli.id}">Ficha na Allve</button></div></div>
+      ${pc.hero({ lab: 'Patrimônio bruto', valor: usd(r.bruto), sub: `${cot ? '≈ ' + U.brlShort(r.bruto * cot.v) + ' · ' : ''}${usdSinal(delta)} no mês${totCart ? ' · ' + pct(r.bruto / totCart * 100, 1) + ' da sua carteira Avenue' : ''}`,
+        aloc: cls.map((c, i) => ({ nome: c.nome, v: c.v, cor: ['#BEA9F8', '#8B66F5', '#FFFFFF', '#DCCFFC', '#A58BF2'][i % 5], txt: pct(c.peso, 1) + ' · ' + usdS(c.v) })),
+        kpis: [
+          { r: 'No mês', v: rm != null ? pctS(rm) : '—', neg: rm < 0, s: `${usdSinal(resM)}${rent && rent.sp ? ' · S&amp;P ' + pctS(rent.sp.m[rent.sp.m.length - 1]) : ''}` },
+          { r: 'Em 12 meses', v: rent && rent.cart ? pctS(rent.cart.total) : '—', neg: rent && rent.cart && rent.cart.total < 0, s: rent ? `S&amp;P 500 ${rent.sp ? pctS(rent.sp.total) : '—'} · Agg Bond ${rent.agg ? pctS(rent.agg.total) : '—'}` : '' },
+          { r: 'Saldo sem investir', v: parado ? usd(r.saldoIntl || 0) : 'US$ 0', s: parado ? (r.saldoBr ? '+ ' + U.brl(r.saldoBr) + ' no Brasil' : 'saldo internacional') : 'tudo investido' },
+          { r: 'Juros de bonds · 12 meses', v: usdS(totJ), s: totV ? usdS(totV) + ' vencendo' : 'nenhum vencimento' }
+        ] })}
+      <div class="pc-duo pc-duo-w">
+        <section class="card pc-c"><div class="pc-ch"><h2>Patrimônio e rentabilidade mês a mês</h2><span class="muted small">${h12.length > 1 ? 'meses importados' : 'a cada PDF importado'}</span></div>
+          ${pc.barrasMes(Array.from({ length: Math.max(0, 12 - h12.length) }, () => ({ rot: '', v: null, lbl: '' })).concat(h12.map((x, i) => ({ rot: MES[+x.ref.slice(5, 7) - 1].toLowerCase(), v: x.bruto, lbl: x.rent && x.rent.cart ? pctS(x.rent.cart.m[x.rent.cart.m.length - 1]).replace('%', '') : '', on: i === h12.length - 1 }))),
+            h12.length > 1 ? `Barras: patrimônio no fim do mês (de ${usdS(Math.min(...h12.map(x => x.bruto)))} a ${usdS(Math.max(...h12.map(x => x.bruto)))}). Números: rentabilidade do mês em %.` : 'A evolução vai se formando a cada PDF importado. A rentabilidade mês a mês dos últimos meses está logo abaixo, no gráfico contra o S&amp;P 500.')}</section>
+        <section class="card pc-c av-mov"><h2 class="pc-h2">Movimentações</h2>
           <table class="av-mt"><thead><tr><th></th><th class="r">${nomeMes(r.ref).charAt(0).toUpperCase() + nomeMes(r.ref).slice(1)}</th><th class="r">No ano</th><th class="r">12 meses</th></tr></thead><tbody class="num">
             ${movL.map(([n, k]) => `<tr><td>${n}</td>${M3(k).map(v => `<td class="r">${fmtM(v, k)}</td>`).join('')}</tr>`).join('')}
             <tr class="t"><td>Saldo final</td>${M3('fim').map(v => `<td class="r">${v == null ? '—' : usd(v).replace('US$ ', '')}</td>`).join('')}</tr></tbody></table>
-          <em>Valores em US$.${(M3('ini')[1] === 0 && (M3('ap')[1] || 0) > 0) ? ' Conta aberta neste ano: o patrimônio entrou como aporte.' : ''}</em></div></div>
-      </section>
-
-      ${rent && nRent ? `<section class="card cs-card"><div class="re-lh"><h2>Rentabilidade acumulada × referências</h2><div class="av-lgs">${legenda(rent)}</div></div>
+          <em>Valores em US$.${(M3('ini')[1] === 0 && (M3('ap')[1] || 0) > 0) ? ' Conta aberta neste ano: o patrimônio entrou como aporte.' : ''}</em></section>
+      </div>
+      ${rent && nRent ? `<section class="card pc-c"><div class="pc-ch"><h2>Rentabilidade acumulada × referências</h2><div class="av-lgs">${legenda(rent)}</div></div>
         <div class="av-rent">${grafico(rent)}
           <div class="av-rt"><table class="av-mt"><thead><tr><th>Mês</th><th class="r">Carteira</th><th class="r">S&amp;P 500</th><th class="r">Agg Bond</th></tr></thead><tbody class="num">
             ${rent.meses.map((m, i) => `<tr><td>${MES[+m.slice(5, 7) - 1].charAt(0) + MES[+m.slice(5, 7) - 1].slice(1).toLowerCase()}</td><td class="r ${rent.cart ? cor(rent.cart.m[i]) : ''}">${rent.cart ? pctS(rent.cart.m[i]) : '—'}</td><td class="r">${rent.sp ? pctS(rent.sp.m[i]) : '—'}</td><td class="r">${rent.agg ? pctS(rent.agg.m[i]) : '—'}</td></tr>`).join('')}
             <tr class="t"><td>12 meses</td><td class="r ${rent.cart ? cor(rent.cart.total) : ''}">${rent.cart ? pctS(rent.cart.total) : '—'}</td><td class="r">${rent.sp ? pctS(rent.sp.total) : '—'}</td><td class="r">${rent.agg ? pctS(rent.agg.total) : '—'}</td></tr></tbody></table></div></div></section>` : ''}
-
-      ${cls.length ? `<section class="card cs-card"><div class="re-lh"><h2>Posições</h2><span class="muted small">${U.plural(cls.reduce((s, c) => s + c.ativos.length, 0), 'ativo', 'ativos')} · valores em US$ · variação sobre o preço médio</span></div>
-        <div class="av-tw"><table class="av-tb av-pos-tb"><thead><tr><th>Ativo</th><th>Tipo</th><th class="r">P. médio</th><th class="r">P. atual</th><th class="r">Qtd.</th><th class="r">Variação</th><th class="r">Volume</th><th class="r">Peso</th></tr></thead><tbody>
-          ${cls.map(c => `<tr class="av-gr"><td colspan="8"><i style="background:${c.cor}"></i>${esc(c.nome)} · ${usd(c.vol)} · ${pct(c.peso, 1)}</td></tr>
-            ${c.ativos.map(a => `<tr><td class="cs-nm"><b>${esc(ativoCurto(a))}</b><small>${esc(a.cod)}${/bond/i.test(a.tipo) && semRating(r) ? ' · sem rating' : ''}</small></td><td>${esc(/^ucits$/i.test(a.tipo) ? 'UCITS' : /^stocks?$/i.test(a.tipo) ? 'Ação' : /^bonds?$/i.test(a.tipo) ? 'Bond' : a.tipo)}</td>
+      ${cls.length ? `<section class="card pc-c"><div class="pc-ch"><h2>Posições</h2><span class="muted small">${U.plural(cls.reduce((s, c) => s + c.ativos.length, 0), 'ativo', 'ativos')} · valores em US$ · variação sobre o preço médio</span></div>
+        <div class="pc-tw"><table class="pc-tb pc-tbw"><thead><tr><th>Ativo</th><th>Tipo</th><th class="r">P. médio</th><th class="r">P. atual</th><th class="r">Qtd.</th><th class="r">Variação</th><th class="r">Volume</th><th class="r">Peso</th></tr></thead><tbody>
+          ${cls.map(c => `<tr class="pc-gr"><td colspan="8"><i class="pc-dot" style="background:${c.cor}"></i>${esc(c.nome)} · ${usd(c.vol)} · ${pct(c.peso, 1)}${c.ativos.length > 1 ? ' · ' + c.ativos.length + ' ativos' : ''}</td></tr>
+            ${c.ativos.map(a => `<tr><td class="pc-nm"><b>${esc(ativoCurto(a))}</b><small>${esc(a.cod)}${/bond/i.test(a.tipo) && semRating(r) ? ' · sem rating' : ''}</small></td><td>${esc(tipoPt(a.tipo))}</td>
               <td class="num r">${a.pm != null ? a.pm.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : 'n/d'}</td><td class="num r">${a.pa != null ? a.pa.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '—'}</td><td class="num r">${a.qtd != null ? a.qtd.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : '—'}</td>
               <td class="num r ${cor(a.varPct)}">${a.varPct != null ? pctS(a.varPct, 1) + ' · ' + (a.varUsd > 0 ? '+' : a.varUsd < 0 ? '−' : '') + Math.abs(a.varUsd || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : 'n/d'}</td>
               <td class="num r"><b>${(a.vol || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</b></td><td class="num r">${pct(a.peso, 1)}</td></tr>`).join('')}`).join('')}
         </tbody></table></div></section>` : ''}
-
       <div class="cs-duo">
         ${juros.length || (r.bonds && r.bonds.yield != null) ? `<section class="card cs-card"><div class="re-lh"><h2>Bonds · próximos 12 meses</h2><b class="num av-hv">${usdS(totJ)} em juros</b></div>
           ${juros.length ? `<div class="av-cols">${juros.map(j => `<div title="${rotMes(j.ref)}: ${usd(j.v)}">${j.v > 0 ? `<b class="num">${Math.round(j.v).toLocaleString('pt-BR')}</b>` : ''}<i style="height:${j.v > 0 ? Math.max(8, j.v / (mxJ || 1) * 80) : 3}px${j.v > 0 ? '' : ';background:var(--track)'}"></i><small>${MES[+j.ref.slice(5, 7) - 1].toLowerCase()}</small></div>`).join('')}</div>` : ''}
@@ -11191,8 +11707,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
           <div class="av-lgs"><span class="av-lg"><i style="background:var(--accent);height:8px"></i>Atual</span><span class="av-lg"><i style="background:#D9D2E8;height:8px"></i>Sugerida${r.perfil ? ' (' + esc(r.perfil) + ')' : ''}</span></div>
           <div class="av-ad">${ad.classes.map(c => `<div><span>${esc(nomeAd(c.nome))}</span><span class="av-adb"><i style="width:${Math.max(c.atual, .8)}%"></i><i class="s" style="width:${Math.max(c.sug, .8)}%"></i></span><span class="num"><b>${Math.round(c.atual)}%</b> × ${Math.round(c.sug)}%</span></div>`).join('')}</div>
           <p class="muted small av-nota">A carteira sugerida é a do Comitê de Alocação da Avenue para o perfil do cliente.</p></section>` : ''}
-      </div>`;
+      </div>
+      ${conv.length ? `<section class="card pc-c pc-conv1"><h2 class="pc-h2">Para conversar com ${esc(C().apelido(cli).split(' ')[0])}</h2><div class="pc-cl">${conv.map(t => `<div>${t}</div>`).join('')}</div></section>` : ''}`;
     const sel = el.querySelector('#avMesC'); if (sel) sel.onchange = () => h.ir({ ...P, mes: sel.value });
+    const tudo = el.querySelector('#avTudo'); if (tudo) tudo.onclick = () => h.ir({ produto: 'avenue' });
     h.ligarComum(el);
   }
 
@@ -11229,7 +11747,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (P.xp) return xpBase(el);
     if (P.todos) return todos(el);
     if (P.patrimonio && App.PatView) return App.PatView.tela(el, P, { voltar, ligarComum, ir });
-    if (P.produto === 'mb') return mb(el);
+    if (P.produto === 'mb') return App.MBP ? App.MBP.tela(el, P, { voltar, ligarComum, ir }) : mb(el);
     if (P.produto === 'avenue' && App.AV) return App.AV.tela(el, P, { voltar, ligarComum, ir });
     if (P.produto) return produto(el);
     return inicio(el);
