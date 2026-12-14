@@ -2805,6 +2805,36 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .pc-tb .pc-nm { min-width: 210px; }
 @media (max-width: 640px) { .pc-tb .pc-nm { min-width: 150px; } }
 
+/* ---------- Ficha do cliente · patrimônio (2026.12.17): rosca das classes e exterior por plataforma ---------- */
+.pf-dois { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 900px) { .pf-dois { grid-template-columns: minmax(0, 1fr); } }
+.pf-bx { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; background: var(--surface); }
+.pf-bh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pf-bh h3 { margin: 0; flex: 1; font-family: var(--display); font-size: 15px; color: var(--ink); }
+.pf-cl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pf-rosca { width: 240px; height: 240px; flex: none; margin: 0 auto; font-family: var(--body); }
+.pf-rosca circle[data-pfg] { cursor: pointer; transition: stroke-width .15s; }
+.pf-rn { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; }
+.pf-rp { font-family: var(--display); font-size: 26px; font-weight: 700; fill: var(--ink); }
+.pf-rv { font-size: 13px; fill: var(--muted); }
+.pf-leg { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pf-lg { display: grid; grid-template-columns: 5px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid #EEEAF6; border-radius: 12px; padding: 9px 12px; cursor: pointer; min-height: 48px; }
+.pf-lg:hover { border-color: #BEA9F8; }
+.pf-lg.on { border-color: var(--gc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gc) 16%, transparent); }
+.pf-lb { width: 5px; height: 32px; border-radius: 3px; background: var(--gc); }
+.pf-lt { min-width: 0; } .pf-lt b { display: block; font-size: 14.5px; }
+.pf-lt small { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-lv { text-align: right; } .pf-lv b { display: block; font-size: 14.5px; } .pf-lv small { display: block; font-size: 12.5px; color: var(--muted); }
+.pf-on { display: flex; flex-direction: column; gap: 14px; }
+.pf-or { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: 10px; align-items: center; font-size: 14.5px; }
+.pf-or > span { min-width: 0; } .pf-or i, .pf-os i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.pf-or > small, .pf-os > div > small { text-align: right; }
+.pf-ot { display: block; height: 7px; border-radius: 999px; background: #ECE7F6; overflow: hidden; margin-top: 5px; }
+.pf-ot i { display: block; height: 100%; border-radius: 999px; }
+.pf-os { margin: 8px 0 0 4px; padding-left: 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.pf-os > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: 10px; font-size: 13.5px; }
+.pf-os i { width: 8px; height: 8px; margin-right: 6px; }
+
 </style>
 
 <div class="app">
@@ -2847,7 +2877,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.16 · Central';
+window.DONNA_VERSAO = '2026.12.17 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4433,6 +4463,11 @@ App.ICONES = {
     if (l.intl) add('Internacional', l.intl.pl);
     if (l.pz) { add('Previdência', l.pz.prev); add('Zentis', l.pz.zen); }
     const usdR = l.intl ? l.intl.pl : 0, brl = l.total - usdR;
+    /* 2026.12.17: exterior aberto por plataforma (Avenue, Investors Trust, StoneX, Dominion), em US$ e em R$ pela mesma conversão do total */
+    const NOME_INTL = { ita: 'Investors Trust (ITA)', avenue: 'Avenue', stonex: 'StoneX', dominion: 'Dominion' };
+    const intlUsd = {}; P.INTL.forEach(pid => C().contratos({ clienteId: cli.id, produto: pid }).forEach(ct => { const p = posCt(ct, ref); if (p) intlUsd[pid] = (intlUsd[pid] || 0) + p.v; }));
+    const totUsd = Object.values(intlUsd).reduce((s, v) => s + v, 0);
+    const intlDet = Object.entries(intlUsd).filter(([, v]) => v > 0).map(([pid, v]) => ({ pid, nome: NOME_INTL[pid] || pid, usd: v, v: totUsd ? usdR * v / totUsd : 0, cor: (C().PALETA || {})[pid] || '#1B5E8C' })).sort((a, b) => b.usd - a.usd);
     /* fora: o que o Mapa 360 registrou como "mapeado" (com outro) em áreas de investimento, com valor */
     const fora = Object.entries(cli.mapa || {}).filter(([a, m]) => P.AREAS_INV.includes(a) && m && m.sit === 'mapeado' && +m.valor > 0).map(([a, m]) => ({ area: a, onde: m.onde || '', valor: +m.valor }));
     const ctsAtivos = pid => C().contratos({ clienteId: cli.id, produto: pid });
@@ -4440,7 +4475,7 @@ App.ICONES = {
     const capital = ctsAtivos('vida').reduce((s, x) => s + (+x.capital || 0), 0), nVida = ctsAtivos('vida').length;
     return { ref, cot, l, total: l.total, brl, usd: l.intl ? l.intl.usd : 0, usdR, classes: Object.entries(classes).sort((a, b) => b[1] - a[1]),
       plats: P.PLATS.map(p => ({ ...p, v: l[p.id] ? l[p.id].pl : 0, repetido: l[p.id] ? l[p.id].repetido : false, refPos: l[p.id] ? l[p.id].ref : null })).filter(p => p.v > 0),
-      fora, foraTot: fora.reduce((s, x) => s + x.valor, 0), consorcio, nCons, capital, nVida, meta: +cli.metaPatrimonio || 0 };
+      intlDet, fora, foraTot: fora.reduce((s, x) => s + x.valor, 0), consorcio, nCons, capital, nVida, meta: +cli.metaPatrimonio || 0 };
   };
 
   App.Pat = P;
@@ -9993,6 +10028,59 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const COR_BRL = '#6E3FF0', COR_USD = '#E08A1E', COR_CLASSE = '#6E3FF0';
   const pct = (v, t) => t ? Math.round(v / t * 100) + '%' : '—';
   const meterList = (rows, total) => `<ul class="pf-ml">${rows.map(r => `<li title="${U.esc(r.nome)}: ${U.brl(r.v)} (${pct(r.v, total)})"><span class="pf-ml-n"><i style="background:${r.cor}"></i>${U.esc(r.nome)}${r.nota ? `<small>${U.esc(r.nota)}</small>` : ''}</span><span class="pf-ml-b"><b style="width:${total ? Math.max(r.v / total * 100, 1.5) : 0}%;background:${r.cor}"></b></span><span class="pf-ml-v">${U.brlShort(r.v)}<small>${pct(r.v, total)}</small></span></li>`).join('')}</ul>`;
+  /* 2026.12.17: classes em 5 a 7 grupos numa rosca; "Onde está" com o exterior aberto por plataforma */
+  const GRUPOS = [
+    { id: 'fundos', nome: 'Fundos', cor: '#6E3FF0', de: k => /^fundos/i.test(k) },
+    { id: 'rf', nome: 'Renda fixa', cor: '#2F6FE4', de: k => /^renda fixa/i.test(k) || /^caixa$/i.test(k) },
+    { id: 'intl', nome: 'Internacional', cor: '#12A39A', de: k => /^internacional$/i.test(k) },
+    { id: 'rv', nome: 'Renda variável', cor: '#F08A24', de: k => /^renda vari/i.test(k) },
+    { id: 'alt', nome: 'Alternativos', cor: '#D6457A', de: k => /^(startups|cripto|zentis)$/i.test(k) },
+    { id: 'prev', nome: 'Previdência', cor: '#B8892E', de: k => /^previd/i.test(k) },
+    { id: 'out', nome: 'Outros e sem detalhe', cor: '#9A94AE', de: () => true }
+  ];
+  const curtoCls = (k, g) => { const t = k.replace(/^renda fixa\s*/i, '').replace(/^\((.*)\)$/, '$1'); if (g.id === 'fundos' && /imobili/i.test(k)) return 'imobiliários'; return g.id === 'rf' && t ? t.replace(/^./, c => c.toLowerCase()) : k.toLowerCase(); };
+  const gruposDe = x => {
+    const gs = GRUPOS.map(g => ({ ...g, v: 0, itens: [] }));
+    x.classes.forEach(([k, v]) => { const g = gs.find(g => g.de(k)); g.v += v; g.itens.push([k, v]); });
+    if (x.intlDet && x.intlDet.length) { const g = gs.find(g => g.id === 'intl'); g.nota = x.intlDet.map(d => d.nome.replace(/ \(ITA\)$/, '')).join(' e '); }
+    return gs.filter(g => g.v > 0).sort((a, b) => b.v - a.v);
+  };
+  const vS = v => v >= 10000 ? U.brlShort(v) : U.brl(v);
+  /* rosca: anel fino, pontas arredondadas, espaço entre fatias, % fora da fatia */
+  const rosca = (gs, tot, sel) => {
+    const R = 80, C = 2 * Math.PI * R, cx = 130, gap = gs.length > 1 ? 26 : 0;
+    let acc = 0, arcos = '', rot = '';
+    gs.forEach((g, i) => {
+      const seg = g.v / tot * C, len = Math.max(seg - gap, .5), on = i === sel;
+      arcos += `<circle data-pfg="${i}" cx="${cx}" cy="${cx}" r="${R}" stroke="${g.cor}" stroke-width="${on ? 28 : 20}" stroke-dasharray="${len.toFixed(1)} ${(C - len).toFixed(1)}" stroke-dashoffset="${(-(acc + gap / 2)).toFixed(1)}"><title>${U.esc(g.nome)}: ${U.brl(g.v)}</title></circle>`;
+      const a = (acc + seg / 2) / C * 2 * Math.PI, lx = cx + 110 * Math.sin(a), ly = cx - 110 * Math.cos(a) + 4.5;
+      if (g.v / tot >= .03) rot += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${g.cor}">${Math.round(g.v / tot * 100)}%</text>`;
+      acc += seg;
+    });
+    const g = gs[sel];
+    return `<svg class="pf-rosca" viewBox="0 0 260 260" role="img" aria-label="Classes de ativo: ${gs.map(g => U.esc(g.nome) + ' ' + Math.round(g.v / tot * 100) + '%').join(', ')}">
+      <circle cx="${cx}" cy="${cx}" r="${R}" fill="none" stroke="#F3F0FA" stroke-width="22"/>
+      <g transform="rotate(-90 ${cx} ${cx})" fill="none" stroke-linecap="${gs.length > 1 ? 'round' : 'butt'}">${arcos}</g>
+      <g class="pf-rot" font-size="13" font-weight="700" text-anchor="middle">${rot}</g>
+      <text class="pf-rn" x="${cx}" y="118" text-anchor="middle" fill="${g.cor}">${U.esc(g.nome.toUpperCase())}</text>
+      <text class="pf-rp" x="${cx}" y="146" text-anchor="middle">${Math.round(g.v / tot * 100)}%</text>
+      <text class="pf-rv" x="${cx}" y="165" text-anchor="middle">${vS(g.v)}</text></svg>`;
+  };
+  const classesHTML = x => {
+    const gs = gruposDe(x), tot = gs.reduce((s, g) => s + g.v, 0) || 1;
+    return `<div class="pf-bx" data-pfgs='${JSON.stringify(gs.map(g => ({ n: g.nome, c: g.cor, p: Math.round(g.v / tot * 100), v: vS(g.v) }))).replace(/'/g, '&#39;')}'>
+      <div class="pf-bh"><h3>Classes de ativo</h3><span class="muted small">clique num grupo</span></div>
+      <div class="pf-cl">${rosca(gs, tot, 0)}
+        <div class="pf-leg">${gs.map((g, i) => `<button class="pf-lg${i === 0 ? ' on' : ''}" data-pfg="${i}" style="--gc:${g.cor}"><span class="pf-lb"></span><span class="pf-lt"><b>${U.esc(g.nome)}</b><small>${g.nota ? U.esc(g.nota) : g.itens.length > 1 || (g.itens[0] && g.itens[0][0] !== g.nome) ? g.itens.sort((a, b) => b[1] - a[1]).map(([k, v]) => U.esc(curtoCls(k, g)) + ' ' + vS(v)).join(' · ') : ''}</small></span><span class="pf-lv"><b class="num">${vS(g.v)}</b><small class="num">${Math.round(g.v / tot * 100)}%</small></span></button>`).join('')}</div>
+      </div></div>`;
+  };
+  const ondeHTML = (x, P) => {
+    const mx = Math.max(...x.plats.map(p => p.v), 1);
+    return `<div class="pf-bx"><div class="pf-bh"><h3>Onde está</h3><span class="muted small">${U.plural(x.plats.length, 'instituição', 'instituições')}</span></div>
+      <div class="pf-on">${x.plats.slice().sort((a, b) => b.v - a.v).map(p => `<div class="pf-oi"><div class="pf-or"><span><i style="background:${p.cor}"></i><b>${U.esc(p.nome)}</b>${p.id === 'intl' && x.usd ? ` <small class="muted">${usd(x.usd)}</small>` : ''}${p.repetido ? ` <small class="muted">posição de ${P.rotulo(p.refPos).toLowerCase()}</small>` : ''}</span><b class="num">${U.brlShort(p.v)}</b><small class="num muted">${pct(p.v, x.total)}</small></div>
+        <span class="pf-ot"><i style="width:${(p.v / mx * 100).toFixed(1)}%;background:${p.cor}"></i></span>
+        ${p.id === 'intl' && x.intlDet && x.intlDet.length ? `<div class="pf-os">${x.intlDet.map(d => `<div><span><i style="background:${d.cor}"></i>${U.esc(d.nome)} <small class="muted">· ${usd(d.usd)}</small></span><span class="num">${U.brlShort(d.v)}</span><small class="num muted">${pct(d.v, x.total)}</small></div>`).join('')}</div>` : ''}</div>`).join('')}</div></div>`;
+  };
   PV.ficha = cli => {
     const P = App.Pat, x = P.consolidado(cli);
     if (!x.total && !x.consorcio && !x.capital && !x.foraTot) return '';
@@ -10014,15 +10102,17 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
           <div><small>Seguro de vida</small><b>${x.capital ? U.brlShort(x.capital) : '—'}</b><em>${x.nVida ? 'capital segurado' : 'sem apólice'}</em></div>
         </div>
       </div>
-      ${x.total ? `<div class="pf-cols">
-        <div><h3>Moedas</h3>${meterList([{ nome: 'Real', v: x.brl, cor: COR_BRL }, { nome: 'Dólar', v: x.usdR, cor: COR_USD }].filter(r => r.v > 0), x.total)}</div>
-        <div><h3>Onde está</h3>${meterList(x.plats.map(p => ({ nome: p.nome, v: p.v, cor: p.cor, nota: p.repetido ? 'posição de ' + P.rotulo(p.refPos).toLowerCase() : '' })), x.total)}</div>
-        <div><h3>Classes de ativo</h3>${meterList(x.classes.map(([k, v]) => ({ nome: k, v, cor: (App.XP && App.XP.corClasse(k)) || COR_CLASSE })), x.total)}</div>
-      </div>` : ''}
+      ${x.total ? `<div class="pf-dois">${classesHTML(x)}${ondeHTML(x, P)}</div>` : ''}
       ${rep.length ? `<p class="muted small pf-nota">Sem posição deste mês em ${rep.map(p => p.nome).join(', ')}: repete a última conhecida.</p>` : ''}
     </section>`;
   };
   PV.ligarFicha = (el, cli, ir) => {
+    const bx = el.querySelector('[data-pfgs]');
+    if (bx) { const gs = JSON.parse(bx.dataset.pfgs); const sel = i => { const g = gs[i]; if (!g) return;
+        bx.querySelectorAll('.pf-lg').forEach(b => b.classList.toggle('on', +b.dataset.pfg === i));
+        bx.querySelectorAll('circle[data-pfg]').forEach(c => c.setAttribute('stroke-width', +c.dataset.pfg === i ? 28 : 20));
+        const n = bx.querySelector('.pf-rn'); n.textContent = g.n.toUpperCase(); n.setAttribute('fill', g.c); bx.querySelector('.pf-rp').textContent = g.p + '%'; bx.querySelector('.pf-rv').textContent = g.v; };
+      bx.querySelectorAll('[data-pfg]').forEach(b => { b.addEventListener('click', () => sel(+b.dataset.pfg)); if (b.tagName === 'circle') b.addEventListener('mouseenter', () => sel(+b.dataset.pfg)); }); }
     const bm = el.querySelector('#pfMes'); if (bm) bm.onclick = () => ir({ patrimonio: true });
     const bt = el.querySelector('#pfMeta'); if (bt) bt.onclick = () => UI.modal({
       title: 'Meta de patrimônio · ' + App.Cli.apelido(cli), size: 'sm',
