@@ -3068,6 +3068,19 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
 @media (max-width: 720px) { .fu-board.fu-b4 { grid-template-columns: 1fr; } .fu-pal { padding: 12px 10px; margin-left: -4px; margin-right: -4px; } .fu-gr button { flex: 1; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 12px; } .fu-gr button .count { display: none; } }
 @media (max-width: 720px) { .fu-pal, .fu-pal > *, .fu-col, .fu-list { min-width: 0; } .fu-acts { flex-wrap: wrap; } .fu-acts select { flex: 1 0 100%; } .fu-acts button { flex: 1; justify-content: center; } .fu-acts .fu-ctt { flex: 0 0 40px !important; } }
 
+/* ---------- Apresentação: tabelas que recolhem, posições da Avenue (2026.12.25) ---------- */
+.ap-dobra > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; user-select: none; }
+.ap-dobra > summary::-webkit-details-marker { display: none; }
+.ap-dobra > summary h3 { margin: 0; }
+.ap-sum { font-size: 13px; color: #5E5873; }
+.ap-seta { margin-left: auto; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: #F6F4FB; color: #5E5873; transition: transform .2s; }
+.ap-seta .ic { width: 16px; height: 16px; transform: rotate(90deg); }
+.ap-dobra:not([open]) .ap-seta { transform: rotate(-90deg); }
+.ap-dobra > summary:hover .ap-seta { background: #EFE9FE; color: #6E3FF0; }
+.ap-sub { display: block; font-size: 12px; color: #5E5873; font-weight: 400; } .ap-sub.ap-in { display: inline; }
+.ap-pos { color: #1E7A46; font-weight: 700; } .ap-neg { color: #A3321F; font-weight: 700; }
+.ap-dobra .ap-t td { white-space: nowrap; } .ap-dobra .ap-t td:first-child { white-space: normal; min-width: 180px; }
+
 </style>
 
 <div class="app">
@@ -3110,7 +3123,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.24 · Central';
+window.DONNA_VERSAO = '2026.12.25 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -7764,6 +7777,8 @@ App.ICONES = {
   const kpis = arr => `<div class="ap-kpis">${arr.filter(Boolean).map(k => `<div><span>${U.esc(k.l)}</span><b>${k.v}</b>${k.n ? `<small>${k.n}</small>` : ''}</div>`).join('')}</div>`;
   const barras = (titulo, itens, cor) => { if (!itens.length) return ''; const mx = Math.max(...itens.map(x => x.p)); return `<div class="ap-sec"><h3>${U.esc(titulo)}</h3>${itens.map(x => `<div class="ap-bar"><span>${U.esc(x.l)}</span><div class="ap-bt"><i style="width:${Math.max(2, Math.round(x.p / (x.rel ? mx : 100) * 100))}%;background:${cor}"></i></div><b>${x.v}${x.ps ? ` <em>${x.ps}</em>` : ''}</b></div>`).join('')}</div>`; };
   const tabela = (titulo, cols, linhas) => !linhas.length ? '' : `<div class="ap-sec"><h3>${U.esc(titulo)}</h3><div class="ap-tw"><table class="ap-t"><thead><tr>${cols.map(c => `<th>${U.esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  /* 2026.12.25: tabela que recolhe (seta no título); aberta por padrão */
+  const dobra = (titulo, cols, linhas, extra = '') => !linhas.length ? '' : `<details class="ap-sec ap-dobra" open><summary><h3>${U.esc(titulo)}</h3>${extra ? `<span class="ap-sum">${extra}</span>` : ''}<i class="ap-seta" aria-hidden="true">${UI.icon('seta')}</i></summary><div class="ap-tw"><table class="ap-t"><thead><tr>${cols.map(c => `<th>${U.esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
   const nota = t => t ? `<p class="ap-nota">${U.esc(t)}</p>` : '';
   const cab = (familia, titulo, sub, quando, cor) => `<div class="ap-dh"><div><span class="ap-fam" style="color:${cor}"><i style="background:${cor}"></i>${U.esc(familia)}</span><h2>${U.esc(titulo)}</h2>${sub ? `<p>${U.esc(sub)}</p>` : ''}</div>${quando ? `<span class="ap-qd">${U.esc(quando)}</span>` : ''}</div>`;
   const partTotal = (v, cons) => cons.total > 0 ? pct(v / cons.total * 100, 1) + ' do total' : '';
@@ -7791,8 +7806,8 @@ App.ICONES = {
         m.rm != null ? { l: 'Rendeu no mês', v: pct(m.rm), n: m.rm_cdi != null ? pct(m.rm_cdi, 0) + ' do CDI' : '' } : null,
         m.r12 != null ? { l: 'Em 12 meses', v: pct(m.r12), n: m.r12_cdi != null ? pct(m.r12_cdi, 0) + ' do CDI' : '' } : null])
       + barras('Por tipo de investimento', cats.map(([k, v]) => ({ l: NOMES_MB[k] || k, v: v$(brl(v)), ps: pct(v / tot * 100, 0), p: v / tot * 100 })), COR.mb)
-      + tabela('Próximos vencimentos', ['Data', 'Ativo', 'Valor', 'Taxa'], prox.map(p => [U.fmtDate(p.vi), U.esc(p.ativo || '—'), v$(brl(p.saldo)), U.esc([p.taxa, p.idx].filter(Boolean).join(' ') || '—')]))
-      + tabela('Todas as posições', ['Ativo', 'Tipo', 'Saldo', 'Vencimento'], ps.slice().sort((a, b) => (+b.saldo || 0) - (+a.saldo || 0)).map(p => [U.esc(p.ativo || '—'), U.esc(NOMES_MB[p.classe] || p.classe || '—'), v$(brl(p.saldo)), U.esc(p.venc || '—')]));
+      + dobra('Próximos vencimentos', ['Data', 'Ativo', 'Valor', 'Taxa'], prox.map(p => [U.fmtDate(p.vi), U.esc(p.ativo || '—'), v$(brl(p.saldo)), U.esc([p.taxa, p.idx].filter(Boolean).join(' ') || '—')]))
+      + dobra('Todas as posições', ['Ativo', 'Tipo', 'Saldo', 'Vencimento'], ps.slice().sort((a, b) => (+b.saldo || 0) - (+a.saldo || 0)).map(p => [U.esc(p.ativo || '—'), U.esc(NOMES_MB[p.classe] || p.classe || '—'), v$(brl(p.saldo)), U.esc(p.venc || '—')]));
   };
   const detEq = eq => {
     const por = {}; eq.forEach(x => { const k = x.startup || 'Investimento'; (por[k] = por[k] || { nome: k, v: 0, d: x.data || '', sit: x.situacao || '' }); por[k].v += +x.valor || 0; if (x.data && x.data < por[k].d) por[k].d = x.data; });
@@ -7807,7 +7822,19 @@ App.ICONES = {
     return cab('Investimentos', 'Patrimônio no exterior', 'Contas e planos em dólar', cot ? 'Dólar de ' + U.brlC(cot.v).replace('R$ ', 'R$ ') : '', COR.intl)
       + kpis([{ l: 'Em dólar', v: v$(usd(tot)), n: cot ? '≈ ' + v$(brl(tot * cot.v)) : '' }, cons.total && cot ? { l: 'Participação', v: pct(tot * cot.v / cons.total * 100, 1), n: 'do patrimônio' } : null])
       + barras('Por conta', ext.map(ct => ({ l: C().produto(ct.produto).nome + (ct.plano ? ' · ' + ct.plano.split('·')[0].trim() : ''), v: v$(usd(usdOf(ct))), ps: tot ? pct(usdOf(ct) / tot * 100, 0) : '', p: tot ? usdOf(ct) / tot * 100 : 0 })), COR.intl)
-      + tabela('Detalhes', ['Conta', 'Valor', 'Posição em', 'Contribuição'], ext.map(ct => [U.esc(C().produto(ct.produto).nome), v$(usd(usdOf(ct))), ct.dataPosicao ? dataBR(ct.dataPosicao) : '—', ct.contribuicao ? v$(usd(ct.contribuicao)) + '/ano' : '—']));
+      + tabela('Detalhes', ['Conta', 'Valor', 'Posição em', 'Contribuição'], ext.map(ct => [U.esc(C().produto(ct.produto).nome), v$(usd(usdOf(ct))), ct.dataPosicao ? dataBR(ct.dataPosicao) : '—', ct.contribuicao ? v$(usd(ct.contribuicao)) + '/ano' : '—']))
+      + ext.filter(ct => ct.produto === 'avenue').map(posAvenue).join('');
+  };
+  /* 2026.12.25: posições (ativos) da Avenue, do último PDF importado (avHist) */
+  const usd2 = v => 'US$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sinal = v => v == null ? '—' : `<span class="${+v < 0 ? 'ap-neg' : 'ap-pos'}">${+v > 0 ? '+' : ''}${pct(v)}</span>`;
+  const posAvenue = ct => {
+    const r = App.AV ? App.AV.retrato(ct) : null; if (!r || !Array.isArray(r.classes)) return '';
+    const linhas = r.classes.flatMap(c => (c.ativos || []).map(a => ({ ...a, classe: c.nome }))).sort((a, b) => (+b.vol || 0) - (+a.vol || 0));
+    return dobra('Posições na Avenue', ['Ativo', 'Classe', 'Quantidade', 'Preço atual', 'Valor', 'Variação', 'Peso'],
+      linhas.map(a => [`<b>${U.esc(a.cod || a.nome || '—')}</b>${a.cod && a.nome && a.nome !== a.cod ? `<small class="ap-sub">${U.esc(a.nome)}</small>` : ''}`, U.esc(a.classe || a.tipo || '—'),
+        a.qtd != null ? U.num(+a.qtd) : '—', a.pa != null ? v$(usd2(a.pa)) : '—', v$(usd(a.vol)), sinal(a.varPct), a.peso != null ? pct(a.peso, 1) : '—']),
+      `${U.plural(linhas.length, 'ativo', 'ativos')}${r.data ? ' · posição de ' + dataBR(r.data) : ''}`);
   };
   const detPrev = prev => cab('Investimentos', 'Previdência privada', 'Planos para a aposentadoria', '', COR.previdencia)
     + kpis([{ l: 'Saldo', v: v$(brl(prev.reduce((s, x) => s + (+x.saldo || 0), 0))), n: U.plural(prev.length, 'plano', 'planos') },
@@ -7816,12 +7843,18 @@ App.ICONES = {
   const detZen = zen => cab('Investimentos', 'Zentis', 'Operações', '', COR.zentis)
     + kpis([{ l: 'Total', v: v$(brl(zen.reduce((s, x) => s + (+x.valor || 0), 0))), n: U.plural(zen.length, 'operação', 'operações') }])
     + tabela('Operações', ['Operação', 'Valor', 'Data', 'Vencimento'], zen.map(x => [U.esc(x.operacao || '—'), v$(brl(x.valor)), dataBR(x.data), dataBR(x.vencimento)]));
+  /* 2026.12.25: diárias (DIH) e renda temporária (RIT/DIT) vêm em capitalDiaria (ou em capital pequeno, nas apólices antigas): mostrar "R$ X por dia" */
+  const RPv = () => App.ResumoProd;
+  const ehDia = x => { const R = RPv(); const def = R && R.COB_VIDA.find(c => c.id === R.tipoCobVida(x.tipo)); return !!(def && def.dia); };
+  const diaria = x => +x.capitalDiaria || (ehDia(x) && +x.capital && +x.capital < 5000 ? +x.capital : 0);
+  const benef = x => { const d = diaria(x); return d ? v$(brl(d) + ' por dia') : +x.capital ? v$(brl(x.capital)) : '—'; };
   const detVida = vida => vida.map((ct, i) => {
     const cob = ct.coberturas || [], ben = ct.beneficiarios || [], fim = ct.fimVigencia || ct.renovacao;
     const premio = +ct.premioMensal || +ct.premio || 0;
     return (i ? '<hr class="ap-hr">' : '') + cab('Proteção', vida.length > 1 ? 'Seguro de vida · ' + (ct.seguradora || 'apólice ' + (i + 1)) : 'Seguro de vida', [ct.seguradora, ct.apolice ? 'apólice ' + ct.apolice : ''].filter(Boolean).join(' · '), fim ? 'Vigência até ' + dataBR(fim) : '', COR.vida)
-      + kpis([{ l: 'Capital principal', v: v$(brl(ct.capital)), n: 'em caso de morte' }, premio ? { l: 'Investimento mensal', v: v$(U.brlC(premio)), n: ct.diaCobranca ? 'débito todo dia ' + ct.diaCobranca : '' } : null, cob.length ? { l: 'Coberturas', v: String(cob.length), n: 'ativas' } : null])
-      + tabela('O que está coberto', ['Cobertura', 'Capital', 'Custo por mês'], cob.map(x => [U.esc(x.tipo || '—'), v$(brl(x.capital)), x.premio != null ? v$(U.brlC(x.premio)) : '—']))
+      + kpis([(() => { const m = cob.filter(x => !diaria(x) && /morte/i.test(x.tipo || '') && !/acid/i.test(x.tipo || '')).reduce((a, x) => Math.max(a, +x.capital || 0), 0), mx = cob.filter(x => !diaria(x)).reduce((a, x) => Math.max(a, +x.capital || 0), 0), v = +ct.capital || m || mx;
+        return { l: 'Benefício principal', v: v$(brl(v)), n: m || (+ct.capital && !mx) ? 'em caso de morte' : v ? 'maior cobertura' : '' }; })(), premio ? { l: 'Investimento mensal', v: v$(U.brlC(premio)), n: ct.diaCobranca ? 'débito todo dia ' + ct.diaCobranca : '' } : null, cob.length ? { l: 'Coberturas', v: String(cob.length), n: 'ativas' } : null])
+      + tabela('O que está coberto', ['Cobertura', 'Benefício', 'Custo por mês'], cob.map(x => [U.esc(x.tipo || '—'), benef(x), x.premio != null ? v$(U.brlC(x.premio)) : '—']))
       + barras('Beneficiários', ben.map(b => ({ l: [b.nome, b.parentesco ? '(' + b.parentesco + ')' : ''].filter(Boolean).join(' '), v: pct(+b.percentual || 0, 0), p: +b.percentual || 0 })), COR.vida);
   }).join('');
   const detAuto = auto => cab('Proteção', 'Seguro auto', auto.map(x => [x.seguradora, x.veiculo].filter(Boolean).join(' · ')).join(' / '), '', COR.auto)
@@ -7833,7 +7866,7 @@ App.ICONES = {
     + kpis([{ l: 'Cartas de crédito', v: v$(brl(cn.reduce((s, x) => s + (+x.carta || 0), 0))), n: U.plural(cn.length, 'cota', 'cotas') },
       cn.length === 1 && cn[0].pagas && cn[0].prazo ? { l: 'Parcelas pagas', v: cn[0].pagas + ' de ' + cn[0].prazo, n: pct(cn[0].pagas / cn[0].prazo * 100, 0) + ' do plano' } : null,
       cn.some(x => +x.parcela) ? { l: 'Parcela', v: v$(brl(cn.reduce((s, x) => s + (+x.parcela || 0), 0))), n: 'por mês' } : null])
-    + tabela('Cotas', ['Administradora', 'Carta', 'Parcelas', 'Situação'], cn.map(x => [U.esc(x.administradora || '—'), v$(brl(x.carta)), x.pagas ? x.pagas + (x.prazo ? ' de ' + x.prazo : '') : '—', x.contemplado === true || x.contemplado === 'sim' ? 'Contemplada' : 'Aguardando contemplação']));
+    + tabela('Cotas', ['Administradora', 'Entrada', 'Carta', 'Parcelas', 'Situação'], cn.map(x => [U.esc(x.administradora || '—'), (x.adesao || x.inicio || x.data) ? dataBR(x.adesao || x.inicio || x.data) : '—', v$(brl(x.carta)), x.pagas ? x.pagas + (x.prazo ? ' de ' + x.prazo : '') : '—', x.contemplado === true || x.contemplado === 'sim' ? 'Contemplada' : 'Aguardando contemplação']));
   const detCred = cr => cab('Planejamento', 'Crédito', '', '', COR.credito)
     + tabela('Operações', ['Tipo', 'Instituição', 'Valor', 'Taxa'], cr.map(x => [U.esc(x.tipo || '—'), U.esc(x.instituicao || '—'), v$(brl(x.valor)), U.esc(x.taxa || '—')]));
 
@@ -7885,7 +7918,7 @@ App.ICONES = {
         <header class="ap-top"><div><span class="ap-k">Reunião de relacionamento</span><h1>${U.esc(cli.nome)}</h1><p>${[desdeTxt, 'Reunião de ' + new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).map(U.esc).join(' · ')}</p></div>
           <div class="ap-acts"><button type="button" class="ap-b" data-ocultar>${UI.icon('olho')}${oculto ? 'Mostrar valores' : 'Ocultar valores'}</button><button type="button" class="ap-b dark" data-encerrar>Encerrar reunião</button></div></header>
         <section class="ap-hero"><div class="ap-hrow"><div><span class="ap-hl">Patrimônio investido conosco</span><b class="ap-tot">${v$(brl(cons.total))}</b><span class="ap-cres">${crescimento(cli, cons)}</span></div>
-          <div class="ap-hx">${cons.capital ? `<div><span>Proteção da família</span><b>${v$(brl(cons.capital))}</b><small>capital segurado</small></div>` : ''}${cons.consorcio ? `<div><span>Projetos em andamento</span><b>${v$(brl(cons.consorcio))}</b><small>cartas de consórcio</small></div>` : ''}</div></div>
+          <div class="ap-hx">${cons.capital ? `<div><span>Proteção da família</span><b>${v$(brl(cons.capital))}</b><small>em benefícios de seguro</small></div>` : ''}${cons.consorcio ? `<div><span>Projetos em andamento</span><b>${v$(brl(cons.consorcio))}</b><small>cartas de consórcio</small></div>` : ''}</div></div>
           ${segs.length && cons.total ? `<div class="ap-seg">${segs.map(p => `<i style="width:${p.v / cons.total * 100}%;background:${p.cor}" title="${U.esc(p.nome)}"></i>`).join('')}</div>
           <div class="ap-leg">${segs.map(p => `<span><i style="background:${p.cor}"></i>${U.esc(p.nome)} · ${pct(p.v / cons.total * 100, 1)}</span>`).join('')}</div>` : ''}</section>
         <div class="ap-cols">
@@ -13124,15 +13157,15 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
   /* 27/11: apólice de vida com coberturas (tipo, capital, prêmio) e beneficiários, gravados pelo chat (dados.coberturas / dados.beneficiarios) */
   const vidaDet = ct => {
-    const cob = Array.isArray(ct.coberturas) ? ct.coberturas.filter(x => x && (x.tipo || x.capital)) : [];
+    const cob = Array.isArray(ct.coberturas) ? ct.coberturas.filter(x => x && (x.tipo || x.capital || x.capitalDiaria)) : [];
     const ben = Array.isArray(ct.beneficiarios) ? ct.beneficiarios.filter(x => x && x.nome) : [];
     const kv = [['Ramo', ct.ramo], ['Proposta', ct.proposta], ['Corretora', ct.corretora], ['Dia da cobrança', ct.diaCobranca ? 'dia ' + ct.diaCobranca : ''],
       ['Fim da vigência', ct.fimVigencia && ct.fimVigencia !== ct.renovacao ? U.fmtDate(ct.fimVigencia) : '']].filter(([, v]) => v);
     const totP = cob.reduce((s, x) => s + (+x.premio || 0), 0), r2 = v => 'R$ ' + (+v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (kv.length ? `<div class="ct-kv">${kv.map(([l, v]) => `<span><small>${l}</small>${U.esc(String(v))}</span>`).join('')}</div>` : '')
       + (cob.length ? `<div class="vd-cob"><div class="vd-h"><b>Coberturas</b><span class="muted small">${cob.length}</span></div>
-          <div class="vd-th"><span>Cobertura</span><span>Capital</span><span>Prêmio/mês</span></div>
-          <ul>${cob.map(x => `<li><span>${U.esc(x.tipo || '—')}</span><b>${x.capital != null ? U.brl(+x.capital) : '—'}</b><em>${x.premio != null ? r2(x.premio) : '—'}</em></li>`).join('')}</ul>
+          <div class="vd-th"><span>Cobertura</span><span>Benefício</span><span>Prêmio/mês</span></div>
+          <ul>${cob.map(x => `<li><span>${U.esc(x.tipo || '—')}</span><b>${(() => { const R = App.ResumoProd, def = R && R.COB_VIDA.find(c => c.id === R.tipoCobVida(x.tipo)), d = +x.capitalDiaria || (def && def.dia && +x.capital && +x.capital < 5000 ? +x.capital : 0); return d ? U.brl(d) + '/dia' : x.capital != null ? U.brl(+x.capital) : '—'; })()}</b><em>${x.premio != null ? r2(x.premio) : '—'}</em></li>`).join('')}</ul>
           ${totP ? `<div class="vd-tot"><span>Total</span><span></span><em>${r2(totP)}</em></div>` : ''}</div>` : '')
       + (ben.length ? `<div class="vd-ben"><div class="vd-h"><b>Beneficiários</b></div><ul>${ben.map(x => `<li><span>${U.esc(x.nome)}${x.parentesco ? ` <small class="muted">· ${U.esc(x.parentesco)}</small>` : ''}</span>${x.percentual != null ? `<b>${(+x.percentual).toLocaleString('pt-BR')}%</b>` : ''}</li>`).join('')}</ul></div>` : '');
   };
