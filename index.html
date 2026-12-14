@@ -3043,6 +3043,31 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
 
 .pdx-bars .bar { height: 7px; border-radius: 999px; background: #ECE7F6; overflow: hidden; } .pdx-bars .bar i { display: block; height: 100%; border-radius: 999px; }
 
+/* ---------- Oportunidades: Negócios × Novos clientes, fundo do quadro, rolagem nas colunas, ⋯ (2026.12.24) ---------- */
+.fu-pal { margin-top: 16px; background: linear-gradient(160deg, #EEE7FF 0%, #F5F1FF 55%, #F9F7FE 100%); border: 1px solid #DDD0FB; border-radius: 20px; padding: 14px 16px 16px; }
+.fu-pal .fu-fl { margin-top: 12px; }
+.fu-pal .fu-col { background: rgba(255, 255, 255, .62); border: 1px solid rgba(110, 63, 240, .10); }
+.fu-pal .fu-col.solta { background: #fff; }
+.fu-gr { display: flex; gap: 8px; flex-wrap: wrap; }
+.fu-gr button { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid transparent; background: rgba(255, 255, 255, .55); border-radius: 14px; padding: 9px 16px; font: inherit; color: var(--muted); cursor: pointer; }
+.fu-gr button b { font-family: var(--display); font-size: 15.5px; color: var(--ink); } .fu-gr button small { font-size: 12.5px; }
+.fu-gr button[aria-selected="true"] { background: #fff; border-color: #CDBDF9; box-shadow: 0 2px 8px rgba(80, 40, 180, .12); }
+.fu-gr button[aria-selected="true"] b { color: var(--accent); }
+.fu-board.fu-b4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 721px) {
+  .fu-pal .fu-list { max-height: 560px; overflow-y: auto; padding-right: 4px; margin-right: -4px; scrollbar-width: thin; scrollbar-color: #C9B8F7 transparent; overscroll-behavior: contain; }
+}
+.fu-it { position: relative; }
+.fu-mais { position: absolute; top: 6px; right: 6px; z-index: 1; width: 28px; height: 26px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: none; font: inherit; font-size: 16px; font-weight: 800; line-height: 1; color: var(--muted); cursor: pointer; }
+.fu-it .fu-main > b { padding-right: 26px; }
+.fu-mais:hover { color: var(--accent); border-color: var(--line); background: var(--surface-2); }
+.fx-op { display: grid; gap: 10px; }
+.fx-b { display: grid; gap: 3px; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; font: inherit; color: var(--ink); cursor: pointer; }
+.fx-b small { color: var(--muted); font-size: 13px; } .fx-b:hover { border-color: var(--accent); background: #FAF8FF; }
+@media (max-width: 1100px) { .fu-board.fu-b4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .fu-board.fu-b4 { grid-template-columns: 1fr; } .fu-pal { padding: 12px 10px; margin-left: -4px; margin-right: -4px; } .fu-gr button { flex: 1; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 12px; } .fu-gr button .count { display: none; } }
+@media (max-width: 720px) { .fu-pal, .fu-pal > *, .fu-col, .fu-list { min-width: 0; } .fu-acts { flex-wrap: wrap; } .fu-acts select { flex: 1 0 100%; } .fu-acts button { flex: 1; justify-content: center; } .fu-acts .fu-ctt { flex: 0 0 40px !important; } }
+
 </style>
 
 <div class="app">
@@ -3085,7 +3110,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.23 · Central';
+window.DONNA_VERSAO = '2026.12.24 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -9467,6 +9492,37 @@ App.ICONES = {
         };
       }, onClose: () => res(false) });
   });
+  /* 2026.12.24: ⋯ do cartão de negócio → "É só uma atividade" (tira o negócio, a atividade continua) ou "Mover para acompanhamento" */
+  Fu.mais = it => {
+    if (it.fonte !== 'negocio') return;
+    const m = UI.modal({ title: it.nome, size: 'sm',
+      body: `<p class="pr-sub">${U.esc(it.produto)} · ${U.esc(it.a.titulo)}</p>
+        <div class="fx-op"><button class="fx-b" data-x="ativ"><b>É só uma atividade</b><small>Sai de Oportunidades. A atividade continua na sua lista, com o mesmo prazo.</small></button>
+        ${it.clienteId ? `<button class="fx-b" data-x="acomp"><b>Mover para acompanhamento</b><small>Vira um caso em Acompanhamentos (revisão em 15 dias) e a atividade é concluída.</small></button>` : ''}</div>`,
+      onMount: (el, api) => {
+        el.querySelector('[data-x="ativ"]').onclick = () => { api.close(); Fu.soAtividade(it); };
+        const b = el.querySelector('[data-x="acomp"]'); if (b) b.onclick = () => { api.close(); Fu.paraAcomp(it); };
+      } });
+  };
+  const semEsteNeg = it => { const a = Store.get('atividades', it.a.id), negs = M.negociosDa(a).filter(n => n.id !== it.n.id); return { a, patch: { ...M.espelhoNeg(negs), ...(negs.length ? {} : { tipoNegocio: null, valorNegocio: null, pctComigo: null, resultadoNegocio: null }) } }; };
+  Fu.soAtividade = it => {
+    const snap = Fu.foto(it), { a, patch } = semEsteNeg(it);
+    Store.update('atividades', a.id, patch, { silent: true });
+    M.log(a.id, 'editada', 'Saiu de Oportunidades: ' + it.produto + ' era só uma atividade'); Store.commit();
+    UI.toast('"' + a.titulo + '" ficou só como atividade', 'ok', { label: 'Desfazer', fn: () => { Fu.restaurar(snap); Store.commit(); UI.toast('Desfeito'); } });
+  };
+  Fu.paraAcomp = it => {
+    const snap = Fu.foto(it), { a, patch } = semEsteNeg(it), agora = U.nowISO();
+    const ac = Store.insert('acompanhamentos', { titulo: a.titulo, produto: '', status: 'aberto', proximo: U.addDays(U.today(), 15), descricao: a.descricao || '', clienteId: it.clienteId,
+      clientes: [{ clienteId: it.clienteId, obs: it.produto, resolvido: false }], criadoEm: agora, resolvidoEm: '',
+      atualizacoes: [{ id: U.uid('upd'), em: agora, texto: 'Aberto a partir da atividade "' + a.titulo + '" (Oportunidades).', status: 'aberto' }] }, { silent: true });
+    Store.update('atividades', a.id, patch, { silent: true });
+    if (!M.negociosDa(Store.get('atividades', a.id)).length) M.concluir(a.id, { nota: 'Virou acompanhamento' });
+    else { M.log(a.id, 'editada', it.produto + ' virou acompanhamento'); Store.commit(); }
+    UI.toast('Virou acompanhamento · revisão em ' + U.fmtDate(U.addDays(U.today(), 15)), 'ok', [
+      { label: 'Abrir', fn: () => App.Acomp && App.Acomp.ver(ac.id) },
+      { label: 'Desfazer', fn: () => { Fu.restaurar(snap); Store.remove('acompanhamentos', ac.id); Store.commit(); UI.toast('Desfeito'); } }]);
+  };
   /* Janela do "Perdeu": motivo, retomar em, anotação */
   Fu.dialogoPerda = (it, { editar } = {}) => new Promise(res => {
     const p = it.perda || {}; let mot = p.motivo || '', ret = editar ? (p.retomar ? 'data' : 'nao') : '3';
@@ -9516,10 +9572,13 @@ App.ICONES = {
   /* Varredura 26/11 (T5): Negócios e Funil viraram uma tela só ("Oportunidades"), com Funil ⇄ Lista.
      2026.12.23: + aba Perdidos, busca, filtros Só paradas / Sem próximo passo, cartão com dias na etapa e próximo passo,
      arrastar entre colunas (computador) e coluna "Fechados no mês". */
+  const GRUPOS = [{ id: 'neg', label: 'Negócios', sub: 'geram receita' }, { id: 'novos', label: 'Novos clientes', sub: 'indicações e leads' }];
+  const grupoDe = it => it.origem === 'indicacao' ? 'novos' : 'neg';
+  let grupo = 'neg';
   let modo = 'funil', fParado = false, fSemPasso = false, fPerd = '', busca = '';
   const CH_G = 'allve-fu-ganhos-fechado';
   let ganhosFechado = (() => { try { return localStorage.getItem(CH_G) === '1'; } catch (e) { return false; } })();
-  V.setParams = p => { if (p && p.etapa) fEtapaMob = p.etapa; modo = p && (p.modo === 'lista' || p.modo === 'perdidos') ? p.modo : 'funil'; };
+  V.setParams = p => { if (p && p.etapa) fEtapaMob = p.etapa; if (p && (p.grupo === 'neg' || p.grupo === 'novos')) grupo = p.grupo; modo = p && (p.modo === 'lista' || p.modo === 'perdidos') ? p.modo : 'funil'; };
   const cabecalho = (sub, botao, nAb, nPerd) => `<div class="page-h"><div><h1>Oportunidades</h1><p class="muted">${sub}</p></div>
       <div class="page-act">${botao}</div></div>
       <div class="fu-k"><div class="seg op-modo" role="group" aria-label="Ver como"><button data-fm="funil" aria-pressed="${modo === 'funil'}">Funil${nAb != null ? ` <b>${nAb}</b>` : ''}</button><button data-fm="lista" aria-pressed="${modo === 'lista'}">Lista de negócios</button><button data-fm="perdidos" aria-pressed="${modo === 'perdidos'}">Perdidos${nPerd != null ? ` <b>${nPerd}</b>` : ''}</button></div>
@@ -9530,7 +9589,7 @@ App.ICONES = {
   const diasTxt = it => it.dias == null ? '' : it.dias === 0 ? 'entrou hoje' : it.dias + (it.dias === 1 ? ' dia' : ' dias') + ' na etapa';
   const passoTxt = it => { const a = it.passo; if (!a) return ''; const late = M.atrasada(a); return `<span class="fu-nx${late ? ' late' : ''}"><em>${late ? 'Atrasado ' + ddmm(a.prazo) : U.relDue(a.prazo)}</em> ${U.esc(a.titulo)}</span>`; };
   const cartao = it => `<li class="fu-it${it.atrasada ? ' is-late' : ''}" data-k="${U.esc(it.key)}" data-txt="${U.esc(txt(it))}" draggable="true">
-      <button class="fu-main" data-fa="abrir"><b>${U.esc(it.nome)}</b><span class="fu-prod">${U.esc(it.produto)}${it.valor != null ? ` · <span class="num">${U.brl(it.valor)}</span>` : ''}</span>
+      ${it.fonte === 'negocio' ? `<button class="fu-mais" data-fa="mais" title="Mais opções" aria-label="Mais opções">⋯</button>` : ''}<button class="fu-main" data-fa="abrir"><b>${U.esc(it.nome)}</b><span class="fu-prod">${U.esc(it.produto)}${it.valor != null ? ` · <span class="num">${U.brl(it.valor)}</span>` : ''}</span>
         <span class="fu-tags"><span class="fu-org o-${it.origem}">${U.esc(it.origemTxt)}</span>${it.dias != null ? `<span class="fu-age${it.parado ? ' w' : ''}">${UI.icon('adiar')}${diasTxt(it)}</span>` : ''}</span>
         ${it.mensal ? `<small class="fu-vm">${U.brl(it.valorMes)}/mês × 12${it.liq != null ? ' · fica ≈ ' + U.brlC(it.liq) : ''}</small>` : it.liq != null ? `<small class="fu-vm">fica ≈ ${U.brlC(it.liq)}</small>` : ''}
         ${it.semPasso ? '' : passoTxt(it)}</button>
@@ -9551,7 +9610,9 @@ App.ICONES = {
     const perdidos = Fu.perdidos();
     if (modo === 'lista' && App.Views.negocios) { App.Views.negocios.render(el, { cab: (botao) => cabecalho('Cada negócio aparece separado, mesmo quando vários estão no mesmo card.', botao, Fu.itens().length, perdidos.length) }); ligarModo(el); return; }
     if (modo === 'perdidos') return renderPerdidos(el, perdidos);
-    const todos = Fu.itens(), base = todos.filter(it => !fOrig || it.origem === fOrig);
+    const tudo = Fu.itens(), todos = tudo.filter(it => grupoDe(it) === grupo);
+    if (fOrig && !todos.some(it => it.origem === fOrig)) fOrig = '';
+    const base = todos.filter(it => !fOrig || it.origem === fOrig);
     const lista = base.filter(it => (!fParado || it.parado) && (!fSemPasso || it.semPasso));
     const cont = o => todos.filter(it => it.origem === o).length;
     const tot = base.reduce((s, x) => s + (x.valor || 0), 0), liq = base.reduce((s, x) => s + (x.liq || 0), 0), comValor = base.filter(x => x.valor != null).length;
@@ -9560,29 +9621,33 @@ App.ICONES = {
     const nomes = l => l.slice(0, 2).map(x => String(x.nome).split(' ')[0]).join(' e ') + (l.length > 2 ? ' e mais ' + (l.length - 2) : '');
     if (!fEtapaMob || !Fu.ETAPAS.some(e => e.id === fEtapaMob)) fEtapaMob = (Fu.ETAPAS.find(e => lista.some(x => x.etapa === e.id)) || Fu.ETAPAS[0]).id;
     el.innerHTML = `
-      ${cabecalho('Negócios, indicações em conversa e Mapa 360 num lugar só. Nada some: o que não fechou fica em Perdidos.', `<button class="btn primary" id="fuNova">${UI.icon('mais')}Nova oportunidade</button>`, todos.length, perdidos.length)}
+      ${cabecalho('Negócios, indicações em conversa e Mapa 360 num lugar só. Nada some: o que não fechou fica em Perdidos.', `<button class="btn primary" id="fuNova">${UI.icon('mais')}Nova oportunidade</button>`, tudo.length, perdidos.length)}
       <section class="kpis k4 fu-kpis">
         <div class="kpi"><span>Em aberto</span><b>${base.length}</b><em>${semPasso.length ? semPasso.length + ' sem próximo passo' : 'todas com próximo passo'}</em></div>
         <div class="kpi"><span>Valor estimado</span><b>${U.brlShort(tot)}</b><em>${liq ? '≈ ' + U.brlShort(liq) + ' ficam com você' : comValor < base.length ? (comValor ? 'só ' + comValor + ' com valor preenchido' : 'nenhuma com valor preenchido') : ''}</em></div>
         <button class="kpi${parados.length ? ' fu-kw' : ''}" data-fl="parado"><span>Paradas há +${Fu.DIAS_PARADO} dias</span><b>${parados.length}</b><em>${parados.length ? U.esc(nomes(parados)) : 'nada parado'}</em></button>
-        <a class="kpi fu-kg" href="#funil" data-fm="lista"><span>Fechados no mês</span><b>${ganhos.length}</b><em>${ganhos.length ? U.brlShort(vGanhos) : 'negócios ganhos'}</em></a>
+        ${grupo === 'neg' ? `<a class="kpi fu-kg" href="#funil" data-fm="lista"><span>Fechados no mês</span><b>${ganhos.length}</b><em>${ganhos.length ? U.brlShort(vGanhos) : 'negócios ganhos'}</em></a>`
+          : `<a class="kpi" href="#funil" data-fm="perdidos"><span>Indicações perdidas</span><b>${perdidos.filter(x => x.origem === 'indicacao').length}</b><em>ver em Perdidos</em></a>`}
       </section>
-      <div class="tchips fu-fl"><button class="tchip${!fOrig ? ' on' : ''}" data-o="">Todas <b>${todos.length}</b></button>${Fu.ORIGENS.filter(o => cont(o.id)).map(o => `<button class="tchip${fOrig === o.id ? ' on' : ''}" data-o="${o.id}">${o.label} <b>${cont(o.id)}</b></button>`).join('')}
+      <section class="fu-pal">
+      <div class="fu-gr" role="tablist" aria-label="Qual funil">${GRUPOS.map(g => `<button role="tab" data-gr="${g.id}" aria-selected="${g.id === grupo}"><b>${g.label}</b><small>${g.sub}</small><span class="count">${tudo.filter(it => grupoDe(it) === g.id).length}</span></button>`).join('')}</div>
+      <div class="tchips fu-fl">${Fu.ORIGENS.filter(o => cont(o.id)).length > 1 ? `<button class="tchip${!fOrig ? ' on' : ''}" data-o="">Todas <b>${todos.length}</b></button>${Fu.ORIGENS.filter(o => cont(o.id)).map(o => `<button class="tchip${fOrig === o.id ? ' on' : ''}" data-o="${o.id}">${o.label} <b>${cont(o.id)}</b></button>`).join('')}` : ''}
         <span class="grow"></span><button class="tchip${fParado ? ' on' : ''}" data-fl="parado" aria-pressed="${fParado}">${UI.icon('adiar')}Só paradas</button><button class="tchip${fSemPasso ? ' on' : ''}" data-fl="sempasso" aria-pressed="${fSemPasso}">${UI.icon('alerta')}Sem próximo passo</button></div>
       <div class="fu-tabs" role="tablist">${Fu.ETAPAS.map(e => `<button role="tab" data-et="${e.id}" aria-selected="${e.id === fEtapaMob}">${e.label}<b>${lista.filter(x => x.etapa === e.id).length}</b></button>`).join('')}</div>
-      <div class="fu-board fu-b5${ganhosFechado ? ' g-off' : ''}">${Fu.ETAPAS.map(e => { const xs = lista.filter(x => x.etapa === e.id).sort(Fu.ordem), v = xs.reduce((s, x) => s + (x.valor || 0), 0);
+      <div class="fu-board ${grupo === 'neg' ? 'fu-b5' : 'fu-b4'}${ganhosFechado ? ' g-off' : ''}">${Fu.ETAPAS.map(e => { const xs = lista.filter(x => x.etapa === e.id).sort(Fu.ordem), v = xs.reduce((s, x) => s + (x.valor || 0), 0);
         return `<section class="fu-col${e.id === fEtapaMob ? ' on' : ''}" data-col="${e.id}"><div class="fu-ch"><b>${e.label}</b><span class="count">${xs.length}</span><span class="grow"></span><small>${v ? U.brlShort(v) : ''}</small></div>
           ${xs.length ? `<ul class="fu-list">${xs.map(cartao).join('')}</ul>` : `<p class="fu-vazio">${fParado || fSemPasso ? 'Nada com este filtro.' : 'Nada nesta etapa.'}</p>`}</section>`; }).join('')}
-        <section class="fu-gan${ganhosFechado ? ' off' : ''}">${ganhosFechado
+        ${grupo !== 'neg' ? '' : `<section class="fu-gan${ganhosFechado ? ' off' : ''}">${ganhosFechado
           ? `<button class="fu-gan-t" data-gan aria-label="Abrir fechados no mês"><b>${ganhos.length}</b><span>Fechados</span>${UI.icon('seta')}</button>`
           : `<div class="fu-ch"><b>Fechados em ${MESES[+U.today().slice(5, 7) - 1]}</b><span class="count">${ganhos.length}</span></div>
           ${ganhos.length ? `<ul class="fu-list">${ganhos.map(g => `<li class="fu-it fu-gi" data-txt="${U.esc(txt(g))}"><button class="fu-main" data-gid="${g.a.id}"><b>${U.esc(g.nome)}</b><span class="fu-prod">${U.esc(g.produto)}</span><small class="fu-gv">${UI.icon('check')}ganho ${ddmm(g.em)}${g.valor != null ? ' · ' + U.brl(g.valor) : ''}</small></button></li>`).join('')}</ul>` : '<p class="fu-vazio">Nenhum fechado ainda este mês.</p>'}
-          <button class="link fu-gan-x" data-gan>Recolher</button>`}</section></div>
+          <button class="link fu-gan-x" data-gan>Recolher</button>`}</section>`}</div></section>
       ${!todos.length ? `<div class="empty card"><b>Nenhuma oportunidade aberta.</b><p>Crie um negócio, registre uma indicação em conversa ou marque "Não tem" / "Mapeado" no Mapa 360 de um cliente.</p></div>` : ''}
       <p class="muted small fu-dica">No computador, arraste o cartão para outra coluna para mudar a etapa.</p>`;
     ligarModo(el); ligarBusca(el);
     el.querySelector('#fuNova').onclick = Fu.nova;
     el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { fOrig = b.dataset.o; V.render(el); });
+    el.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { grupo = b.dataset.gr; fOrig = ''; fEtapaMob = null; V.render(el); });
     el.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => { if (b.dataset.fl === 'parado') fParado = !fParado; else fSemPasso = !fSemPasso; V.render(el); });
     el.querySelectorAll('[data-gan]').forEach(b => b.onclick = () => { ganhosFechado = !ganhosFechado; try { localStorage.setItem(CH_G, ganhosFechado ? '1' : '0'); } catch (e) {} V.render(el); });
     el.querySelectorAll('[data-gid]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.gid));
@@ -9594,6 +9659,7 @@ App.ICONES = {
       li.querySelector('[data-fa="etapa"]').onchange = e => { fEtapaMob = e.target.value; Fu.mover(it, e.target.value); };
       li.querySelector('[data-fa="ganhou"]').onclick = () => Fu.fechar(it, true);
       li.querySelector('[data-fa="perdeu"]').onclick = () => Fu.fechar(it, false);
+      const mx = li.querySelector('[data-fa="mais"]'); if (mx) mx.onclick = () => Fu.mais(it);
       const ct = li.querySelector('[data-fa="contato"]'); if (ct) ct.onclick = () => App.Regua && App.Regua.falei(it.clienteId);
       const ps = li.querySelector('[data-fa="passo"]'); if (ps) ps.onclick = () => App.Forms.atividade(null, { titulo: 'Próximo passo · ' + it.produto, clienteId: it.clienteId, cliente: it.nome, categoria: 'Negócios', prioridade: 'alta', responsabilidadeId: assessoria().id, respIds: [], prazo: U.addDays(U.today(), 1) });
       li.ondragstart = e => { e.dataTransfer.setData('text/plain', it.key); e.dataTransfer.effectAllowed = 'move'; li.classList.add('arrastando'); };
