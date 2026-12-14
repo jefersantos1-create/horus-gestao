@@ -2907,14 +2907,16 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .pnd .ptop .kpi em, .pnd .ptop .kpi small { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pnd .ptop .kpi.k-late em { color: color-mix(in srgb, var(--late) 75%, var(--muted)); }
 /* Oportunidades em funil (setas) */
-.pnd .fu-top { background: var(--surface); border-color: var(--line); padding: 14px 18px; border-radius: 16px; }
+.pnd .fu-top { background: linear-gradient(140deg, #F1EBFF, var(--surface) 75%); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); padding: 14px 18px; border-radius: 16px; }
+.pnd .fu-top .card-h h2 { color: var(--accent) !important; }
+.pnd .fu-top .card-h h2::before { background-color: #fff !important; }
 .pnd .fu-top .card-h { margin-bottom: 10px; } .pnd .fu-top .card-h h2 { font-size: 15px; } .pnd .fu-top .card-h h2::before { width: 28px; height: 28px; border-radius: 9px; background-size: 16px; }
 .pnd .fu-top .fu-mini { gap: 3px; }
-.pnd .fu-top .fu-mc { border: 0; border-radius: 0; background: #EFE9FE; padding: 7px 14px 7px 18px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.pnd .fu-top .fu-mc { border: 0; border-radius: 0; background: rgba(255, 255, 255, .8); padding: 7px 14px 7px 18px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
 .pnd .fu-top .fu-mc:first-child { padding-left: 11px; border-radius: 8px 0 0 8px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
 .pnd .fu-top .fu-mc b { color: #3A2378; }
-.pnd .fu-top .fu-mc.vazio { background: #F5F3FA; } .pnd .fu-top .fu-mc.vazio b { color: var(--muted); }
-.pnd .fu-top .fu-mc:hover { background: #E2D8FD; }
+.pnd .fu-top .fu-mc.vazio { background: rgba(255, 255, 255, .55); } .pnd .fu-top .fu-mc.vazio b { color: var(--muted); }
+.pnd .fu-top .fu-mc:hover { background: #fff; }
 /* prioridades: linhas leves, atrasada com faixa vermelha */
 .pnd .plist { gap: 0; }
 .pnd .pitem { border: 0; border-bottom: 1px solid #F0ECF7; border-radius: 0; padding: 11px 6px; background: none; }
@@ -2992,7 +2994,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.21 · Central';
+window.DONNA_VERSAO = '2026.12.22 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -8859,8 +8861,13 @@ App.ICONES = {
             </div></div>
           </section>
           ${App.Emails ? App.Emails.quadro() : ''}
-          <div class="pn-duo">
+        </div>
+
+        <aside class="side-col">
+          ${cardMetas}
+          ${App.Agenda ? App.Agenda.card() : ''}
           ${App.Regua ? App.Regua.card(filtroResp) : ''}
+          ${App.Ren && App.Views.clientes ? App.Ren.card({ max: 5, extras: App.Cli.avisosConsorcio() }) : ''}
           <details class="card exec pd-rec" open>
             <summary class="card-h pd-sum"><h2>Estou executando o que planejei?</h2><span class="grow"></span><span class="pd-mini">${U.pct(r.pctConclusao)}</span>${UI.icon('seta')}</summary>
             <div class="exec-b">${Charts.ring(r.pctConclusao, 92)}
@@ -8868,13 +8875,6 @@ App.ICONES = {
               <p class="muted small">${exec == null ? 'Nenhuma atividade venceu nos últimos 7 dias.' : `Últimos 7 dias: <b class="ink">${r.feitas7} de ${r.planejadas7}</b> atividades com prazo foram concluídas (${U.pct(exec)}).`}</p>
               <p class="small"><a class="link" href="#atividades" data-go="atividades" data-q="status=concluida${qr}">${r.concluidas} concluída${r.concluidas === 1 ? '' : 's'}</a></p></div></div>
           </details>
-          </div>
-        </div>
-
-        <aside class="side-col">
-          ${cardMetas}
-          ${App.Agenda ? App.Agenda.card() : ''}
-          ${App.Ren && App.Views.clientes ? App.Ren.card({ max: 5, extras: App.Cli.avisosConsorcio() }) : ''}
         </aside>
       </div>
 
@@ -9935,9 +9935,9 @@ App.ICONES = {
     const ns = E.novos(), ult = E.ultimaLeitura(), falta = E.paraResponder().length;
     return `<section class="card mail-card" aria-label="E-mails para responder">
       <div class="card-h"><h2>${UI.icon('email')}E-mails para responder</h2>${falta ? `<span class="count">${falta}</span>` : ''}</div>
-      ${ns.length ? `<ul class="em-mlist">${ns.slice(0, 5).map(e => E.item(e, true)).join('')}</ul>`
+      ${ns.length ? `<ul class="em-mlist">${ns.slice(0, 4).map(e => E.item(e, true)).join('')}</ul>`
         : `<div class="empty sm"><b>Caixa em dia.</b><p>Nenhum e-mail pedindo resposta${ult ? '' : ' ainda'}. No chat, peça: “olha meus e-mails”.</p></div>`}
-      <div class="em-mfoot"><span class="${ult && App.Agenda && App.Agenda.leituraVelha(ult, ['08:52', '17:52']) ? 'leit-velha-t' : 'muted small'}">${ult ? 'Lidos pelo Claude ' + E.quando(ult) + (App.Agenda && App.Agenda.leituraVelha(ult, ['08:52', '17:52']) ? ' · leitura atrasada' : '') : 'Aguardando a primeira leitura'}</span><a class="link" href="#emails" data-go="emails">${ns.length > 5 ? 'Ver todos (' + ns.length + ')' : 'Abrir e-mails'}</a></div>
+      <div class="em-mfoot"><span class="${ult && App.Agenda && App.Agenda.leituraVelha(ult, ['08:52', '17:52']) ? 'leit-velha-t' : 'muted small'}">${ult ? 'Lidos pelo Claude ' + E.quando(ult) + (App.Agenda && App.Agenda.leituraVelha(ult, ['08:52', '17:52']) ? ' · leitura atrasada' : '') : 'Aguardando a primeira leitura'}</span><a class="link" href="#emails" data-go="emails">${ns.length > 4 ? 'Ver todos (' + ns.length + ')' : 'Abrir e-mails'}</a></div>
     </section>`;
   };
 
