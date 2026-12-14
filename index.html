@@ -2861,6 +2861,95 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .m27-row:hover { border-color: var(--accent); }
 .m27-row .mname { font-weight: 700; }
 
+/* ---------- Painel · modelo D (2026.12.21): mesma estrutura, acabamento novo ---------- */
+.pnd { display: grid; gap: 18px; }
+.pnd > .page-h { margin: 0; }
+.pnd .pn-head h1 { font-size: 30px; }
+.pnd .pn-sub { font-size: 14.5px; max-width: none; } .pnd .pn-sub b { color: var(--ink); } .pnd .pn-sub .pn-late { color: var(--late); }
+/* cartões: cabeçalho branco igual para todos, com ícone e título no mesmo lugar */
+.pnd .card { border-radius: 18px; }
+.pnd .grid-main :is(.prio-card, .mail-card, .rg-card, .ren-card, .exec, .metas-card, .ag-card), .pnd .desemp-card { padding: 18px 20px !important; }
+.pnd .grid-main :is(.prio-card, .mail-card, .rg-card, .ren-card, .exec, .metas-card, .ag-card) > .card-h, .pnd .desemp-card > .card-h { margin: 0 0 14px !important; padding: 0 !important; background: none !important; border-bottom: 0 !important; }
+.pnd .card-h h2 { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink) !important; background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; }
+.pnd .card-h h2::before { content: ""; width: 32px; height: 32px; border-radius: 10px; flex: none; }
+.pnd .mail-card .card-h h2 > .ic { display: none; }
+.pnd .grid-main :is(.prio-card, .mail-card)::before { display: none; }
+.pnd .grid-main .prio-card .pv-nav { background: var(--surface-2); }
+.pnd details.pd-rec:not([open]) > .card-h { margin-bottom: 0 !important; }
+.pnd .grid-main details.pd-rec:not([open]) { padding-bottom: 18px !important; }
+.pnd .prio-card > .card-h h2::before { background: #EFE9FE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236E3FF0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12l5 5L20 7%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .mail-card > .card-h h2::before { background: #E5EEFD url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232F6FE4%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22M3 7l9 6 9-6%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .metas-card > .card-h h2::before { background: #EFE9FE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236E3FF0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .ag-card > .card-h h2::before { background: #E1F3F4 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231E7A86%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224%22 y=%225%22 width=%2216%22 height=%2215%22 rx=%222%22/%3E%3Cpath d=%22M4 10h16M9 3v4M15 3v4%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .ren-card > .card-h h2::before { background: #FCEBCF url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%238A4E0B%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 12a8 8 0 1 1-3-6.2M20 4v5h-5%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .rg-card > .card-h h2::before { background: #E3F3E9 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232F855A%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .exec > .card-h h2::before { background: #EFE9FE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236E3FF0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2213%22 r=%228%22/%3E%3Cpath d=%22M12 9v4l2 2M9 2h6%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .desemp-card > .card-h h2::before { background: #EFE9FE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236E3FF0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 20V10M12 20V4M19 20v-7%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pnd .fu-top > .card-h h2::before { background: #EFE9FE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236E3FF0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 5h18l-7 8v6l-4-2v-4z%22/%3E%3C/svg%3E") center / 18px no-repeat; }
+/* lembretes e resumo: faixas mais leves */
+.pnd .rt-it { border-radius: 14px; padding: 10px 14px; }
+.pnd .rs-card { padding: 0 20px 14px !important; }
+.pnd .rs-card > .card-h { margin: 0 -20px 10px; padding: 12px 20px; background: linear-gradient(90deg, #F1ECFF, #FAF8FF); color: var(--ink); border-bottom: 1px solid #E2D8FD; }
+.pnd .rs-card > .card-h h2 { font-size: 15px; } .pnd .rs-card > .card-h h2::before { display: none; }
+.pnd .rs-card > .card-h .link { color: var(--accent); }
+.pnd .rs-card.rs-fechado { padding-bottom: 0 !important; }
+.pnd .rs-sem > .card-h { background: linear-gradient(90deg, #E1F3F4, #F6FBFB); border-bottom-color: #C6E6E8; }
+/* indicadores com ícone e linha de contexto */
+@media (min-width: 1081px) { .pnd .ptop { grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); } }
+.pnd .ptop .kpi { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-content: center; align-items: center; padding: 14px 16px; border-radius: 16px; }
+.pnd .ptop .kpi > * { grid-column: 1 / -1; min-width: 0; }
+.pnd .ptop .kpi > span { grid-column: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pnd .kpi-ic { grid-column: 1 !important; grid-row: 1; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: #EFE9FE; color: #6E3FF0; }
+.pnd .kpi-ic .ic { width: 16px; height: 16px; }
+.pnd .ptop .kpi b { margin-top: 6px !important; }
+.pnd .kpi-ic.k-ic-late { background: #FBE3DE; color: #C8402E; } .pnd .kpi-ic.k-ic-ac { background: #E1F3F4; color: #1E7A86; }
+.pnd .ptop .kpi b { font-size: 28px; line-height: 1.1; margin: 0; }
+.pnd .ptop .kpi em, .pnd .ptop .kpi small { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pnd .ptop .kpi.k-late em { color: color-mix(in srgb, var(--late) 75%, var(--muted)); }
+/* Oportunidades em funil (setas) */
+.pnd .fu-top { background: var(--surface); border-color: var(--line); padding: 14px 18px; border-radius: 16px; }
+.pnd .fu-top .card-h { margin-bottom: 10px; } .pnd .fu-top .card-h h2 { font-size: 15px; } .pnd .fu-top .card-h h2::before { width: 28px; height: 28px; border-radius: 9px; background-size: 16px; }
+.pnd .fu-top .fu-mini { gap: 3px; }
+.pnd .fu-top .fu-mc { border: 0; border-radius: 0; background: #EFE9FE; padding: 7px 14px 7px 18px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.pnd .fu-top .fu-mc:first-child { padding-left: 11px; border-radius: 8px 0 0 8px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.pnd .fu-top .fu-mc b { color: #3A2378; }
+.pnd .fu-top .fu-mc.vazio { background: #F5F3FA; } .pnd .fu-top .fu-mc.vazio b { color: var(--muted); }
+.pnd .fu-top .fu-mc:hover { background: #E2D8FD; }
+/* prioridades: linhas leves, atrasada com faixa vermelha */
+.pnd .plist { gap: 0; }
+.pnd .pitem { border: 0; border-bottom: 1px solid #F0ECF7; border-radius: 0; padding: 11px 6px; background: none; }
+.pnd .pitem:last-child { border-bottom: 0; }
+.pnd .pitem:hover { background: #FAF8FE; border-color: #F0ECF7; }
+.pnd .pitem.is-late { border-left: 0; box-shadow: inset 3px 0 0 var(--late); padding-left: 12px; }
+.pnd .pitem .pmain b { font-size: 15px; font-weight: 600; }
+.pnd .pv-reo { border-radius: 12px; padding: 9px 12px; margin-bottom: 6px; }
+.pnd .pv-reo > span { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.pnd .pv-reo small { color: var(--muted); font-size: 13px; }
+/* agenda em linha do tempo */
+.pnd .ag-it { grid-template-columns: 50px minmax(0, 1fr) auto; align-items: start; border-top: 0; padding: 0; gap: 8px; }
+.pnd .ag-b { position: relative; padding: 0 0 14px 18px; border-left: 2px solid #EEEAF6; }
+.pnd .ag-b::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--c-agd); box-shadow: 0 0 0 3px var(--surface); }
+.pnd .ag-it.passou .ag-b::before { background: #CFC4EC; }
+.pnd .ag-it:last-child .ag-b { border-left-color: transparent; padding-bottom: 4px; }
+.pnd .ag-it.agora { background: none; } .pnd .ag-it.agora .ag-b::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-agd) 25%, #fff); }
+.pnd .ag-it > .btn { margin-top: -2px; }
+/* coluna da esquerda: Quem ligar e Execução lado a lado */
+.pnd .pn-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+.pnd .exec-b { gap: 14px; } .pnd .exec-b .big-l { margin: 0 0 4px; }
+/* desempenho por responsabilidade */
+.pnd .rcard { border-color: #EEEAF6; border-radius: 12px; padding: 12px 14px; gap: 8px; }
+.pnd .rcard .rh { display: flex; align-items: center; gap: 8px; } .pnd .rcard .rh b { flex: 1; min-width: 0; }
+.pnd .rpct { font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 1080px) { .pnd .pn-duo { display: contents; } }
+@media (max-width: 600px) {
+  .pnd .pn-head h1 { font-size: 24px; } .pnd .pn-sub { font-size: 13.5px; }
+  .pnd .ptop .kpis.kp4, .pnd .ptop .kpis.kp3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pnd .ptop .kpi { padding: 12px; }
+  .pnd .ptop .kpi b { font-size: 24px; }
+  .pnd .fu-top .fu-mc { padding: 6px 8px 6px 14px; } .pnd .fu-top .fu-mc:first-child { padding-left: 8px; }
+  .pnd .grid-main :is(.prio-card, .mail-card, .rg-card, .ren-card, .exec, .metas-card, .ag-card), .pnd .desemp-card { padding: 16px !important; }
+}
+
 </style>
 
 <div class="app">
@@ -2903,7 +2992,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.20 · Central';
+window.DONNA_VERSAO = '2026.12.21 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -8701,6 +8790,16 @@ App.ICONES = {
     const negs = M.negItensAbertos().filter(x => ok(x.a));
     const atrIds = Store.all('atividades').filter(a => M.atrasada(a) && ok(a)).map(a => a.id), nAtr = atrIds.length;
 
+    /* 2026.12.21 (modelo D): linha de contexto nos indicadores e no cabeçalho */
+    const abertasF = Store.all('atividades').filter(a => M.aberta(a) && ok(a));
+    const nAlta = abertasF.filter(a => M.hoje(a) && ['urgente', 'alta'].includes(a.prioridade)).length;
+    const n7 = abertasF.filter(a => M.proximos(a, 7)).length;
+    const atrs = abertasF.filter(M.atrasada), maisVelha = atrs.reduce((m, a) => !m || a.prazo < m ? a.prazo : m, '');
+    const atrPorResp = (() => { const c = {}; atrs.forEach(a => { const x = M.resp(a.responsabilidadeId); const n = x ? x.nome : 'Sem responsabilidade'; c[n] = (c[n] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([n, q]) => `${U.esc(n)} ${q}`).join(' · '); })();
+    const nAg = App.Agenda ? App.Agenda.doDia(U.today()).filter(e => !e._cancel && !e._fantasma).length : 0;
+    const kic = (n, t) => `<i class="kpi-ic${t ? ' ' + t : ''}" aria-hidden="true">${UI.icon(n)}</i>`;
+    const ddmm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+    const linhaDia = [nAg ? `<b>${U.plural(nAg, 'compromisso', 'compromissos')}</b>` : '', `<b>${r.hoje} ${r.hoje === 1 ? 'atividade' : 'atividades'}</b> para hoje`, nAtr ? `<b class="pn-late">${nAtr} atrasada${nAtr === 1 ? '' : 's'}</b>` : ''].filter(Boolean).join(' · ');
     const negLink = negs.length ? ` · <a class="link" href="#funil" data-go="funil" data-q="modo=lista">${negs.length} negócio${negs.length === 1 ? '' : 's'} em andamento</a>` : '';
     /* 2026.12.20: a campanha Meta 2027 · Médicos aparece no quadro de Metas (abre #meta) */
     const linhaMeta27 = () => { if (!App.Meta27) return ''; const P = App.Meta27.placar(), n = P.contas.length, dif = n - P.esperado;
@@ -8713,10 +8812,10 @@ App.ICONES = {
               : App.Meta27 ? '' : `<div class="empty sm"><p>Nenhuma meta ativa.</p><a class="btn ghost" href="#metas" data-go="metas">Criar meta</a></div>`}
           </section>`;
     const temRes = !!(App.Resumo && App.Resumo.atual());
-    el.innerHTML = `
+    el.innerHTML = `<div class="pnd">
       ${demo.atividades + demo.metas ? `<div class="banner">Você está vendo <b>dados de demonstração</b>. Quando quiser começar com os seus, apague-os em <a href="#dados" data-go="dados">Ajustes</a>.</div>` : ''}
       ${/* 27/11: com resumo do dia, a saudação fica só no cartão do resumo (não repete "Bom dia") */''}
-      <div class="page-h${temRes ? ' pg-semsaud' : ''}">${temRes ? '' : `<div><h1>Bom dia</h1><p class="muted cap">${U.todayLong()}</p></div>`}
+      <div class="page-h pn-head"><div><h1>Bom dia</h1><p class="muted pn-sub"><span class="cap">${U.todayLong()}</span> · ${linhaDia}</p></div>
         <div class="mfilter"><button class="mf-btn${filtroResp.length ? ' on' : ''}" id="fResp" aria-haspopup="true" aria-expanded="false"><span class="mf-dots">${(filtroResp.length ? filtroResp.map(M.resp) : M.respAtivas()).slice(0, 4).map(x => `<i style="background:${x.cor || '#8A93A3'}"></i>`).join('')}</span><span class="mf-l">${U.esc(rotuloFiltro())}</span>${UI.icon('seta')}</button>
           <div class="mf-pop" id="fRespPop" hidden><p class="mf-h">Ver no Painel</p>
             ${M.respAtivas().map(x => `<div class="mf-row"><label class="mf-op"><input type="checkbox" value="${x.id}" ${filtroResp.includes(x.id) ? 'checked' : ''}><i style="background:${x.cor || '#8A93A3'}"></i><span>${U.esc(x.nome)}</span></label><button type="button" class="mf-so" data-so="${x.id}" title="Ver somente ${U.esc(x.nome)}">Somente</button></div>`).join('')}
@@ -8726,10 +8825,10 @@ App.ICONES = {
       ${App.Resumo ? App.Resumo.card() : ''}
       <div class="ptop">
         <section class="kpis kp3${App.Acomp ? ' kp4' : ''}" aria-label="Indicadores">
-          <a class="kpi" href="#atividades" data-go="atividades" data-q="prazo=hoje${qr}"><span>Para hoje</span><b>${r.hoje}</b></a>
-          <a class="kpi ${r.atrasadas ? 'k-late' : ''}" href="#atividades" data-go="atividades" data-q="prazo=atrasadas${qr}"><span>Atrasadas</span><b>${r.atrasadas}</b></a>
-          <a class="kpi" href="#atividades" data-go="atividades" data-q="status=abertas${qr}"><span>Pendentes</span><b>${r.pendentes}</b></a>
-          ${App.Acomp ? App.Acomp.kpi() : ''}
+          <a class="kpi" href="#atividades" data-go="atividades" data-q="prazo=hoje${qr}">${kic('calendario')}<span>Para hoje</span><b>${r.hoje}</b><em>${nAlta ? nAlta + (nAlta === 1 ? ' prioridade alta' : ' prioridades altas') : 'nenhuma prioridade alta'}</em></a>
+          <a class="kpi ${r.atrasadas ? 'k-late' : ''}" href="#atividades" data-go="atividades" data-q="prazo=atrasadas${qr}">${kic('adiar', 'k-ic-late')}<span>Atrasadas</span><b>${r.atrasadas}</b><em>${maisVelha ? 'desde ' + ddmm(maisVelha) : 'tudo em dia'}</em></a>
+          <a class="kpi" href="#atividades" data-go="atividades" data-q="status=abertas${qr}">${kic('lista')}<span>Pendentes</span><b>${r.pendentes}</b><em>${n7} em 7 dias</em></a>
+          ${App.Acomp ? App.Acomp.kpi().replace(/^(<button[^>]*>)/, '$1' + kic('olho', 'k-ic-ac')) : ''}
         </section>
         ${App.Funil ? App.Funil.card(filtroResp, { topo: true, rodape: negLink }) : ''}
       </div>
@@ -8748,7 +8847,7 @@ App.ICONES = {
             <div class="pv" id="pv"><div class="pv-track">
               <div class="pv-pane" data-pane="0">
                 ${App.Acomp ? App.Acomp.faixaPrioridades() : ''}
-                ${nAtr > 1 ? `<div class="pv-reo"><span><b>${nAtr}</b> atrasadas</span><button class="btn ghost sm" data-reo>${UI.icon('adiar')}Reorganizar atrasadas</button></div>` : ''}
+                ${nAtr > 1 ? `<div class="pv-reo"><span><b>${nAtr} atrasadas</b><small>${atrPorResp}${maisVelha ? ' · desde ' + ddmm(maisVelha) : ''}</small></span><button class="btn ghost sm" data-reo>${UI.icon('adiar')}Reorganizar atrasadas</button></div>` : ''}
                 ${prior.length ? `<ul class="plist">${prior.map(itemAt).join('')}</ul>`
                   : `<div class="empty"><b>Nada urgente por aqui.</b><p>Nenhuma atividade atrasada ou para hoje. Aproveite para adiantar as próximas.</p></div>`}
                 ${prox.length ? `<button class="pv-mais" data-pv="1">Próximos 7 dias · ${prox.length} ${UI.icon('seta')}</button>` : ''}
@@ -8760,13 +8859,8 @@ App.ICONES = {
             </div></div>
           </section>
           ${App.Emails ? App.Emails.quadro() : ''}
-        </div>
-
-        <aside class="side-col">
-          ${cardMetas}
-          ${App.Agenda ? App.Agenda.card() : ''}
+          <div class="pn-duo">
           ${App.Regua ? App.Regua.card(filtroResp) : ''}
-          ${App.Ren && App.Views.clientes ? App.Ren.card({ max: 5, extras: App.Cli.avisosConsorcio() }) : ''}
           <details class="card exec pd-rec" open>
             <summary class="card-h pd-sum"><h2>Estou executando o que planejei?</h2><span class="grow"></span><span class="pd-mini">${U.pct(r.pctConclusao)}</span>${UI.icon('seta')}</summary>
             <div class="exec-b">${Charts.ring(r.pctConclusao, 92)}
@@ -8774,6 +8868,13 @@ App.ICONES = {
               <p class="muted small">${exec == null ? 'Nenhuma atividade venceu nos últimos 7 dias.' : `Últimos 7 dias: <b class="ink">${r.feitas7} de ${r.planejadas7}</b> atividades com prazo foram concluídas (${U.pct(exec)}).`}</p>
               <p class="small"><a class="link" href="#atividades" data-go="atividades" data-q="status=concluida${qr}">${r.concluidas} concluída${r.concluidas === 1 ? '' : 's'}</a></p></div></div>
           </details>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          ${cardMetas}
+          ${App.Agenda ? App.Agenda.card() : ''}
+          ${App.Ren && App.Views.clientes ? App.Ren.card({ max: 5, extras: App.Cli.avisosConsorcio() }) : ''}
         </aside>
       </div>
 
@@ -8781,14 +8882,15 @@ App.ICONES = {
         <summary class="card-h pd-sum"><h2>Desempenho por responsabilidade</h2><span class="grow"></span><a class="link" href="#responsabilidades" data-go="responsabilidades">Gerenciar</a>${UI.icon('seta')}</summary>
         <div class="rgrid">${resps.map(x => {
           const at = Store.where('atividades', a => M.temResp(a, x.id)), c = at.filter(a => a.status === 'concluida').length, l = at.filter(M.atrasada).length, h = at.filter(M.hoje).length;
-          return `<a class="rcard" href="#atividades" data-go="atividades" data-q="resp=${x.id}" style="--c:${x.cor}"><div class="rh"><i></i><b>${U.esc(x.nome)}</b></div>
+          return `<a class="rcard" href="#atividades" data-go="atividades" data-q="resp=${x.id}" style="--c:${x.cor}"><div class="rh"><i></i><b>${U.esc(x.nome)}</b><span class="rpct">${at.length ? Math.round(c / at.length * 100) + '%' : '—'}</span></div>
             ${UI.bar(at.length ? c / at.length : 0, x.cor)}
             <div class="rnums"><span><b>${c}</b>/${at.length} concluídas</span><span class="${l ? 'late' : ''}"><b>${l}</b> atrasada${l === 1 ? '' : 's'}</span><span><b>${h}</b> hoje</span></div></a>`;
         }).join('') || '<p class="muted">Cadastre suas responsabilidades para ver o desempenho de cada uma.</p>'}</div>
-      </details>`;
+      </details></div>`;
 
     const h = new Date().getHours();
-    const h1 = el.querySelector('.page-h h1'); if (h1) h1.textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    const nome1 = ((App.perfil && App.perfil.nome) || '').trim().split(/\s+/)[0];
+    const h1 = el.querySelector('.page-h h1'); if (h1) h1.textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + (nome1 ? ', ' + nome1 : '');
     const fb = el.querySelector('#fResp'), pop = el.querySelector('#fRespPop');
     const fecharPop = () => { pop.hidden = true; fb.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', foraPop, true); };
     const foraPop = e => { if (!e.target.closest('.mfilter')) fecharPop(); };
@@ -12947,6 +13049,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       if (App.Seg && await App.Seg.precisaCodigo()) { App.Seg.telaCodigo(() => location.reload()); return; }
       /* Central (30/11): assessor convidado cria a senha e aceita o termo; depois ativa as duas etapas (obrigatório, exceto admin) */
       const perfil = await C.perfil(s.user.id);
+      App.perfil = perfil || null; /* 2026.12.21: nome na saudação do Painel */
       if (C.precisaTermo(perfil)) { C.primeiroAcesso(s.user, perfil, () => location.reload()); return; }
       if (perfil && !perfil.admin && App.Seg && (await App.Seg.atualizar()) === false) { App.Seg.exigirAtivacao(() => location.reload()); return; }
       try { C.sb().rpc('registrar_acesso').then(() => {}, () => {}); } catch (e) {}
