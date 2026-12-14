@@ -2835,6 +2835,28 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
 .pf-os > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: 10px; font-size: 13.5px; }
 .pf-os i { width: 8px; height: 8px; margin-right: 6px; }
 
+/* ---------- Meta 2027 · árvore horizontal (2026.12.18): visual da tela de Indicações + abrir/recolher e "+" ---------- */
+.mt-arv .mt-h { align-items: center; }
+.mt-tabs { margin: 4px 0 12px; }
+.mt-arvs { display: flex; flex-direction: column; gap: 12px; }
+.mt-ow { padding: 10px 4px 14px; }
+.mt-nw { display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 1; flex: none; }
+.mt-arv .otn { width: 184px; padding: 9px 12px; }
+.mt-arv .otn b { font-size: 14.5px; }
+.mt-arv .otn small { font-size: 12.5px; }
+.mt-arv .otn.raiz { width: 196px; padding: 12px 14px; }
+.mt-arv .otn.raiz b { font-size: 15.5px; }
+.mt-arv .otn.mt-nm-r { background: linear-gradient(135deg, #B0650F, #D98A2B); }
+.mt-ac { display: inline-flex; flex-direction: column; gap: 4px; }
+.mt-pl, .mt-tg { min-width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: inherit; font-weight: 800; font-size: 15px; line-height: 1; cursor: pointer; padding: 0 6px; }
+.mt-pl:hover, .mt-tg:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mt-tg { font-size: 12.5px; color: var(--muted); }
+.mt-tg.fe { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mt-arv .ot li { padding-left: 30px; } .mt-arv .ot > li { padding-left: 0; }
+.mt-arv .ot ul { padding-left: 30px; } .mt-arv .ot ul::before, .mt-arv .ot ul > li::before { width: 30px; }
+@media (max-width: 640px) { .mt-arv .otn { width: 150px; } .mt-arv .otn.raiz { width: 160px; } .mt-arv .mt-h .btn { flex: 1 1 auto; } }
+.mt-arv .mt-h h2 { white-space: nowrap; }
+
 </style>
 
 <div class="app">
@@ -2877,7 +2899,7 @@ button.pc-rki { cursor: pointer; } button.pc-rki:hover { background: #F6F3FD; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.17 · Central';
+window.DONNA_VERSAO = '2026.12.18 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -10265,6 +10287,32 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   };
 
   /* ---------- tela principal ---------- */
+  /* ---------- árvore horizontal (2026.12.18): mesmo visual da tela de Indicações (.ot/.otn), com abrir/recolher e "+" em cada pessoa ---------- */
+  const CH_F = 'allve-mt27-fechados';
+  let fechados = (() => { try { return new Set(JSON.parse(localStorage.getItem(CH_F) || '[]')); } catch (e) { return new Set(); } })();
+  const salvaF = () => { try { localStorage.setItem(CH_F, JSON.stringify([...fechados])); } catch (e) {} };
+  let foco = '';
+  const nomeArv = n => { const w = String(n || '').split(' ').filter(x => !/^(de|da|do|dos|das|e)$/i.test(x)); return w.slice(0, 2).join(' '); };
+  const noMt = (c, vis, raiz) => {
+    if (vis.has(c.id)) return ''; vis.add(c.id);
+    const fs = filhos(c.id).filter(x => !vis.has(x.id)), fe = fechados.has(c.id), rd = raiz ? rede(c.id) : null;
+    let no;
+    if (raiz) {
+      const cts = rd.filter(x => conta(x.c)).length;
+      no = `<button class="otn raiz${c.ind27.naoMedico ? ' mt-nm-r' : ''}" data-mt-raiz="${c.id}" title="Indicador: clique para editar"><b>${U.esc(nomeArv(c.nome))}</b><small><i></i>${c.ind27.naoMedico ? 'indicador não médico' : 'indicador'}${rd.length ? ' · ' + rd.length + ' na rede' + (cts ? ' · ' + U.plural(cts, 'conta', 'contas') : '') : ''}</small></button>`;
+    } else {
+      const m = c.med27, e = etapa(m.etapa);
+      no = `<button class="otn mt-otn" data-mt-sel="${c.id}" style="--sc:${e.fg}" title="${U.esc(c.nome)}${m.esp ? ' · ' + U.esc(m.esp) : ''}"><b>${U.esc(nomeArv(c.nome))}</b><small><i></i>${e.label}${m.medico === false ? ' · não médico' : num(m.pl) ? ' · ' + curto(num(m.pl)) : ''}</small></button>`;
+    }
+    const acoes = `<span class="mt-ac">${fs.length ? `<button class="mt-tg${fe ? ' fe' : ''}" data-mt-tg="${c.id}" aria-expanded="${!fe}" aria-label="${fe ? 'Abrir' : 'Recolher'} as indicações de ${U.esc(c.nome)}">${fe ? rede(c.id).length + ' ›' : '‹'}</button>` : ''}<button class="mt-pl" data-mt-nova="${c.id}" aria-label="Nova indicação de ${U.esc(c.nome)}" title="Nova indicação de ${U.esc(primeiro(c.nome))}">+</button></span>`;
+    return `<li><span class="mt-nw">${no}${acoes}</span>${fs.length && !fe ? `<ul>${fs.map(f => noMt(f, vis, false)).join('')}</ul>` : ''}</li>`;
+  };
+  const arvoreHTML = rs => {
+    const vis = rs.filter(r => !foco || r.id === foco);
+    return `<div class="ot-tabs mt-tabs" role="tablist"><button role="tab" aria-selected="${!foco}" data-mt-foco="">Todos <em>${rs.reduce((s, r) => s + rede(r.id).length, 0)}</em></button>${rs.map(r => `<button role="tab" aria-selected="${foco === r.id}" data-mt-foco="${r.id}">${U.esc(nomeArv(r.nome))} <em>${rede(r.id).length}</em></button>`).join('')}</div>
+      <div class="mt-arvs">${vis.map(r => `<div class="ot-wrap mt-ow"><ul class="ot">${noMt(r, new Set(), true)}</ul></div>`).join('')}</div>`;
+  };
+
   V.render = el => {
     document.body.classList.toggle('modo-janela', janela);
     if (det) return detalhes(el);
@@ -10278,10 +10326,11 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       ${placarHTML(P)}
       <section class="card mt-arv"><div class="mt-h"><h2>Árvore de recomendações</h2>
           <span class="mt-leg">${ETAPAS.map(e => `<i style="color:${e.fg};background:${e.bg}">${e.label}</i>`).join('')}</span>
-          <span class="mt-legg">${['1ª geração', '2ª geração', '3ª geração'].map((g, i) => `<span><i style="background:${GER[i]}"></i>${g}</span>`).join('')}</span></div>
-        <div class="mt-cols">${rs.map(coluna).join('')}<div class="mt-col"><button class="mt-addi" id="mtAddInd">+ Adicionar indicador<small>cliente da base ou pessoa nova</small></button></div></div>
-        ${!rs.length ? '<p class="muted small">Comece adicionando quem te recomenda. Depois, em cada um, use “+ indicação”.</p>' : ''}
-        <p class="muted small mt-dica">Clique numa pessoa para ver a ficha dela; clique no indicador para editá-lo.</p></section>
+          <span class="grow"></span>
+          ${rs.length ? `<button class="btn ghost sm" id="mtAbreT">Abrir tudo</button><button class="btn ghost sm" id="mtFechaT">Recolher tudo</button>` : ''}
+          <button class="btn ghost sm" id="mtAddInd">${UI.icon('mais')}Indicador</button></div>
+        ${rs.length ? arvoreHTML(rs) : '<p class="muted small">Comece adicionando quem te recomenda (botão “Indicador”). Depois use o “+” ao lado de cada pessoa para registrar as indicações.</p>'}
+        <p class="muted small mt-dica">Clique numa pessoa para ver a ficha · “+” registra uma indicação dela · “‹” recolhe e “3 ›” abre as indicações · clique no indicador para editá-lo.</p></section>
       </div>`;
     ligar(el);
   };
@@ -10348,6 +10397,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelectorAll('[data-mt-nova]').forEach(b => b.onclick = () => pessoaForm(null, { indicadoPor: b.dataset.mtNova }));
     el.querySelectorAll('[data-mt-raiz]').forEach(b => b.onclick = () => indicadorForm(b.dataset.mtRaiz));
     const ai = el.querySelector('#mtAddInd'); if (ai) ai.onclick = () => indicadorForm(null);
+    el.querySelectorAll('[data-mt-tg]').forEach(b => b.onclick = () => { const id = b.dataset.mtTg; if (fechados.has(id)) fechados.delete(id); else fechados.add(id); salvaF(); V.render(el); });
+    el.querySelectorAll('[data-mt-foco]').forEach(b => b.onclick = () => { foco = b.dataset.mtFoco; V.render(el); });
+    const at = el.querySelector('#mtAbreT'); if (at) at.onclick = () => { fechados = new Set(); salvaF(); V.render(el); };
+    const ft = el.querySelector('#mtFechaT'); if (ft) ft.onclick = () => { fechados = new Set(raizes().map(r => r.id)); salvaF(); V.render(el); };
     const jn = el.querySelector('#mtJanela'); if (jn) jn.onclick = () => { const w = window.open(location.pathname + '#meta?janela=1', 'allve-meta', 'popup=yes,width=1520,height=960'); if (!w) UI.toast('O navegador bloqueou a janela. Libere pop-ups para a Allve.'); };
     const cf = el.querySelector('#mtCfg'); if (cf) cf.onclick = metaForm;
     const dt = el.querySelector('#mtDet'); if (dt) dt.onclick = () => App.go('meta', janela ? { det: true, janela: true } : { det: true });
