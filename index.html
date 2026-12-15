@@ -3188,6 +3188,35 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
   .xq-cob { flex-wrap: wrap; }
 }
 
+/* ---------- Carteira completa (2026.12.29) · js/ui/carteira-completa.js (usa as classes .xq-*) ---------- */
+.cc-fx { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #F4F0FF; border: 1px solid #E2D8FD; border-radius: 14px; padding: 10px 14px; margin: 12px 0 14px; font-size: 14px; }
+.cc-fx > span { flex: 1; min-width: 240px; } .cc-fx .btn { white-space: nowrap; }
+.cc-eq { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr); }
+.cc-pt .cc-pl { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--ink); } .cc-pt .cc-pl i { width: 10px; height: 10px; border-radius: 50%; }
+.cc-pt .cc-pl:hover { color: var(--accent); } .cc-pt td small { font-size: 12px; }
+.cc-tot td { background: #F8F6FD; font-weight: 800; }
+.cc-nota { margin: 10px 2px 0; }
+.cc-abas { margin-bottom: 12px; }
+.cc-d1 > summary { grid-template-columns: 14px minmax(0, 1fr) 130px 70px 32px; }
+.cc-d2 { border-top: 1px solid #F3F0F8; }
+.cc-d2 > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) 130px 120px 32px; gap: 10px; align-items: center; padding: 9px 14px 9px 30px; background: #FDFCFF; font-size: 13.5px; }
+.cc-d2 > summary::-webkit-details-marker { display: none; }
+.cc-d2 > summary small { color: var(--muted); font-weight: 600; } .cc-d2 > summary .r, .cc-it .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cc-d2 > summary .xq-seta { width: 24px; height: 24px; } .cc-d2:not([open]) > summary .xq-seta { transform: rotate(-90deg); }
+.cc-d1:not([open]) > summary .xq-seta { transform: rotate(-90deg); } .cc-d1[open] > summary .xq-seta { transform: none; }
+.cc-dot { width: 9px; height: 9px; border-radius: 50%; }
+.cc-pp { color: var(--muted); font-size: 12.5px; }
+.cc-it { display: grid; grid-template-columns: minmax(0, 1fr) 130px 120px 32px; gap: 10px; align-items: center; padding: 8px 14px 8px 54px; border-top: 1px solid #F6F3FA; font-size: 13px; }
+.cc-in { min-width: 0; } .cc-in b { font-weight: 600; }
+.cc-bu { margin-bottom: 10px; }
+@media (max-width: 1100px) { .cc-eq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .cc-d1 > summary { grid-template-columns: 12px minmax(0, 1fr) auto 28px; } .cc-d1 > summary > .r:nth-of-type(3) { display: none; }
+  .cc-d2 > summary { grid-template-columns: 10px minmax(0, 1fr) auto 24px; padding-left: 18px; } .cc-d2 > summary > .r.cc-pp { display: none; }
+  .cc-it { grid-template-columns: minmax(0, 1fr) auto; padding-left: 28px; } .cc-it > .cc-pp { display: none; }
+  .cc-fx .btn { width: 100%; justify-content: center; }
+}
+
 </style>
 
 <div class="app">
@@ -3230,7 +3259,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.28 · Central';
+window.DONNA_VERSAO = '2026.12.29 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4833,6 +4862,67 @@ App.ICONES = {
       plats: P.PLATS.map(p => ({ ...p, v: l[p.id] ? l[p.id].pl : 0, repetido: l[p.id] ? l[p.id].repetido : false, refPos: l[p.id] ? l[p.id].ref : null })).filter(p => p.v > 0),
       intlDet, fora, foraTot: fora.reduce((s, x) => s + x.valor, 0), consorcio, nCons, capital, nVida, meta: +cli.metaPatrimonio || 0 };
   };
+
+  /* ---------- 2026.12.29: o ano do cliente em todas as plataformas (tela "Carteira completa") ----------
+     Por plataforma: começou o ano (posição de dezembro anterior), aportes − resgates no ano, hoje (última posição) e ganho = hoje − início − aportes.
+     XP: XPerformance (meses do ano) ou planilha (cap); MB: histórico (aportes − resgates); Eqseed: valor investido no ano;
+     Avenue: movimentação do ano do último PDF (US$); ITA: contribuição do ano de início + aportes pagos; demais: se começou do zero, o valor todo é aporte.
+     Dólar convertido pela cotação do mês (início: dezembro anterior; hoje e aportes: a mais recente). */
+  P.anoCliente = (cli, ano) => {
+    const hojeRef = U.today().slice(0, 7); ano = ano || hojeRef.slice(0, 4);
+    const refIni = (+ano - 1) + '-12', ate = ano === hojeRef.slice(0, 4) ? hojeRef : ano + '-12';
+    const cotDe = ref => { const c = P.cotacao(ref); return c ? c.v : null; };
+    let cotHoje = null; for (let r = ate; r >= refIni && !cotHoje; r = P.mesAnt(r)) cotHoje = cotDe(r);
+    const cotIni = cotDe(refIni) || cotHoje || 0; cotHoje = cotHoje || cotIni || 0;
+    const refs = []; for (let r = ano + '-01'; r <= ate; r = P.mesSeg(r)) refs.push(r);
+    const plats = [], add = (pid, nome, cor, ini, ap, hoje, serie, extra) => { if (!(ini || ap || hoje)) return; plats.push({ pid, nome, cor, ini: ini || 0, ap: ap || 0, hoje: hoje || 0, ganho: (hoje || 0) - (ini || 0) - (ap || 0), serie, ...(extra || {}) }); };
+    const PAL = C().PALETA || {};
+    /* XP */
+    const xr = cli.xpPerf, xpI = xpCli(cli, refIni);
+    if (xr || (cli.xpHist || []).length) {
+      const msx = xr ? (xr.meses || []).filter(m => m.ref.slice(0, 4) === ano) : [];
+      const ini = msx.length ? +msx[0].ini : xpI ? xpI.pl : 0;
+      const ap = msx.length ? msx.reduce((t, m) => t + (+m.mov || 0), 0) : (cli.xpHist || []).filter(h => h.ref.slice(0, 4) === ano).reduce((t, h) => t + (+h.cap || 0), 0);
+      const hp = xpCli(cli, ate), hoje = xr && xr.data && xr.data.slice(0, 4) === ano ? +xr.pl : hp ? hp.pl : 0;
+      add('xp', 'XP', '#111827', ini, ap, hoje, refs.map(r => { const m = msx.find(x => x.ref === r); if (m) return +m.fim; const h = xpCli(cli, r); return h ? h.pl : 0; }), { data: xr ? xr.data : hp && hp.ref });
+    }
+    /* MB */
+    const ids = mbIdsDe(cli);
+    if (ids.length) { const sm = serieMB(), mi = mbCli(cli, refIni), mh = mbCli(cli, ate);
+      const ap = refs.reduce((t, r) => t + ids.reduce((u, id) => u + (((sm[r] || {})[id] || {}).cap || 0), 0), 0);
+      add('mb', 'MB', '#E0A100', mi ? mi.pl : 0, ap, mh ? mh.pl : 0, refs.map(r => { const x = mbCli(cli, r); return x ? x.pl : 0; }), { data: mh && mh.ref }); }
+    /* Eqseed (valor investido) */
+    const ei = eqCli(cli, refIni), eh = eqCli(cli, ate);
+    if (eh || ei) { const cts = C().contratos({ clienteId: cli.id, produto: 'eqseed' }).filter(ct => !SAIU.includes(ct.situacao));
+      add('eqseed', 'Eqseed', '#D6457A', ei ? ei.pl : 0, cts.filter(ct => (ct.data || '').slice(0, 4) === ano).reduce((t, ct) => t + (+ct.valor || 0), 0), eh ? eh.pl : 0, refs.map(r => { const x = eqCli(cli, r); return x ? x.pl : 0; }), { nota: 'pelo valor investido' }); }
+    /* Exterior (US$) */
+    const NOME_I = { ita: 'Investors Trust', avenue: 'Avenue', stonex: 'StoneX', dominion: 'Dominion' };
+    P.INTL.forEach(pid => { const cts = C().contratos({ clienteId: cli.id, produto: pid }); if (!cts.length) return;
+      let iniU = 0, hojeU = 0, apU = 0; const serieU = refs.map(() => 0);
+      cts.forEach(ct => { const pi = posCt(ct, refIni), ph = posCt(ct, ate); if (pi) iniU += pi.v; if (ph) hojeU += ph.v; refs.forEach((r, i) => { const p = posCt(ct, r); if (p) serieU[i] += p.v * (cotDe(r) || cotHoje); });
+        if (pid === 'avenue') { const h = (ct.avHist || []).filter(x => x.ref.slice(0, 4) === ano).sort((a, b) => b.ref.localeCompare(a.ref))[0]; const mv = h && h.mov && h.mov.ap; apU += mv && mv[1] != null ? +mv[1] : (!pi && ph ? ph.v : 0); }
+        else if (pid === 'ita') { const ef = (ct.efetividade || '').slice(0, 4) === ano ? +ct.contribuicao || 0 : 0; const pagos = Store.all('renovacoes').filter(r => r.ctId === ct.id && r.status === 'renovado' && (r.baixaEm || '').slice(0, 4) === ano).length * (+ct.contribuicao || 0); apU += !pi && ph ? ph.v : ef + pagos; }
+        else if (!pi && ph) apU += ph.v; });
+      add(pid, NOME_I[pid], ({ avenue: '#1B5E8C', ita: '#12A39A', stonex: '#5B7C99', dominion: '#3A4F7A' })[pid], iniU * cotIni, apU * cotHoje, hojeU * cotHoje, serieU, { usd: hojeU, usdIni: iniU, usdAp: apU }); });
+    /* Previdência fora da XP e Zentis (R$) */
+    P.PZ.forEach(pid => { const cts = C().contratos({ clienteId: cli.id, produto: pid }); if (!cts.length) return;
+      let ini = 0, hoje = 0; const serie = refs.map(() => 0);
+      cts.forEach(ct => { const pi = posCt(ct, refIni), ph = posCt(ct, ate); if (pi) ini += pi.v; if (ph) hoje += ph.v; refs.forEach((r, i) => { const p = posCt(ct, r); if (p) serie[i] += p.v; }); });
+      add(pid, pid === 'zentis' ? 'Zentis' : 'Previdência', PAL[pid] || '#4361EE', ini, ini ? 0 : hoje, hoje, serie); });
+    /* a série termina em "hoje" */
+    plats.forEach(p => { if (p.serie && p.serie.length) p.serie[p.serie.length - 1] = p.hoje; });
+    const soma = k => plats.reduce((t, p) => t + p[k], 0);
+    const r = { ano, refIni, ate, refs, cotIni, cotHoje, plats: plats.sort((a, b) => b.hoje - a.hoje), ini: soma('ini'), ap: soma('ap'), hoje: soma('hoje'), ganho: soma('ganho') };
+    r.rent = r.ini + r.ap / 2 > 0 ? r.ganho / (r.ini + r.ap / 2) * 100 : null; /* aproximada (Dietz simples) */
+    /* IPCA do ano: do XPerformance mais recente da base; senão, o acumulado dos relatórios do MB */
+    const xs = Store.all('clientes').map(c => c.xpPerf).filter(x => x && x.bench && x.bench.ipca && (x.data || '').slice(0, 4) === ano).sort((a, b) => b.data.localeCompare(a.data));
+    r.ipca = xs.length ? xs[0].bench.ipca[1] : null;
+    if (r.ipca == null) { const rec = C().mbMeses().find(x => Array.isArray(x.ipca) && x.ipca[1] != null && String(x.id).slice(0, 4) === ano); if (rec) r.ipca = +rec.ipca[1]; }
+    r.real = r.rent != null && r.ipca != null ? ((1 + r.rent / 100) / (1 + r.ipca / 100) - 1) * 100 : null;
+    return r;
+  };
+  P.mbPosicoes = (cli) => { const ids = mbIdsDe(cli); const rec = C().mbAtual ? C().mbAtual() : null; return rec ? (rec.positions || []).filter(p => ids.includes(String(p.cid))) : []; };
+  P.posAtual = (ct) => posCt(ct, U.today().slice(0, 7));
 
   App.Pat = P;
 })(window.App = window.App || {});
@@ -10758,6 +10848,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
           <div><small>Seguro de vida</small><b>${x.capital ? U.brlShort(x.capital) : '—'}</b><em>${x.nVida ? 'capital segurado' : 'sem apólice'}</em></div>
         </div>
       </div>
+      ${x.total && App.CC ? App.CC.faixaFicha(cli) : ''}
       ${x.total ? `<div class="pf-dois">${classesHTML(x)}${ondeHTML(x, P)}</div>` : ''}
       ${rep.length ? `<p class="muted small pf-nota">Sem posição deste mês em ${rep.map(p => p.nome).join(', ')}: repete a última conhecida.</p>` : ''}
     </section>`;
@@ -10770,6 +10861,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         const n = bx.querySelector('.pf-rn'); n.textContent = g.n.toUpperCase(); n.setAttribute('fill', g.c); bx.querySelector('.pf-rp').textContent = g.p + '%'; bx.querySelector('.pf-rv').textContent = g.v; };
       bx.querySelectorAll('[data-pfg]').forEach(b => { b.addEventListener('click', () => sel(+b.dataset.pfg)); if (b.tagName === 'circle') b.addEventListener('mouseenter', () => sel(+b.dataset.pfg)); }); }
     const bm = el.querySelector('#pfMes'); if (bm) bm.onclick = () => ir({ patrimonio: true });
+    const bc = el.querySelector('#pfCart'); if (bc) bc.onclick = () => ir({ carteira: cli.id });
     const bt = el.querySelector('#pfMeta'); if (bt) bt.onclick = () => UI.modal({
       title: 'Meta de patrimônio · ' + App.Cli.apelido(cli), size: 'sm',
       body: `<form class="form" id="fPfM"><p class="muted small" style="margin:0">Quanto você quer que este cliente tenha com você. Aparece como barra de progresso na ficha.</p>
@@ -13013,6 +13105,165 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/carteira-completa.js */
+/* Carteira completa do cliente · 2026.12.29 (modelo aprovado no canvas: CarteiraCompleta e FichaCarteiraBotao)
+   Todas as plataformas juntas: XP (XPerformance ou planilha), MB (posições do último relatório), Avenue (último PDF),
+   Investors Trust / StoneX / Dominion, Eqseed (valor investido), Previdência fora da XP e Zentis.
+   - Como cresceu no ano (App.Pat.anoCliente): começou + dinheiro novo + ganho = hoje; colunas por mês e plataforma; tabela por plataforma.
+   - Alocação da carteira toda: mesma classe somada entre plataformas (pós da XP + pós do MB...), com "onde está".
+   - Detalhe: por classe (→ plataformas → ativos), por plataforma (→ classes → ativos) e por ativo (lista com busca); tudo recolhe.
+   Rota: clientes {carteira: <clienteId>}. */
+(function () {
+  'use strict';
+  const { U, UI, Store } = App;
+  const CC = {};
+  const C = () => App.Cli, XP = () => App.XPPerf, Pat = () => App.Pat;
+  const esc = U.esc;
+  const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const brl = v => U.brl(+v || 0);
+  const bs = v => { const a = Math.abs(+v || 0); return (v < 0 ? '−' : '') + (a >= 1e4 ? U.brlShort(a) : U.brl(a)); };
+  const sinal = v => v > 0 ? '+' : v < 0 ? '−' : '';
+  const brlS = v => sinal(v) + U.brl(Math.abs(+v || 0));
+  const pct = (v, d = 2) => v == null || isNaN(v) ? '—' : sinal(v) + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+  const pctP = (v, t, d = 1) => t ? (v / t * 100).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%' : '—';
+  const dataBR = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+  const st = { aba: 'classe', busca: '' };
+
+  /* classes: as da XP (js/ui/xp-perf.js) + as que só aparecem fora dela */
+  const EXTRA = [
+    { k: 'rf', nome: 'Renda fixa (sem indexador)', curto: 'Renda fixa', cor: '#7FA7F5' },
+    { k: 'fundos', nome: 'Fundos (sem detalhe)', curto: 'Fundos', cor: '#8E6BE8' },
+    { k: 'intl', nome: 'Internacional', curto: 'Internacional', cor: '#1B5E8C' },
+    { k: 'start', nome: 'Startups', curto: 'Startups', cor: '#B83280' },
+    { k: 'prev', nome: 'Previdência', curto: 'Previdência', cor: '#B8892E' }
+  ];
+  const info = k => EXTRA.find(c => c.k === k) || (XP() ? XP().classeInfo(k) : { k, nome: k, curto: k, cor: '#9A94AE' });
+  const idx = s => { const x = String(s || '').toUpperCase(); return /IPCA|INFL|IGP/.test(x) ? 'infl' : /CDI|DI\b|SELIC/.test(x) ? 'pos' : /PR[EÉ]|% A\.A|^\d/.test(x) ? 'pre' : 'pos'; };
+
+  /* ---------- itens de hoje: { plat, k (classe), nome, v (R$), tipo } ---------- */
+  CC.itens = (cli, ano) => {
+    const out = [], add = (plat, k, nome, v, tipo) => { if (+v > 0) out.push({ plat, k, nome, v: +v, tipo }); };
+    const cot = ano.cotHoje || 0;
+    /* XP */
+    const xr = cli.xpPerf;
+    if (xr && XP()) {
+      (xr.ativos || []).forEach(a => add('xp', XP().classe(a), a.nome, a.v, XP().tipo(a.nome, a.est)));
+      (xr.estrategias || []).filter(e => e.id === 'caixa').forEach(e => add('xp', 'caixa', e.nome === 'Proventos' ? 'Proventos a receber' : 'Saldo em conta', e.v, 'Caixa'));
+      const cls = XP().classesDe(xr); if (cls.ndet) add('xp', 'ndet', 'Parte sem detalhe no XPerformance', cls.ndet, '—');
+    } else {
+      const h = (cli.xpHist || []).filter(x => x.pl != null).sort((a, b) => b.ref.localeCompare(a.ref))[0];
+      if (h && h.carteira) { const MAP = { rf: 'rf', fundos: 'fundos', fii: 'fii', rv: 'rvb', prev: 'prev', caixa: 'caixa', outros: 'ndet' };
+        Object.entries(h.carteira).forEach(([k, v]) => add('xp', MAP[k] || k, (App.Pat.XP_CLASSES || {})[k] || k, v, 'Planilha da XP')); }
+      else if (h) add('xp', 'ndet', 'XP (sem detalhe)', h.pl, '—');
+    }
+    /* MB */
+    Pat().mbPosicoes(cli).forEach(p => {
+      const k = p.classe === 'rf' ? idx(p.idx || p.taxa) : p.classe === 'usd' ? 'intl' : p.classe === 'cripto' ? 'alt' : p.classe === 'caixa' ? 'caixa' : p.classe === 'rv' || p.classe === 'cestas' ? 'rvb' : 'ndet';
+      add('mb', k, (p.ativo || p.nome || 'Ativo') + (p.emissor ? ' · ' + p.emissor : ''), p.saldo, p.classe === 'rf' ? 'Crédito privado' : p.classe === 'cripto' ? 'Cripto' : p.classe === 'caixa' ? 'Caixa' : p.classe === 'usd' ? 'Renda fixa em dólar' : 'MB');
+    });
+    /* exterior */
+    ['avenue', 'ita', 'stonex', 'dominion'].forEach(pid => C().contratos({ clienteId: cli.id, produto: pid }).forEach(ct => {
+      const ret = pid === 'avenue' && App.AV ? App.AV.retrato(ct) : null;
+      if (ret && (ret.classes || []).length) ret.classes.forEach(c => (c.ativos || []).forEach(a => add(pid, 'intl', [a.nome, a.cod].filter(Boolean).join(' · ') || c.nome, (+a.vol || 0) * cot, 'Exterior · ' + String(c.nome || '').toLowerCase())));
+      else { const p = Pat().posAtual(ct); if (p) add(pid, 'intl', ct.plano || C().produto(pid).nome, p.v * cot, pid === 'ita' ? 'Plano em dólar' : 'Exterior'); }
+    }));
+    /* Eqseed, previdência (fora da XP) e Zentis */
+    C().contratos({ clienteId: cli.id, produto: 'eqseed' }).filter(ct => !['Saída', 'Perda'].includes(ct.situacao)).forEach(ct => add('eqseed', 'start', ct.startup || 'Startup', ct.valor, 'Startup · valor investido'));
+    C().contratos({ clienteId: cli.id, produto: 'previdencia' }).forEach(ct => { const p = Pat().posAtual(ct); if (p) add('previdencia', 'prev', [ct.seguradora || ct.plataforma, ct.plano].filter(Boolean).join(' · ') || 'Previdência', p.v, 'Previdência'); });
+    C().contratos({ clienteId: cli.id, produto: 'zentis' }).forEach(ct => { const p = Pat().posAtual(ct); if (p) add('zentis', 'alt', 'Zentis', p.v, 'Zentis'); });
+    return out;
+  };
+
+  /* ---------- pedaços ---------- */
+  const somaPor = (its, chave) => { const g = {}; its.forEach(x => { g[x[chave]] = (g[x[chave]] || 0) + x.v; }); return Object.entries(g).sort((a, b) => b[1] - a[1]); };
+  const chip = t => { const cor = (XP() && XP().TIPO_COR[t]) || '#615A77'; return `<span class="xq-tp" style="--c:${cor}">${esc(t)}</span>`; };
+  const seta = () => `<span class="xq-seta">${UI.icon('seta')}</span>`;
+  const itemLinha = (x, tot) => `<div class="cc-it"><span class="cc-in"><b>${esc(x.nome)}</b> ${x.tipo && x.tipo !== '—' ? chip(x.tipo) : ''}</span><span class="r">${brl(x.v)}</span><span class="r cc-pp">${pctP(x.v, tot)}</span></div>`;
+
+  CC.tela = (el, cli, ctx) => {
+    if (!cli) return ctx.ir({});
+    const ano = Pat().anoCliente(cli), its = CC.itens(cli, ano), tot = its.reduce((s, x) => s + x.v, 0) || ano.hoje;
+    const PN = {}, PCOR = {}; ano.plats.forEach(p => { PN[p.pid] = p.nome; PCOR[p.pid] = p.cor; });
+    const pn = pid => PN[pid] || (C().produto(pid) || {}).nome || pid, pc = pid => PCOR[pid] || (C().PALETA || {})[pid] || '#9A94AE';
+    const cls = somaPor(its, 'k'), platsIt = somaPor(its, 'plat');
+    const onde = k => somaPor(its.filter(x => x.k === k), 'plat').map(([p]) => pn(p));
+    const itensRosca = cls.map(([k, v]) => ({ k, v, ...info(k) }));
+    const cresc = ano.hoje - ano.ini;
+    /* colunas por mês e plataforma */
+    const mx = Math.max(1, ...ano.refs.map((r, i) => ano.plats.reduce((t, p) => t + (p.serie ? p.serie[i] || 0 : 0), 0)));
+    const cols = ano.refs.map((r, i) => { const t = ano.plats.reduce((s, p) => s + (p.serie ? p.serie[i] || 0 : 0), 0);
+      return `<div class="xq-col" title="${MES3[+r.slice(5) - 1]}: ${brl(t)}"><b style="bottom:calc(${(t / mx * 100).toFixed(2)}% + 4px)">${esc(bs(t).replace('R$ ', ''))}</b>${ano.plats.slice().reverse().map(p => p.serie && p.serie[i] > 0 ? `<i style="height:${(p.serie[i] / mx * 100).toFixed(2)}%;background:${p.cor}"></i>` : '').join('')}<small>${MES3[+r.slice(5) - 1]}</small></div>`; }).join('');
+    const notaPlat = p => p.usd != null ? `US$ ${p.usd.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}` : p.nota || (p.data ? 'até ' + (p.data.length > 7 ? dataBR(p.data) : Pat().rotulo(p.data)) : '');
+    const tabPlat = `<div class="xq-tw"><table class="xq-t cc-pt"><thead><tr><th>Plataforma</th><th class="r">Começou o ano</th><th class="r">Aportes − resgates</th><th class="r">Ganho</th><th class="r">Hoje</th><th class="r">% do total</th></tr></thead><tbody>
+      ${ano.plats.map(p => `<tr data-ccp="${p.pid}"><td><button class="link cc-pl" data-ccp="${p.pid}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button> <small class="muted">${esc(notaPlat(p))}</small></td><td class="r">${p.ini ? brl(p.ini) : '—'}</td><td class="r">${p.ap ? brlS(p.ap) : '—'}</td><td class="r"><b class="${p.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(p.ganho)}</b></td><td class="r"><b>${brl(p.hoje)}</b></td><td class="r">${pctP(p.hoje, ano.hoje, 0)}</td></tr>`).join('')}
+      <tr class="cc-tot"><td>Total</td><td class="r">${brl(ano.ini)}</td><td class="r">${brlS(ano.ap)}</td><td class="r"><b class="${ano.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(ano.ganho)}</b></td><td class="r">${brl(ano.hoje)}</td><td class="r">100%</td></tr></tbody></table></div>`;
+    /* detalhe */
+    const dClasse = () => cls.map(([k, v]) => { const i = info(k), ps = somaPor(its.filter(x => x.k === k), 'plat');
+      return `<details class="xq-dob cc-d1" data-k="${k}"><summary><i style="background:${i.cor}"></i><span class="xq-dn1"><b>${esc(i.nome)}</b> <small>· ${esc(ps.map(([p]) => pn(p)).join(' · '))}</small></span><span class="r"><b>${brl(v)}</b></span><span class="r">${pctP(v, tot)}</span>${seta()}</summary>
+        ${ps.map(([p, pv]) => `<details class="cc-d2" open><summary><i class="cc-dot" style="background:${pc(p)}"></i><span><b>${esc(pn(p))}</b> <small>${U.plural(its.filter(x => x.k === k && x.plat === p).length, 'ativo', 'ativos')}</small></span><span class="r"><b>${brl(pv)}</b></span><span class="r cc-pp">${pctP(pv, v, 0)} da classe</span>${seta()}</summary>
+          ${its.filter(x => x.k === k && x.plat === p).sort((a, b) => b.v - a.v).map(x => itemLinha(x, tot)).join('')}</details>`).join('')}</details>`; }).join('');
+    const dPlat = () => platsIt.map(([p, v]) => { const cs = somaPor(its.filter(x => x.plat === p), 'k');
+      return `<details class="xq-dob cc-d1" data-p="${p}"><summary><i style="background:${pc(p)}"></i><span class="xq-dn1"><b>${esc(pn(p))}</b> <small>· ${U.plural(cs.length, 'classe', 'classes')}</small></span><span class="r"><b>${brl(v)}</b></span><span class="r">${pctP(v, tot)}</span>${seta()}</summary>
+        ${cs.map(([k, kv]) => { const i = info(k); return `<details class="cc-d2" open><summary><i class="cc-dot" style="background:${i.cor}"></i><span><b>${esc(i.nome)}</b></span><span class="r"><b>${brl(kv)}</b></span><span class="r cc-pp">${pctP(kv, v, 0)} da plataforma</span>${seta()}</summary>
+          ${its.filter(x => x.k === k && x.plat === p).sort((a, b) => b.v - a.v).map(x => itemLinha(x, tot)).join('')}</details>`; }).join('')}</details>`; }).join('');
+    const dAtivo = () => { const q = App.M && App.M.norm ? App.M.norm(st.busca) : st.busca.toLowerCase(); const ls = its.filter(x => !q || (App.M ? App.M.norm(x.nome + ' ' + pn(x.plat) + ' ' + info(x.k).nome) : x.nome.toLowerCase()).includes(q)).sort((a, b) => b.v - a.v);
+      return `<label class="xq-busca cc-bu">${UI.icon('busca')}<input type="search" id="ccBusca" placeholder="Buscar ativo, classe ou plataforma" value="${esc(st.busca)}" aria-label="Buscar ativo"></label>
+        <div class="xq-tw"><table class="xq-t"><thead><tr><th>Ativo</th><th>Classe</th><th>Plataforma</th><th class="r">Valor</th><th class="r">% da carteira</th></tr></thead><tbody id="ccAt">${linhasAtivo(ls)}</tbody></table></div>`; };
+    const linhasAtivo = ls => ls.map(x => { const i = info(x.k); return `<tr><td class="xq-nm"><b>${esc(x.nome)}</b> ${x.tipo && x.tipo !== '—' ? chip(x.tipo) : ''}</td><td><span class="xq-cl"><i style="background:${i.cor}"></i>${esc(i.curto)}</span></td><td><span class="xq-cl"><i style="background:${pc(x.plat)};border-radius:50%"></i>${esc(pn(x.plat))}</span></td><td class="r"><b>${brl(x.v)}</b></td><td class="r">${pctP(x.v, tot)}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted small">Nada encontrado.</td></tr>';
+    const detalhe = () => st.aba === 'plataforma' ? dPlat() : st.aba === 'ativo' ? dAtivo() : dClasse();
+    const cotTxt = ano.cotHoje ? ` · dólar a R$ ${ano.cotHoje.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '';
+    el.innerHTML = `${ctx.voltar(C().apelido ? C().apelido(cli) || cli.nome : cli.nome, { cliente: cli.id })}
+      <div class="page-h"><div><h1>Carteira completa · ${esc(C().apelido ? C().apelido(cli) || cli.nome : cli.nome)}</h1><p class="muted">Todas as plataformas juntas: ${esc(ano.plats.map(p => p.nome).join(', ') || '—')}${cotTxt}</p></div>
+        <div class="page-act">${App.Apres ? `<button class="btn ghost" id="ccApr">${UI.icon('tela')}Apresentar</button>` : ''}</div></div>
+      ${!ano.plats.length ? `<section class="card empty"><b>Sem posição em nenhuma plataforma.</b><p>Importe o XPerformance, o relatório do MB ou o PDF da Avenue, ou cadastre os produtos do cliente.</p></section>` : `
+      <section class="xq-hero"><div><small>Patrimônio total</small><b class="xq-big">${brl(ano.hoje)}</b><em>em ${U.plural(ano.plats.length, 'plataforma', 'plataformas')}</em></div>
+        <div class="xq-k"><small>Cresceu no ano</small><b class="${cresc >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(cresc)}</b><em>de ${bs(ano.ini)} para ${bs(ano.hoje)}</em></div>
+        <div class="xq-k"><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates em todas</em></div>
+        <div class="xq-k"><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(ano.ganho)}</b><em>${ano.rent != null ? '≈ ' + pct(ano.rent) + ' no ano · ' : ''}depois do IR</em></div>
+        <div class="xq-k"><small>Acima da inflação</small><b class="${(ano.real || 0) >= 0 ? 'xq-hup' : 'xq-hdn'}">${ano.real != null ? pct(ano.real) : '—'}</b><em>${ano.ipca != null ? 'carteira toda × IPCA ' + pct(ano.ipca) : 'sem IPCA do ano'}</em></div></section>
+      <section class="card xq-box"><h2>Como a carteira cresceu em ${ano.ano}</h2><p class="xq-sub">Começou o ano, entrou dinheiro novo, rendeu: plataforma por plataforma</p>
+        <div class="xq-eq cc-eq"><div><small>Começou o ano</small><b>${brl(ano.ini)}</b><em>posição de dezembro</em><span class="op">+</span></div><div><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates</em><span class="op">+</span></div>
+          <div><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(ano.ganho)}</b><em>depois do IR e do câmbio</em><span class="op">=</span></div>
+          <div class="hj"><small>Hoje</small><b>${brl(ano.hoje)}</b><em>${ano.ini > 0 ? `cresceu ${pct(cresc / ano.ini * 100, 0)} no ano` : 'começou do zero este ano'}${cresc > 0 && ano.ap > 0 ? ` · ${Math.round(Math.min(ano.ap / cresc, 1) * 100)}% disso foi dinheiro novo` : ''}</em></div></div>
+        <div class="xq-cols">${cols}</div><div class="xq-lg2">${ano.plats.map(p => `<span><i style="background:${p.cor}"></i>${esc(p.nome)}</span>`).join('')}</div>
+        ${tabPlat}
+        <p class="muted small cc-nota">Ganho = hoje − começou o ano − dinheiro novo. No exterior, inclui a variação do dólar; Eqseed fica pelo valor investido. "Acima da inflação" usa a rentabilidade aproximada da carteira toda.</p></section>
+      <section class="card xq-box"><h2>Alocação da carteira toda</h2><p class="xq-sub">Mesma classe somada em todas as plataformas · embaixo de cada classe, onde está</p>
+        <div class="xq-aloc"><div class="xq-rw">${App.XPV ? App.XPV.rosca(itensRosca) : ''}</div><div class="xq-lcs">${itensRosca.map((x, i) => `<button class="xq-lc${i === 0 ? ' on' : ''}" data-xql="${i}" data-k="${x.k}"><i style="background:${x.cor}"></i><span><b>${esc(x.nome)}</b><small>${esc(onde(x.k).join(' · '))}</small></span><em>${pctP(x.v, tot)}</em><strong>${esc(bs(x.v))}</strong></button>`).join('')}</div></div></section>
+      <section class="card xq-box"><div class="xq-tbar"><h2>Detalhe da carteira <span class="count">${U.plural(its.length, 'ativo', 'ativos')}</span></h2><span class="grow"></span>
+          <button class="btn ghost" id="ccFecha">Recolher tudo</button><button class="btn ghost" id="ccAbre">Abrir tudo</button></div>
+        <div class="seg cc-abas" role="group" aria-label="Ver por">${[['classe', 'Por classe'], ['plataforma', 'Por plataforma'], ['ativo', 'Por ativo']].map(([k, t]) => `<button data-cca="${k}" aria-pressed="${st.aba === k}">${t}</button>`).join('')}</div>
+        <div id="ccDet">${detalhe()}</div></section>`}`;
+    const ligarDet = () => { const b = el.querySelector('#ccBusca'); if (b) b.oninput = () => { st.busca = b.value; const q = App.M ? App.M.norm(st.busca) : st.busca.toLowerCase();
+      el.querySelector('#ccAt').innerHTML = linhasAtivo(its.filter(x => !q || (App.M ? App.M.norm(x.nome + ' ' + pn(x.plat) + ' ' + info(x.k).nome) : x.nome.toLowerCase()).includes(q)).sort((a, c) => c.v - a.v)); }; };
+    const mostra = (aba, abrir) => { st.aba = aba; el.querySelectorAll('[data-cca]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cca === aba)); el.querySelector('#ccDet').innerHTML = detalhe(); ligarDet();
+      if (abrir) { const d = el.querySelector(abrir); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } };
+    el.querySelectorAll('[data-cca]').forEach(b => b.onclick = () => mostra(b.dataset.cca));
+    const fa = el.querySelector('#ccFecha'); if (fa) fa.onclick = () => el.querySelectorAll('#ccDet details').forEach(d => { d.open = false; });
+    const ab = el.querySelector('#ccAbre'); if (ab) ab.onclick = () => el.querySelectorAll('#ccDet details').forEach(d => { d.open = true; });
+    el.querySelectorAll('.cc-pl').forEach(b => b.onclick = () => mostra('plataforma', `.cc-d1[data-p="${b.dataset.ccp}"]`));
+    /* rosca: passar o mouse destaca; clique abre a classe no detalhe */
+    const box = el.querySelector('.xq-aloc');
+    if (box && App.XPV) { const sel = i => { box.querySelector('.xq-rw').innerHTML = App.XPV.rosca(itensRosca, i); box.querySelectorAll('.xq-lc').forEach((b, j) => b.classList.toggle('on', j === i)); arcos(); };
+      const arcos = () => box.querySelectorAll('[data-xqg]').forEach(c => { c.onmouseenter = () => sel(+c.dataset.xqg); c.onclick = () => mostra('classe', `.cc-d1[data-k="${itensRosca[+c.dataset.xqg].k}"]`); });
+      box.querySelectorAll('.xq-lc').forEach((b, i) => b.onclick = () => { sel(i); mostra('classe', `.cc-d1[data-k="${b.dataset.k}"]`); }); arcos(); }
+    const ap = el.querySelector('#ccApr'); if (ap) ap.onclick = () => App.Apres.abrir(cli.id);
+    ligarDet(); ctx.ligarComum(el);
+  };
+
+  /* faixa da ficha: "Em 2026: começou com… · dinheiro novo… · ganho… · hoje… [Ver carteira completa]" */
+  CC.faixaFicha = cli => {
+    if (!Pat() || !Pat().anoCliente) return '';
+    const a = Pat().anoCliente(cli); if (!a.plats.length) return '';
+    return `<div class="cc-fx"><span><b>Em ${a.ano}:</b> começou com <b>${esc(bs(a.ini))}</b> · dinheiro novo <b>${esc(sinal(a.ap) + bs(Math.abs(a.ap)))}</b> · ganho <b class="${a.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${esc(sinal(a.ganho) + bs(Math.abs(a.ganho)))}</b> · hoje <b>${esc(bs(a.hoje))}</b></span>
+      <button class="btn primary" id="pfCart">Ver carteira completa ›</button></div>`;
+  };
+
+  App.CC = CC;
+})();
+
+</script>
+<script>
 /* js/views/clientes.js */
 /* Tela Clientes: cards por produto → lista do produto → ficha do cliente. O MB abre o dashboard do mês. */
 (function (App) {
@@ -13025,6 +13276,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const voltar = (rot, p) => `<button class="back" data-cl-volta='${U.esc(JSON.stringify(p || {}))}'>${UI.icon('voltar')}${U.esc(rot)}</button>`;
 
   V.render = el => {
+    if (P.carteira && App.CC) return App.CC.tela(el, Cli.cliente(P.carteira), { voltar, ir, ligarComum }); /* 2026.12.29 */
     if (P.cliente) return ficha(el);
     if (P.indicacoes) return indicacoes(el);
     if (P.xp) return xpBase(el);
