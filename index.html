@@ -3123,7 +3123,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.25 · Central';
+window.DONNA_VERSAO = '2026.12.26 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -12151,12 +12151,14 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const X = i => x0 + (x1 - x0) * i / (n - 1), Y = v => y0 + (top - v) / (top - bot) * (y1 - y0);
     const grade = []; for (let v = top; v >= bot; v -= 2) grade.push(`<line x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${v === 0 ? '#D9D2E8' : '#F0ECF7'}"/><text x="${x0 - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%</text>`);
     const rot = rent.meses.map((m, i) => `<text x="${X(i).toFixed(1)}" y="200" text-anchor="middle">${MES[+m.slice(5, 7) - 1].toLowerCase()}</text>`).join('');
-    const lin = ser.map(([k, c, w]) => `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${pts[k].map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`).join('');
-    const ul = pts.cart ? `<circle cx="${X(n - 1).toFixed(1)}" cy="${Y(pts.cart[n - 1]).toFixed(1)}" r="4.5" fill="#6E3FF0"/>` : '';
-    const lbl = k => rent[k] ? pctS(rent[k].total != null ? rent[k].total : pts[k][n - 1]) : '';
+    const lin = ser.map(([k, c, w]) => `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${pts[k].slice(0, n).map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`).join('');
+    const ul = pts.cart && pts.cart.length ? `<circle cx="${X(Math.min(n, pts.cart.length) - 1).toFixed(1)}" cy="${Y(pts.cart[Math.min(n, pts.cart.length) - 1]).toFixed(1)}" r="4.5" fill="#6E3FF0"/>` : '';
+    /* 2026.12.26: o PDF pode trazer uma referência vazia (só S&P 500 ou só Agg Bond, como no do Gabriel) */
+    const lbl = k => !rent[k] ? '' : rent[k].total != null ? pctS(rent[k].total) : pts[k] && pts[k].length ? pctS(pts[k][pts[k].length - 1]) : '';
     return `<svg class="av-graf" viewBox="0 0 ${W} 212" role="img" aria-label="Rentabilidade acumulada: carteira ${lbl('cart')}, S&amp;P 500 ${lbl('sp')}, S&amp;P Agg Bond ${lbl('agg')}"><g font-size="11" fill="#615A77">${grade.join('')}${rot}</g>${lin}${ul}</svg>`;
   }
-  const legenda = rent => `<span class="av-lg"><i style="background:#6E3FF0;height:4px"></i>Carteira ${rent.cart ? pctS(rent.cart.total) : ''}</span><span class="av-lg"><i style="background:#1D1630"></i>S&amp;P 500 ${rent.sp ? pctS(rent.sp.total) : ''}</span><span class="av-lg"><i style="background:#B0650F"></i>S&amp;P Agg Bond ${rent.agg ? pctS(rent.agg.total) : ''}</span>`;
+  const temSer = (rent, k) => rent[k] && ((rent[k].m && rent[k].m.length) || rent[k].total != null);
+  const legenda = rent => `<span class="av-lg"><i style="background:#6E3FF0;height:4px"></i>Carteira ${rent.cart && rent.cart.total != null ? pctS(rent.cart.total) : ''}</span>${temSer(rent, 'sp') ? `<span class="av-lg"><i style="background:#1D1630"></i>S&amp;P 500 ${rent.sp.total != null ? pctS(rent.sp.total) : ''}</span>` : ''}${temSer(rent, 'agg') ? `<span class="av-lg"><i style="background:#B0650F"></i>S&amp;P Agg Bond ${rent.agg.total != null ? pctS(rent.agg.total) : ''}</span>` : ''}`;
   const anel = (p, rot) => `<svg class="cs-anel av-anel" viewBox="0 0 36 36" role="img" aria-label="${esc(rot)}"><circle cx="18" cy="18" r="15"/>${p ? `<circle class="v" cx="18" cy="18" r="15" stroke-dasharray="${(Math.min(p, 100) / 100 * 94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/>` : ''}<text x="18" y="21.5" text-anchor="middle">${p != null ? Math.round(p) + '%' : '—'}</text></svg>`;
   const nivel = s => s ? s.charAt(0) + s.slice(1).toLowerCase() : '';
   const nomeAd = s => nivel(s).replace(/^renda fixa\s*-\s*/i, 'RF ').replace(/\s+-\s+/g, ' ');
