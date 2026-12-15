@@ -3080,6 +3080,8 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
 .ap-sub { display: block; font-size: 12px; color: #5E5873; font-weight: 400; } .ap-sub.ap-in { display: inline; }
 .ap-pos { color: #1E7A46; font-weight: 700; } .ap-neg { color: #A3321F; font-weight: 700; }
 .ap-dobra .ap-t td { white-space: nowrap; } .ap-dobra .ap-t td:first-child { white-space: normal; min-width: 180px; }
+.pb-stats .xv-up-f, .pb-stats .xv-dn-f { white-space: nowrap; }
+.xpp-velho { color: var(--late); font-weight: 700; }
 
 </style>
 
@@ -3123,7 +3125,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.26 · Central';
+window.DONNA_VERSAO = '2026.12.27 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4688,7 +4690,10 @@ App.ICONES = {
   const classeMB = p => p.classe === 'rf' ? 'Renda fixa ' + IDX(p.idx) : p.classe === 'usd' ? 'Renda fixa em dólar' : p.classe === 'cripto' ? 'Cripto' : p.classe === 'caixa' ? 'Caixa' : p.classe === 'rv' || p.classe === 'cestas' ? 'Renda variável' : 'Outros';
   /* áreas do Mapa 360 que são investimento (o valor "mapeado" delas entra como "com outros") */
   /* carteira da XP (positivador): chave → classe mostrada */
-  P.XP_CLASSES = { rf: 'Renda fixa', fii: 'Fundos imobiliários', rv: 'Renda variável', fundos: 'Fundos', caixa: 'Caixa', prev: 'Previdência', outros: 'Outros' };
+  P.XP_CLASSES = { rf: 'Renda fixa', fii: 'Fundos imobiliários', rv: 'Renda variável', fundos: 'Fundos', caixa: 'Caixa', prev: 'Previdência', outros: 'Outros',
+    /* 2026.12.27: estratégias do XPerformance (os rótulos de renda fixa batem com os do MB e somam juntos) */
+    pos: 'Renda fixa pós (CDI)', infl: 'Renda fixa IPCA', pre: 'Renda fixa prefixada', rfg: 'Renda fixa global', rvb: 'Renda variável Brasil', rvg: 'Renda variável global',
+    mm: 'Fundos multimercado', fli: 'Fundos listados', alt: 'Alternativos', ndet: 'XP (sem detalhe)' };
   P.AREAS_INV = ['previdencia', 'internacional', 'cripto', 'startups', 'zentis'];
   P.consolidado = (cli, ref) => {
     ref = ref || P.mesPadrao();
@@ -10579,7 +10584,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     { id: 'rf', nome: 'Renda fixa', cor: '#2F6FE4', de: k => /^renda fixa/i.test(k) || /^caixa$/i.test(k) },
     { id: 'intl', nome: 'Internacional', cor: '#12A39A', de: k => /^internacional$/i.test(k) },
     { id: 'rv', nome: 'Renda variável', cor: '#F08A24', de: k => /^renda vari/i.test(k) },
-    { id: 'alt', nome: 'Alternativos', cor: '#D6457A', de: k => /^(startups|cripto|zentis)$/i.test(k) },
+    { id: 'alt', nome: 'Alternativos', cor: '#D6457A', de: k => /^(startups|cripto|zentis|alternativos)$/i.test(k) },
     { id: 'prev', nome: 'Previdência', cor: '#B8892E', de: k => /^previd/i.test(k) },
     { id: 'out', nome: 'Outros e sem detalhe', cor: '#9A94AE', de: () => true }
   ];
@@ -11078,7 +11083,18 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     { k: 'rv', nome: 'Renda variável', cor: '#F28C28' },
     { k: 'prev', nome: 'Previdência', cor: '#D63E7A' },
     { k: 'caixa', nome: 'Caixa', cor: '#8A93A6' },
-    { k: 'outros', nome: 'Outros', cor: '#B0409F' }
+    { k: 'outros', nome: 'Outros', cor: '#B0409F' },
+    /* 2026.12.27: estratégias do XPerformance */
+    { k: 'pos', nome: 'Renda fixa pós (CDI)', cor: '#2F6FE4' },
+    { k: 'infl', nome: 'Renda fixa IPCA', cor: '#5B8DEF' },
+    { k: 'pre', nome: 'Renda fixa prefixada', cor: '#1D4FB8' },
+    { k: 'rfg', nome: 'Renda fixa global', cor: '#7FA7F5' },
+    { k: 'rvb', nome: 'Renda variável Brasil', cor: '#F08A24' },
+    { k: 'rvg', nome: 'Renda variável global', cor: '#C9661A' },
+    { k: 'mm', nome: 'Fundos multimercado', cor: '#9A5CE6' },
+    { k: 'fli', nome: 'Fundos listados', cor: '#0E9AA7' },
+    { k: 'alt', nome: 'Alternativos', cor: '#D6457A' },
+    { k: 'ndet', nome: 'Sem detalhe no relatório', cor: '#B7B2C6' }
   ];
   X.corClasse = nome => (X.CLASSES.find(c => c.nome === nome) || {}).cor || null;
   const FAIXAS = [
@@ -11420,6 +11436,13 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const c = C().cliente(cid); if (!c) return;
     const em = r.data || dataPos, ref = em.slice(0, 7);
     const ja = (c.xpHist || []).find(h => h.ref === ref);
+    /* 2026.12.27: mês que já veio do XPerformance não é trocado pela planilha (só guarda o PL do positivador para conferência) */
+    if (ja && ja.fonte === 'xperformance') {
+      const hist = (c.xpHist || []).map(h => h.ref === ref ? { ...h, plPositivador: r.pl } : h);
+      const patch = { xpHist: hist }; const contas = contasDe(c); if (!contas.includes(r.conta)) patch.xpContas = contas.concat(r.conta);
+      if (r.nasc && !c.nascimento) patch.nascimento = r.nasc;
+      Store.update('clientes', cid, patch, { silent: true }); return;
+    }
     const ent = { ref, pl: r.pl, em, fonte: 'positivador', ...(Object.keys(r.cart).length ? { carteira: r.cart } : {}), ...(ja && ja.cap != null ? { cap: ja.cap } : {}) };
     let hist = (c.xpHist || []).filter(h => h.ref !== ref).concat(ent);
     if (r.plAnt != null) { const ra = refAnterior(ref); if (!hist.some(h => h.ref === ra && h.pl != null)) hist.push({ ref: ra, pl: r.plAnt, em: fimDoMes(ra), fonte: 'positivador' }); }
@@ -12398,6 +12421,211 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/xp-perf.js */
+/* Importar o XPerformance da XP (PDF "Relatório de Investimentos") · 2026.12.27
+   - Lê o PDF no navegador (o mesmo leitor de PDF da Avenue: App.AV.lerPdf) e reconhece o cliente pelo número da conta XP
+     (dados.xpContas; se não tiver, pelo nome do arquivo "XPerformance - <conta> <nome> - Ref.dd.mm.pdf").
+   - Grava no cliente:
+       xpPerf = retrato mais recente { data, ref, conta, arquivo, importadoEm, pl, bench{cdi,ibov,ipca,dolar:[mes,ano,12m,24m]},
+                resumo{mes,ano,m12,m24:{ganho,rent,mov}}, anos{2026:{m[12],ano}}, estrategias[{id,nome,v,pct,rent[4]}],
+                ativos[{est,nome,v,qtd,pct,rent[3]}], meses[{ref,ini,mov,ir,iof,fim,ganho,rent}] }
+       xpHist (o mesmo histórico da planilha): um registro por mês FECHADO da tabela "Evolução patrimonial por período"
+                { ref, pl: patrimônio final, cap: movimentações, ini, ir (IR+IOF), ganho, rent, fonte:'xperformance', em, carteira }
+         · carteira por estratégia (pos, pre, infl, rfg, rvb, rvg, mm, alt, fli, caixa, outros) no mês do retrato
+           (ou no último mês fechado, proporcional ao patrimônio dele, quando o relatório é do meio do mês);
+         · meses que já tinham carteira da planilha mantêm as proporções dela, ajustadas ao patrimônio do XPerformance.
+   - O mês do relatório só entra no xpHist se a data for o último dia do mês (ex.: Ref. 07/12 não fecha dezembro).
+   - Inclui a previdência que está na XP (vem dentro das estratégias). A conta global (exterior) não entra. */
+(function () {
+  'use strict';
+  const { U, UI, Store } = App;
+  const XP = {};
+  const C = () => App.Cli;
+  const esc = U.esc;
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const digitos = s => String(s ?? '').replace(/\D/g, '').replace(/^0+/, '');
+  const num = s => { if (s == null) return null; let t = String(s).replace(/R\$/g, '').replace(/\s/g, ''); if (t === '-' || t === '') return null; const neg = /^-/.test(t); t = t.replace(/^-/, '').replace(/%$/, '').replace(/\./g, '').replace(',', '.'); const v = parseFloat(t); return isNaN(v) ? null : neg ? -v : v; };
+  const ehValor = s => /^-?R\$\s?[\d.]+,\d{2}$/.test(String(s).trim());
+  const ehPct = s => /^-?[\d.]+,\d+%$/.test(String(s).trim()) || String(s).trim() === '-';
+  const MES = { jan: 1, fev: 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
+  const dataBR = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+
+  /* estratégias do XPerformance → chave da carteira (P.XP_CLASSES) */
+  XP.ESTRATEGIAS = [['pos fixado', 'pos'], ['pre fixado', 'pre'], ['inflacao', 'infl'], ['renda fixa global', 'rfg'], ['renda variavel brasil', 'rvb'],
+    ['renda variavel global', 'rvg'], ['multimercado', 'mm'], ['alternativo', 'alt'], ['fundos listados', 'fli'], ['caixa', 'caixa'], ['proventos', 'caixa']];
+  const chaveEst = nome => { const n = norm(nome); const e = XP.ESTRATEGIAS.find(([k]) => n === k); return e ? e[1] : 'outros'; };
+  const ehEstrategia = nome => XP.ESTRATEGIAS.some(([k]) => norm(nome) === k);
+
+  /* ---------- linhas do PDF → retrato ---------- */
+  XP.interpretar = L => {
+    const txt = L.map(l => l.join(' | ')).join('\n');
+    if (!/XPerformance/i.test(txt) || !/Relat[oó]rio de Investimentos/i.test(txt)) throw new Error('Não parece um XPerformance da XP.');
+    const r = { estrategias: [], ativos: [], meses: [], bench: {}, anos: {}, resumo: {} };
+    const ih = L.findIndex(l => norm(l[0]) === 'conta' && l.some(c => /data de refer/i.test(c)));
+    const cab = ih >= 0 ? L[ih + 1] : null;
+    if (cab) { r.conta = digitos(cab[0]); const d = cab.find(c => /^\d{2}\/\d{2}\/\d{4}$/.test(c)); if (d) r.data = `${d.slice(6)}-${d.slice(3, 5)}-${d.slice(0, 2)}`; }
+    if (!r.data) { const m = /Data de refer[eê]ncia:\s*(\d{2})\/(\d{2})\/(\d{4})/i.exec(txt); if (m) r.data = `${m[3]}-${m[2]}-${m[1]}`; }
+    if (!r.data) throw new Error('Não achei a data de referência no PDF.');
+    r.ref = r.data.slice(0, 7);
+    const ip = L.findIndex(l => /^PATRIM[OÔ]NIO TOTAL BRUTO/i.test(l[0]));
+    if (ip >= 0 && L[ip + 1]) r.pl = num(L[ip + 1][0]);
+    /* referências (Portfólio, CDI, Ibovespa, IPCA, Dólar): Mês, Ano, 12M, 24M */
+    const BM = { portfolio: 'cart', cdi: 'cdi', ibovespa: 'ibov', ipca: 'ipca', dolar: 'dolar' };
+    L.forEach(l => { const k = l.findIndex(c => BM[norm(c)]); if (k < 0 || r.bench[BM[norm(l[k])]]) return; const vs = l.slice(k + 1, k + 5); if (vs.length === 4 && vs.every(ehPct)) r.bench[BM[norm(l[k])]] = vs.map(num); });
+    /* resumo: MÊS / ANO / 12M / 24M → ganho, rent, %CDI, movimentações */
+    const RS = { 'mes': 'mes', 'ano': 'ano', '12m': 'm12', '24m': 'm24' };
+    L.forEach(l => { const k = RS[norm(l[0])]; if (!k || r.resumo[k] || l.length < 5 || !ehValor(l[1])) return; r.resumo[k] = { ganho: num(l[1]), rent: num(l[2]), mov: num(l[4]) }; });
+    /* rentabilidade histórica por ano: "Portfólio | 12 meses | Ano | Acum." seguida da linha com o ano */
+    L.forEach((l, i) => { if (norm(l[0]) !== 'portfolio' || l.length < 15) return; const a = (L[i + 1] || [])[0]; if (!/^\d{4}$/.test(a || '')) return; r.anos[a] = { m: l.slice(1, 13).map(num), ano: num(l[13]), acum: num(l[14]) }; });
+    /* evolução patrimonial por período (mês a mês) */
+    L.forEach(l => { const m = /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\.\/(\d{2})$/i.exec(l[0] || ''); if (!m || l.length < 8) return;
+      const v = l.slice(1).map(num); const ref = `20${m[2]}-${String(MES[m[1].toLowerCase()]).padStart(2, '0')}`;
+      if (!r.meses.some(x => x.ref === ref)) r.meses.push({ ref, ini: v[0], mov: v[1], ir: v[2], iof: v[3], fim: v[4], ganho: v[5], rent: v[6] }); });
+    r.meses.sort((a, b) => a.ref.localeCompare(b.ref));
+    /* composição por estratégia: "Pós Fixado (56,60%) | R$ 84.940,54 | mês | ano | 12M | 24M" */
+    L.forEach(l => { const m = /^(.+?)\s*\(([\d.,]+)%\)$/.exec(l[0] || ''); if (!m || !ehEstrategia(m[1]) || !ehValor(l[1] || '')) return;
+      const id = chaveEst(m[1]); if (r.estrategias.some(e => e.nome === m[1].trim())) return;
+      r.estrategias.push({ id, nome: m[1].trim(), v: num(l[1]), pct: num(m[2]), rent: l.slice(2, 6).map(num) }); });
+    /* posição detalhada dos ativos (nome pode vir quebrado na linha de cima e/ou de baixo) */
+    const ini = L.findIndex(l => /P O S I/.test(l[0]) && /D O S/.test(l[0]));
+    if (ini >= 0) {
+      const fim = L.findIndex((l, i) => i > ini && (/^Legenda$/i.test(l[0]) || /M\s*OV\s*I\s*M\s*E\s*N\s*T/i.test(l[0])));
+      const bloco = L.slice(ini, fim > 0 ? fim : L.length);
+      const ignorar = l => /P O S I|PRECIFICA|M Ê S|^Estratégias$|XPerformance - Relat/i.test(l[0]) || /^#PAGE/.test(l[0]);
+      const ehDado = l => { const k = l.findIndex(ehValor); return k >= 0 && l.length - k >= 8 ? k : -1; };
+      let est = null, pend = null; const ativos = [];
+      bloco.forEach((l, i) => {
+        if (ignorar(l)) return;
+        const k = ehDado(l);
+        if (k < 0) { /* só texto: pedaço de nome */
+          const ult = ativos[ativos.length - 1];
+          if (ult && ult._abre && i === ult._i + 1) { ult.nome = (ult.nome + ' ' + l.join(' ')).trim(); ult._abre = false; }
+          else pend = (pend ? pend + ' ' : '') + l.join(' ');
+          return;
+        }
+        let nome = l.slice(0, k).filter(c => !/^[\d¹²³]+$/.test(c)).join(' ').trim();
+        const vs = l.slice(k);
+        if (!nome || nome === '') { nome = pend || ''; pend = null; ativos.push({ est, nome, v: num(vs[0]), qtd: num(vs[1]), pct: num(vs[2]), rent: [num(vs[3]), num(vs[5]), num(vs[7])], _abre: true, _i: i }); return; }
+        if (pend) pend = null;
+        if (ehEstrategia(nome) && vs[1] === '-') { est = chaveEst(nome); return; }
+        ativos.push({ est, nome, v: num(vs[0]), qtd: num(vs[1]), pct: num(vs[2]), rent: [num(vs[3]), num(vs[5]), num(vs[7])], _abre: false, _i: i });
+      });
+      r.ativos = ativos.map(({ _abre, _i, ...a }) => a).filter(a => a.nome && a.v != null);
+    }
+    if (r.pl == null) { const s = r.estrategias.reduce((s, e) => s + (e.v || 0), 0); if (s) r.pl = Math.round(s * 100) / 100; }
+    if (r.pl == null) throw new Error('Não achei o patrimônio total no PDF.');
+    return r;
+  };
+
+  /* conta e nome a partir do nome do arquivo "XPerformance - 12679771 Vitor - Ref.07.12.pdf" */
+  XP.doArquivo = nome => { const m = /XPerformance\s*-\s*(\d{4,})\s+(.*?)\s*-\s*Ref/i.exec(nome || ''); return m ? { conta: digitos(m[1]), nome: m[2].trim() } : { conta: '', nome: '' }; };
+  const contasDe = c => { const x = c.xpContas; return (Array.isArray(x) ? x : x != null ? [x] : []).map(digitos).filter(Boolean); };
+  XP.casar = r => {
+    const todos = Store.all('clientes').filter(c => !c.saiu);
+    const contas = [r.conta, r.arqConta].filter(Boolean);
+    const pc = todos.find(c => contasDe(c).some(k => contas.includes(k)));
+    if (pc) return { cli: pc, como: 'conta' };
+    const pn = r.arqNome ? todos.filter(c => norm(c.nome).split(' ')[0] === norm(r.arqNome).split(' ')[0]) : [];
+    return { cli: null, parecidos: pn.slice(0, 6) };
+  };
+
+  /* ---------- gravar ---------- */
+  const fimDoMes = ref => App.Pat ? App.Pat.fimDoMes(ref) : ref + '-28';
+  const fechaMes = r => r.data === fimDoMes(r.ref);
+  /* a composição por estratégia às vezes soma menos que o patrimônio total (o relatório não detalha tudo): a diferença vira "sem detalhe" */
+  const carteiraDe = (r, pl) => { const c = {}; r.estrategias.forEach(e => { c[e.id] = (c[e.id] || 0) + (e.v || 0); });
+    const tot = Object.values(c).reduce((s, v) => s + v, 0), gap = (r.pl || 0) - tot; if (r.pl && gap > r.pl * .005) c.ndet = gap;
+    return escala(c, pl); };
+  const escala = (cart, pl) => { const tot = Object.values(cart || {}).reduce((s, v) => s + (+v || 0), 0); if (!tot || pl == null) return cart; const c = {}; Object.entries(cart).forEach(([k, v]) => { c[k] = Math.round((+v || 0) * pl / tot * 100) / 100; }); return c; };
+  XP.aplicar = (r, cid) => {
+    const c = C().cliente(cid); if (!c) return;
+    const hist = (c.xpHist || []).slice();
+    const fechados = r.meses.filter(m => m.ref < r.ref || (m.ref === r.ref && fechaMes(r)));
+    const ultFech = fechados.length ? fechados[fechados.length - 1].ref : null;
+    fechados.forEach(m => {
+      const i = hist.findIndex(h => h.ref === m.ref), ja = i >= 0 ? hist[i] : null;
+      const ent = { ref: m.ref, pl: m.fim, cap: m.mov, ini: m.ini, ir: Math.round(((m.ir || 0) + (m.iof || 0)) * 100) / 100, ganho: m.ganho, rent: m.rent, em: fimDoMes(m.ref), fonte: 'xperformance' };
+      if (ja && ja.fonte === 'positivador' && ja.pl != null) ent.plPositivador = ja.pl;
+      else if (ja && ja.plPositivador != null) ent.plPositivador = ja.plPositivador;
+      if (m.ref === ultFech && r.estrategias.length) { ent.carteira = carteiraDe(r, m.fim); ent.carteiraEm = r.data; }
+      else if (ja && ja.carteira) { ent.carteira = escala(ja.carteira, m.fim); if (ja.carteiraEm) ent.carteiraEm = ja.carteiraEm; }
+      if (i >= 0) hist[i] = ent; else hist.push(ent);
+    });
+    const novoHist = hist.sort((a, b) => b.ref.localeCompare(a.ref)).slice(0, 36);
+    const ant = c.xpPerf;
+    const ret = { data: r.data, ref: r.ref, conta: r.conta || r.arqConta || '', arquivo: r.arquivo || '', importadoEm: U.nowISO(), pl: r.pl,
+      bench: r.bench, resumo: r.resumo, anos: r.anos, estrategias: r.estrategias, ativos: r.ativos, meses: r.meses };
+    const patch = { xpHist: novoHist };
+    if (!ant || !ant.data || ant.data <= r.data) patch.xpPerf = ret;
+    const contas = contasDe(c), conta = r.conta || r.arqConta; if (conta && !contas.includes(conta)) patch.xpContas = contas.concat(conta);
+    const ultimo = novoHist.find(h => h.pl != null);
+    if (ultimo && (!c.xp || !c.xp.em || c.xp.em <= ultimo.em)) patch.xp = { pl: ultimo.pl, em: ultimo.em };
+    if (c.relacao === 'prospect') patch.relacao = 'cliente';
+    Store.update('clientes', cid, patch, { silent: true });
+    return { meses: fechados.length, ultFech };
+  };
+
+  /* ---------- tela: escolher PDFs e prévia ---------- */
+  XP.escolherArquivos = aoFim => {
+    if (!App.AV || !App.AV.lerPdf) return UI.toast('O leitor de PDF não carregou. Recarregue a Allve.', 'erro');
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.pdf,application/pdf'; inp.multiple = true;
+    inp.onchange = async () => {
+      const fs = [...(inp.files || [])]; if (!fs.length) return;
+      UI.toast('Lendo ' + U.plural(fs.length, 'PDF', 'PDFs') + '…');
+      const ok = [], erros = [];
+      for (const f of fs) {
+        try { const r = XP.interpretar(await App.AV.lerPdf(await f.arrayBuffer())); const a = XP.doArquivo(f.name); r.arquivo = f.name; r.arqConta = a.conta; r.arqNome = a.nome; ok.push(r); }
+        catch (e) { console.error(e); erros.push({ arquivo: f.name, msg: e.message || 'Não consegui ler.' }); }
+      }
+      if (!ok.length && erros.length) return UI.toast(erros[0].msg, 'erro');
+      XP.previa(ok, erros, aoFim);
+    };
+    inp.click();
+  };
+  XP.previa = (rs, erros, aoFim) => {
+    const cs = rs.map(r => ({ r, ...XP.casar(r) }));
+    const clis = Store.all('clientes').filter(c => !c.saiu).slice().sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+    const velho = r => U.diff(U.today(), r.data) > 45;
+    const linha = (x, i) => {
+      const ms = x.r.meses.filter(m => m.ref < x.r.ref || (m.ref === x.r.ref && fechaMes(x.r)));
+      return `<li class="av-pv">
+      <div class="av-pv-a"><b title="${esc(x.r.arquivo)}">${esc(x.r.arquivo)}</b><small>conta ${esc(x.r.conta || x.r.arqConta || '—')} · referência ${dataBR(x.r.data)}${ms.length ? ` · ${U.plural(ms.length, 'mês fechado', 'meses fechados')}` : ''}${velho(x.r) ? ' · <span class="xpp-velho">relatório antigo</span>' : ''}</small></div>
+      <div class="av-pv-c">${x.cli ? `<b>${esc(x.cli.nome)}</b> <small class="xi-tag">pela conta</small>`
+        : `<select data-xpc="${i}" aria-label="Cliente do arquivo ${esc(x.r.arquivo)}">
+            <option value="">Escolher cliente…</option>
+            ${x.parecidos.map(c => `<option value="c:${c.id}"${x.parecidos.length === 1 ? ' selected' : ''}>É ${esc(c.nome)}</option>`).join('')}
+            <option value="nao">Não importar</option>
+            <optgroup label="Todos os clientes">${clis.map(c => `<option value="c:${c.id}">${esc(c.nome)}</option>`).join('')}</optgroup></select>`}</div>
+      <div class="av-pv-v num"><b>${U.brl(x.r.pl)}</b>${x.cli && x.cli.xp && x.cli.xp.pl ? `<small>era ${U.brl(x.cli.xp.pl)}</small>` : ''}</div></li>`; };
+    UI.modal({
+      title: 'Importar XPerformance', size: 'md',
+      body: `<div class="xi">
+        <p class="muted small" style="margin:0 0 10px">${U.plural(rs.length, 'relatório lido', 'relatórios lidos')} · ${U.brl(rs.reduce((s, r) => s + (r.pl || 0), 0))} no total</p>
+        <ul class="av-pvl">${cs.map(linha).join('')}</ul>
+        ${erros.length ? `<section class="xi-g xi-er"><h3>Não consegui ler <span class="count">${erros.length}</span></h3><ul class="xi-l">${erros.map(e => `<li><b>${esc(e.arquivo)}</b><span>${esc(e.msg)}</span></li>`).join('')}</ul></section>` : ''}
+        <p class="muted small" style="margin-top:10px">Entram o patrimônio mês a mês (com aportes, resgates, IR e ganho), a carteira por estratégia e os ativos. O mês do relatório só fecha quando a data é o último dia do mês. Importar de novo substitui os mesmos meses.</p></div>`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="xppOk">Importar</button>`,
+      onMount(el, api) {
+        const ok = el.querySelector('#xppOk');
+        const destino = i => { const x = cs[i]; if (x.cli) return 'c:' + x.cli.id; const s = el.querySelector(`[data-xpc="${i}"]`); return s ? s.value : ''; };
+        const conta = () => { const n = cs.filter((x, i) => { const d = destino(i); return d && d !== 'nao'; }).length; ok.textContent = n ? 'Importar ' + U.plural(n, 'relatório', 'relatórios') : 'Escolha o cliente'; ok.disabled = !n; };
+        el.querySelectorAll('[data-xpc]').forEach(s => s.onchange = conta); conta();
+        ok.onclick = () => {
+          let n = 0;
+          cs.forEach((x, i) => { const d = destino(i); if (!d || d === 'nao') return; XP.aplicar(x.r, d.slice(2)); n++; });
+          Store.commit(); api.close();
+          UI.toast('XPerformance: ' + U.plural(n, 'cliente atualizado', 'clientes atualizados'));
+          if (aoFim) aoFim(); else if (App.render) App.render();
+        };
+      }
+    });
+  };
+
+  App.XPPerf = XP;
+})();
+
+</script>
+<script>
 /* js/views/clientes.js */
 /* Tela Clientes: cards por produto → lista do produto → ficha do cliente. O MB abre o dashboard do mês. */
 (function (App) {
@@ -13105,7 +13333,11 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       if (!x) return Object.assign(b, { valor: U.brl(Cli.plXp(cli) || 0), rotuloValor: 'PL na XP' });
       const cl = x.cart ? App.XP.CLASSES.filter(k => +x.cart[k.k] > 0).sort((a, k) => x.cart[k.k] - x.cart[a.k]) : [];
       return Object.assign(b, { valor: U.brl(x.pl), rotuloValor: 'PL na XP' + (x.em ? ' · ' + U.fmtDate(x.em) : ''),
-        stats: [['No mês', { html: x.dif == null ? '—' : `<span class="${x.dif >= 0 ? 'xv-up-f' : 'xv-dn-f'}">${x.dif >= 0 ? '▲' : '▼'}&nbsp;${U.brlShort(Math.abs(x.dif)).replace('R$ ', 'R$&nbsp;')}</span>` }, x.dif != null && x.ant ? (x.dif >= 0 ? '+' : '−') + Math.abs(x.dif / x.ant * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : ''],
+        /* 2026.12.27: com XPerformance, "No mês" mostra o ganho (sem os aportes); sem ele, a diferença de PL. ("$&" no replace virava "RR$ nbsp;") */
+        stats: [(() => { const hx = (cli.xpHist || []).filter(h => h.pl != null).sort((a, k) => k.ref.localeCompare(a.ref))[0];
+          const seta = v => `<span class="${v >= 0 ? 'xv-up-f' : 'xv-dn-f'}">${v >= 0 ? '▲' : '▼'}&nbsp;${U.brlShort(Math.abs(v)).replace('R$ ', () => 'R$&nbsp;')}</span>`;
+          if (hx && hx.fonte === 'xperformance' && hx.ganho != null) return ['Ganho no mês', { html: seta(hx.ganho) }, hx.cap ? (hx.cap > 0 ? 'aportes ' : 'resgates ') + U.brlShort(Math.abs(hx.cap)) : (hx.rent != null ? (hx.rent >= 0 ? '+' : '−') + Math.abs(hx.rent).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%' : '')];
+          return ['No mês', { html: x.dif == null ? '—' : seta(x.dif) }, x.dif != null && x.ant ? (x.dif >= 0 ? '+' : '−') + Math.abs(x.dif / x.ant * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '']; })(),
           ['Maior classe', cl.length ? cl[0].nome : '—', cl.length ? Math.round(x.cart[cl[0].k] / x.pl * 100) + '% do PL' : ''],
           ['Caixa', x.cart && +x.cart.caixa ? U.brlShort(+x.cart.caixa) : '—', x.cart && +x.cart.caixa ? Math.round(x.cart.caixa / x.pl * 100) + '% do PL' : '']],
         extra: cl.length ? `<div class="pb-aloc">${cl.map(k => `<i style="width:${x.cart[k.k] / x.pl * 100}%;background:${k.cor}" title="${k.nome} ${Math.round(x.cart[k.k] / x.pl * 100)}%"></i>`).join('')}</div>
@@ -13236,12 +13468,13 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const render = () => {
       el.innerHTML = `${voltar('Gestão', {})}
         <div class="page-h"><div><h1><i class="pdot" style="background:#111827"></i>Carteira XP</h1><p class="muted">Posição consolidada dos seus clientes na XP: quanto, onde está e quem mexeu.</p></div>
-          <div class="page-act"><button class="btn ghost" id="xvEdit">${UI.icon('editar')}Atualizar à mão</button>${App.XPImp ? `<button class="btn primary" id="xvImp">${UI.icon('arquivo')}Importar planilha da XP</button>` : ''}</div></div>
+          <div class="page-act"><button class="btn ghost" id="xvEdit">${UI.icon('editar')}Atualizar à mão</button>${App.XPImp ? `<button class="btn ghost" id="xvImp">${UI.icon('arquivo')}Importar planilha da XP</button>` : ''}${App.XPPerf ? `<button class="btn primary" id="xvPerf">${UI.icon('arquivo')}Importar XPerformance (PDF)</button>` : ''}</div></div>
         ${App.XP.html()}
         <p class="muted small xv-rod">Todo mês: baixe o positivador da XP, copie as colunas para o modelo de importação (<button class="link" id="xvMod">baixar modelo</button>) e use <b>Importar planilha da XP</b>. Atualiza PL, carteira por classe e aniversários. Sem CPF, e-mail, telefone, receita nem suitability.</p>`;
       App.XP.ligar(el, render);
       el.querySelector('#xvEdit').onclick = () => ir({ xp: true, editar: true });
       const bi = el.querySelector('#xvImp'); if (bi) bi.onclick = () => App.XPImp.escolherArquivo();
+      const bp = el.querySelector('#xvPerf'); if (bp) bp.onclick = () => App.XPPerf.escolherArquivos(() => render());
       const bm = el.querySelector('#xvMod'); if (bm) bm.onclick = () => App.XPImp.baixarModelo();
       ligarComum(el);
     };
