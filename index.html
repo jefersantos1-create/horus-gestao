@@ -3259,7 +3259,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.29 · Central';
+window.DONNA_VERSAO = '2026.12.31 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4470,7 +4470,14 @@ App.ICONES = {
   };
   /* ITA: aportes pagos = anos entre a efetividade e o "pago até" */
   C.aportesITA = ct => { if (!ct.efetividade || !ct.pagoAte) return null; const a = U.parse(ct.efetividade), b = U.parse(ct.pagoAte); return Math.max(0, Math.round((b - a) / (365.25 * 864e5))); };
-  C.extras = ct => { if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct); return n == null ? [] : [['Aportes pagos', n + (ct.prazoAnos ? ' de ' + ct.prazoAnos : '') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao * n).toLocaleString('pt-BR') + ' aportados' : '')]]; };
+  /* 2026.12.30: rentabilidade do ITA = valor de conta ÷ total aportado − 1 (aporte único ou contribuição × aportes pagos) */
+  C.aportadoITA = ct => { if (+ct.aporteUnico > 0) return +ct.aporteUnico; const n = C.aportesITA(ct); return n && +ct.contribuicao > 0 ? n * +ct.contribuicao : null; };
+  C.rentITA = ct => { const a = C.aportadoITA(ct), v = +ct.valorConta; return a && v > 0 ? { pct: (v / a - 1) * 100, dif: v - a, aportado: a } : null; };
+  C.extras = ct => { if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct), out = [];
+    if (n != null) out.push(['Aportes pagos', n + (ct.prazoAnos ? ' de ' + ct.prazoAnos : '') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao * n).toLocaleString('pt-BR') + ' aportados' : '')]);
+    const r = C.rentITA(ct);
+    if (r) { const sn = x => (x > 0 ? '+' : x < 0 ? '−' : ''); out.push(['Rentabilidade', sn(r.pct) + Math.abs(r.pct).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '% · ' + sn(r.dif) + 'US$ ' + Math.abs(r.dif).toLocaleString('pt-BR', { maximumFractionDigits: 0 })]); }
+    return out; };
   C.rotuloVenc = ct => {
     if (ct.produto === 'ita') return 'Próximo aporte anual do plano' + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao).toLocaleString('pt-BR') : '');
     if (ct.produto === 're') return (ct.tipo || 'Ramos elementares') + (!ct.fimVigencia && ct.reajuste ? ' · reajuste' : ' · renovação');
@@ -4741,12 +4748,15 @@ App.ICONES = {
 
   /* ---------- Retrato do mês ---------- */
   /* { ref, cot, linhas: [{ cli, mb, xp, eqseed, intl, total, cap }], plats: { id: { pl, cap, n, repetido } }, total, cap, xpSemCap } */
+  /* 2026.12.30: no mês mais recente (o padrão da Gestão), exterior, previdência e Zentis usam a última posição até hoje.
+     Antes, um valor atualizado em dezembro ("Posição em" 15/12) sumia da Gestão, que mostra novembro (ITA aparecia com "—"). */
+  P.refPosicao = ref => ref >= P.mesPadrao() ? U.today().slice(0, 7) : ref;
   P.retrato = ref => {
-    const cot = P.cotacao(ref), usd2brl = v => cot ? v * cot.v : 0;
+    const cot = P.cotacao(ref), usd2brl = v => cot ? v * cot.v : 0, refX = P.refPosicao(ref);
     const plats = Object.fromEntries(P.PLATS.map(p => [p.id, { pl: 0, cap: 0, n: 0, repetido: 0, usd: 0, capUsd: 0 }]));
     let xpSemCap = 0;
     const linhas = Store.all('clientes').map(cli => {
-      const mb = mbCli(cli, ref), xp = xpCli(cli, ref), eq = eqCli(cli, ref), ix = intlCli(cli, ref), pz = pzCli(cli, ref);
+      const mb = mbCli(cli, ref), xp = xpCli(cli, ref), eq = eqCli(cli, ref), ix = intlCli(cli, refX), pz = pzCli(cli, refX);
       if (!mb && !xp && !eq && !ix && !pz) return null;
       const intl = ix ? { pl: usd2brl(ix.usd), cap: usd2brl(ix.capUsd), usd: ix.usd, capUsd: ix.capUsd, ref: ix.ref, repetido: ix.repetido } : null;
       const l = { cli, mb, xp, eqseed: eq, intl, pz };
@@ -4804,17 +4814,17 @@ App.ICONES = {
   P.investVisivel = pid => pid === 'xp' ? !C().ocultos().includes('xp') : C().visivel(pid);
   P.produtosInvest = ref => {
     ref = ref || P.mesPadrao();
-    const r = P.retrato(ref), cot = P.cotacao(ref), grupo = Object.fromEntries(P.PLATS.map(p => [p.id, p]));
+    const r = P.retrato(ref), cot = P.cotacao(ref), grupo = Object.fromEntries(P.PLATS.map(p => [p.id, p])), refX = P.refPosicao(ref);
     return P.INVEST.filter(P.investVisivel).map(pid => {
       if (pid === 'xp' || pid === 'mb' || pid === 'eqseed') { const x = r.plats[pid]; return { pid, nome: grupo[pid].nome, cor: grupo[pid].cor, valor: x.pl, n: x.n, noTotal: true, pct: r.total ? x.pl / r.total : 0 }; }
       if (P.INTL.includes(pid)) {
         let usd = 0; const clis = new Set();
-        C().contratos({ produto: pid }).forEach(ct => { const p = posCt(ct, ref); if (p) { usd += p.v; clis.add(ct.clienteId); } });
+        C().contratos({ produto: pid }).forEach(ct => { const p = posCt(ct, refX); if (p) { usd += p.v; clis.add(ct.clienteId); } });
         const v = cot ? usd * cot.v : 0;
         return { pid, nome: C().produto(pid).nome, cor: grupo.intl.cor, usd, valor: v, n: clis.size, noTotal: true, semCot: !cot && usd > 0, pct: r.total ? v / r.total : 0 };
       }
       let v = 0; const clis = new Set();
-      C().contratos({ produto: pid }).forEach(ct => { const p = posCt(ct, ref); if (p) { v += p.v; clis.add(ct.clienteId); } });
+      C().contratos({ produto: pid }).forEach(ct => { const p = posCt(ct, refX); if (p) { v += p.v; clis.add(ct.clienteId); } });
       return { pid, nome: C().produto(pid).nome, cor: grupo.pz.cor, valor: v, n: clis.size, noTotal: true, pct: r.total ? v / r.total : 0 };
     });
   };
@@ -4850,7 +4860,7 @@ App.ICONES = {
     const usdR = l.intl ? l.intl.pl : 0, brl = l.total - usdR;
     /* 2026.12.17: exterior aberto por plataforma (Avenue, Investors Trust, StoneX, Dominion), em US$ e em R$ pela mesma conversão do total */
     const NOME_INTL = { ita: 'Investors Trust (ITA)', avenue: 'Avenue', stonex: 'StoneX', dominion: 'Dominion' };
-    const intlUsd = {}; P.INTL.forEach(pid => C().contratos({ clienteId: cli.id, produto: pid }).forEach(ct => { const p = posCt(ct, ref); if (p) intlUsd[pid] = (intlUsd[pid] || 0) + p.v; }));
+    const intlUsd = {}; P.INTL.forEach(pid => C().contratos({ clienteId: cli.id, produto: pid }).forEach(ct => { const p = posCt(ct, P.refPosicao(ref)); if (p) intlUsd[pid] = (intlUsd[pid] || 0) + p.v; }));
     const totUsd = Object.values(intlUsd).reduce((s, v) => s + v, 0);
     const intlDet = Object.entries(intlUsd).filter(([, v]) => v > 0).map(([pid, v]) => ({ pid, nome: NOME_INTL[pid] || pid, usd: v, v: totUsd ? usdR * v / totUsd : 0, cor: (C().PALETA || {})[pid] || '#1B5E8C' })).sort((a, b) => b.usd - a.usd);
     /* fora: o que o Mapa 360 registrou como "mapeado" (com outro) em áreas de investimento, com valor */
@@ -8748,7 +8758,8 @@ App.ICONES = {
     ].filter(Boolean).join(' · ');
     const ms = [mini('Ticket médio', atual != null && n ? x.fmt(atual / n) : faltaPi, U.plural(n, 'contrato', 'contratos'))];
     if (pid === 'eqseed') ms.unshift(mini('Startups', String(new Set(at.map(c => c.startup).filter(Boolean)).size), U.plural(k.clis.size, 'cliente investiu', 'clientes investiram')));
-    if (pid === 'ita') ms.push(mini('Aporte anual', temCampo(at, 'contribuicao') ? usd(soma(at, 'contribuicao')) : faltaPi, 'somado dos planos'));
+    if (pid === 'ita') { const rec = at.filter(c => +c.contribuicao > 0); /* aporte único (ex.: FIFR10) não tem aporte anual */
+      ms.push(mini('Aporte anual', rec.length ? usd(soma(rec, 'contribuicao')) : faltaPi, rec.length ? 'soma das contribuições anuais de ' + U.plural(rec.length, 'plano', 'planos') : 'sem plano com aporte anual')); }
     if (pid === 'previdencia') ms.push(mini('Contribuição', temCampo(at, 'contribuicao') ? U.brlShort(soma(at, 'contribuicao')) + '/mês' : faltaPi, 'somada'));
     const comDado = serie.filter(s => s.v != null).length;
     const graf = x.serie === false ? '' : comDado >= 2
@@ -13671,7 +13682,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <label class="search">${UI.icon('busca')}<input id="clBusca" placeholder="Buscar cliente, ${U.esc((cols[0] || { l: '' }).l.toLowerCase())}…" value="${U.esc(busca)}"></label></div>
       <section class="card"${''}>${lista.length ? `<ul class="ct-list ct-cor" style="--pc:${corT}">${lista.map(({ ct, cli }) => { const d = Cli.proxData(ct), enc = (ct.status || 'ativo') === 'encerrado';
           return `<li data-cli="${cli.id}" class="${enc ? 'off' : ''}"><div class="ct-cli">${av(cli)}<b>${U.esc(cli.nome)}</b></div><div class="ct-main">
-            <span class="ct-f">${cols.map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span class="${cp.k === p.principal ? 'pr' : ''}${cp.t === 'sim' && ct[cp.k] ? ' sim' : ''}"><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${U.esc(t)}</span>`).join('')}</span></div>
+            <span class="ct-f">${cols.map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span class="${cp.k === p.principal ? 'pr' : ''}${cp.t === 'sim' && ct[cp.k] ? ' sim' : ''}"><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${l === 'Rentabilidade' ? `<b style="color:${t[0] === '−' ? '#C2410C' : '#15803D'}">${U.esc(t)}</b>` : U.esc(t)}</span>`).join('')}</span></div>
             <div class="ct-side">${enc ? '<span class="tag">Encerrado</span>' : ''}${d && U.diff(d, U.today()) <= 30 ? `<span class="tag t-warn">${U.esc(U.relDue(d))}</span>` : ''}
             <button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar">${UI.icon('editar')}</button></div></li>`; }).join('')}</ul>`
         : `<div class="empty"><b>${todos.length ? 'Nada com esse filtro.' : 'Nenhum cliente com ' + U.esc(p.nome) + ' ainda.'}</b><p>${todos.length ? '' : 'Use “Adicionar” para cadastrar. Se tiver planilha, mande no chat que eu importo.'}</p></div>`}</section>`;
@@ -14050,7 +14061,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     UI.modal({
       title: p.nome + ' · ' + Cli.apelido(cli), size: 'md',
       body: `<div class="pd-list">${cts.map(ct => `<div class="ct-card${(ct.status || 'ativo') === 'encerrado' ? ' off' : ''}" style="--pc:${p.cor}"><div class="ct-h"><b>${U.esc(pid === 'eqseed' ? (ct.startup || 'Investimento') : pid === 're' ? (ct.tipo || 'Apólice') : pid === 'consorcio' ? '' : p.nome)}${pid === 'consorcio' ? (ct.administradora ? Cli.mk(ct.administradora, true) : 'Cota') : ''}</b>${(ct.status || 'ativo') === 'encerrado' ? '<span class="tag">Encerrado</span>' : ''}${ct.link ? `<a class="doc-link" href="${U.esc(ct.link)}" target="_blank" rel="noopener">${UI.icon('arquivo')}Documento</a>` : ''}<button class="icon-btn" data-ed="${ct.id}" title="Editar" aria-label="Editar">${UI.icon('editar')}</button></div>
-          <div class="ct-kv">${p.campos.filter(cp => cp.t !== 'url' && !(pid === 'eqseed' && cp.k === 'startup') && !(pid === 're' && cp.k === 'tipo')).map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${U.esc(t)}</span>`).join('')}</div>${pid === 'vida' ? vidaDet(ct) : ''}${ct.observacoes ? `<p class="muted small">${U.esc(ct.observacoes)}</p>` : ''}</div>`).join('')}</div>`,
+          <div class="ct-kv">${p.campos.filter(cp => cp.t !== 'url' && !(pid === 'eqseed' && cp.k === 'startup') && !(pid === 're' && cp.k === 'tipo')).map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${l === 'Rentabilidade' ? `<b style="color:${t[0] === '−' ? '#C2410C' : '#15803D'}">${U.esc(t)}</b>` : U.esc(t)}</span>`).join('')}</div>${pid === 'vida' ? vidaDet(ct) : ''}${ct.observacoes ? `<p class="muted small">${U.esc(ct.observacoes)}</p>` : ''}</div>`).join('')}</div>`,
       footer: `<button class="btn ghost" data-close>Fechar</button><button class="btn primary" id="pdAdd">${UI.icon('mais')}Adicionar ${U.esc(p.nome)}</button>`,
       onMount(el, api) {
         el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { api.close(); App.Forms.contrato(b.dataset.ed); });
