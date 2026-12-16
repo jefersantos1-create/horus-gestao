@@ -3216,16 +3216,13 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
   .cc-it { grid-template-columns: minmax(0, 1fr) auto; padding-left: 28px; } .cc-it > .cc-pp { display: none; }
   .cc-fx .btn { width: 100%; justify-content: center; }
 }
-/* 2026.12.32 · gráfico da Carteira completa interativo */
+/* 2026.12.32/34 · gráfico da Carteira completa: passar o mouse numa cor mostra plataforma e valor */
 .cc-cw { position: relative; }
-.cc-col { cursor: pointer; outline: none; } .cc-col i { transition: opacity .15s; }
-.cc-cw:hover .cc-col:not(.on) i { opacity: .55; } .cc-col.on i { opacity: 1; }
-.cc-tip { position: absolute; top: 0; z-index: 5; min-width: 200px; background: #1D1630; color: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 12px 30px rgba(29,22,48,.28); font-size: 12.5px; pointer-events: none; display: grid; gap: 4px; }
-.cc-tip > b { font-size: 13px; margin-bottom: 2px; }
-.cc-tip span { display: flex; align-items: center; gap: 7px; } .cc-tip span i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.cc-tip em { margin-left: auto; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; padding-left: 12px; }
-.cc-tip .cc-tt { border-top: 1px solid rgba(255,255,255,.18); padding-top: 4px; margin-top: 2px; font-weight: 700; } .cc-tip .cc-tt i { background: transparent; }
-.cc-tip small { font-weight: 700; } .cc-tip small.xq-up { color: #6EE7A8; } .cc-tip small.xq-dn { color: #FDBA8C; }
+.cc-col i[data-ccs] { cursor: pointer; transition: filter .12s, box-shadow .12s; }
+.cc-col i.on { filter: brightness(1.12) saturate(1.1); box-shadow: inset 0 0 0 2px rgba(255,255,255,.85); }
+.cc-tip { position: absolute; top: 0; z-index: 5; background: #1D1630; color: #fff; border-radius: 10px; padding: 7px 10px; box-shadow: 0 10px 24px rgba(29,22,48,.25); font-size: 12.5px; pointer-events: none; white-space: nowrap; display: flex; align-items: baseline; gap: 8px; }
+.cc-tip span { display: inline-flex; align-items: center; gap: 6px; } .cc-tip span i { width: 9px; height: 9px; border-radius: 50%; }
+.cc-tip b { font-variant-numeric: tabular-nums; } .cc-tip small { color: #BEA9F8; font-size: 11.5px; }
 .cc-lg { gap: 8px; }
 .cc-lgb { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E2D8FD; background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
 .cc-lgb i { width: 10px; height: 10px; border-radius: 3px; } .cc-lgb.off { opacity: .45; text-decoration: line-through; }
@@ -3273,7 +3270,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.33 · Central';
+window.DONNA_VERSAO = '2026.12.34 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -13248,10 +13245,11 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const totMes = i => vis().reduce((t, p) => t + (p.serie ? p.serie[i] || 0 : 0), 0);
     const colsHTML = () => { const mx = Math.max(1, ...ano.refs.map((r, i) => totMes(i)));
       return ano.refs.map((r, i) => { const t = totMes(i);
-        return `<div class="xq-col cc-col" data-cci="${i}" tabindex="0" aria-label="${MES3[+r.slice(5) - 1]}: ${brl(t)}"><b style="bottom:calc(${(t / mx * 100).toFixed(2)}% + 4px)">${esc(bs(t).replace('R$ ', ''))}</b>${vis().slice().reverse().map(p => p.serie && p.serie[i] > 0 ? `<i style="height:${(p.serie[i] / mx * 100).toFixed(2)}%;background:${p.cor}"></i>` : '').join('')}<small>${MES3[+r.slice(5) - 1]}</small></div>`; }).join(''); };
+        return `<div class="xq-col cc-col" data-cci="${i}" title="" aria-label="${MES3[+r.slice(5) - 1]}: ${brl(t)}"><b style="bottom:calc(${(t / mx * 100).toFixed(2)}% + 4px)">${esc(bs(t).replace('R$ ', ''))}</b>${vis().slice().reverse().map(p => p.serie && p.serie[i] > 0 ? `<i data-ccs="${p.pid}" style="height:${(p.serie[i] / mx * 100).toFixed(2)}%;background:${p.cor}"></i>` : '').join('')}<small>${MES3[+r.slice(5) - 1]}</small></div>`; }).join(''); };
     const legHTML = () => ano.plats.map(p => `<button class="cc-lgb${off.has(p.pid) ? ' off' : ''}" data-ccl="${p.pid}" aria-pressed="${!off.has(p.pid)}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button>`).join('');
-    const tipHTML = i => { const r = ano.refs[i], t = totMes(i), ant = i ? totMes(i - 1) : null;
-      return `<b>${MES3[+r.slice(5) - 1]}/${r.slice(2, 4)}${i === ano.refs.length - 1 ? ' · hoje' : ''}</b>${vis().filter(p => p.serie && p.serie[i] > 0).map(p => `<span><i style="background:${p.cor}"></i>${esc(p.nome)}<em>${brl(p.serie[i])}</em></span>`).join('')}<span class="cc-tt"><i></i>Total<em>${brl(t)}</em></span>${ant != null && ant > 0 ? `<small class="${t >= ant ? 'xq-up' : 'xq-dn'}">${brlS(t - ant)} no mês</small>` : ''}`; };
+    /* 2026.12.34: passar o mouse (ou tocar) numa cor mostra só aquela plataforma: nome, mês e valor */
+    const tipSeg = (pid, i) => { const p = ano.plats.find(x => x.pid === pid); const r = ano.refs[i];
+      return `<span><i style="background:${p.cor}"></i>${esc(p.nome)}</span><b>${brl(p.serie[i])}</b><small>${MES3[+r.slice(5) - 1]}/${r.slice(2, 4)}</small>`; };
     const notaPlat = p => p.usd != null ? `US$ ${p.usd.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}` : p.nota || (p.data ? 'até ' + (p.data.length > 7 ? dataBR(p.data) : Pat().rotulo(p.data)) : '');
     const tabPlat = `<div class="xq-tw"><table class="xq-t cc-pt"><thead><tr><th>Plataforma</th><th class="r">Começou o ano</th><th class="r">Aportes − resgates</th><th class="r">Ganho</th><th class="r">Hoje</th><th class="r">% do total</th></tr></thead><tbody>
       ${ano.plats.map(p => `<tr data-ccp="${p.pid}"><td><button class="link cc-pl" data-ccp="${p.pid}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button> <small class="muted">${esc(notaPlat(p))}</small></td><td class="r">${p.ini ? brl(p.ini) : '—'}</td><td class="r">${p.ap ? brlS(p.ap) : '—'}</td><td class="r"><b class="${p.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(p.ganho)}</b></td><td class="r"><b>${brl(p.hoje)}</b></td><td class="r">${pctP(p.hoje, ano.hoje, 0)}</td></tr>`).join('')}
@@ -13310,11 +13308,14 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     /* gráfico interativo */
     const cw = el.querySelector('.cc-cw');
     if (cw) { const tip = el.querySelector('#ccTip');
-      const mostrar = c => { const i = +c.dataset.cci; tip.innerHTML = tipHTML(i); tip.hidden = false; el.querySelectorAll('.cc-col').forEach(x => x.classList.toggle('on', x === c));
-        const W = cw.clientWidth, cx = c.offsetLeft + c.offsetWidth / 2, tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, cx - tw / 2)) + 'px'; };
-      const esconder = () => { tip.hidden = true; el.querySelectorAll('.cc-col.on').forEach(x => x.classList.remove('on')); };
-      const ligarCols = () => el.querySelectorAll('.cc-col').forEach(c => { c.onmouseenter = () => mostrar(c); c.onfocus = () => mostrar(c); c.onclick = () => mostrar(c); });
-      cw.onmouseleave = esconder; ligarCols();
+      const mostrar = (seg, ev) => { const c = seg.closest('.cc-col'), i = +c.dataset.cci; tip.innerHTML = tipSeg(seg.dataset.ccs, i); tip.hidden = false;
+        el.querySelectorAll('.cc-col i.on').forEach(x => x.classList.remove('on')); seg.classList.add('on');
+        const box = cw.getBoundingClientRect(), sb = seg.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+        const x = (ev && ev.clientX ? ev.clientX : sb.left + sb.width / 2) - box.left; tip.style.left = Math.max(0, Math.min(box.width - tw, x - tw / 2)) + 'px';
+        tip.style.top = Math.max(0, sb.top - box.top + Math.min(sb.height / 2, 14) - th - 10) + 'px'; };
+      const esconder = () => { tip.hidden = true; el.querySelectorAll('.cc-col i.on').forEach(x => x.classList.remove('on')); };
+      const ligarCols = () => el.querySelectorAll('.cc-col i[data-ccs]').forEach(seg => { seg.onmouseenter = ev => mostrar(seg, ev); seg.onmousemove = ev => mostrar(seg, ev); seg.onmouseleave = esconder; seg.onclick = ev => { ev.stopPropagation(); mostrar(seg, ev); }; });
+      cw.onmouseleave = esconder; cw.onclick = esconder; ligarCols();
       const ligarLg = () => el.querySelectorAll('[data-ccl]').forEach(b => b.onclick = () => { const k = b.dataset.ccl; if (off.has(k)) off.delete(k); else if (vis().length > 1) off.add(k);
         el.querySelector('#ccCols').innerHTML = colsHTML(); el.querySelector('#ccLg').innerHTML = legHTML(); esconder(); ligarCols(); ligarLg(); });
       ligarLg(); }
