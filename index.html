@@ -3216,6 +3216,20 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
   .cc-it { grid-template-columns: minmax(0, 1fr) auto; padding-left: 28px; } .cc-it > .cc-pp { display: none; }
   .cc-fx .btn { width: 100%; justify-content: center; }
 }
+/* 2026.12.32 · gráfico da Carteira completa interativo */
+.cc-cw { position: relative; }
+.cc-col { cursor: pointer; outline: none; } .cc-col i { transition: opacity .15s; }
+.cc-cw:hover .cc-col:not(.on) i { opacity: .55; } .cc-col.on i { opacity: 1; }
+.cc-tip { position: absolute; top: 0; z-index: 5; min-width: 200px; background: #1D1630; color: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 12px 30px rgba(29,22,48,.28); font-size: 12.5px; pointer-events: none; display: grid; gap: 4px; }
+.cc-tip > b { font-size: 13px; margin-bottom: 2px; }
+.cc-tip span { display: flex; align-items: center; gap: 7px; } .cc-tip span i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cc-tip em { margin-left: auto; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; padding-left: 12px; }
+.cc-tip .cc-tt { border-top: 1px solid rgba(255,255,255,.18); padding-top: 4px; margin-top: 2px; font-weight: 700; } .cc-tip .cc-tt i { background: transparent; }
+.cc-tip small { font-weight: 700; } .cc-tip small.xq-up { color: #6EE7A8; } .cc-tip small.xq-dn { color: #FDBA8C; }
+.cc-lg { gap: 8px; }
+.cc-lgb { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E2D8FD; background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cc-lgb i { width: 10px; height: 10px; border-radius: 3px; } .cc-lgb.off { opacity: .45; text-decoration: line-through; }
+.cc-tip[hidden] { display: none; }
 
 </style>
 
@@ -3259,7 +3273,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.31 · Central';
+window.DONNA_VERSAO = '2026.12.33 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4278,6 +4292,8 @@ App.ICONES = {
       { k: 'prazoAnos', l: 'Prazo do plano (anos)', t: 'num' }, { k: 'contribuicao', l: 'Contribuição anual', t: 'usd', lista: true },
       { k: 'efetividade', l: 'Data de efetividade', t: 'data' }, { k: 'pagoAte', l: 'Pago até', t: 'data', lista: true },
       { k: 'valorConta', l: 'Valor de conta', t: 'usd', lista: true }, { k: 'dataPosicao', l: 'Posição em', t: 'data' },
+      { k: 'aporteUnico', l: 'Aporte único (se não tiver anual)', t: 'usd' },
+      { k: 'datasAportes', l: 'Datas dos aportes', t: 'datas' },
       { k: 'plataforma', l: 'Plataforma', t: 'texto', padrao: 'Investors Trust' }] }
   ];
   /* Ordem dos cards: investimentos, internacionais, proteção, outros */
@@ -4466,12 +4482,32 @@ App.ICONES = {
     const venc = C.campoVenc(ct); if (!venc) return null;
     const v = ct[venc]; if (!v) return null;
     if (venc === 'reajuste') { const hoje = new Date(), m = +v - 1; let y = hoje.getFullYear(); if (m < hoje.getMonth()) y++; return U.iso(new Date(y, m, 1)); }
+    /* 2026.12.33: ITA avisa todo ano no aniversário do plano (efetividade + N anos), mesmo pago adiantado (ex.: Maisa pagou 3 anos):
+       é a hora de ver se antecipa mais remessas. Sem efetividade, segue o "pago até". */
+    if (ct.produto === 'ita') { const an = C.anivITA(ct); return an || v; }
     return v;
   };
+  C.anivITA = ct => { if (!ct.efetividade || !(+ct.contribuicao > 0)) return null; const hoje = U.today(), md = ct.efetividade.slice(4); let y = +hoje.slice(0, 4); if (y + md < hoje) y++; return y + md; };
   /* ITA: aportes pagos = anos entre a efetividade e o "pago até" */
   C.aportesITA = ct => { if (!ct.efetividade || !ct.pagoAte) return null; const a = U.parse(ct.efetividade), b = U.parse(ct.pagoAte); return Math.max(0, Math.round((b - a) / (365.25 * 864e5))); };
   /* 2026.12.30: rentabilidade do ITA = valor de conta ÷ total aportado − 1 (aporte único ou contribuição × aportes pagos) */
-  C.aportadoITA = ct => { if (+ct.aporteUnico > 0) return +ct.aporteUnico; const n = C.aportesITA(ct); return n && +ct.contribuicao > 0 ? n * +ct.contribuicao : null; };
+  /* 2026.12.32: datas dos aportes do ITA. Campo "Datas dos aportes" (dd/mm/aaaa ou mm/aaaa, separadas por vírgula; cada uma = uma contribuição anual).
+     Sem o campo: 1º aporte na efetividade; os outros no aniversário do plano se já passou, senão também na efetividade (pagos adiantados). */
+  C.lerDatas = txt => String(txt || '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).map(x => {
+    let m = x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (m) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+    m = x.match(/^(\d{1,2})\/(\d{4})$/); if (m) return `${m[2]}-${m[1].padStart(2, '0')}-01`;
+    m = x.match(/^(\d{4})-(\d{2})(-(\d{2}))?$/); if (m) return `${m[1]}-${m[2]}-${m[4] || '01'}`;
+    return null; }).filter(Boolean).sort();
+  C.aportesDatasITA = ct => {
+    const contrib = +ct.contribuicao || 0, unico = +ct.aporteUnico || 0, ds = C.lerDatas(ct.datasAportes);
+    if (ds.length) return ds.map((d, i) => ({ data: d, v: unico && !contrib ? (i ? 0 : unico) : contrib, informada: true })).filter(x => x.v > 0);
+    if (unico) return ct.efetividade ? [{ data: ct.efetividade, v: unico }] : [];
+    const n = C.aportesITA(ct); if (!n || !contrib || !ct.efetividade) return [];
+    const hoje = U.today(), out = [];
+    for (let k = 0; k < n; k++) { const an = (+ct.efetividade.slice(0, 4) + k) + ct.efetividade.slice(4); out.push({ data: k && an > hoje ? ct.efetividade : an, v: contrib }); }
+    return out.sort((a, b) => a.data.localeCompare(b.data));
+  };
+  C.aportadoITA = ct => { const l = C.aportesDatasITA(ct); return l.length ? l.reduce((t, x) => t + x.v, 0) : null; };
   C.rentITA = ct => { const a = C.aportadoITA(ct), v = +ct.valorConta; return a && v > 0 ? { pct: (v / a - 1) * 100, dif: v - a, aportado: a } : null; };
   C.extras = ct => { if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct), out = [];
     if (n != null) out.push(['Aportes pagos', n + (ct.prazoAnos ? ' de ' + ct.prazoAnos : '') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao * n).toLocaleString('pt-BR') + ' aportados' : '')]);
@@ -4479,7 +4515,8 @@ App.ICONES = {
     if (r) { const sn = x => (x > 0 ? '+' : x < 0 ? '−' : ''); out.push(['Rentabilidade', sn(r.pct) + Math.abs(r.pct).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '% · ' + sn(r.dif) + 'US$ ' + Math.abs(r.dif).toLocaleString('pt-BR', { maximumFractionDigits: 0 })]); }
     return out; };
   C.rotuloVenc = ct => {
-    if (ct.produto === 'ita') return 'Próximo aporte anual do plano' + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao).toLocaleString('pt-BR') : '');
+    if (ct.produto === 'ita') { const an = C.anivITA(ct), pago = ct.pagoAte && an && ct.pagoAte > an;
+      return (pago ? 'Aniversário do plano · já pago até ' + U.fmtDate(ct.pagoAte) + ' · ver se antecipa mais remessas' : 'Próximo aporte anual do plano') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao).toLocaleString('pt-BR') : ''); }
     if (ct.produto === 're') return (ct.tipo || 'Ramos elementares') + (!ct.fimVigencia && ct.reajuste ? ' · reajuste' : ' · renovação');
     if (ct.produto === 'auto') return 'Renovação do seguro auto' + (ct.veiculo ? ' · ' + ct.veiculo : '');
     return ({ renovacao: 'Renovação do seguro de vida', fimVigencia: 'Fim da vigência do seguro RC', reajuste: 'Reajuste do plano de saúde' }[C.produto(ct.produto).venc] || 'Vencimento');
@@ -4719,10 +4756,14 @@ App.ICONES = {
     const v = ct[campoUsd(ct.produto)]; if (v == null || v === '') return null;
     const desde = (ct.dataPosicao || (P.PZ.includes(ct.produto) ? ct.criadoEm : ct.atualizadoEm || ct.criadoEm) || U.today()).slice(0, 7);
     if ((ct.posHist || []).length && (ct.posHist || []).every(x => x.ref > ref)) return null;
-    return desde <= ref ? { v: +v, ref: desde } : null;
+    if (desde <= ref) return { v: +v, ref: desde };
+    /* 2026.12.32: ITA antes da primeira posição informada = o que já tinha sido aportado até o mês (pelas datas dos aportes) */
+    if (ct.produto === 'ita' && !(ct.posHist || []).length) { const ap = C().aportesDatasITA(ct).filter(x => x.data.slice(0, 7) <= ref).reduce((t, x) => t + x.v, 0); return ap ? { v: ap, ref, estimado: true } : null; }
+    return null;
   };
   /* Aportes do ITA no mês: baixa "Aporte pago" (status renovado) da renovação do contrato */
-  const aportesITA = (ct, ref) => Store.all('renovacoes').filter(r => r.ctId === ct.id && r.status === 'renovado' && (r.baixaEm || '').slice(0, 7) === ref).length * (+ct.contribuicao || 0);
+  /* 2026.12.32: aportes do ITA no mês pelas datas dos aportes (antes: baixa "Aporte pago" da renovação) */
+  const aportesITA = (ct, ref) => C().aportesDatasITA(ct).filter(x => x.data.slice(0, 7) === ref).reduce((t, x) => t + x.v, 0);
   const intlCli = (cli, ref) => {
     const cts = P.INTL.flatMap(pid => C().contratos({ clienteId: cli.id, produto: pid }));
     let usd = 0, cap = 0, achou = false, refPos = null;
@@ -4911,7 +4952,7 @@ App.ICONES = {
       let iniU = 0, hojeU = 0, apU = 0; const serieU = refs.map(() => 0);
       cts.forEach(ct => { const pi = posCt(ct, refIni), ph = posCt(ct, ate); if (pi) iniU += pi.v; if (ph) hojeU += ph.v; refs.forEach((r, i) => { const p = posCt(ct, r); if (p) serieU[i] += p.v * (cotDe(r) || cotHoje); });
         if (pid === 'avenue') { const h = (ct.avHist || []).filter(x => x.ref.slice(0, 4) === ano).sort((a, b) => b.ref.localeCompare(a.ref))[0]; const mv = h && h.mov && h.mov.ap; apU += mv && mv[1] != null ? +mv[1] : (!pi && ph ? ph.v : 0); }
-        else if (pid === 'ita') { const ef = (ct.efetividade || '').slice(0, 4) === ano ? +ct.contribuicao || 0 : 0; const pagos = Store.all('renovacoes').filter(r => r.ctId === ct.id && r.status === 'renovado' && (r.baixaEm || '').slice(0, 4) === ano).length * (+ct.contribuicao || 0); apU += !pi && ph ? ph.v : ef + pagos; }
+        else if (pid === 'ita') { const l = C().aportesDatasITA(ct); apU += l.length ? l.filter(x => x.data.slice(0, 4) === ano).reduce((t, x) => t + x.v, 0) : (!pi && ph ? ph.v : 0); }
         else if (!pi && ph) apU += ph.v; });
       add(pid, NOME_I[pid], ({ avenue: '#1B5E8C', ita: '#12A39A', stonex: '#5B7C99', dominion: '#3A4F7A' })[pid], iniU * cotIni, apU * cotHoje, hojeU * cotHoje, serieU, { usd: hojeU, usdIni: iniU, usdAp: apU }); });
     /* Previdência fora da XP e Zentis (R$) */
@@ -6783,6 +6824,7 @@ App.ICONES = {
     if (cp.t === 'opcoes') return `<label class="f"><span>${cp.l}</span><select name="${cp.k}"><option value="">—</option>${cp.op.map(o => `<option${val === o ? ' selected' : ''}>${U.esc(o)}</option>`).join('')}</select></label>`;
     if (cp.t === 'seg') return `<label class="f"><span>${cp.l}</span><input name="${cp.k}" list="dlSeg" maxlength="60" value="${U.esc(val)}" placeholder="Escolha ou digite" autocomplete="off"></label>`;
     if (cp.t === 'url') return `<label class="f full"><span>${cp.l}</span><input type="url" name="${cp.k}" value="${U.esc(val)}" placeholder="Cole aqui o link do arquivo no OneDrive / SharePoint"></label>`;
+    if (cp.t === 'datas') return `<label class="f full"><span>${cp.l}</span><input name="${cp.k}" value="${U.esc(val)}" placeholder="ex.: 01/12/2025, 15/02/2026 (uma data por aporte)" autocomplete="off"></label>`;
     if (cp.t === 'data') return `<label class="f"><span>${cp.l}</span><input type="date" name="${cp.k}" value="${val || ''}"></label>`;
     if (['brl', 'num', 'usd'].includes(cp.t)) return `<label class="f"><span>${cp.l}</span><input name="${cp.k}" data-num inputmode="decimal" value="${num(v[cp.k])}" placeholder="${cp.t === 'brl' ? 'R$' : cp.t === 'usd' ? 'US$' : ''}"></label>`;
     return `<label class="f"><span>${cp.l}</span><input name="${cp.k}" maxlength="80" value="${U.esc(val)}"></label>`;
@@ -6861,7 +6903,7 @@ App.ICONES = {
     { id: 'rf', nome: 'Renda fixa (MB)', padrao: 15 },
     { id: 'saude', nome: 'Plano de saúde (renovação e reajuste)', padrao: 30 },
     { id: 'consorcio', nome: 'Consórcio', padrao: 30 },
-    { id: 'internacional', nome: 'ITA e internacionais', padrao: 30 },
+    { id: 'internacional', nome: 'ITA e internacionais', padrao: 60 },
     { id: 'outros', nome: 'Outros', padrao: 30 }
   ];
   R.antec = gid => { const c = Store.config('antecedencia') || {}, g = R.GRUPOS.find(x => x.id === gid) || R.GRUPOS[R.GRUPOS.length - 1]; const v = +c[gid]; return v >= 0 && v <= 365 && c[gid] != null && c[gid] !== '' ? v : g.padrao; };
@@ -13200,10 +13242,16 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const onde = k => somaPor(its.filter(x => x.k === k), 'plat').map(([p]) => pn(p));
     const itensRosca = cls.map(([k, v]) => ({ k, v, ...info(k) }));
     const cresc = ano.hoje - ano.ini;
-    /* colunas por mês e plataforma */
-    const mx = Math.max(1, ...ano.refs.map((r, i) => ano.plats.reduce((t, p) => t + (p.serie ? p.serie[i] || 0 : 0), 0)));
-    const cols = ano.refs.map((r, i) => { const t = ano.plats.reduce((s, p) => s + (p.serie ? p.serie[i] || 0 : 0), 0);
-      return `<div class="xq-col" title="${MES3[+r.slice(5) - 1]}: ${brl(t)}"><b style="bottom:calc(${(t / mx * 100).toFixed(2)}% + 4px)">${esc(bs(t).replace('R$ ', ''))}</b>${ano.plats.slice().reverse().map(p => p.serie && p.serie[i] > 0 ? `<i style="height:${(p.serie[i] / mx * 100).toFixed(2)}%;background:${p.cor}"></i>` : '').join('')}<small>${MES3[+r.slice(5) - 1]}</small></div>`; }).join('');
+    /* colunas por mês e plataforma (2026.12.32: interativas — passar o mouse/tocar mostra o mês; clicar na legenda liga/desliga a plataforma) */
+    const off = st.off || (st.off = new Set());
+    const vis = () => ano.plats.filter(p => !off.has(p.pid));
+    const totMes = i => vis().reduce((t, p) => t + (p.serie ? p.serie[i] || 0 : 0), 0);
+    const colsHTML = () => { const mx = Math.max(1, ...ano.refs.map((r, i) => totMes(i)));
+      return ano.refs.map((r, i) => { const t = totMes(i);
+        return `<div class="xq-col cc-col" data-cci="${i}" tabindex="0" aria-label="${MES3[+r.slice(5) - 1]}: ${brl(t)}"><b style="bottom:calc(${(t / mx * 100).toFixed(2)}% + 4px)">${esc(bs(t).replace('R$ ', ''))}</b>${vis().slice().reverse().map(p => p.serie && p.serie[i] > 0 ? `<i style="height:${(p.serie[i] / mx * 100).toFixed(2)}%;background:${p.cor}"></i>` : '').join('')}<small>${MES3[+r.slice(5) - 1]}</small></div>`; }).join(''); };
+    const legHTML = () => ano.plats.map(p => `<button class="cc-lgb${off.has(p.pid) ? ' off' : ''}" data-ccl="${p.pid}" aria-pressed="${!off.has(p.pid)}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button>`).join('');
+    const tipHTML = i => { const r = ano.refs[i], t = totMes(i), ant = i ? totMes(i - 1) : null;
+      return `<b>${MES3[+r.slice(5) - 1]}/${r.slice(2, 4)}${i === ano.refs.length - 1 ? ' · hoje' : ''}</b>${vis().filter(p => p.serie && p.serie[i] > 0).map(p => `<span><i style="background:${p.cor}"></i>${esc(p.nome)}<em>${brl(p.serie[i])}</em></span>`).join('')}<span class="cc-tt"><i></i>Total<em>${brl(t)}</em></span>${ant != null && ant > 0 ? `<small class="${t >= ant ? 'xq-up' : 'xq-dn'}">${brlS(t - ant)} no mês</small>` : ''}`; };
     const notaPlat = p => p.usd != null ? `US$ ${p.usd.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}` : p.nota || (p.data ? 'até ' + (p.data.length > 7 ? dataBR(p.data) : Pat().rotulo(p.data)) : '');
     const tabPlat = `<div class="xq-tw"><table class="xq-t cc-pt"><thead><tr><th>Plataforma</th><th class="r">Começou o ano</th><th class="r">Aportes − resgates</th><th class="r">Ganho</th><th class="r">Hoje</th><th class="r">% do total</th></tr></thead><tbody>
       ${ano.plats.map(p => `<tr data-ccp="${p.pid}"><td><button class="link cc-pl" data-ccp="${p.pid}"><i style="background:${p.cor}"></i>${esc(p.nome)}</button> <small class="muted">${esc(notaPlat(p))}</small></td><td class="r">${p.ini ? brl(p.ini) : '—'}</td><td class="r">${p.ap ? brlS(p.ap) : '—'}</td><td class="r"><b class="${p.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(p.ganho)}</b></td><td class="r"><b>${brl(p.hoje)}</b></td><td class="r">${pctP(p.hoje, ano.hoje, 0)}</td></tr>`).join('')}
@@ -13236,7 +13284,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <div class="xq-eq cc-eq"><div><small>Começou o ano</small><b>${brl(ano.ini)}</b><em>posição de dezembro</em><span class="op">+</span></div><div><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates</em><span class="op">+</span></div>
           <div><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(ano.ganho)}</b><em>depois do IR e do câmbio</em><span class="op">=</span></div>
           <div class="hj"><small>Hoje</small><b>${brl(ano.hoje)}</b><em>${ano.ini > 0 ? `cresceu ${pct(cresc / ano.ini * 100, 0)} no ano` : 'começou do zero este ano'}${cresc > 0 && ano.ap > 0 ? ` · ${Math.round(Math.min(ano.ap / cresc, 1) * 100)}% disso foi dinheiro novo` : ''}</em></div></div>
-        <div class="xq-cols">${cols}</div><div class="xq-lg2">${ano.plats.map(p => `<span><i style="background:${p.cor}"></i>${esc(p.nome)}</span>`).join('')}</div>
+        <div class="cc-cw"><div class="xq-cols" id="ccCols">${colsHTML()}</div><div class="cc-tip" id="ccTip" hidden></div></div><div class="xq-lg2 cc-lg" id="ccLg">${legHTML()}</div>
         ${tabPlat}
         <p class="muted small cc-nota">Ganho = hoje − começou o ano − dinheiro novo. No exterior, inclui a variação do dólar; Eqseed fica pelo valor investido. "Acima da inflação" usa a rentabilidade aproximada da carteira toda.</p></section>
       <section class="card xq-box"><h2>Alocação da carteira toda</h2><p class="xq-sub">Mesma classe somada em todas as plataformas · embaixo de cada classe, onde está</p>
@@ -13259,6 +13307,17 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       const arcos = () => box.querySelectorAll('[data-xqg]').forEach(c => { c.onmouseenter = () => sel(+c.dataset.xqg); c.onclick = () => mostra('classe', `.cc-d1[data-k="${itensRosca[+c.dataset.xqg].k}"]`); });
       box.querySelectorAll('.xq-lc').forEach((b, i) => b.onclick = () => { sel(i); mostra('classe', `.cc-d1[data-k="${b.dataset.k}"]`); }); arcos(); }
     const ap = el.querySelector('#ccApr'); if (ap) ap.onclick = () => App.Apres.abrir(cli.id);
+    /* gráfico interativo */
+    const cw = el.querySelector('.cc-cw');
+    if (cw) { const tip = el.querySelector('#ccTip');
+      const mostrar = c => { const i = +c.dataset.cci; tip.innerHTML = tipHTML(i); tip.hidden = false; el.querySelectorAll('.cc-col').forEach(x => x.classList.toggle('on', x === c));
+        const W = cw.clientWidth, cx = c.offsetLeft + c.offsetWidth / 2, tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, cx - tw / 2)) + 'px'; };
+      const esconder = () => { tip.hidden = true; el.querySelectorAll('.cc-col.on').forEach(x => x.classList.remove('on')); };
+      const ligarCols = () => el.querySelectorAll('.cc-col').forEach(c => { c.onmouseenter = () => mostrar(c); c.onfocus = () => mostrar(c); c.onclick = () => mostrar(c); });
+      cw.onmouseleave = esconder; ligarCols();
+      const ligarLg = () => el.querySelectorAll('[data-ccl]').forEach(b => b.onclick = () => { const k = b.dataset.ccl; if (off.has(k)) off.delete(k); else if (vis().length > 1) off.add(k);
+        el.querySelector('#ccCols').innerHTML = colsHTML(); el.querySelector('#ccLg').innerHTML = legHTML(); esconder(); ligarCols(); ligarLg(); });
+      ligarLg(); }
     ligarDet(); ctx.ligarComum(el);
   };
 
