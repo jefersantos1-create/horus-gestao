@@ -3412,7 +3412,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.37 · Central';
+window.DONNA_VERSAO = '2026.12.38 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -7465,7 +7465,9 @@ App.ICONES = {
     const sits = base.map(Rg.situacao);
     const ligar = sits.filter(s => !s.nunca && s.faltam <= 7).sort((a, b) => a.faltam - b.faltam || a.c.nome.localeCompare(b.c.nome, 'pt-BR'));
     const nunca = sits.filter(s => s.nunca).sort((a, b) => a.c.nome.localeCompare(b.c.nome, 'pt-BR'));
-    const aniv = base.map(c => ({ c, d: Rg.aniversario(c) })).filter(x => x.d != null).sort((a, b) => a.d - b.d);
+    /* 2026.12.38: aniversariante some da lista depois do "Falei hoje" (contato registrado a partir de 7 dias antes do aniversário) */
+    const anivFeito = (c, d) => { const u = Rg.ultimo(c), em = u && u.data; return !!em && String(em).slice(0, 10) >= U.addDays(U.addDays(U.today(), d), -7); };
+    const aniv = base.map(c => ({ c, d: Rg.aniversario(c) })).filter(x => x.d != null && !anivFeito(x.c, x.d)).sort((a, b) => a.d - b.d);
     return { ligar, nunca, aniv, emDia: sits.length - ligar.length - nunca.length };
   };
 
