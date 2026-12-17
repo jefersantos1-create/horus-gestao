@@ -3354,6 +3354,21 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
   body.nt-aberto .nt-fab { display: none; } body.nt-aberto { overflow: hidden; }
   .nt-txt { max-height: none; }
 }
+/* 2026.12.37 · medidores dos objetivos, proteções, contexto; parcelas do consórcio; prazos padrão em Ajustes */
+.dg-o { display: flex; flex-direction: column; } .dg-o .dg-bar { margin-top: auto; }
+.dg-ct { display: inline-block; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px; background: #F1EEF7; color: #615A77; margin-left: 4px; vertical-align: 1px; } .dg-ct.ok { background: #E8F7EE; color: #1E7A46; }
+.dg-prot { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; }
+.dg-prot li { display: grid; grid-template-columns: 24px auto minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13.5px; }
+.dg-prot .dg-ic { width: 22px; height: 22px; font-size: 12px; } .dg-prot .dg-ic.a { border-width: 2px; } .dg-prot small { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dg-prot li.dg-n b { color: var(--muted); }
+.dg-ctx { margin-top: 10px; } .dg-ctx summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--accent); list-style: none; } .dg-ctx summary::-webkit-details-marker { display: none; }
+.dg-ctx[open] summary { margin-bottom: 4px; } .dg-ctx p { margin: 0; font-size: 13px; line-height: 1.5; color: #4A4360; background: #F8F6FD; border-radius: 10px; padding: 10px 12px; }
+@media print { body.dg-imprimir .dg-ctx summary { display: none; } body.dg-imprimir .dg-prot .dg-ic { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.cs-parc { white-space: nowrap; } .cs-parc .num { font-size: 13px; } .cs-pb { display: block; width: 84px; height: 5px; border-radius: 999px; background: #F1EEF7; margin-top: 4px; overflow: hidden; } .cs-pb i { display: block; height: 100%; background: #B7791F; border-radius: 999px; }
+.aj-pzl { display: grid; gap: 8px; margin-bottom: 10px; } .aj-pzr { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto 36px; gap: 8px; align-items: center; }
+.aj-pzr input:not([type=number]), .aj-pzr select { min-width: 0; }
+@media (max-width: 560px) { .aj-pzr { grid-template-columns: minmax(0, 1fr) 110px; } }
+.dg-prot b { font-size: 13.5px; font-weight: 700; }
 
 </style>
 
@@ -3397,7 +3412,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.36 · Central';
+window.DONNA_VERSAO = '2026.12.37 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4353,9 +4368,10 @@ App.ICONES = {
     { id: 'consorcio', nome: 'Consórcio', cor: '#B7791F', principal: 'carta', campos: [
       { k: 'administradora', l: 'Administradora', t: 'texto', lista: true },
       { k: 'grupo', l: 'Grupo', t: 'texto', lista: true }, { k: 'cota', l: 'Cota', t: 'texto', lista: true },
+      { k: 'tipo', l: 'Tipo', t: 'opcoes', op: ['Imóvel', 'Automóvel leve', 'Automóvel pesado', 'Moto', 'Serviços'] },
       { k: 'carta', l: 'Valor da carta', t: 'brl', lista: true }, { k: 'parcela', l: 'Parcela', t: 'brl', lista: true },
-      { k: 'prazo', l: 'Prazo (meses)', t: 'num' }, { k: 'pagas', l: 'Parcelas pagas', t: 'num', lista: true },
-      { k: 'contemplado', l: 'Contemplado', t: 'sim', lista: true }, { k: 'adesao', l: 'Data de adesão', t: 'data' }] },
+      { k: 'adesao', l: 'Data de adesão', t: 'data' }, { k: 'prazo', l: 'Número de parcelas', t: 'num' }, { k: 'pagas', l: 'Parcelas pagas (opcional)', t: 'num' },
+      { k: 'contemplado', l: 'Contemplado', t: 'sim', lista: true }] },
     { id: 'vida', nome: 'Seguro de vida', cor: '#C2412D', principal: 'capital', venc: 'renovacao', campos: [
       { k: 'seguradora', l: 'Seguradora', t: 'seg', lista: true }, { k: 'apolice', l: 'Apólice', t: 'texto' },
       { k: 'capital', l: 'Capital segurado', t: 'brl', lista: true }, { k: 'premio', l: 'Prêmio mensal', t: 'brl', lista: true },
@@ -4633,7 +4649,20 @@ App.ICONES = {
   };
   C.aportadoITA = ct => { const l = C.aportesDatasITA(ct); return l.length ? l.reduce((t, x) => t + x.v, 0) : null; };
   C.rentITA = ct => { const a = C.aportadoITA(ct), v = +ct.valorConta; return a && v > 0 ? { pct: (v / a - 1) * 100, dif: v - a, aportado: a } : null; };
-  C.extras = ct => { if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct), out = [];
+  /* 2026.12.37: consórcio · número de parcelas (prazo) e quanto já percorreu.
+     Padrões por administradora/tipo ficam em Ajustes (configuracoes.prazosConsorcio); sugeridos no formulário só com o campo vazio.
+     Pagas: campo "pagas" quando informado; senão, meses completos desde a adesão + 1 (a 1ª parcela é paga na adesão). */
+  C.PRAZOS_PADRAO = [{ adm: 'Porto', tipo: 'Imóvel', prazo: 200 }, { adm: 'CNP', tipo: 'Imóvel', prazo: 240 }, { adm: 'Porto', tipo: 'Automóvel', prazo: 80 }];
+  C.prazosConsorcio = () => { const c = Store.config('prazosConsorcio'); return Array.isArray(c) ? c : C.PRAZOS_PADRAO; };
+  C.prazoPadrao = (adm, tipo) => { const a = norm(adm), t = norm(tipo); if (!a || !t) return null; const r = C.prazosConsorcio().find(x => a.includes(norm(x.adm)) && t.startsWith(norm(x.tipo).split(' ')[0])); return r ? +r.prazo : null; };
+  C.parcelasConsorcio = ct => {
+    const prazo = +ct.prazo || 0; if (!prazo) return null;
+    let pagas = ct.pagas != null && ct.pagas !== '' ? +ct.pagas : null, est = false;
+    if (pagas == null && ct.adesao) { const a = ct.adesao, h = U.today(); let m = (+h.slice(0, 4) - +a.slice(0, 4)) * 12 + (+h.slice(5, 7) - +a.slice(5, 7)); if (+h.slice(8, 10) < +a.slice(8, 10)) m--; pagas = Math.max(0, m) + 1; est = true; }
+    if (pagas == null) return null; pagas = Math.min(pagas, prazo);
+    return { pagas, prazo, pct: pagas / prazo * 100, estimado: est, txt: `${pagas} de ${prazo} parcelas (${Math.round(pagas / prazo * 100)}%)` };
+  };
+  C.extras = ct => { if (ct.produto === 'consorcio') { const pc = C.parcelasConsorcio(ct); return pc ? [['Parcelas', pc.txt]] : []; } if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct), out = [];
     if (n != null) out.push(['Aportes pagos', n + (ct.prazoAnos ? ' de ' + ct.prazoAnos : '') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao * n).toLocaleString('pt-BR') + ' aportados' : '')]);
     const r = C.rentITA(ct);
     if (r) { const sn = x => (x > 0 ? '+' : x < 0 ? '−' : ''); out.push(['Rentabilidade', sn(r.pct) + Math.abs(r.pct).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '% · ' + sn(r.dif) + 'US$ ' + Math.abs(r.dif).toLocaleString('pt-BR', { maximumFractionDigits: 0 })]); }
@@ -6976,6 +7005,10 @@ App.ICONES = {
         const desenhar = () => { const p = Cli.produto(pid); el.querySelector('#ctCampos').innerHTML = `<div class="ct-grid">${p.campos.map(cp => campoHTML(cp, v)).join('')}</div><datalist id="dlSeg">${Cli.seguradoras().map(x => `<option value="${U.esc(x)}">`).join('')}</datalist>`; };
         el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pid = b.dataset.p; el.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === b)); desenhar(); });
         desenhar();
+        /* 2026.12.37: consórcio · sugere o número de parcelas pelo padrão da administradora/tipo (Ajustes), só se o campo estiver vazio */
+        el.addEventListener('change', e => { if (pid !== 'consorcio' || !['administradora', 'tipo'].includes(e.target.name)) return;
+          const pz = f.querySelector('[name="prazo"]'); if (!pz || pz.value.trim()) return;
+          const sug = Cli.prazoPadrao(f.querySelector('[name="administradora"]').value, f.querySelector('[name="tipo"]').value); if (sug) { pz.value = sug; pz.dataset.sug = '1'; } });
         f.onsubmit = e => {
           e.preventDefault();
           const d = UI.formData(f), er = el.querySelector('#errCt');
@@ -10480,6 +10513,8 @@ App.ICONES = {
         return `<section class="card aj-prod"><div class="card-h"><h2>Produtos que aparecem</h2><span class="muted small">desligar só esconde o produto na Gestão (e a área no Mapa 360); nada é apagado</span></div>
           <div class="aj-tg">${prods.map(x => { const on = x.id === 'xp' ? !Cli.ocultos().includes('xp') : Cli.visivel(x.id), n = x.id === 'xp' ? Cli.clientes().filter(c => Cli.plXp(c) != null).length : Cli.contratos({ produto: x.id, todos: true }).length;
             return `<label class="aj-t"><input type="checkbox" data-pv="${x.id}" ${on ? 'checked' : ''}><span class="tg"><i></i></span><i class="pdot" style="background:${x.cor}"></i><span><b>${U.esc(x.nome)}</b><small>${n ? U.plural(n, 'registro', 'registros') : 'nenhum cliente ainda'}</small></span></label>`; }).join('')}</div></section>
+        <section class="card aj-pz"><div class="card-h"><h2>Consórcio · número de parcelas padrão</h2><span class="muted small">sugerido no cadastro ao escolher administradora e tipo (dá para mudar em cada cota)</span></div>
+          <div id="ajPz"></div><button class="btn ghost sm" id="ajPzAdd">${UI.icon('mais')}Adicionar administradora</button></section>
         <section class="card aj-seg"><div class="card-h"><h2>Seguradoras</h2><span class="muted small">aparecem como sugestão nos formulários e no Mapa 360</span></div>
           <div class="seg-chips">${Cli.seguradoras().map(x => `<span>${Cli.mk(x, true)}<button data-segdel="${U.esc(x)}" aria-label="Tirar ${U.esc(x)}">${UI.icon('x')}</button></span>`).join('')}</div>
           <form class="seg-add" id="segAdd"><input name="nome" placeholder="Adicionar seguradora" maxlength="40" autocomplete="off"><button class="btn ghost sm" type="submit">${UI.icon('mais')}Adicionar</button></form></section>
@@ -10537,6 +10572,14 @@ App.ICONES = {
       ${App.Instalar && App.Instalar.instalado() ? App.Instalar.cartao() : ''}`;
 
     el.querySelectorAll('[data-pv]').forEach(i => i.onchange = () => { App.Cli.alternarVisivel(i.dataset.pv, i.checked); UI.toast((i.dataset.pv === 'xp' ? 'XP' : App.Cli.produto(i.dataset.pv).nome) + (i.checked ? ' aparece' : ' escondido')); });
+    /* 2026.12.37: tabela de prazos padrão do consórcio (configuracoes.prazosConsorcio) */
+    const pzBox = el.querySelector('#ajPz');
+    if (pzBox) { let rows = App.Cli.prazosConsorcio().map(r => ({ ...r }));
+      const salvar = () => { App.Store.config('prazosConsorcio', rows.filter(r => r.adm && r.tipo && +r.prazo > 0).map(r => ({ adm: r.adm.trim(), tipo: r.tipo.trim(), prazo: Math.round(+r.prazo) }))); UI.toast('Prazos salvos'); };
+      const desenhar = () => { pzBox.innerHTML = `<div class="aj-pzl">${rows.map((r, i) => `<div class="aj-pzr"><input data-pz="${i}" data-k="adm" value="${U.esc(r.adm || '')}" placeholder="Administradora" aria-label="Administradora"><select data-pz="${i}" data-k="tipo" aria-label="Tipo">${['Imóvel', 'Automóvel', 'Moto', 'Serviços'].map(t => `<option${t === r.tipo ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="ren-n"><input type="number" min="1" max="400" data-pz="${i}" data-k="prazo" value="${r.prazo || ''}" aria-label="Número de parcelas"><small>parcelas</small></span><button class="icon-btn" data-pzdel="${i}" aria-label="Remover">${UI.icon('x')}</button></div>`).join('')}</div>`;
+        pzBox.querySelectorAll('[data-pz]').forEach(i => i.onchange = () => { const r = rows[+i.dataset.pz]; r[i.dataset.k] = i.value; if (r.adm && r.adm.trim() && +r.prazo > 0) salvar(); }); /* só grava linha completa (a tela é redesenhada ao salvar) */
+        pzBox.querySelectorAll('[data-pzdel]').forEach(b => b.onclick = () => { rows.splice(+b.dataset.pzdel, 1); salvar(); desenhar(); }); };
+      desenhar(); el.querySelector('#ajPzAdd').onclick = () => { rows.push({ adm: '', tipo: 'Imóvel', prazo: '' }); desenhar(); }; }
     el.querySelectorAll('[data-ant]').forEach(i => i.onchange = () => { App.Ren.salvarAntec(i.dataset.ant, i.value); UI.toast('Antecedência salva'); });
     const lt = el.querySelector('[data-termo]'); if (lt) lt.onclick = () => App.Cloud.verTermo();
     el.querySelectorAll('[data-segdel]').forEach(b => b.onclick = () => { App.Cli.salvarSeguradoras(App.Cli.seguradoras().filter(x => x !== b.dataset.segdel)); V.render(el); });
@@ -13565,8 +13608,31 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const tempo = meses >= 12 ? U.plural(Math.floor(meses / 12), 'ano', 'anos') + (meses % 12 ? ' e ' + U.plural(meses % 12, 'mês', 'meses') : '') : U.plural(meses, 'mês', 'meses');
     const caixa = (rot, v, sub, big) => `<div${big ? ' class="big"' : ''}><small>${rot}</small><b>${v}</b><em>${sub || ''}</em></div>`;
     const objs = (d.objetivos || []).map(o => typeof o === 'string' ? { titulo: o } : o);
-    const objHTML = o => { const atual = o.medir === 'consorcio' ? carta : o.medir === 'patrimonio' ? ano.hoje : null, p = atual != null && o.alvo ? Math.min(100, atual / o.alvo * 100) : null;
-      return `<div class="dg-o"><b>${esc(o.titulo)}</b>${o.detalhe ? `<p>${esc(o.detalhe)}</p>` : ''}${p != null ? `<div class="dg-bar"><i style="width:${Math.max(p, 1.5).toFixed(1)}%"></i></div><div class="dg-bl"><span>${o.medir === 'consorcio' ? 'Carta ' + bs(atual) : bs(atual) + ' hoje'}</span><span>${Math.round(p)}% de ${bs(o.alvo)}</span></div>` : ''}</div>`; };
+    /* 2026.12.37: medidores dos objetivos (mesmo visual dg-bar): patrimonio (hoje ÷ alvo), consorcio (parcelas pagas ÷ prazo), dolar (% do patrimônio em dólar × meta), protecoes (lista ✓/○) */
+    const dolBRL = ano.plats.filter(p => p.usd).reduce((t, p) => t + p.hoje, 0) + (Pat() && Pat().mbPosicoes ? Pat().mbPosicoes(c).filter(x => x.classe === 'usd').reduce((t, x) => t + (+x.saldo || 0), 0) : 0);
+    const dolUSD = ano.cotHoje ? dolBRL / ano.cotHoje : usdT;
+    const usado = new Set((d.recomendacoes || []).flatMap(r => D.ef(c, r).cts.map(ct => ct.id)));
+    const barra = (pct, esq, dir) => `<div class="dg-bar"><i style="width:${Math.max(Math.min(pct, 100), 1.5).toFixed(1)}%"></i></div><div class="dg-bl"><span>${esq}</span><span>${dir}</span></div>`;
+    const medidor = o => {
+      if (o.medir === 'patrimonio' && o.alvo) return barra(ano.hoje / o.alvo * 100, esc(bs(ano.hoje)) + ' hoje', Math.round(ano.hoje / o.alvo * 100) + '% de ' + esc(bs(o.alvo)));
+      if (o.medir === 'consorcio') { const cs = cons.filter(x => (x.status || 'ativo') !== 'encerrado'), alvo = cs.find(x => /im[óo]vel/i.test(x.tipo || '')) || cs[0]; if (!alvo) return '';
+        const pc = C().parcelasConsorcio(alvo), rot = esc([alvo.administradora, alvo.carta && 'carta ' + bs(alvo.carta)].filter(Boolean).join(' · '));
+        const sel = `<span class="dg-ct ${alvo.contemplado ? 'ok' : ''}">${alvo.contemplado ? 'contemplada' : 'não contemplada'}</span>`;
+        return pc ? barra(pc.pct, rot + ' ' + sel, esc(pc.txt)) : `<div class="dg-bl"><span>${rot} ${sel}</span><span>sem número de parcelas</span></div>`; }
+      if (o.medir === 'dolar') { const alvo = +o.alvo || 30, pct = ano.hoje ? dolBRL / ano.hoje * 100 : 0;
+        return barra(pct / alvo * 100, esc(usd(dolUSD).replace(/US\$ ([\d.]+)$/, (m, n) => +n.replace(/\./g, '') >= 1000 ? 'US$ ' + (+n.replace(/\./g, '') / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : m)) + ' · ' + Math.round(pct) + '% do patrimônio', 'meta ' + alvo + '%'); }
+      if (o.medir === 'protecoes') { const SEG = C().AREAS.filter(a => a.seguro).map(a => a.id);
+        const ls = (d.recomendacoes || []).filter(r => r.area && SEG.includes(r.area)).map(r => { const e = D.ef(c, r), ct = e.cts[0];
+          return { st: e.st, t: r.item.replace(/^Seguro (em |de )?vida (\/ |com cobertura de )?/i, '').replace(/^./, x => x.toUpperCase()), sub: e.st === 'f' ? String((ct && (ct.seguradora || ct.administradora)) || '').split(' (')[0] : e.st === 'n' ? (r.motivo || 'não se aplica') : (r.obs || '') }; });
+        /* seguros ativos que não respondem a nenhuma recomendação (ex.: apólice só de acidentes) também contam */
+        C().contratos({ clienteId: c.id }).filter(ct => (ct.status || 'ativo') === 'ativo' && !usado.has(ct.id) && (ct.produto === 'vida' || ct.produto === 'saude' || (ct.produto === 're' && /RC|sa[úu]de|vida/i.test(ct.linha || ct.ramo || '')))).forEach(ct => {
+          const tipos = (Array.isArray(ct.coberturas) ? ct.coberturas : []).map(x => String(x.tipo || ''));
+          ls.push({ st: 'f', t: tipos.length && tipos.every(t => /acid/i.test(t)) ? 'Acidentes' : C().produto(ct.produto).nome, sub: String(ct.seguradora || '').split(' (')[0] }); });
+        return ls.length ? `<ul class="dg-prot">${ls.map(x => `<li class="dg-${x.st}"><span class="dg-ic ${x.st}">${{ f: '✓', a: '', n: '—', s: '?' }[x.st]}</span><b>${esc(x.t)}</b>${x.sub ? `<small>${esc(String(x.sub).split(/[.;]/)[0].slice(0, 70))}</small>` : ''}</li>`).join('')}</ul>` : ''; }
+      return ''; };
+    const objHTML = o => { let det = o.detalhe || '', ctx = o.contexto || '';
+      if (!ctx && det.length > 140) { const f = det.split(/(?<=[.!?])\s/)[0]; if (f.length < det.length) { ctx = det; det = f; } }
+      return `<div class="dg-o"><b>${esc(o.titulo)}</b>${det ? `<p>${esc(det)}</p>` : ''}${medidor(o)}${ctx ? `<details class="dg-ctx"><summary>Ver contexto ›</summary><p>${esc(ctx)}</p></details>` : ''}</div>`; };
     const recHTML = (r, j) => { const e = D.ef(c, r), a = r.area && C().area(r.area);
       const ic = { f: '<div class="dg-ic f">✓</div>', a: '<div class="dg-ic a"></div>', n: '<div class="dg-ic n">—</div>', s: '<div class="dg-ic s">?</div>' }[e.st];
       const prs = e.cts.map(ct => { const p = prova(ct); return `<button class="dg-prova" data-dg-ct="${ct.produto}"><i style="background:${p.cor}"></i>${esc(p.txt)} ›</button>`; }).join('');
@@ -13604,7 +13670,8 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       <p class="muted small dg-nota">Números da época ficam como foram registrados em ${esc(d.fonte || 'diagnóstico')}. Números de hoje vêm da Allve.</p>`;
     /* ações */
     const sx = el.querySelector('#dgSel'); if (sx) sx.onchange = () => { st[c.id] = +sx.value; D.tela(el, c, ctx); };
-    el.querySelector('#dgPrint').onclick = () => { document.body.classList.add('dg-imprimir'); setTimeout(() => { window.print(); document.body.classList.remove('dg-imprimir'); }, 50); };
+    el.querySelector('#dgPrint').onclick = () => { const fech = [...el.querySelectorAll('details.dg-ctx:not([open])')]; fech.forEach(x => { x.open = true; }); /* no PDF o contexto sai aberto */
+      document.body.classList.add('dg-imprimir'); setTimeout(() => { window.print(); document.body.classList.remove('dg-imprimir'); fech.forEach(x => { x.open = false; }); }, 50); };
     el.querySelectorAll('[data-dg-ct]').forEach(b => b.onclick = () => App.go('clientes', { produto: b.dataset.dgCt }));
     const recs = () => d.recomendacoes;
     const re = () => D.tela(el, C().cliente(c.id), ctx);
@@ -14298,10 +14365,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       <section class="card cs-card cs-cotas"><div class="cs-th"><h2>Cotas <span class="count">${lista.length}</span></h2>
         <div class="seg-tabs">${[['ativo', 'Ativas'], ['encerrado', 'Encerradas'], ['todos', 'Todas']].map(([k, l]) => `<button class="${filtro === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
         <label class="search">${UI.icon('busca')}<input id="clBusca" placeholder="Buscar cliente, administradora…" value="${U.esc(busca)}"></label></div>
-        ${ord.length ? `<div class="cs-tw"><table class="cs-tb"><thead><tr><th>Cliente</th><th>Administradora</th><th>Grupo / cota</th><th>Tipo</th><th class="r">Carta</th><th>Adesão</th><th>Situação</th><th><span class="sr-only">Editar</span></th></tr></thead><tbody>
+        ${ord.length ? `<div class="cs-tw"><table class="cs-tb"><thead><tr><th>Cliente</th><th>Administradora</th><th>Grupo / cota</th><th>Tipo</th><th class="r">Carta</th><th>Adesão</th><th>Parcelas</th><th>Situação</th><th><span class="sr-only">Editar</span></th></tr></thead><tbody>
           ${ord.map(({ ct, cli }) => `<tr data-cli="${cli.id}" class="${(ct.status || 'ativo') === 'encerrado' ? 'off' : ''}"><td class="cs-nm">${U.esc(cli.nome)}</td><td>${ct.administradora ? Cli.mk(ct.administradora, true) : '—'}</td>
             <td class="num muted">${U.esc([ct.grupo, ct.cota].filter(Boolean).join(' / ') || '—')}</td><td>${U.esc(tipoTxt(ct))}</td><td class="num r cs-v">${ct.carta ? U.brl(+ct.carta).replace(/,00$/, '') : '—'}</td>
-            <td class="num muted">${RPc.mesAno(ct.adesao)}</td><td>${sit(ct)}</td><td class="r"><button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar cota de ${U.esc(cli.nome)}">${UI.icon('editar')}</button></td></tr>`).join('')}
+            <td class="num muted">${RPc.mesAno(ct.adesao)}</td><td class="cs-parc">${(pc => pc ? `<span class="num">${pc.pagas} de ${pc.prazo}</span><span class="cs-pb"><i style="width:${pc.pct.toFixed(1)}%"></i></span>` : '<span class="muted">—</span>')(Cli.parcelasConsorcio(ct))}</td><td>${sit(ct)}</td><td class="r"><button class="icon-btn" data-stop data-ed="${ct.id}" title="Editar" aria-label="Editar cota de ${U.esc(cli.nome)}">${UI.icon('editar')}</button></td></tr>`).join('')}
           </tbody></table></div>`
         : `<div class="empty"><b>${todos.length ? 'Nada com esse filtro.' : 'Nenhuma cota cadastrada ainda.'}</b><p>${todos.length ? '' : 'Use “Adicionar consórcio” para cadastrar.'}</p></div>`}</section>
       ${potenciaisHTML(p.id)}`;
