@@ -3289,6 +3289,72 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
   @page { size: A4; margin: 12mm; }
 }
 
+/* ---------- Notas (2026.12.36) · js/ui/notas.js · botão de chat no canto, página e ficha ---------- */
+.nt-fab { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; background: linear-gradient(135deg, #6E3FF0, #A54BEA); color: #fff; display: grid; place-items: center; box-shadow: 0 14px 34px rgba(110,63,240,.42); transition: transform .15s; }
+.nt-fab:hover { transform: translateY(-2px) scale(1.03); } .nt-fab svg { width: 26px; height: 26px; }
+body.modo-janela .nt-fab, body.modo-janela .nt-chat, body.dg-imprimir .nt-fab { display: none !important; }
+.nt-chat { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 46; width: 410px; height: min(720px, calc(100vh - 130px)); background: #fff; border-radius: 22px; border: 1px solid #EEEAF6; box-shadow: 0 24px 60px rgba(29,22,48,.28); display: flex; flex-direction: column; overflow: hidden; }
+.nt-chat[hidden] { display: none; }
+.nt-h { background: linear-gradient(135deg, #1D1630, #3A2378); color: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 10px; flex: none; }
+.nt-av2 { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; } .nt-av2 svg { width: 19px; height: 19px; }
+.nt-h b { font-size: 15px; display: block; } .nt-h small { color: #C9B8FF; font-size: 12px; } .nt-h > div { flex: 1; min-width: 0; }
+.nt-hb { font-size: 12px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; } .nt-hb.x { padding: 5px 9px; }
+.nt-b { flex: 1; overflow-y: auto; background: #F8F6FD; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.nt-b > :first-child { margin-top: auto; }
+.nt-dia { align-self: center; font-size: 11px; font-weight: 700; color: #9A94AE; background: #fff; border-radius: 999px; padding: 2px 10px; }
+.nt-vazio { color: var(--muted); font-size: 13px; text-align: center; margin: auto 10px; }
+.nt-bb { align-self: flex-end; max-width: 88%; text-align: left; background: #fff; border: 1px solid #E5E0F0; border-radius: 16px 16px 4px 16px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink); box-shadow: 0 2px 8px rgba(29,22,48,.05); cursor: pointer; font-family: inherit; }
+button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-size: 13.5px; margin-bottom: 3px; } .nt-bb.novo { border: 2px solid #BEA9F8; cursor: default; white-space: pre-wrap; }
+.nt-tx { display: block; color: #4A4360; overflow-wrap: anywhere; }
+.nt-mt { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; align-items: center; } .nt-mt em { margin-left: auto; font-style: normal; font-size: 11px; color: #9A94AE; }
+.nt-tg { font-style: normal; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 7px; background: #F1ECFF; color: #5A2FD6; border: 0; font-family: inherit; }
+.nt-tg.c { background: #E6F4F1; color: #0E7C70; } button.nt-tg.c { cursor: pointer; } .nt-tg.av { background: #F1EEF7; color: #615A77; } .nt-pin { font-style: normal; font-size: 11.5px; font-weight: 800; color: #EA6A0C; }
+.nt-sug { align-self: flex-start; max-width: 94%; background: #1D1630; color: #fff; border-radius: 16px 16px 16px 4px; padding: 11px 12px; font-size: 13px; }
+.nt-sug p { margin: 8px 0 6px; color: #D9CFF6; } .nt-sug p:first-child { margin-top: 0; } .nt-sug p b { color: #fff; }
+.nt-ops { display: flex; flex-wrap: wrap; gap: 6px; }
+.nt-op { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 5px 11px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; cursor: pointer; font-family: inherit; }
+.nt-op.on { background: #fff; color: #1D1630; border-color: #fff; }
+.nt-ops.claro .nt-op { background: #fff; color: var(--ink); border-color: #E5E0F0; } .nt-ops.claro .nt-op.on { background: #1D1630; color: #fff; border-color: #1D1630; }
+.nt-busca { width: 100%; margin-top: 8px; border-radius: 10px; border: 0; padding: 8px 10px; font: inherit; font-size: 13px; }
+.nt-fim { margin-top: 12px; } .nt-salvar { background: #A54BEA; color: #fff; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; }
+.nt-salvar[disabled] { opacity: .45; cursor: not-allowed; } .nt-desc { background: transparent; color: #C9B8FF; border: 0; font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+.nt-av { display: block; margin-top: 6px; color: #FDBA8C; font-size: 12px; }
+.nt-f { border-top: 1px solid #EEEAF6; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; flex: none; }
+.nt-in { display: flex; align-items: flex-end; gap: 8px; }
+.nt-in textarea { flex: 1; resize: none; border: 1.5px solid #E5E0F0; border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 14px; min-height: 42px; max-height: 160px; outline: none; }
+.nt-in textarea:focus { border-color: #BEA9F8; } .nt-in textarea[disabled] { background: #F8F6FD; }
+.nt-send { width: 42px; height: 42px; border-radius: 12px; background: #6E3FF0; color: #fff; border: 0; font-size: 18px; font-weight: 800; cursor: pointer; flex: none; } .nt-send[disabled] { opacity: .4; }
+.nt-f small { display: block; margin-top: 6px; font-size: 11.5px; color: #9A94AE; }
+/* página */
+.nt-pbusca { display: flex; align-items: center; gap: 8px; max-width: 620px; border: 1.5px solid #E5E0F0; border-radius: 999px; padding: 9px 16px; background: #fff; }
+.nt-pbusca input { flex: 1; border: 0; outline: none; font: inherit; font-size: 14px; background: transparent; min-width: 0; } .nt-pbusca .ic { width: 18px; height: 18px; color: var(--muted); }
+.nt-flt { display: flex; flex-wrap: wrap; gap: 6px; }
+.nt-flt button { font-size: 13px; font-weight: 700; border: 1px solid #E5E0F0; border-radius: 999px; padding: 6px 12px; background: #fff; cursor: pointer; color: var(--ink); font-family: inherit; }
+.nt-flt button b { color: var(--muted); margin-left: 3px; } .nt-flt button[aria-pressed="true"] { background: #1D1630; color: #fff; border-color: #1D1630; } .nt-flt button[aria-pressed="true"] b { color: #C9B8FF; }
+.nt-pg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 18px; align-items: start; }
+.nt-lista { display: grid; gap: 10px; min-width: 0; } .nt-vz { padding: 10px 2px; }
+.nt-it { text-align: left; background: #fff; border: 1px solid #EEEAF6; border-radius: 16px; padding: 14px 16px; cursor: pointer; font-family: inherit; color: var(--ink); display: grid; gap: 6px; }
+.nt-it:hover { border-color: #BEA9F8; } .nt-it.on { border: 2px solid #8F6BFF; } .nt-it .nt-mt { margin-top: 0; } .nt-it b { font-size: 15px; } .nt-it .nt-tx { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.nt-det { position: sticky; top: 16px; padding: 20px; } .nt-det.vazio { display: grid; place-items: center; min-height: 160px; }
+.nt-det h2 { margin: 8px 0 4px; font-size: 19px; } .nt-src { font-size: 12.5px; color: var(--muted); } .nt-det .nt-mt { margin-top: 0; }
+.nt-rs { background: #F8F6FD; border-radius: 12px; padding: 12px 14px; margin: 14px 0; font-size: 13.5px; line-height: 1.5; } .nt-rs b { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.nt-txt { font-size: 13.5px; line-height: 1.6; color: #2A2440; border-left: 3px solid #E5E0F0; padding-left: 12px; overflow-wrap: anywhere; max-height: 56vh; overflow-y: auto; }
+.nt-ac { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .nt-volta { display: none; margin-bottom: 8px; }
+/* ficha */
+.nt-fh { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; } .nt-fh h2 { margin: 0; font-size: 17px; }
+.nt-fi { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid #F3F0F8; background: transparent; padding: 10px 2px; cursor: pointer; font-family: inherit; color: var(--ink); }
+.nt-fi:hover b { color: var(--accent); } .nt-fi b { display: block; font-size: 14px; } .nt-fi small { color: var(--muted); font-size: 12.5px; } .nt-fv { margin: 4px 0 0; }
+.lt-nota small.lt-dg::before { background: #0E9AA7; }
+@media (max-width: 1000px) {
+  .nt-pg { grid-template-columns: minmax(0, 1fr); } .nt-pg.com-det .nt-lista { display: none; } .nt-volta { display: inline-flex; } .nt-det { position: static; } .nt-pg:not(.com-det) .nt-det { display: none; }
+}
+@media (max-width: 860px) {
+  .nt-fab { right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
+  .nt-chat { left: 0; right: 0; bottom: 0; top: 56px; width: auto; height: auto; border-radius: 22px 22px 0 0; z-index: 70; }
+  body.nt-aberto .nt-fab { display: none; } body.nt-aberto { overflow: hidden; }
+  .nt-txt { max-height: none; }
+}
+
 </style>
 
 <div class="app">
@@ -3331,7 +3397,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.35 · Central';
+window.DONNA_VERSAO = '2026.12.36 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -3477,7 +3543,7 @@ App.ICONES = {
  */
 (function (App) {
   const BASE = 'gestao-pessoal:dados:v1', QBASE = 'gestao-pessoal:fila:v1';
-  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas', 'acompanhamentos'];
+  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas', 'acompanhamentos', 'notas'];
   const SCHEMA = 1;
 
   const ls = {
@@ -5164,9 +5230,9 @@ App.ICONES = {
     faturamento: ['id', 'data', 'cliente', 'tipo', 'descricao', 'valor', 'receita', 'responsabilidadeId', 'atividadeId', 'observacoes', 'demo', 'criadoEm', 'atualizadoEm']
   };
   /* Tabelas do faturamento guardam o registro inteiro em JSON (fácil de evoluir sem mudar o banco) */
-  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas', acompanhamentos: 'acompanhamentos' };
+  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas', acompanhamentos: 'acompanhamentos', notas: 'notas' };
   /* Tabelas novas: se ainda não existem no banco, o painel segue funcionando (guarda só neste aparelho) e avisa uma vez */
-  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true, acompanhamentos: true }, ausentes = {};
+  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true, acompanhamentos: true, notas: true }, ausentes = {};
   const faltaTabela = e => /does not exist|could not find the table|PGRST205|42P01/i.test(((e && (e.message || '')) + ' ' + (e && e.code || '')));
   Object.assign(TABELAS, JSONT);
   const DATAS = ['inicio', 'prazo', 'fim', 'data', 'concluidaEm', 'em', 'criadoEm', 'atualizadoEm'];
@@ -7444,6 +7510,7 @@ App.ICONES = {
     root.querySelectorAll('[data-lt-atv]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.ltAtv));
     root.querySelectorAll('[data-lt-ag]').forEach(b => b.onclick = () => App.Agenda && App.Agenda.comoFoi(b.dataset.ltAg));
     root.querySelectorAll('[data-lt-diag]').forEach(b => b.onclick = e => { e.stopPropagation(); App.go('clientes', { evolucao: b.dataset.ltDiag }); });
+    root.querySelectorAll('[data-lt-nota]').forEach(b => b.onclick = e => { e.stopPropagation(); App.go('clientes', { notas: 1, nota: b.dataset.ltNota }); });
   };
 
   /* ---------- Linha do tempo da ficha (Lote 1): contatos + atividades concluídas + renovações baixadas, sem duplicar ---------- */
@@ -7475,6 +7542,7 @@ App.ICONES = {
       if (rot) return it.push({ em: x.em, ord: x.em + 'T12:00:00', tipo: 'cto', titulo: rot, texto: x.nota || '', rot, diag: App.Diag.tem(c) ? c.id : null });
       it.push({ em: x.em, ord: x.em + 'T12:00:00', tipo: 'cto', titulo: 'Contato', texto: x.nota || '', reu: reuDia.has(x.em) && (reuDia.delete(x.em), true) }); });
     if (App.Diag) App.Diag.eventos(c).forEach(e => it.push({ ...e, diag: c.id }));
+    if (App.Notas) App.Notas.eventos(c).forEach(e => it.push(e)); /* 2026.12.36: notas do cliente (não contam como contato) */
     if (App.Ren) App.Ren.doCliente(c.id).filter(r => App.Ren.final(r.status) && r.baixaEm).forEach(r => {
       if (r.baixaAtv && atvs.has(r.baixaAtv)) { const a = it.find(x => x.id === r.baixaAtv); if (a) a.ren = App.Ren.rotStatus(r); return; }
       const ob = ((r.historico || []).slice().reverse().find(h => h.obs) || {}).obs || '';
@@ -7482,8 +7550,8 @@ App.ICONES = {
     });
     return it.sort((a, b) => b.ord.localeCompare(a.ord));
   };
-  const ROT_T = { atv: 'Atividade', cto: 'Contato', ren: 'Renovação', reu: 'Reunião', diag: 'Diagnóstico' };
-  const itemT = x => `<li class="lt-it lt-${x.tipo}${x.est ? ' lt-' + x.est : ''}"${x.id ? ` data-lt-atv="${x.id}"` : ''}${x.agId ? ` data-lt-ag="${x.agId}"` : ''}><time>${U.fmtDate(x.em)}</time><div><b>${U.esc(x.tipo === 'cto' ? (x.texto || 'Contato sem anotação') : x.titulo)}</b>${x.tipo !== 'cto' && x.texto ? `<p>${U.esc(x.texto)}</p>` : ''}<small${x.rot ? ' class="lt-dg"' : ''}>${x.rot || ROT_T[x.tipo]}${x.reu ? ' · reunião' : ''}${x.ren ? ' · renovação ' + U.esc(x.ren) : ''}</small>${x.diag ? ` <button class="link sm lt-dgl" data-lt-diag="${x.diag}">Abrir ficha ›</button>` : ''}</div></li>`;
+  const ROT_T = { atv: 'Atividade', cto: 'Contato', ren: 'Renovação', reu: 'Reunião', diag: 'Diagnóstico', nota: 'Nota' };
+  const itemT = x => `<li class="lt-it lt-${x.tipo}${x.est ? ' lt-' + x.est : ''}"${x.id ? ` data-lt-atv="${x.id}"` : ''}${x.agId ? ` data-lt-ag="${x.agId}"` : ''}><time>${U.fmtDate(x.em)}</time><div><b>${U.esc(x.tipo === 'cto' ? (x.texto || 'Contato sem anotação') : x.titulo)}</b>${x.tipo !== 'cto' && x.texto ? `<p>${U.esc(x.texto)}</p>` : ''}<small${x.rot ? ' class="lt-dg"' : ''}>${x.rot || ROT_T[x.tipo]}${x.reu ? ' · reunião' : ''}${x.ren ? ' · renovação ' + U.esc(x.ren) : ''}</small>${x.diag ? ` <button class="link sm lt-dgl" data-lt-diag="${x.diag}">Abrir ficha ›</button>` : ''}${x.notaId ? ` <button class="link sm lt-dgl" data-lt-nota="${x.notaId}">Abrir nota ›</button>` : ''}</div></li>`;
   /* Cartão único da ficha (Lote 1b, 26/11): situação da régua + "Falei hoje" + linha do tempo recolhível */
   Rg.cartao = c => {
     const l = Rg.linhaTempo(c), MAX = 4, reg = C().ehCliente(c) && !c.saiu, sit = reg ? Rg.situacao(c) : null;
@@ -13588,6 +13656,209 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/notas.js */
+/* Notas · 2026.12.36 (modelo aprovado no canvas: NotasChat, NotasCelular, NotasPagina, NotasFicha)
+   Botão de chat fixo no canto inferior direito (todas as telas): cola o texto, a Allve sugere cliente (nome no texto), tema e lembrete (mês citado).
+   Página Notas: clientes {notas: 1, nota?: id} (busca, filtros, detalhe, editar, fixar, arquivar). Ficha: bloco "Notas" + linha do tempo ("Nota", não conta como contato).
+   Tabela public.notas (dados): { titulo, texto, resumo?, clienteId|null, temas[], fonte?, recebidoEm 'AAAA-MM-DD', fixada, arquivada, atividadeId?, criadoEm, atualizadoEm } */
+(function () {
+  'use strict';
+  const { U, UI, Store } = App;
+  const N = {};
+  const C = () => App.Cli;
+  const esc = U.esc;
+  N.TEMAS = [['internacional', 'Internacional'], ['compliance', 'Compliance'], ['seguros', 'Seguros'], ['produtos', 'Produtos'], ['geral', 'Geral']];
+  N.FONTES = ['WhatsApp', 'E-mail', 'Reunião', 'Ligação'];
+  const temaRot = k => (N.TEMAS.find(t => t[0] === k) || [k, k])[1];
+  const norm = s => (App.M && App.M.norm ? App.M.norm(s) : String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const M3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+
+  N.todas = (arq = false) => Store.all('notas').filter(n => !!n.arquivada === arq).sort((a, b) => (b.fixada ? 1 : 0) - (a.fixada ? 1 : 0) || String(b.recebidoEm || b.criadoEm || '').localeCompare(String(a.recebidoEm || a.criadoEm || '')));
+  N.doCliente = cid => N.todas().filter(n => n.clienteId === cid);
+  /* título automático: primeira frase, cortada numa palavra (até ~64 letras) */
+  const autoTit = t => { let f = String(t || '').trim().split(/\n|(?<=[.!?])\s/)[0].replace(/[.!?]+$/, ''); if (f.length > 64) { f = f.slice(0, 64); f = f.slice(0, f.lastIndexOf(' ') > 30 ? f.lastIndexOf(' ') : 64).replace(/[,;:\s]+$/, '') + '…'; } return f || 'Nota'; };
+  const titulo = n => n.titulo || autoTit(n.texto);
+  const cliNome = n => { const c = n.clienteId && C().cliente(n.clienteId); return c ? c.nome : null; };
+  const quando = d => { if (!d) return ''; const h = U.today(); if (d.slice(0, 10) === h) return 'hoje'; if (d.slice(0, 10) === U.addDays(h, -1)) return 'ontem'; return U.fmtDate(d.slice(0, 10)); };
+
+  /* ---------- sugestões ---------- */
+  N.sugerirClientes = txt => {
+    const t = ' ' + norm(txt).replace(/[^a-z0-9 ]/g, ' ') + ' ', out = [];
+    const cls = Store.all('clientes').filter(c => !c.saiu && c.nome);
+    const primeiros = {}; cls.forEach(c => { const p = norm(c.nome).split(/\s+/)[0]; primeiros[p] = (primeiros[p] || 0) + 1; });
+    cls.forEach(c => { const ps = norm(c.nome).split(/\s+/).filter(Boolean); if (!ps.length) return;
+      let s = 0; if (t.includes(' ' + ps.join(' ') + ' ')) s = 3; else if (ps.length > 1 && t.includes(' ' + ps[0] + ' ') && ps.slice(1).some(p => p.length > 2 && t.includes(' ' + p + ' '))) s = 2; else if (ps[0].length >= 4 && t.includes(' ' + ps[0] + ' ')) s = primeiros[ps[0]] === 1 ? 1.5 : 1;
+      if (C().apelido) { const ap = norm(C().apelido(c) || ''); if (!s && ap.length >= 4 && t.includes(' ' + ap + ' ')) s = 1.2; }
+      if (s) out.push({ c, s }); });
+    return out.sort((a, b) => b.s - a.s || (C().ehCliente(b.c) ? 1 : 0) - (C().ehCliente(a.c) ? 1 : 0)).slice(0, 3).map(x => x.c);
+  };
+  N.sugerirTemas = txt => { const t = norm(txt), r = [];
+    if (/investors|\bita\b|avenue|exterior|internacional|dolar|offshore|stonex/.test(t)) r.push('internacional');
+    if (/\bcvm\b|compliance|regula|anbima|suitability|vedad/.test(t)) r.push('compliance');
+    if (/seguro|apolice|\bvida\b|saude|\brc\b|previdencia|consorcio|sinistro/.test(t)) r.push('seguros');
+    if (/\bcdb\b|\blci\b|\blca\b|\bcra\b|\bcri\b|\bcoe\b|fundo|debenture|tesouro|\bmb\b|\bxp\b|resgate|taxa/.test(t)) r.push('produtos');
+    return r.length ? r : ['geral']; };
+  N.sugerirData = txt => { const t = norm(txt), h = U.today(), y = +h.slice(0, 4), m = +h.slice(5, 7);
+    if (/\bamanha\b/.test(t)) return { data: U.addDays(h, 1), rot: 'amanhã' };
+    if (/semana que vem|proxima semana/.test(t)) return { data: U.addDays(h, 7), rot: 'semana que vem' };
+    if (/mes que vem|proximo mes/.test(t)) { const d = new Date(y, m, 1); return { data: U.iso(d), rot: M3[d.getMonth()] + '/' + String(d.getFullYear()).slice(2) }; }
+    for (let i = 0; i < 12; i++) { const re = new RegExp('\\b(em|de|no|para|ate|ate o|inicio de|fim de|final de)\\s+' + MESES[i] + '\\b'); if (re.test(t) || new RegExp('\\b' + MESES[i] + '\\b').test(t)) {
+      const ano = i + 1 <= m ? y + 1 : y, d = `${ano}-${String(i + 1).padStart(2, '0')}-01`; return { data: d, rot: M3[i] + '/' + String(ano).slice(2) }; } }
+    return null; };
+
+  /* ---------- gravar ---------- */
+  const resp = () => App.Ren && App.Ren.respRenovacao ? App.Ren.respRenovacao() : (App.M.respAtivas()[0] || {});
+  N.salvar = (d, { lembrete } = {}) => {
+    const agora = U.nowISO();
+    const n = Store.insert('notas', { titulo: d.titulo || autoTit(d.texto), texto: d.texto, resumo: d.resumo || null, clienteId: d.clienteId || null, temas: d.temas && d.temas.length ? d.temas : ['geral'], fonte: d.fonte || null, recebidoEm: d.recebidoEm || U.today(), fixada: false, arquivada: false, criadoEm: agora, atualizadoEm: agora }, { silent: true });
+    if (lembrete) { const c = n.clienteId && C().cliente(n.clienteId);
+      const a = App.M.criarAtividade({ titulo: (c && !norm(titulo(n)).startsWith(norm(c.nome.split(' ')[0])) ? (C().apelido ? C().apelido(c) : c.nome.split(' ')[0]) + ' · ' : '') + titulo(n), prazo: lembrete, prioridade: 'media', categoria: c ? 'Relacionamento' : 'Organização', responsabilidadeId: resp().id, respIds: [], clienteId: c ? c.id : null, cliente: c ? c.nome : null, descricao: 'Da nota de ' + U.fmtDate(n.recebidoEm) + ':\n' + n.texto.slice(0, 600) }, { semCommit: true });
+      Store.update('notas', n.id, { atividadeId: a.id }, { silent: true }); }
+    Store.commit(); return Store.get('notas', n.id);
+  };
+  const mudar = (id, patch) => { Store.update('notas', id, { ...patch, atualizadoEm: U.nowISO() }); Store.commit(); };
+
+  /* ---------- botão + chat ---------- */
+  let rasc = null; /* { texto, sug: [clientes], cli: id|'' , temas: [], fonte, lemb: data|null, lembSug, outro: bool } */
+  let preCli = null;
+  N.montar = () => {
+    if (document.getElementById('ntFab')) return;
+    const b = document.createElement('button'); b.id = 'ntFab'; b.className = 'nt-fab'; b.setAttribute('aria-label', 'Notas'); b.title = 'Notas'; b.innerHTML = ICO;
+    const p = document.createElement('div'); p.id = 'ntChat'; p.className = 'nt-chat'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Notas');
+    document.body.appendChild(p); document.body.appendChild(b);
+    b.onclick = () => (p.hidden ? N.abrir() : N.fechar());
+  };
+  N.abrir = (clienteId) => { const p = document.getElementById('ntChat'); if (!p) return; if (clienteId) preCli = clienteId; p.hidden = false; document.body.classList.add('nt-aberto'); render(); const ta = p.querySelector('#ntTx'); if (ta && !rasc) ta.focus(); };
+  N.fechar = () => { const p = document.getElementById('ntChat'); if (p) p.hidden = true; document.body.classList.remove('nt-aberto'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('ntChat'); if (p && !p.hidden && !document.querySelector('.modal-wrap')) N.fechar(); } });
+
+  const bolha = n => { const cn = cliNome(n);
+    return `<button class="nt-bb" data-nt-ver="${n.id}"><b>${esc(titulo(n))}</b><span class="nt-tx">${esc((n.resumo || n.texto || '').slice(0, 160))}${(n.resumo || n.texto || '').length > 160 ? '…' : ''}</span>
+      <span class="nt-mt">${(n.temas || []).map(t => `<i class="nt-tg">${esc(temaRot(t))}</i>`).join('')}${cn ? `<i class="nt-tg c">${esc(cn)}</i>` : '<i class="nt-tg av">Avulsa</i>'}${n.fixada ? '<i class="nt-pin">📌</i>' : ''}<em>${esc(quando(n.recebidoEm || n.criadoEm))}</em></span></button>`; };
+  const op = (on, attr, rot) => `<button type="button" class="nt-op${on ? ' on' : ''}" ${attr} aria-pressed="${!!on}">${rot}</button>`;
+  const cartaoSug = () => { const r = rasc;
+    const clis = r.sug.map(c => op(r.cli === c.id, `data-nt-cli="${c.id}"`, (r.cli === c.id ? '✓ ' : '') + esc(c.nome)));
+    const pre = preCli && !r.sug.some(c => c.id === preCli) && C().cliente(preCli) ? [op(r.cli === preCli, `data-nt-cli="${preCli}"`, (r.cli === preCli ? '✓ ' : '') + esc(C().cliente(preCli).nome))] : [];
+    const escolhido = r.cli && !r.sug.some(c => c.id === r.cli) && r.cli !== preCli && C().cliente(r.cli) ? [op(true, `data-nt-cli="${r.cli}"`, '✓ ' + esc(C().cliente(r.cli).nome))] : [];
+    return `<div class="nt-sug"><p>${r.sug.length ? `É de algum cliente? Achei <b>${esc(r.sug[0].nome.split(' ')[0])}</b> no texto.` : 'É de algum cliente?'}</p>
+      <div class="nt-ops">${[...pre, ...clis, ...escolhido].join('')}${op(r.outro, 'data-nt-outro', 'Outro cliente…')}${op(r.cli === '', 'data-nt-cli=""', (r.cli === '' ? '✓ ' : '') + 'Nota avulsa')}</div>
+      ${r.outro ? `<input class="nt-busca" id="ntBusca" list="ntLista" placeholder="Digite o nome do cliente" autocomplete="off"><datalist id="ntLista">${Store.all('clientes').filter(c => !c.saiu && c.nome).map(c => `<option value="${esc(c.nome)}">`).join('')}</datalist>` : ''}
+      <p>Tema</p><div class="nt-ops">${N.TEMAS.map(([k, t]) => op(r.temas.includes(k), `data-nt-tema="${k}"`, t)).join('')}</div>
+      <p>De onde veio</p><div class="nt-ops">${N.FONTES.map(f => op(r.fonte === f, `data-nt-fonte="${f}"`, f)).join('')}</div>
+      <p>Quer um lembrete?</p><div class="nt-ops">${op(!r.lemb, 'data-nt-lemb=""', 'Não')}${r.lembSug ? op(r.lemb === r.lembSug.data, `data-nt-lemb="${r.lembSug.data}"`, 'Criar atividade em ' + r.lembSug.rot) : ''}${op(r.lemb && (!r.lembSug || r.lemb !== r.lembSug.data), 'data-nt-lembd', r.lemb && (!r.lembSug || r.lemb !== r.lembSug.data) ? 'Em ' + U.fmtDate(r.lemb) : 'Escolher data')}</div>
+      ${r.escData ? `<input type="date" class="nt-busca" id="ntData" min="${U.addDays(U.today(), 1)}" value="${r.lemb || ''}">` : ''}
+      <div class="nt-ops nt-fim"><button type="button" class="nt-salvar" data-nt-salvar ${r.cli === null ? 'disabled' : ''}>Salvar nota</button><button type="button" class="nt-desc" data-nt-desc>Descartar</button></div>
+      ${r.cli === null ? '<small class="nt-av">Escolha o cliente ou "Nota avulsa".</small>' : ''}</div>`; };
+  const render = () => {
+    const p = document.getElementById('ntChat'); if (!p || p.hidden) return;
+    const ult = N.todas().slice().sort((a, b) => String(a.criadoEm || '').localeCompare(String(b.criadoEm || ''))).slice(-8);
+    let dia = null; const corpo = ult.map(n => { const q = quando(n.criadoEm || n.recebidoEm); const sep = q !== dia ? `<span class="nt-dia">${esc(q)}</span>` : ''; dia = q; return sep + bolha(n); }).join('');
+    p.innerHTML = `<div class="nt-h"><span class="nt-av2">${ICO}</span><div><b>Notas</b><small>Cole aqui o que quer guardar</small></div><button class="nt-hb" data-nt-todas>Ver todas ›</button><button class="nt-hb x" data-nt-fechar aria-label="Fechar">✕</button></div>
+      <div class="nt-b" id="ntB">${corpo || '<p class="nt-vazio">Nenhuma nota ainda. Cole uma mensagem, um e-mail ou um lembrete e envie.</p>'}${rasc ? `<span class="nt-dia">agora</span><div class="nt-bb novo"><span class="nt-tx">${esc(rasc.texto)}</span></div>${cartaoSug()}` : ''}</div>
+      <div class="nt-f"><div class="nt-in"><textarea id="ntTx" rows="1" placeholder="${rasc ? 'Termine de salvar a nota acima' : 'Cole ou escreva uma nota…'}" ${rasc ? 'disabled' : ''}></textarea><button class="nt-send" id="ntEnv" aria-label="Enviar" ${rasc ? 'disabled' : ''}>↑</button></div><small>Enter envia · Shift+Enter quebra linha</small></div>`;
+    const b = p.querySelector('#ntB'); b.scrollTop = b.scrollHeight;
+    const ta = p.querySelector('#ntTx');
+    const auto = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; };
+    ta.oninput = auto;
+    const enviar = () => { const t = ta.value.trim(); if (!t) return; const sug = N.sugerirClientes(t), ls = N.sugerirData(t);
+      rasc = { texto: t, sug, cli: preCli || (sug[0] ? sug[0].id : null), temas: N.sugerirTemas(t), fonte: null, lembSug: ls, lemb: null, outro: false, escData: false }; render(); };
+    ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(); } };
+    p.querySelector('#ntEnv').onclick = enviar;
+    p.querySelector('[data-nt-fechar]').onclick = N.fechar;
+    p.querySelector('[data-nt-todas]').onclick = () => { N.fechar(); App.go('clientes', { notas: 1 }); };
+    p.querySelectorAll('[data-nt-ver]').forEach(x => x.onclick = () => { N.fechar(); App.go('clientes', { notas: 1, nota: x.dataset.ntVer }); });
+    if (!rasc) return;
+    p.querySelectorAll('[data-nt-cli]').forEach(x => x.onclick = () => { rasc.cli = x.dataset.ntCli; rasc.outro = false; render(); });
+    const ou = p.querySelector('[data-nt-outro]'); if (ou) ou.onclick = () => { rasc.outro = !rasc.outro; render(); const i = p.querySelector('#ntBusca'); if (i) i.focus(); };
+    const bu = p.querySelector('#ntBusca'); if (bu) bu.onchange = () => { const c = Store.all('clientes').find(x => x.nome === bu.value); if (c) { rasc.cli = c.id; rasc.outro = false; render(); } };
+    p.querySelectorAll('[data-nt-tema]').forEach(x => x.onclick = () => { const k = x.dataset.ntTema; rasc.temas = rasc.temas.includes(k) ? rasc.temas.filter(t => t !== k) : [...rasc.temas.filter(t => k === 'geral' ? false : t !== 'geral'), k]; render(); });
+    p.querySelectorAll('[data-nt-fonte]').forEach(x => x.onclick = () => { rasc.fonte = rasc.fonte === x.dataset.ntFonte ? null : x.dataset.ntFonte; render(); });
+    p.querySelectorAll('[data-nt-lemb]').forEach(x => x.onclick = () => { rasc.lemb = x.dataset.ntLemb || null; rasc.escData = false; render(); });
+    const ld = p.querySelector('[data-nt-lembd]'); if (ld) ld.onclick = () => { rasc.escData = true; render(); const i = p.querySelector('#ntData'); if (i) i.focus(); };
+    const di = p.querySelector('#ntData'); if (di) di.onchange = () => { if (di.value) { rasc.lemb = di.value; rasc.escData = false; render(); } };
+    p.querySelector('[data-nt-desc]').onclick = () => { const t = rasc.texto; rasc = null; render(); const ta2 = p.querySelector('#ntTx'); ta2.value = t; ta2.focus(); };
+    p.querySelector('[data-nt-salvar]').onclick = () => { if (rasc.cli === null) return;
+      const n = N.salvar({ texto: rasc.texto, clienteId: rasc.cli || null, temas: rasc.temas, fonte: rasc.fonte }, { lembrete: rasc.lemb });
+      const c = n.clienteId && C().cliente(n.clienteId); rasc = null; preCli = null; render();
+      UI.toast('Nota salva' + (c ? ' na ficha de ' + c.nome.split(' ')[0] : '') + (n.atividadeId ? ' · lembrete criado' : ''), 'ok', { label: 'Desfazer', fn: () => { if (n.atividadeId) Store.remove('atividades', n.atividadeId); Store.remove('notas', n.id); Store.commit(); render(); App.render && App.render(); } });
+      if (App.render) App.render(); };
+  };
+  N.render = render;
+
+  /* ---------- página Notas ---------- */
+  const st = { q: '', f: 'todas' };
+  N.tela = (el, P, ctx) => {
+    const arq = st.f === 'arq', base = N.todas(arq);
+    const cont = { todas: N.todas().length, avulsas: N.todas().filter(n => !n.clienteId).length, cli: N.todas().filter(n => n.clienteId).length, arq: N.todas(true).length };
+    const filtra = () => { const q = norm(st.q); return base.filter(n => (st.f === 'avulsas' ? !n.clienteId : st.f === 'cli' ? !!n.clienteId : st.f.startsWith('t:') ? (n.temas || []).includes(st.f.slice(2)) : true)
+      && (!q || norm([n.titulo, n.texto, n.resumo, cliNome(n), n.fonte, (n.temas || []).map(temaRot).join(' ')].join(' ')).includes(q))); };
+    let ls = filtra(); const sel = (P && P.nota && Store.get('notas', P.nota)) || null;
+    const item = n => { const cn = cliNome(n); return `<button class="nt-it${sel && sel.id === n.id ? ' on' : ''}" data-nt-sel="${n.id}"><span class="nt-mt">${n.fixada ? '<i class="nt-pin">📌 Fixada</i>' : ''}${(n.temas || []).map(t => `<i class="nt-tg">${esc(temaRot(t))}</i>`).join('')}${cn ? `<i class="nt-tg c">${esc(cn)}</i>` : '<i class="nt-tg av">Avulsa</i>'}<em>${esc(quando(n.recebidoEm || n.criadoEm))}${n.fonte ? ' · ' + esc(n.fonte) : ''}</em></span>
+      <b>${esc(titulo(n))}</b><span class="nt-tx">${esc((n.resumo || n.texto || '').slice(0, 220))}${(n.resumo || n.texto || '').length > 220 ? '…' : ''}</span></button>`; };
+    const det = n => { if (!n) return `<div class="card nt-det vazio"><p class="muted">Escolha uma nota para ler o texto completo.</p></div>`; const cn = cliNome(n), at = n.atividadeId && Store.get('atividades', n.atividadeId);
+      return `<div class="card nt-det"><button class="link sm nt-volta" data-nt-fdet>‹ Voltar à lista</button><span class="nt-mt">${(n.temas || []).map(t => `<i class="nt-tg">${esc(temaRot(t))}</i>`).join('')}${cn ? `<button class="nt-tg c" data-nt-cli-go="${n.clienteId}">${esc(cn)} ›</button>` : '<i class="nt-tg av">Avulsa</i>'}</span>
+        <h2>${esc(titulo(n))}</h2><div class="nt-src">Recebida em ${esc(U.fmtDate(n.recebidoEm || (n.criadoEm || '').slice(0, 10)))}${n.fonte ? ' · ' + esc(n.fonte) : ''}${at ? ` · lembrete em ${esc(U.fmtDate(at.prazo))}${at.status === 'concluida' ? ' (feito)' : ''}` : ''}</div>
+        ${n.resumo ? `<div class="nt-rs"><b>Resumo</b>${esc(n.resumo)}</div>` : ''}<div class="nt-txt">${esc(n.texto || '').replace(/\n/g, '<br>')}</div>
+        <div class="nt-ac"><button class="btn ghost sm" data-nt-ed>✎ Editar</button><button class="btn ghost sm" data-nt-fix>${n.fixada ? '📌 Desafixar' : '📌 Fixar'}</button><button class="btn ghost sm" data-nt-copia>⧉ Copiar texto</button><button class="btn ghost sm" data-nt-arq>${n.arquivada ? 'Desarquivar' : 'Arquivar'}</button>${n.arquivada ? '<button class="btn ghost sm danger" data-nt-del>Excluir</button>' : ''}</div></div>`; };
+    const F = [['todas', 'Todas', cont.todas], ['avulsas', 'Avulsas', cont.avulsas], ['cli', 'De clientes', cont.cli], ...N.TEMAS.map(([k, t]) => ['t:' + k, t, null]), ['arq', 'Arquivadas', cont.arq]];
+    el.innerHTML = `${ctx.voltar('Gestão', {})}
+      <div class="page-h"><div><h1>Notas</h1><p class="muted">${U.plural(cont.todas, 'nota', 'notas')} · ${cont.cli} de clientes, ${cont.avulsas} avulsas${N.todas().filter(n => n.fixada).length ? ' · ' + U.plural(N.todas().filter(n => n.fixada).length, 'fixada', 'fixadas') : ''}</p></div>
+        <div class="page-act"><button class="btn primary" data-nt-nova>${UI.icon('mais')}Nova nota</button></div></div>
+      <label class="nt-pbusca">${UI.icon('busca')}<input type="search" id="ntQ" placeholder="Buscar em todas as notas (ex.: CVM, 2011, Avenue)" value="${esc(st.q)}" aria-label="Buscar nas notas"></label>
+      <div class="nt-flt" role="group" aria-label="Filtro">${F.map(([k, t, n]) => `<button data-nt-f="${k}" aria-pressed="${st.f === k}">${t}${n != null ? ` <b>${n}</b>` : ''}</button>`).join('')}</div>
+      <div class="nt-pg${sel ? ' com-det' : ''}"><div class="nt-lista" id="ntLs">${ls.map(item).join('') || '<p class="muted nt-vz">Nenhuma nota aqui.</p>'}</div>${det(sel)}</div>`;
+    const re = (p2) => N.tela(el, p2 === undefined ? P : p2, ctx);
+    const q = el.querySelector('#ntQ'); q.oninput = () => { st.q = q.value; ls = filtra(); el.querySelector('#ntLs').innerHTML = ls.map(item).join('') || '<p class="muted nt-vz">Nenhuma nota aqui.</p>'; ligarL(); };
+    el.querySelectorAll('[data-nt-f]').forEach(b => b.onclick = () => { st.f = b.dataset.ntF; re({ notas: 1 }); });
+    const ligarL = () => el.querySelectorAll('[data-nt-sel]').forEach(b => b.onclick = () => App.go('clientes', { notas: 1, nota: b.dataset.ntSel }, { replace: true }));
+    ligarL();
+    el.querySelector('[data-nt-nova]').onclick = () => N.abrir();
+    if (sel) {
+      const fd = el.querySelector('[data-nt-fdet]'); if (fd) fd.onclick = () => App.go('clientes', { notas: 1 }, { replace: true });
+      const cg = el.querySelector('[data-nt-cli-go]'); if (cg) cg.onclick = () => App.go('clientes', { cliente: cg.dataset.ntCliGo });
+      el.querySelector('[data-nt-fix]').onclick = () => { mudar(sel.id, { fixada: !sel.fixada }); re(); };
+      el.querySelector('[data-nt-arq]').onclick = () => { const a = !sel.arquivada; mudar(sel.id, { arquivada: a }); UI.toast(a ? 'Nota arquivada' : 'Nota de volta', 'ok', { label: 'Desfazer', fn: () => { mudar(sel.id, { arquivada: !a }); re(); } }); re({ notas: 1 }); };
+      const dl = el.querySelector('[data-nt-del]'); if (dl) dl.onclick = async () => { if (!(await UI.confirm({ title: 'Excluir nota', text: 'Excluir esta nota de vez? Não dá para desfazer.', ok: 'Excluir' }))) return; Store.remove('notas', sel.id); Store.commit(); re({ notas: 1 }); };
+      el.querySelector('[data-nt-copia]').onclick = () => { try { navigator.clipboard.writeText(sel.texto || ''); UI.toast('Texto copiado'); } catch (e) { UI.toast('Não deu para copiar', 'aviso'); } };
+      el.querySelector('[data-nt-ed]').onclick = () => N.editar(sel.id, () => re());
+    }
+    ctx.ligarComum(el);
+  };
+  N.editar = (id, depois) => { const n = Store.get('notas', id); if (!n) return; let temas = [...(n.temas || [])];
+    const nomes = Store.all('clientes').filter(c => !c.saiu && c.nome);
+    UI.modal({ title: 'Editar nota', body: `<div class="f"><label class="f full"><span>Título</span><input id="neT" value="${esc(n.titulo || '')}" maxlength="140"></label>
+        <label class="f full"><span>Cliente <em class="muted">vazio = avulsa</em></span><input id="neC" list="neL" value="${esc(cliNome(n) || '')}" autocomplete="off"><datalist id="neL">${nomes.map(c => `<option value="${esc(c.nome)}">`).join('')}</datalist></label>
+        <div class="f full"><span>Tema</span><div class="nt-ops claro">${N.TEMAS.map(([k, t]) => `<button type="button" class="nt-op${temas.includes(k) ? ' on' : ''}" data-ne-t="${k}">${t}</button>`).join('')}</div></div>
+        <label class="f"><span>De onde veio</span><input id="neF" value="${esc(n.fonte || '')}" list="neFL"><datalist id="neFL">${N.FONTES.map(f => `<option value="${f}">`).join('')}</datalist></label>
+        <label class="f"><span>Recebida em</span><input type="date" id="neD" value="${esc(n.recebidoEm || '')}"></label>
+        <label class="f full"><span>Resumo <em class="muted">opcional</em></span><textarea id="neR" rows="3">${esc(n.resumo || '')}</textarea></label>
+        <label class="f full"><span>Texto</span><textarea id="neX" rows="8">${esc(n.texto || '')}</textarea></label></div>`,
+      footer: '<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>Salvar</button>',
+      onMount: (el, api) => { el.querySelectorAll('[data-ne-t]').forEach(b => b.onclick = () => { const k = b.dataset.neT; temas = temas.includes(k) ? temas.filter(t => t !== k) : [...temas, k]; b.classList.toggle('on'); });
+        el.querySelector('[data-ok]').onclick = () => { const nm = el.querySelector('#neC').value.trim(), c = nm ? nomes.find(x => x.nome === nm) : null;
+          if (nm && !c) { UI.toast('Escolha um cliente da lista (ou deixe vazio).', 'aviso'); return; }
+          const tx = el.querySelector('#neX').value.trim(); if (!tx) { UI.toast('O texto não pode ficar vazio.', 'aviso'); return; }
+          mudar(id, { titulo: el.querySelector('#neT').value.trim() || null, clienteId: c ? c.id : null, temas: temas.length ? temas : ['geral'], fonte: el.querySelector('#neF').value.trim() || null, recebidoEm: el.querySelector('#neD').value || n.recebidoEm, resumo: el.querySelector('#neR').value.trim() || null, texto: tx });
+          api.close(); UI.toast('Nota atualizada'); if (depois) depois(); }; } }); };
+
+  /* ---------- ficha do cliente e linha do tempo ---------- */
+  N.blocoFicha = c => { const ls = N.doCliente(c.id);
+    return `<section class="card nt-fc"><div class="nt-fh"><h2>Notas</h2>${ls.length ? `<span class="count">${ls.length}</span>` : ''}<span class="grow"></span><button class="btn ghost sm" data-nt-nova-cli="${c.id}">${UI.icon('mais')}Nota</button></div>
+      ${ls.length ? ls.slice(0, 5).map(n => `<button class="nt-fi" data-nt-ir="${n.id}"><b>${n.fixada ? '📌 ' : ''}${esc(titulo(n))}</b><small>${esc(quando(n.recebidoEm || n.criadoEm))}${n.fonte ? ' · ' + esc(n.fonte) : ''} · ${(n.temas || []).map(temaRot).join(', ')}</small></button>`).join('') + (ls.length > 5 ? `<button class="link sm" data-nt-ir="">Ver todas (${ls.length}) ›</button>` : '')
+        : '<p class="muted small nt-fv">Nada anotado ainda. Use o botão de notas no canto ou "+ Nota".</p>'}</section>`; };
+  N.ligarFicha = (el, c) => {
+    el.querySelectorAll('[data-nt-nova-cli]').forEach(b => b.onclick = () => N.abrir(c.id));
+    el.querySelectorAll('[data-nt-ir]').forEach(b => b.onclick = () => App.go('clientes', b.dataset.ntIr ? { notas: 1, nota: b.dataset.ntIr } : { notas: 1 }));
+  };
+  N.eventos = c => N.doCliente(c.id).map(n => ({ em: n.recebidoEm || (n.criadoEm || '').slice(0, 10), ord: n.criadoEm || n.recebidoEm, tipo: 'nota', titulo: titulo(n), texto: (n.resumo || n.texto || '').slice(0, 280), rot: 'Nota', notaId: n.id }));
+
+  App.Notas = N;
+})();
+
+</script>
+<script>
 /* js/views/clientes.js */
 /* Tela Clientes: cards por produto → lista do produto → ficha do cliente. O MB abre o dashboard do mês. */
 (function (App) {
@@ -13600,6 +13871,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const voltar = (rot, p) => `<button class="back" data-cl-volta='${U.esc(JSON.stringify(p || {}))}'>${UI.icon('voltar')}${U.esc(rot)}</button>`;
 
   V.render = el => {
+    if (P.notas && App.Notas) return App.Notas.tela(el, P, { voltar, ir, ligarComum }); /* 2026.12.36 */
     if (P.evolucao && App.Diag) return App.Diag.tela(el, Cli.cliente(P.evolucao), { voltar, ir, ligarComum }); /* 2026.12.35 */
     if (P.carteira && App.CC) return App.CC.tela(el, Cli.cliente(P.carteira), { voltar, ir, ligarComum }); /* 2026.12.29 */
     if (P.cliente) return ficha(el);
@@ -13829,7 +14101,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const nTodos = Store.all('clientes').filter(c => !c.saiu && (Cli.ehCliente(c) || Cli.contratos({ clienteId: c.id }).length > 0)).length;
     el.innerHTML = `
       <div class="page-h gs-h"><div><h1>Gestão</h1><p class="muted">Sua carteira: patrimônio, prazos e o que cada cliente tem com você.</p></div>
-        <div class="page-act">${App.FP ? `<button class="btn ghost" data-fp-novo>${UI.icon('arquivo')}Novo FP</button>` : ''}<button class="btn ghost" data-novo-cli>${UI.icon('mais')}Novo cliente</button><button class="btn primary" data-novo-ct>${UI.icon('mais')}Adicionar produto</button></div></div>
+        <div class="page-act">${App.Notas ? `<button class="btn ghost" id="clNotas">${UI.icon('nota')}Notas${App.Notas.todas().length ? ` <span class="count">${App.Notas.todas().length}</span>` : ''}</button>` : ''}${App.FP ? `<button class="btn ghost" data-fp-novo>${UI.icon('arquivo')}Novo FP</button>` : ''}<button class="btn ghost" data-novo-cli>${UI.icon('mais')}Novo cliente</button><button class="btn primary" data-novo-ct>${UI.icon('mais')}Adicionar produto</button></div></div>
       <div class="gs-buscarow">${buscaHTML()}<button class="link" id="clTodos">Ver todos (${nTodos}) ›</button></div>
       ${patFaixa()}
       <div class="gz-duo">
@@ -13839,6 +14111,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       ${produtosCards()}
       ${baseCards(ind, nRod, nTodos)}`;
     el.querySelector('#clInd').onclick = () => ir({ indicacoes: true });
+    const bn = el.querySelector('#clNotas'); if (bn) bn.onclick = () => ir({ notas: 1 });
     const bx = el.querySelector('#clXpBase'); if (bx) bx.onclick = () => ir({ xp: true });
     const bPat = el.querySelector('#clPat'); if (bPat) bPat.onclick = () => ir({ patrimonio: true });
     el.querySelector('#clTodos').onclick = el.querySelector('#clTodos2').onclick = () => ir({ todos: true });
@@ -14517,6 +14790,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       </section>
       ${App.Regua ? App.Regua.cartao(c) : ''}
       ${App.Diag ? App.Diag.cartao(c) : ''}
+      ${App.Notas ? App.Notas.blocoFicha(c) : ''}
       ${App.Agenda ? App.Agenda.ficha(c) : ''}
       ${App.PatView ? App.PatView.ficha(c) : ''}
       ${c.observacoes ? `<p class="cl-obs">${U.esc(c.observacoes)}</p>` : ''}
@@ -14537,6 +14811,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (App.Regua) App.Regua.ligar(el);
     if (App.PatView) App.PatView.ligarFicha(el, c, ir);
     if (App.Diag) App.Diag.ligarFicha(el, c);
+    if (App.Notas) App.Notas.ligarFicha(el, c);
     if (App.Agenda) App.Agenda.ligar(el);
     if (App.Acomp) App.Acomp.ligar(el);
     if (App.Apres) App.Apres.ligar(el);
@@ -14590,6 +14865,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (rota === 'clientes' && params && params.cliente && App.Busca) App.Busca.lembrar(params.cliente);
     if (v.setParams) v.setParams(params || null);
     document.body.classList.toggle('modo-janela', rota === 'meta' && !!(params && params.janela));
+    if (App.Notas) App.Notas.montar(); /* 2026.12.36: botão de notas no canto */
     atual = rota;
     const h = hashDe(rota, params); ultimoHash = h;
     try { if (location.hash !== h) history[opts.replace ? 'replaceState' : 'pushState']({ origem: App.origem }, '', h); else if (opts.replace) history.replaceState({ origem: App.origem }, '', h); } catch (e) {}
