@@ -3228,6 +3228,67 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
 .cc-lgb i { width: 10px; height: 10px; border-radius: 3px; } .cc-lgb.off { opacity: .45; text-decoration: line-through; }
 .cc-tip[hidden] { display: none; }
 
+/* ---------- Diagnósticos e Ficha de evolução (2026.12.35) · js/ui/diagnosticos.js ---------- */
+.dg-ring { position: relative; flex: none; } .dg-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-h, Sora), sans-serif; font-size: 20px; }
+.dg-card .dg-cw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.dg-ci h2 { margin: 0; font-size: 17px; } .dg-ci h2 span { color: var(--muted); font-size: 13px; font-weight: 600; } .dg-ci p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.dg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .dg-chips span { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 10px; background: #F1EEF7; color: #615A77; }
+.dg-chips .f { background: #E8F7EE; color: #1E7A46; } .dg-chips .a { background: #FFF3E6; color: #C2410C; }
+.dg-top { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; } .dg-top > div:first-child { flex: 1; min-width: 240px; } .dg-top h1 { margin: 4px 0 0; } .dg-top p { margin: 4px 0 0; }
+.dg-ta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .dg-sel, #dgSel { border: 1px solid #E5E0F0; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13.5px; background: #fff; }
+.dg-ponte { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); margin-bottom: 18px; }
+.dg-era { border-radius: 22px; padding: 22px 24px; min-width: 0; } .dg-era small.k { font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.dg-era.antes { background: #fff; border: 1px solid #E5E0F0; } .dg-era.antes small.k { color: var(--muted); }
+.dg-era.hoje { background: linear-gradient(135deg, #1D1630, #2B1B57 60%, #3A2378); color: #fff; } .dg-era.hoje small.k { color: #C9B8FF; }
+.dg-era h3 { font-size: 20px; margin: 6px 0 4px; } .dg-era p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: #4A4360; } .dg-era.hoje h3 { margin-bottom: 14px; }
+.dg-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .dg-nums > div { border-radius: 14px; padding: 11px 13px; background: #F8F6FD; min-width: 0; }
+.dg-era.hoje .dg-nums > div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+.dg-nums small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .dg-era.hoje .dg-nums small { color: #C9B8FF; }
+.dg-nums b { display: block; font-size: 20px; margin-top: 3px; } .dg-nums em { font-style: normal; font-size: 12px; color: var(--muted); } .dg-era.hoje .dg-nums em { color: #D9CFF6; }
+.dg-nums .big { grid-column: span 2; } .dg-nums .big b { font-size: 30px; }
+.dg-seta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 10px; }
+.dg-seta .ar { width: 100%; height: 4px; background: linear-gradient(90deg, #BEA9F8, #6E3FF0); border-radius: 4px; position: relative; }
+.dg-seta .ar::after { content: ""; position: absolute; right: -4px; top: -7px; border: 9px solid transparent; border-left: 12px solid #6E3FF0; }
+.dg-seta b { font-size: 26px; color: #1E7A46; } .dg-seta b.neg { color: #C2410C; } .dg-seta small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.dg-pill { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 11px; background: #E8F7EE; color: #1E7A46; white-space: nowrap; } .dg-pill.cinza { background: #F1EEF7; color: #615A77; }
+.dg-box { margin-bottom: 18px; } .dg-box h2 { margin: 0; } .dg-sub { font-size: 13px; color: var(--muted); margin: 2px 0 12px; }
+.dg-objs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .dg-o { border: 1px solid #EEEAF6; border-radius: 16px; padding: 16px; } .dg-o b { font-size: 15.5px; } .dg-o p { margin: 6px 0 10px; font-size: 13px; color: var(--muted); }
+.dg-bar { height: 10px; border-radius: 999px; background: #F1EEF7; overflow: hidden; } .dg-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6E3FF0, #A54BEA); }
+.dg-bl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.dg-rh { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; } .dg-rh h2 { font-size: 18px; } .dg-rh .dg-sub { margin: 4px 0 0; }
+.dg-rec { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 4px; border-top: 1px solid #F3F0F8; }
+.dg-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; }
+.dg-ic.f { background: #E8F7EE; color: #1E7A46; } .dg-ic.a { background: #FFF3E6; border: 2px solid #F7C99A; } .dg-ic.n { background: #F1EEF7; color: #615A77; } .dg-ic.s { background: #F1EEF7; color: #9A94AE; }
+.dg-rt b { font-size: 15px; } .dg-rt small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; } .dg-n .dg-rt b { color: var(--muted); }
+.dg-ar { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 7px; background: #F1ECFF; color: #5A2FD6; margin-left: 6px; vertical-align: 1px; }
+.dg-prs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dg-prova { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); background: #F8F6FD; border: 1px solid #EEEAF6; border-radius: 10px; padding: 5px 10px; cursor: pointer; text-align: left; }
+.dg-prova i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .dg-prova:hover { border-color: #BEA9F8; }
+.dg-rd { display: flex; align-items: center; gap: 8px; justify-content: flex-end; } .dg-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .dg-desf { font-size: 12px; }
+.dg-tlw { overflow-x: auto; } .dg-tl { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(96px, 1fr)); gap: 8px; padding-top: 6px; }
+.dg-tl::before { content: ""; position: absolute; left: 4%; right: 4%; top: 13px; height: 3px; background: linear-gradient(90deg, #D9CCFB, #6E3FF0); border-radius: 3px; }
+.dg-tl .p { position: relative; text-align: center; padding-top: 26px; } .dg-tl .p::before { content: ""; position: absolute; left: 50%; top: 0; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; border: 4px solid var(--c, #6E3FF0); box-sizing: border-box; }
+.dg-tl .p small { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); } .dg-tl .p b { display: block; font-size: 13px; margin-top: 4px; } .dg-tl .p em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.dg-nota { margin: 4px 2px 0; }
+.lt-it small.lt-dg::before { background: #6E3FF0; } .lt-dgl { font-size: 12px; margin-left: 6px; }
+@media (max-width: 1100px) { .dg-ponte { grid-template-columns: 1fr; gap: 10px; } .dg-seta { padding: 6px 0; } .dg-seta .ar { width: 4px; height: 36px; background: linear-gradient(180deg, #BEA9F8, #6E3FF0); } .dg-seta .ar::after { right: -7px; top: auto; bottom: -14px; border: 9px solid transparent; border-top: 12px solid #6E3FF0; } }
+@media (max-width: 720px) {
+  .dg-card .dg-cw { grid-template-columns: auto minmax(0, 1fr); } .dg-card .dg-cw > .btn { grid-column: 1 / -1; justify-content: center; }
+  .dg-objs { grid-template-columns: 1fr; } .dg-nums .big b { font-size: 24px; } .dg-era { padding: 18px; }
+  .dg-rec { grid-template-columns: 34px minmax(0, 1fr); } .dg-rd { grid-column: 2; justify-content: flex-start; } .dg-acts { justify-content: flex-start; }
+  .dg-rh { align-items: flex-start; } .dg-rh .dg-ring { width: 72px !important; height: 72px !important; } .dg-rh .dg-ring svg { width: 72px; height: 72px; }
+}
+/* imprimir / PDF: só a ficha, sem menu e sem botões de ação */
+@media print {
+  body.dg-imprimir .sidebar, body.dg-imprimir .topbar, body.dg-imprimir .bottom-nav, body.dg-imprimir .tabbar, body.dg-imprimir .toast, body.dg-imprimir .dg-acts, body.dg-imprimir .dg-desf, body.dg-imprimir .dg-ta, body.dg-imprimir .back, body.dg-imprimir .voltar { display: none !important; }
+  body.dg-imprimir .app { display: block !important; } body.dg-imprimir nav, body.dg-imprimir .tabs-m { display: none !important; }
+  body.dg-imprimir .view { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  body.dg-imprimir .dg-era.hoje, body.dg-imprimir .dg-bar i, body.dg-imprimir .dg-ic, body.dg-imprimir .dg-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.dg-imprimir .dg-box, body.dg-imprimir .dg-ponte, body.dg-imprimir .dg-rec { break-inside: avoid; }
+  body.dg-imprimir .dg-ponte { grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); }
+  @page { size: A4; margin: 12mm; }
+}
+
 </style>
 
 <div class="app">
@@ -3270,7 +3331,7 @@ button.fu-nx.sem .ic { width: 13px; height: 13px; flex: none; }
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.34 · Central';
+window.DONNA_VERSAO = '2026.12.35 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -7382,6 +7443,7 @@ App.ICONES = {
     const ld = root.querySelector('#ltd'); if (ld) ld.addEventListener('toggle', () => { try { localStorage.setItem('donna-lt', ld.open ? '1' : '0'); } catch (e) {} });
     root.querySelectorAll('[data-lt-atv]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.ltAtv));
     root.querySelectorAll('[data-lt-ag]').forEach(b => b.onclick = () => App.Agenda && App.Agenda.comoFoi(b.dataset.ltAg));
+    root.querySelectorAll('[data-lt-diag]').forEach(b => b.onclick = e => { e.stopPropagation(); App.go('clientes', { evolucao: b.dataset.ltDiag }); });
   };
 
   /* ---------- Linha do tempo da ficha (Lote 1): contatos + atividades concluídas + renovações baixadas, sem duplicar ---------- */
@@ -7408,7 +7470,11 @@ App.ICONES = {
       it.push({ em: e.inicio.slice(0, 10), ord: e.inicio, tipo: 'reu', titulo: e.titulo || 'Reunião', texto: [hr, est, era].filter(Boolean).join(' · ') + (e.feito && e.feito.nota ? '\n' + e.feito.nota : ''), agId: e.id, est: e._cancel ? 'cancel' : e.feito ? 'ok' : 'pend' });
     });
     (c.contatos || []).forEach(x => { if (x.atividadeId && atvs.has(x.atividadeId)) return; if (x.agendaId && agIds.has(x.agendaId)) return;
+      /* 2026.12.35: diagnóstico e FP Client antigos ganham rótulo próprio e abrem a ficha de evolução */
+      const rot = App.Diag ? App.Diag.rotuloContato(x) : null;
+      if (rot) return it.push({ em: x.em, ord: x.em + 'T12:00:00', tipo: 'cto', titulo: rot, texto: x.nota || '', rot, diag: App.Diag.tem(c) ? c.id : null });
       it.push({ em: x.em, ord: x.em + 'T12:00:00', tipo: 'cto', titulo: 'Contato', texto: x.nota || '', reu: reuDia.has(x.em) && (reuDia.delete(x.em), true) }); });
+    if (App.Diag) App.Diag.eventos(c).forEach(e => it.push({ ...e, diag: c.id }));
     if (App.Ren) App.Ren.doCliente(c.id).filter(r => App.Ren.final(r.status) && r.baixaEm).forEach(r => {
       if (r.baixaAtv && atvs.has(r.baixaAtv)) { const a = it.find(x => x.id === r.baixaAtv); if (a) a.ren = App.Ren.rotStatus(r); return; }
       const ob = ((r.historico || []).slice().reverse().find(h => h.obs) || {}).obs || '';
@@ -7416,8 +7482,8 @@ App.ICONES = {
     });
     return it.sort((a, b) => b.ord.localeCompare(a.ord));
   };
-  const ROT_T = { atv: 'Atividade', cto: 'Contato', ren: 'Renovação', reu: 'Reunião' };
-  const itemT = x => `<li class="lt-it lt-${x.tipo}${x.est ? ' lt-' + x.est : ''}"${x.id ? ` data-lt-atv="${x.id}"` : ''}${x.agId ? ` data-lt-ag="${x.agId}"` : ''}><time>${U.fmtDate(x.em)}</time><div><b>${U.esc(x.tipo === 'cto' ? (x.texto || 'Contato sem anotação') : x.titulo)}</b>${x.tipo !== 'cto' && x.texto ? `<p>${U.esc(x.texto)}</p>` : ''}<small>${ROT_T[x.tipo]}${x.reu ? ' · reunião' : ''}${x.ren ? ' · renovação ' + U.esc(x.ren) : ''}</small></div></li>`;
+  const ROT_T = { atv: 'Atividade', cto: 'Contato', ren: 'Renovação', reu: 'Reunião', diag: 'Diagnóstico' };
+  const itemT = x => `<li class="lt-it lt-${x.tipo}${x.est ? ' lt-' + x.est : ''}"${x.id ? ` data-lt-atv="${x.id}"` : ''}${x.agId ? ` data-lt-ag="${x.agId}"` : ''}><time>${U.fmtDate(x.em)}</time><div><b>${U.esc(x.tipo === 'cto' ? (x.texto || 'Contato sem anotação') : x.titulo)}</b>${x.tipo !== 'cto' && x.texto ? `<p>${U.esc(x.texto)}</p>` : ''}<small${x.rot ? ' class="lt-dg"' : ''}>${x.rot || ROT_T[x.tipo]}${x.reu ? ' · reunião' : ''}${x.ren ? ' · renovação ' + U.esc(x.ren) : ''}</small>${x.diag ? ` <button class="link sm lt-dgl" data-lt-diag="${x.diag}">Abrir ficha ›</button>` : ''}</div></li>`;
   /* Cartão único da ficha (Lote 1b, 26/11): situação da régua + "Falei hoje" + linha do tempo recolhível */
   Rg.cartao = c => {
     const l = Rg.linhaTempo(c), MAX = 4, reg = C().ehCliente(c) && !c.saiu, sit = reg ? Rg.situacao(c) : null;
@@ -13335,6 +13401,193 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/diagnosticos.js */
+/* Diagnósticos e Ficha de evolução · 2026.12.35 (modelo aprovado no canvas: FichaDiagCartao e FichaEvolucao)
+   Dados: clientes.dados.diagnosticos = [{ data 'AAAA-MM', fonte, importadoEm, resumo?, numeros?{renda,despesas,poupanca,patrimonio,metaIdade,rendaDesejada},
+     objetivos?[texto | {titulo, detalhe, alvo, medir:'patrimonio'|'consorcio'}], link?, recomendacoes[{ item, area, status feito|aberto|na|sem_info, obs, motivo?, atualizadoEm?, ant? }] }]
+   Regras:
+   - status efetivo: "na" gravado à mão sempre vale; com área, contrato ativo da área (Cli.contratosDaArea) → feito, com o contrato que comprova;
+     na área de vida, se a recomendação cita morte/invalidez, só conta apólice com essa cobertura (RP.cobVida).
+   - sem área: vale o gravado. sem_info (ex.: produto XP) não entra na conta.
+   - A fotografia (data, resumo, números, objetivos, texto do item) não se edita aqui; só status, motivo e observação.
+   - Não se aplica grava mapa[area].sit = 'na' (nunca rebaixa "Comigo"); Criar atividade grava sit 'nao' + etapa 'a_abordar'. Desfazer volta tudo.
+   Rota: clientes {evolucao: <clienteId>, dg?: índice}. */
+(function () {
+  'use strict';
+  const { U, UI, Store } = App;
+  const D = {};
+  const C = () => App.Cli, RP = () => App.ResumoProd, Pat = () => App.Pat;
+  const esc = U.esc;
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const M3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const mesAno = ref => ref ? MESES[+ref.slice(5, 7) - 1] + ' de ' + ref.slice(0, 4) : '';
+  const curto = ref => ref ? M3[+ref.slice(5, 7) - 1] + '/' + ref.slice(0, 4) : '';
+  const bs = v => { const a = Math.abs(+v || 0); return (v < 0 ? '−' : '') + (a >= 1e6 ? 'R$ ' + (a / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mi' : a >= 1e4 ? 'R$ ' + Math.round(a / 1e3).toLocaleString('pt-BR') + ' mil' : U.brl(a)); };
+  const mil = v => (+v >= 1000 && +v < 1e6) ? 'R$ ' + (+v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : bs(v);
+  const usd = v => 'US$ ' + (+v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+  const dBR = d => d ? U.fmtDate(d.length === 7 ? d + '-01' : d) : '';
+
+  D.lista = c => (Array.isArray(c && c.diagnosticos) ? c.diagnosticos : []).map((d, i) => ({ d, i })).sort((a, b) => String(b.d.data || '').localeCompare(String(a.d.data || '')));
+  D.tem = c => D.lista(c).length > 0;
+
+  /* ---------- status efetivo ---------- */
+  /* vida: a recomendação cita a cobertura? então só vale apólice que tem ela (morte/invalidez "por doença" não aceita cobertura só de acidente) */
+  const cobre = (ct, item) => {
+    if (ct.produto !== 'vida') return true;
+    const tipos = (Array.isArray(ct.coberturas) ? ct.coberturas : []).map(x => String((x && x.tipo) || ''));
+    if (/morte|invalidez/i.test(item)) { const doenca = /doen/i.test(item); return tipos.some(t => /morte|invalidez/i.test(t) && !(doenca && /acid/i.test(t))); }
+    if (/renda|incapacidade/i.test(item)) return tipos.some(t => /renda|incapacidade|doen[çc]as? graves|di[áa]ria|\bDIT\b|\bRIT\b/i.test(t)) || !tipos.length;
+    return true;
+  };
+  D.ef = (c, r) => {
+    if (r.status === 'na') return { st: 'n', cts: [] };
+    if (r.status === 'sem_info') return { st: 's', cts: [] };
+    const a = r.area && C().area(r.area);
+    if (a) { const cts = C().contratosDaArea(c, a).filter(ct => cobre(ct, r.item)); if (cts.length) return { st: 'f', cts, auto: r.status !== 'feito' }; }
+    return { st: r.status === 'feito' ? 'f' : 'a', cts: [] };
+  };
+  D.conta = (c, d) => { const o = { f: 0, a: 0, n: 0, s: 0 }; (d.recomendacoes || []).forEach(r => { o[D.ef(c, r).st]++; }); o.tot = o.f + o.a; return o; };
+
+  /* contrato que comprova: produto, data, valor */
+  const prova = ct => {
+    const p = C().produto(ct.produto), b = x => x ? U.brl(+x) : '';
+    const t = {
+      consorcio: [ct.administradora, ct.carta && 'carta ' + b(ct.carta), ct.adesao && 'adesão ' + dBR(ct.adesao)],
+      vida: [ct.seguradora, ct.inicio && 'desde ' + dBR(ct.inicio), (ct.premioAnual || ct.premio) && b(ct.premioAnual || ct.premio) + '/ano'],
+      ita: ['Investors Trust', (ct.plano || '').split('·').slice(0, 2).join('·').trim(), ct.efetividade && 'desde ' + dBR(ct.efetividade), ct.valorConta && usd(ct.valorConta)],
+      avenue: ['Avenue', ct.valor && usd(ct.valor)], previdencia: [ct.seguradora || ct.plataforma || 'Previdência', ct.saldo && b(ct.saldo)]
+    }[ct.produto] || [p.nome, ct.seguradora || ct.administradora, ct.inicio && 'desde ' + dBR(ct.inicio)];
+    return { txt: t.filter(Boolean).join(' · ') || p.nome, cor: p.cor };
+  };
+
+  const ring = (f, t, size = 96) => { const R = 40, Cc = 2 * Math.PI * R, l = t ? Cc * f / t : 0;
+    return `<div class="dg-ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 96 96" width="${size}" height="${size}"><circle cx="48" cy="48" r="${R}" fill="none" stroke="#F1EEF7" stroke-width="10"/>${f ? `<circle cx="48" cy="48" r="${R}" fill="none" stroke="#2F855A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${l.toFixed(1)} ${(Cc - l).toFixed(1)}" transform="rotate(-90 48 48)"/>` : ''}</svg><b>${f}/${t}</b></div>`; };
+
+  /* ---------- cartão da ficha ---------- */
+  D.cartao = c => {
+    const l = D.lista(c); if (!l.length) return '';
+    const d = l[0].d, k = D.conta(c, d), recs = (d.recomendacoes || []).map(r => ({ r, e: D.ef(c, r) }));
+    const ab = recs.filter(x => x.e.st === 'a'), fe = recs.filter(x => x.e.st === 'f');
+    const chips = [...ab.map(x => `<span class="a">○ ${esc(x.r.item)}</span>`), ...fe.slice(0, 2).map(x => `<span class="f">✓ ${esc(x.r.item)}</span>`)];
+    const resto = recs.length - ab.length - Math.min(fe.length, 2);
+    return `<section class="card dg-card"><div class="dg-cw">${ring(k.f, k.tot, 84)}<div class="dg-ci"><h2>Diagnósticos <span>· ${U.plural(l.length, 'diagnóstico', 'diagnósticos')} (${esc(curto(d.data))})</span></h2>
+      <p>${k.f} de ${k.tot} recomendações feitas${k.a ? ' · ' + U.plural(k.a, 'em aberto', 'em aberto') : ' · nada em aberto'}</p>
+      <div class="dg-chips">${chips.join('')}${resto > 0 ? `<span class="m">+${resto}</span>` : ''}</div></div>
+      <button class="btn primary" data-dg-abrir="${c.id}">Abrir ficha de evolução ›</button></div></section>`;
+  };
+  D.ligarFicha = (el, c) => el.querySelectorAll('[data-dg-abrir]').forEach(b => b.onclick = () => App.go('clientes', { evolucao: c.id }));
+
+  /* ---------- tela ---------- */
+  const st = {};
+  D.tela = (el, c, ctx) => {
+    if (!c) return ctx.ir({});
+    const l = D.lista(c); if (!l.length) return ctx.ir({ cliente: c.id });
+    const sel = st[c.id] != null && l.some(x => x.i === st[c.id]) ? st[c.id] : l[0].i;
+    const d = c.diagnosticos[sel], n = d.numeros || {}, k = D.conta(c, d);
+    const nome1 = C().apelido ? C().apelido(c) : c.nome.split(' ')[0];
+    /* hoje, pela Allve */
+    const ano = Pat() && Pat().anoCliente ? Pat().anoCliente(c) : { hoje: 0, plats: [], ap: 0 };
+    const usdT = ano.plats.reduce((t, p) => t + (p.usd || 0), 0);
+    const cons = C().contratos({ clienteId: c.id, produto: 'consorcio' }), carta = cons.reduce((t, x) => t + (+x.carta || 0), 0);
+    const vidas = C().contratos({ clienteId: c.id, produto: 'vida' }), capV = vidas.reduce((t, x) => t + (+x.capital || 0), 0);
+    const pt0 = +n.patrimonio || 0, dif = ano.hoje - pt0;
+    const idade = dt => c.nascimento ? Math.floor(U.diff(dt, c.nascimento) / 365.25) : null;
+    const idAnt = idade((d.data || '') + '-15'), idHoje = idade(U.today());
+    const meses = d.data ? (+U.today().slice(0, 4) - +d.data.slice(0, 4)) * 12 + (+U.today().slice(5, 7) - +d.data.slice(5, 7)) : 0;
+    const tempo = meses >= 12 ? U.plural(Math.floor(meses / 12), 'ano', 'anos') + (meses % 12 ? ' e ' + U.plural(meses % 12, 'mês', 'meses') : '') : U.plural(meses, 'mês', 'meses');
+    const caixa = (rot, v, sub, big) => `<div${big ? ' class="big"' : ''}><small>${rot}</small><b>${v}</b><em>${sub || ''}</em></div>`;
+    const objs = (d.objetivos || []).map(o => typeof o === 'string' ? { titulo: o } : o);
+    const objHTML = o => { const atual = o.medir === 'consorcio' ? carta : o.medir === 'patrimonio' ? ano.hoje : null, p = atual != null && o.alvo ? Math.min(100, atual / o.alvo * 100) : null;
+      return `<div class="dg-o"><b>${esc(o.titulo)}</b>${o.detalhe ? `<p>${esc(o.detalhe)}</p>` : ''}${p != null ? `<div class="dg-bar"><i style="width:${Math.max(p, 1.5).toFixed(1)}%"></i></div><div class="dg-bl"><span>${o.medir === 'consorcio' ? 'Carta ' + bs(atual) : bs(atual) + ' hoje'}</span><span>${Math.round(p)}% de ${bs(o.alvo)}</span></div>` : ''}</div>`; };
+    const recHTML = (r, j) => { const e = D.ef(c, r), a = r.area && C().area(r.area);
+      const ic = { f: '<div class="dg-ic f">✓</div>', a: '<div class="dg-ic a"></div>', n: '<div class="dg-ic n">—</div>', s: '<div class="dg-ic s">?</div>' }[e.st];
+      const prs = e.cts.map(ct => { const p = prova(ct); return `<button class="dg-prova" data-dg-ct="${ct.produto}"><i style="background:${p.cor}"></i>${esc(p.txt)} ›</button>`; }).join('');
+      const sub = e.st === 'n' ? 'Não se aplica' + (r.motivo ? ': ' + r.motivo : '') : r.obs && !(e.cts.length && e.st === 'f') ? r.obs : e.st === 's' ? 'Sem informação' : '';
+      const dir = e.st === 'a' ? `<div class="dg-acts"><button class="btn primary sm" data-dg-feito="${j}">✓ Marcar como feito</button><button class="btn ghost sm" data-dg-na="${j}">Não se aplica</button><button class="btn ghost sm" data-dg-atv="${j}">+ Criar atividade</button></div>`
+        : e.st === 'f' ? `<span class="dg-pill">Feito</span>${!e.cts.length ? `<button class="link sm dg-desf" data-dg-reabrir="${j}">reabrir</button>` : ''}`
+        : e.st === 'n' ? `<span class="dg-pill cinza">Não se aplica</span><button class="link sm dg-desf" data-dg-reabrir="${j}">reabrir</button>` : '<span class="dg-pill cinza">Sem informação</span>';
+      return `<div class="dg-rec dg-${e.st}">${ic}<div class="dg-rt"><b>${esc(r.item)}</b>${a ? `<span class="dg-ar">${esc(a.nome)}</span>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}${prs ? `<div class="dg-prs">${prs}</div>` : ''}</div><div class="dg-rd">${dir}</div></div>`; };
+    /* linha do tempo da assessoria: contatos de FP/diagnóstico + início dos contratos */
+    const tl = []; (c.contatos || []).forEach(x => { if (x.tipo === 'fp' || x.tipo === 'diagnostico') tl.push({ d: x.em, t: x.tipo === 'fp' ? 'FP Client' : 'Diagnóstico', e: x.tipo === 'fp' ? 'primeira reunião' : U.plural((d.recomendacoes || []).length, 'recomendação', 'recomendações'), cor: x.tipo === 'fp' ? '#9A94AE' : '#6E3FF0' }); });
+    C().contratos({ clienteId: c.id }).forEach(ct => { const dt = ct.adesao || ct.inicio || ct.efetividade || ct.data || ct.inicioVigencia; if (!dt || ct.produto === 'mb') return; const p = C().produto(ct.produto), pv = prova(ct);
+      tl.push({ d: dt, t: p.nome, e: pv.txt.split(' · ')[0], cor: p.cor }); });
+    tl.sort((a, b) => a.d.localeCompare(b.d));
+    const tlv = tl.filter((x, i) => !(i && tl[i - 1].t === x.t && tl[i - 1].d.slice(0, 7) === x.d.slice(0, 7))).slice(-8);
+    tlv.push({ d: U.today(), t: 'Hoje', e: bs(ano.hoje), cor: '#1E7A46' });
+    el.innerHTML = `${ctx.voltar(c.nome, { cliente: c.id })}
+      <div class="dg-top"><div><h1>Ficha de evolução · ${esc(nome1)}</h1><p class="muted">O que mapeamos lá atrás, o que já fizemos e onde você está hoje</p></div>
+        <div class="dg-ta">${l.length > 1 ? `<select id="dgSel" aria-label="Diagnóstico">${l.map(x => `<option value="${x.i}"${x.i === sel ? ' selected' : ''}>Diagnóstico de ${esc(curto(x.d.data))}</option>`).join('')}</select>` : `<span class="dg-sel">Diagnóstico de ${esc(curto(d.data))}</span>`}
+        ${d.link ? `<a class="btn ghost" href="${esc(d.link)}" target="_blank" rel="noopener">Abrir PDF original</a>` : ''}<button class="btn primary" id="dgPrint">Imprimir / PDF</button></div></div>
+      <div class="dg-ponte">
+        <div class="dg-era antes"><small class="k">Como você estava · ${esc(mesAno(d.data))}</small><h3>${esc(d.titulo || (idAnt ? idAnt + ' anos' : 'No diagnóstico'))}</h3>${d.resumo ? `<p>${esc(d.resumo)}</p>` : ''}
+          <div class="dg-nums">${caixa('Patrimônio', pt0 ? bs(pt0) : '—', d.ondeEstava || '', true)}${n.renda ? caixa('Renda', mil(n.renda), 'por mês') : ''}${n.despesas ? caixa('Despesas', mil(n.despesas), 'por mês') : ''}${n.poupanca ? caixa('Poupança', mil(n.poupanca), 'por mês') : ''}${n.protecao !== undefined ? caixa('Proteção', n.protecao || '—', n.protecao ? '' : 'sem seguro') : ''}</div></div>
+        <div class="dg-seta"><small>em ${esc(tempo)}</small><div class="ar"></div>${pt0 ? `<b class="${dif >= 0 ? '' : 'neg'}">${dif >= 0 ? '+' : '−'}${esc(bs(Math.abs(dif)))}</b><small>${ano.hoje && pt0 ? 'patrimônio ' + (ano.hoje / pt0).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '× ' + (ano.hoje >= pt0 ? 'maior' : 'do que era') : ''}</small>` : ''}<span class="dg-pill">${k.f} de ${k.tot} recomendações feitas</span></div>
+        <div class="dg-era hoje"><small class="k">Como você está hoje · ${esc(mesAno(U.today().slice(0, 7)))}</small><h3>${idHoje ? idHoje + ' anos · ' : ''}carteira em ${U.plural(ano.plats.length, 'plataforma', 'plataformas')}</h3>
+          <div class="dg-nums">${caixa('Patrimônio', bs(ano.hoje), ano.plats.map(p => p.nome + ' ' + bs(p.hoje)).join(' · '), true)}
+            ${caixa('Em dólar', usdT ? usd(usdT) : '—', usdT ? ano.plats.filter(p => p.usd).map(p => p.nome).join(' e ') : 'nada no exterior')}
+            ${caixa('Consórcio', carta ? bs(carta) : '—', carta ? cons.map(x => x.administradora).filter(Boolean).join(', ') : 'nenhuma cota')}
+            ${caixa('Seguro de vida', capV ? bs(capV) : '—', capV ? vidas.map(x => x.seguradora).filter(Boolean).join(', ') : 'sem apólice')}
+            ${caixa('Dinheiro novo em ' + ano.ano, (ano.ap >= 0 ? '+' : '−') + bs(Math.abs(ano.ap)), 'aportes − resgates')}</div></div></div>
+      ${objs.length ? `<section class="card dg-box"><h2>Seus objetivos</h2><p class="dg-sub">Do diagnóstico de ${esc(curto(d.data))} · como está cada um hoje</p><div class="dg-objs">${objs.map(objHTML).join('')}</div></section>` : ''}
+      <section class="card dg-box"><div class="dg-rh">${ring(k.f, k.tot)}<div><h2>O que recomendamos e o que já fizemos</h2><p class="dg-sub">${k.f} de ${k.tot} feitas${k.a ? ' · ' + k.a + ' em aberto' : ''}${k.n ? ' · ' + k.n + ' não se aplica' : ''}${k.s ? ' · ' + k.s + ' sem informação' : ''}. O que tem contrato ativo na Allve aparece como feito, com o contrato que comprova.</p></div></div>
+        <div id="dgRecs">${(d.recomendacoes || []).map(recHTML).join('')}</div></section>
+      <section class="card dg-box"><h2>A assessoria ao longo do tempo</h2><p class="dg-sub">Cada passo desde a primeira conversa</p>
+        <div class="dg-tlw"><div class="dg-tl" style="--n:${tlv.length}">${tlv.map(x => `<div class="p" style="--c:${x.cor}"><small>${esc(M3[+x.d.slice(5, 7) - 1].toUpperCase() + '/' + x.d.slice(2, 4))}</small><b>${esc(x.t)}</b><em>${esc(x.e)}</em></div>`).join('')}</div></div></section>
+      <p class="muted small dg-nota">Números da época ficam como foram registrados em ${esc(d.fonte || 'diagnóstico')}. Números de hoje vêm da Allve.</p>`;
+    /* ações */
+    const sx = el.querySelector('#dgSel'); if (sx) sx.onchange = () => { st[c.id] = +sx.value; D.tela(el, c, ctx); };
+    el.querySelector('#dgPrint').onclick = () => { document.body.classList.add('dg-imprimir'); setTimeout(() => { window.print(); document.body.classList.remove('dg-imprimir'); }, 50); };
+    el.querySelectorAll('[data-dg-ct]').forEach(b => b.onclick = () => App.go('clientes', { produto: b.dataset.dgCt }));
+    const recs = () => d.recomendacoes;
+    const re = () => D.tela(el, C().cliente(c.id), ctx);
+    el.querySelectorAll('[data-dg-feito]').forEach(b => b.onclick = () => dialogo(c, sel, +b.dataset.dgFeito, 'feito', re));
+    el.querySelectorAll('[data-dg-na]').forEach(b => b.onclick = () => dialogo(c, sel, +b.dataset.dgNa, 'na', re));
+    el.querySelectorAll('[data-dg-reabrir]').forEach(b => b.onclick = () => mudar(c, sel, +b.dataset.dgReabrir, { status: 'aberto', motivo: null }, re, 'Reaberta'));
+    el.querySelectorAll('[data-dg-atv]').forEach(b => b.onclick = () => { const r = recs()[+b.dataset.dgAtv], a = r.area && C().area(r.area);
+      if (a) { const m = { ...(c.mapa || {}) }, reg = m[r.area] || {}; if (reg.sit !== 'comigo') { m[r.area] = { ...reg, sit: 'nao', etapa: reg.etapa && reg.etapa !== 'perdido' ? reg.etapa : 'a_abordar', em: U.today() }; Store.update('clientes', c.id, { mapa: m }); Store.commit(); } }
+      App.Forms.atividade(null, { titulo: r.item + ' · ' + nome1, clienteId: c.id, cliente: c.nome, categoria: a ? a.nome : null, prazo: U.addDays(U.today(), 7), descricao: 'Recomendação do diagnóstico de ' + curto(d.data) + '.' }); });
+    ctx.ligarComum(el);
+  };
+
+  /* grava status/motivo/obs de uma recomendação (a fotografia fica igual); Desfazer volta recomendação e Mapa 360 */
+  const mudar = (c, di, j, patch, re, msg, mapaNovo) => {
+    const cli = C().cliente(c.id), ds = JSON.parse(JSON.stringify(cli.diagnosticos)), r = ds[di].recomendacoes[j];
+    const antes = { rec: JSON.parse(JSON.stringify(r)), mapa: cli.mapa ? JSON.parse(JSON.stringify(cli.mapa)) : null };
+    Object.assign(r, patch, { atualizadoEm: U.nowISO(), ant: r.status });
+    const up = { diagnosticos: ds }; if (mapaNovo) up.mapa = mapaNovo;
+    Store.update('clientes', c.id, up); Store.commit(); re();
+    UI.toast(msg, 'ok', { label: 'Desfazer', fn: () => { const c2 = C().cliente(c.id), d2 = JSON.parse(JSON.stringify(c2.diagnosticos)); d2[di].recomendacoes[j] = antes.rec;
+      const u2 = { diagnosticos: d2 }; if (mapaNovo) u2.mapa = antes.mapa || {}; Store.update('clientes', c.id, u2); Store.commit(); re(); } });
+  };
+  const dialogo = (c, di, j, tipo, re) => {
+    const r = c.diagnosticos[di].recomendacoes[j], a = r.area && C().area(r.area);
+    const na = tipo === 'na';
+    UI.modal({ title: na ? 'Não se aplica' : 'Marcar como feito', size: 'sm',
+      body: `<p class="pr-sub"><b>${esc(r.item)}</b>${a ? ' · ' + esc(a.nome) : ''}</p>
+        <label class="f full"><span>${na ? 'Motivo' : 'O que foi feito'}</span><textarea id="dgTx" rows="3" maxlength="400" placeholder="${na ? 'Ex.: a cliente mudou de plano' : 'Ex.: contratou com a Porto em 03/2026 (ou cadastre o contrato na ficha)'}"></textarea></label>
+        ${na && a ? `<p class="muted small">No Mapa 360, ${esc(a.nome)} passa para "Não se aplica"${(c.mapa || {})[r.area] && c.mapa[r.area].sit === 'comigo' ? ' (não muda: está "Comigo")' : ''}.</p>` : ''}`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" data-ok>${na ? 'Salvar' : 'Marcar como feito'}</button>`,
+      onMount: (el, api) => el.querySelector('[data-ok]').onclick = () => {
+        const tx = el.querySelector('#dgTx').value.trim();
+        if (na && !tx) { el.querySelector('#dgTx').focus(); UI.toast('Escreva o motivo.', 'aviso'); return; }
+        api.close();
+        let mapaNovo = null;
+        if (na && a) { const m = JSON.parse(JSON.stringify(c.mapa || {})), reg = m[r.area] || {}; if (reg.sit !== 'comigo') { m[r.area] = { ...reg, sit: 'na', obs: tx, em: U.today() }; mapaNovo = m; } }
+        mudar(c, di, j, na ? { status: 'na', motivo: tx } : { status: 'feito', obs: tx || r.obs }, re, na ? 'Marcada como "não se aplica"' : 'Marcada como feita', mapaNovo);
+      } });
+  };
+
+  /* linha do tempo: rótulos próprios (usado em regua.js) */
+  D.rotuloContato = x => x.tipo === 'diagnostico' ? 'Diagnóstico' : x.tipo === 'fp' ? 'FP Client' : null;
+  D.eventos = c => { const out = []; (c.diagnosticos || []).forEach(d => (d.recomendacoes || []).forEach(r => { if (!r.atualizadoEm) return;
+    const s = { feito: 'feita', na: 'não se aplica', aberto: 'reaberta' }[r.status] || r.status;
+    out.push({ em: r.atualizadoEm.slice(0, 10), ord: r.atualizadoEm, tipo: 'diag', titulo: 'Diagnóstico de ' + curto(d.data) + ' · ' + r.item + ': ' + s, texto: r.status === 'na' ? r.motivo || '' : r.status === 'feito' ? r.obs || '' : '', rot: 'Diagnóstico' }); })); return out; };
+
+  App.Diag = D;
+})();
+
+</script>
+<script>
 /* js/views/clientes.js */
 /* Tela Clientes: cards por produto → lista do produto → ficha do cliente. O MB abre o dashboard do mês. */
 (function (App) {
@@ -13347,6 +13600,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const voltar = (rot, p) => `<button class="back" data-cl-volta='${U.esc(JSON.stringify(p || {}))}'>${UI.icon('voltar')}${U.esc(rot)}</button>`;
 
   V.render = el => {
+    if (P.evolucao && App.Diag) return App.Diag.tela(el, Cli.cliente(P.evolucao), { voltar, ir, ligarComum }); /* 2026.12.35 */
     if (P.carteira && App.CC) return App.CC.tela(el, Cli.cliente(P.carteira), { voltar, ir, ligarComum }); /* 2026.12.29 */
     if (P.cliente) return ficha(el);
     if (P.indicacoes) return indicacoes(el);
@@ -14262,6 +14516,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         </div>
       </section>
       ${App.Regua ? App.Regua.cartao(c) : ''}
+      ${App.Diag ? App.Diag.cartao(c) : ''}
       ${App.Agenda ? App.Agenda.ficha(c) : ''}
       ${App.PatView ? App.PatView.ficha(c) : ''}
       ${c.observacoes ? `<p class="cl-obs">${U.esc(c.observacoes)}</p>` : ''}
@@ -14281,6 +14536,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelector('#clXp').onclick = () => xpModal(c);
     if (App.Regua) App.Regua.ligar(el);
     if (App.PatView) App.PatView.ligarFicha(el, c, ir);
+    if (App.Diag) App.Diag.ligarFicha(el, c);
     if (App.Agenda) App.Agenda.ligar(el);
     if (App.Acomp) App.Acomp.ligar(el);
     if (App.Apres) App.Apres.ligar(el);
