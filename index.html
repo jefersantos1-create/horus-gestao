@@ -3370,6 +3370,31 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 @media (max-width: 560px) { .aj-pzr { grid-template-columns: minmax(0, 1fr) 110px; } }
 .dg-prot b { font-size: 13.5px; font-weight: 700; }
 
+/* ===== 2026.12.39 · Carteira completa: exterior aberto (S&P 500) e Brasil × exterior (modelo CCAlocSP) ===== */
+.cc-bx { display: flex; gap: 3px; height: 12px; border-radius: 999px; overflow: hidden; margin: 4px 0 8px; }
+.cc-bx i { display: block; min-width: 4px; }
+.cc-bxl { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; margin-bottom: 14px; }
+.cc-bxl span { display: inline-flex; align-items: center; gap: 7px; } .cc-bxl b { font-family: var(--display); }
+.cc-bxl em { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.xq-rosca circle.xq-anel { cursor: default; }
+.cc-aloc { align-items: start; } .cc-aloc .xq-lcs { grid-auto-flow: row dense; }
+.cc-spw { min-width: 0; }
+.cc-spw > .xq-lc { width: 100%; }
+.cc-spw.open { grid-column: 1 / -1; border: 1px solid #BEA9F8; border-radius: 12px; box-shadow: 0 0 0 3px #F1ECFF; background: var(--surface); }
+.cc-spw.open > .xq-lc { border: 0; box-shadow: none; border-radius: 12px 12px 0 0; }
+.cc-spb { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; font-size: 11.5px; font-weight: 700; color: #5A2FD6; background: #F1ECFF; border-radius: 999px; padding: 1px 6px 1px 8px; text-decoration: none; vertical-align: 2px; white-space: nowrap; }
+.cc-spb .ic { width: 12px; height: 12px; transform: rotate(90deg); transition: transform .2s; }
+.cc-spw.open .cc-spb .ic { transform: rotate(-90deg); }
+.cc-spx { padding: 0 14px 10px 32px; }
+.cc-stk { display: flex; gap: 2px; height: 10px; border-radius: 999px; overflow: hidden; margin: 2px 0 6px; }
+.cc-stk i { display: block; min-width: 3px; }
+.cc-spr { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto 44px; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid #EEEAF6; font-size: 13px; }
+.cc-spr > i { width: 8px; height: 8px; border-radius: 50%; }
+.cc-spr span { min-width: 0; } .cc-spr span b { display: block; } .cc-spr small { display: block; color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-spr strong { font-weight: 700; text-align: right; white-space: nowrap; } .cc-spr em { font-style: normal; color: var(--muted); font-size: 12px; text-align: right; }
+.cc-spd { margin-top: 6px; font-size: 12.5px; }
+@media (max-width: 560px) { .cc-spx { padding: 0 12px 10px; } .cc-bxl { flex-direction: column; } }
+
 </style>
 
 <div class="app">
@@ -3412,7 +3437,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.38 · Central';
+window.DONNA_VERSAO = '2026.12.39 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4908,10 +4933,12 @@ App.ICONES = {
     if (h) return { v: +h.v, ref: h.ref };
     const v = ct[campoUsd(ct.produto)]; if (v == null || v === '') return null;
     const desde = (ct.dataPosicao || (P.PZ.includes(ct.produto) ? ct.criadoEm : ct.atualizadoEm || ct.criadoEm) || U.today()).slice(0, 7);
+    /* 2026.12.39: ITA antes da primeira posição = soma dos aportes até o mês, mesmo quando já existe histórico depois
+       (Lidia e Vitor tinham só a posição de dez/26 no posHist e ficavam zerados de jan a nov) */
+    if (ct.produto === 'ita' && ((ct.posHist || []).length || desde > ref)) { const ap = C().aportesDatasITA(ct).filter(x => x.data.slice(0, 7) <= ref).reduce((t, x) => t + x.v, 0); return ap ? { v: ap, ref, estimado: true } : null; }
     if ((ct.posHist || []).length && (ct.posHist || []).every(x => x.ref > ref)) return null;
     if (desde <= ref) return { v: +v, ref: desde };
-    /* 2026.12.32: ITA antes da primeira posição informada = o que já tinha sido aportado até o mês (pelas datas dos aportes) */
-    if (ct.produto === 'ita' && !(ct.posHist || []).length) { const ap = C().aportesDatasITA(ct).filter(x => x.data.slice(0, 7) <= ref).reduce((t, x) => t + x.v, 0); return ap ? { v: ap, ref, estimado: true } : null; }
+    /* (2026.12.32: ITA antes da primeira posição informada = o que já tinha sido aportado até o mês; desde a 2026.12.39 tratado acima) */
     return null;
   };
   /* Aportes do ITA no mês: baixa "Aporte pago" (status renovado) da renovação do contrato */
@@ -13161,9 +13188,12 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   };
 
   /* ---------- pedaços ---------- */
-  XPV.rosca = (itens, sel = 0) => {
+  /* anel (opcional, 2026.12.39): [{ v, cor, nome }] desenhado fino por dentro (Carteira completa: Brasil × exterior) */
+  XPV.rosca = (itens, sel = 0, anel) => {
     const tot = itens.reduce((s, x) => s + x.v, 0) || 1, R = 86, Cc = 2 * Math.PI * R, cx = 130, gap = itens.length > 1 ? 9 : 0;
     let acc = 0, arcos = '', rot = '';
+    if (anel && anel.length) { const r2 = 64, C2 = 2 * Math.PI * r2, t2 = anel.reduce((s, x) => s + x.v, 0) || 1, g2 = anel.filter(x => x.v > 0).length > 1 ? 4 : 0; let a2 = 0;
+      anel.forEach(x => { const sg = x.v / t2 * C2, ln = Math.max(sg - g2, 0); if (ln > 0) arcos += `<circle class="xq-anel" cx="${cx}" cy="${cx}" r="${r2}" fill="none" stroke="${x.cor}" stroke-width="6" stroke-dasharray="${ln.toFixed(1)} ${(C2 - ln).toFixed(1)}" stroke-dashoffset="${(-(a2 + g2 / 2)).toFixed(1)}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.nome || '')}: ${Math.round(x.v / t2 * 100)}%</title></circle>`; a2 += sg; }); }
     itens.forEach((x, i) => {
       const seg = x.v / tot * Cc, len = Math.max(seg - gap, .5);
       arcos += `<circle data-xqg="${i}" cx="${cx}" cy="${cx}" r="${R}" fill="none" stroke="${x.cor}" stroke-width="${i === sel ? 26 : 18}" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${(Cc - len).toFixed(1)}" stroke-dashoffset="${(-(acc + gap / 2)).toFixed(1)}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.nome)}: ${brl(x.v)}</title></circle>`;
@@ -13340,6 +13370,8 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
    Investors Trust / StoneX / Dominion, Eqseed (valor investido), Previdência fora da XP e Zentis.
    - Como cresceu no ano (App.Pat.anoCliente): começou + dinheiro novo + ganho = hoje; colunas por mês e plataforma; tabela por plataforma.
    - Alocação da carteira toda: mesma classe somada entre plataformas (pós da XP + pós do MB...), com "onde está".
+     2026.12.39: exterior aberto (S&P 500 · renda fixa em dólar · ouro · outras ações no exterior), faixa e anel Brasil × exterior;
+     o cartão do S&P 500 abre as plataformas (modelo CCAlocSP).
    - Detalhe: por classe (→ plataformas → ativos), por plataforma (→ classes → ativos) e por ativo (lista com busca); tudo recolhe.
    Rota: clientes {carteira: <clienteId>}. */
 (function () {
@@ -13362,11 +13394,30 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const EXTRA = [
     { k: 'rf', nome: 'Renda fixa (sem indexador)', curto: 'Renda fixa', cor: '#7FA7F5' },
     { k: 'fundos', nome: 'Fundos (sem detalhe)', curto: 'Fundos', cor: '#8E6BE8' },
-    { k: 'intl', nome: 'Internacional', curto: 'Internacional', cor: '#1B5E8C' },
+    { k: 'intl', nome: 'Outros no exterior', curto: 'Exterior', cor: '#1B5E8C' },
+    /* 2026.12.39: exterior aberto pelo que a cliente tem (modelo CCAlocSP aprovado em 18/12) */
+    { k: 'sp500', nome: 'S&P 500', curto: 'S&P 500', cor: '#0F3F66' },
+    { k: 'rfusd', nome: 'Renda fixa em dólar', curto: 'RF em dólar', cor: '#4FA3C7' },
+    { k: 'ouro', nome: 'Ouro', curto: 'Ouro', cor: '#C9A227' },
+    { k: 'acx', nome: 'Outras ações no exterior', curto: 'Ações exterior', cor: '#7FBFB2' },
     { k: 'start', nome: 'Startups', curto: 'Startups', cor: '#B83280' },
     { k: 'prev', nome: 'Previdência', curto: 'Previdência', cor: '#B8892E' }
   ];
   const info = k => EXTRA.find(c => c.k === k) || (XP() ? XP().classeInfo(k) : { k, nome: k, curto: k, cor: '#9A94AE' });
+  /* 2026.12.39 · o que é S&P 500 em qualquer plataforma: nome com "S&P 500" (fundos, ETFs, plano ITA), COE "XP Bolsa Americana",
+     planos ITA SPX e os tickers abaixo. COE com outra referência continua em "COE". */
+  const TICK_SP = /^(VOO|IVV|SPY|SPLG|CSPX|VUAA|VUSA|IVVB11|SPXI11)$/i;
+  CC.ehSP = (nome, cod) => /S\s*&\s*P\s*500|\bSP\s?500\b|\bSPX\d|bolsa americana/i.test(String(nome || '')) || TICK_SP.test(String(cod || '').trim());
+  CC.INTL = ['sp500', 'rfusd', 'ouro', 'acx', 'intl'];
+  /* subclasse do exterior pelo nome do ativo e pela classe da plataforma (Avenue: "Ações global", "Renda fixa curto prazo"…) */
+  CC.subIntl = (nome, cod, classe) => {
+    const t = String(nome || '') + ' ' + String(classe || '');
+    if (CC.ehSP(nome, cod)) return 'sp500';
+    if (/\bgold\b|\bouro\b/i.test(t)) return 'ouro';
+    if (/renda fixa|fixed income|bond|treasury|t-bill|cr[eé]dit|tesouro|saldo|caixa|cash/i.test(t)) return 'rfusd';
+    if (/a[cç][oõ]es|equit|stock|\betf\b|reit|real estate/i.test(t)) return 'acx';
+    return 'intl';
+  };
   const idx = s => { const x = String(s || '').toUpperCase(); return /IPCA|INFL|IGP/.test(x) ? 'infl' : /CDI|DI\b|SELIC/.test(x) ? 'pos' : /PR[EÉ]|% A\.A|^\d/.test(x) ? 'pre' : 'pos'; };
 
   /* ---------- itens de hoje: { plat, k (classe), nome, v (R$), tipo } ---------- */
@@ -13376,7 +13427,9 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     /* XP */
     const xr = cli.xpPerf;
     if (xr && XP()) {
-      (xr.ativos || []).forEach(a => add('xp', XP().classe(a), a.nome, a.v, XP().tipo(a.nome, a.est)));
+      (xr.ativos || []).forEach(a => { const tp = XP().tipo(a.nome, a.est);
+        const k = CC.ehSP(a.nome) ? 'sp500' : tp !== 'COE' && a.est === 'rvg' ? 'acx' : tp !== 'COE' && a.est === 'rfg' ? 'rfusd' : XP().classe(a);
+        add('xp', k, a.nome, a.v, tp); });
       (xr.estrategias || []).filter(e => e.id === 'caixa').forEach(e => add('xp', 'caixa', e.nome === 'Proventos' ? 'Proventos a receber' : 'Saldo em conta', e.v, 'Caixa'));
       const cls = XP().classesDe(xr); if (cls.ndet) add('xp', 'ndet', 'Parte sem detalhe no XPerformance', cls.ndet, '—');
     } else {
@@ -13387,14 +13440,14 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     }
     /* MB */
     Pat().mbPosicoes(cli).forEach(p => {
-      const k = p.classe === 'rf' ? idx(p.idx || p.taxa) : p.classe === 'usd' ? 'intl' : p.classe === 'cripto' ? 'alt' : p.classe === 'caixa' ? 'caixa' : p.classe === 'rv' || p.classe === 'cestas' ? 'rvb' : 'ndet';
+      const k = p.classe === 'rf' ? idx(p.idx || p.taxa) : p.classe === 'usd' ? 'rfusd' :p.classe === 'cripto' ? 'alt' : p.classe === 'caixa' ? 'caixa' : p.classe === 'rv' || p.classe === 'cestas' ? 'rvb' : 'ndet';
       add('mb', k, (p.ativo || p.nome || 'Ativo') + (p.emissor ? ' · ' + p.emissor : ''), p.saldo, p.classe === 'rf' ? 'Crédito privado' : p.classe === 'cripto' ? 'Cripto' : p.classe === 'caixa' ? 'Caixa' : p.classe === 'usd' ? 'Renda fixa em dólar' : 'MB');
     });
     /* exterior */
     ['avenue', 'ita', 'stonex', 'dominion'].forEach(pid => C().contratos({ clienteId: cli.id, produto: pid }).forEach(ct => {
       const ret = pid === 'avenue' && App.AV ? App.AV.retrato(ct) : null;
-      if (ret && (ret.classes || []).length) ret.classes.forEach(c => (c.ativos || []).forEach(a => add(pid, 'intl', [a.nome, a.cod].filter(Boolean).join(' · ') || c.nome, (+a.vol || 0) * cot, 'Exterior · ' + String(c.nome || '').toLowerCase())));
-      else { const p = Pat().posAtual(ct); if (p) add(pid, 'intl', ct.plano || C().produto(pid).nome, p.v * cot, pid === 'ita' ? 'Plano em dólar' : 'Exterior'); }
+      if (ret && (ret.classes || []).length) ret.classes.forEach(c => (c.ativos || []).forEach(a => add(pid, CC.subIntl(a.nome, a.cod, c.nome), [a.nome, a.cod].filter(Boolean).join(' · ') || c.nome, (+a.vol || 0) * cot, 'Exterior · ' + String(c.nome || '').toLowerCase())));
+      else { const p = Pat().posAtual(ct); if (p) add(pid, CC.subIntl(ct.plano, '', ''), ct.plano || C().produto(pid).nome, p.v * cot, pid === 'ita' ? 'Plano em dólar' : 'Exterior'); }
     }));
     /* Eqseed, previdência (fora da XP) e Zentis */
     C().contratos({ clienteId: cli.id, produto: 'eqseed' }).filter(ct => !['Saída', 'Perda'].includes(ct.situacao)).forEach(ct => add('eqseed', 'start', ct.startup || 'Startup', ct.valor, 'Startup · valor investido'));
@@ -13417,6 +13470,23 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const cls = somaPor(its, 'k'), platsIt = somaPor(its, 'plat');
     const onde = k => somaPor(its.filter(x => x.k === k), 'plat').map(([p]) => pn(p));
     const itensRosca = cls.map(([k, v]) => ({ k, v, ...info(k) }));
+    /* 2026.12.39: Brasil × exterior (faixa no topo e anel fino da rosca) e o cartão do S&P 500 que abre as plataformas */
+    const vExt = its.filter(x => CC.INTL.includes(x.k)).reduce((s, x) => s + x.v, 0), vBr = tot - vExt;
+    const anel = vExt > 0 ? [{ v: vExt, cor: '#0F3F66', nome: 'Exterior e dólar' }, { v: vBr, cor: '#CFC8E3', nome: 'Brasil' }] : null;
+    const rosca = i => App.XPV ? App.XPV.rosca(itensRosca, i, anel) : '';
+    const split = vExt > 0 ? `<div class="cc-bx" role="img" aria-label="No Brasil ${pctP(vBr, tot, 0)}, exposição internacional ${pctP(vExt, tot, 0)}"><i style="flex:${vBr.toFixed(0)};background:#CFC8E3"></i><i style="flex:${vExt.toFixed(0)};background:#0F3F66"></i></div>
+      <div class="cc-bxl"><span><em style="background:#CFC8E3"></em>No Brasil <b>${pctP(vBr, tot, 0)}</b> · ${esc(bs(vBr))}</span><span><em style="background:#0F3F66"></em>Exposição internacional <b>${pctP(vExt, tot, 0)}</b> · ${esc(bs(vExt))}</span></div>` : '';
+    const subPlat = (p, xs) => { if (p === 'ita') return xs.map(x => String(x.nome).split(' · ')[0]).join(', ') + ' · plano S&P 500';
+      if (xs.every(x => x.tipo === 'COE')) return U.plural(xs.length, 'COE', 'COEs') + ' Bolsa Americana · referência S&P 500';
+      const nm = xs.map(x => { const [n, c] = String(x.nome).split(' · '); return c && c.length <= 5 ? c : n.replace(/\s*\((USD|BRL)\).*$/i, '').replace(/\s+ACC$/i, '').slice(0, 34); });
+      return nm.join(', '); };
+    const spCard = (x, i) => { const ps = somaPor(its.filter(y => y.k === 'sp500'), 'plat'), aberto = !!st.spAberto;
+      return `<div class="cc-spw${aberto ? ' open' : ''}"><button class="xq-lc${i === 0 ? ' on' : ''}" data-xql="${i}" data-k="${x.k}" data-sp="1" aria-expanded="${aberto}" aria-controls="ccSpx"><i style="background:${x.cor}"></i><span><b>${esc(x.nome)} <u class="cc-spb">${U.plural(ps.length, 'plataforma', 'plataformas')} ${UI.icon('seta')}</u></b><small>${esc(ps.map(([p]) => pn(p)).join(' · '))}</small></span><em>${pctP(x.v, tot)}</em><strong>${esc(bs(x.v))}</strong></button>
+        <div class="cc-spx" id="ccSpx"${aberto ? '' : ' hidden'}><div class="cc-stk">${ps.map(([p, v]) => `<i style="flex:${v.toFixed(0)};background:${pc(p)}" title="${esc(pn(p))}"></i>`).join('')}</div>
+          ${ps.map(([p, v]) => `<div class="cc-spr"><i style="background:${pc(p)}"></i><span><b>${esc(pn(p))}</b><small>${esc(subPlat(p, its.filter(y => y.k === 'sp500' && y.plat === p)))}</small></span><strong>${esc(bs(v))}</strong><em>${pctP(v, x.v, 0)}</em></div>`).join('')}
+          <button class="link cc-spd" data-k="sp500">Ver os ativos no detalhe ›</button></div></div>`; };
+    const cartao = (x, i) => x.k === 'sp500' ? spCard(x, i) : `<button class="xq-lc${i === 0 ? ' on' : ''}" data-xql="${i}" data-k="${x.k}"><i style="background:${x.cor}"></i><span><b>${esc(x.nome)}</b><small>${esc(onde(x.k).join(' · '))}</small></span><em>${pctP(x.v, tot)}</em><strong>${esc(bs(x.v))}</strong></button>`;
+    const temCoeSP = its.some(x => x.k === 'sp500' && x.tipo === 'COE');
     const cresc = ano.hoje - ano.ini;
     /* colunas por mês e plataforma (2026.12.32: interativas — passar o mouse/tocar mostra o mês; clicar na legenda liga/desliga a plataforma) */
     const off = st.off || (st.off = new Set());
@@ -13464,8 +13534,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <div class="cc-cw"><div class="xq-cols" id="ccCols">${colsHTML()}</div><div class="cc-tip" id="ccTip" hidden></div></div><div class="xq-lg2 cc-lg" id="ccLg">${legHTML()}</div>
         ${tabPlat}
         <p class="muted small cc-nota">Ganho = hoje − começou o ano − dinheiro novo. No exterior, inclui a variação do dólar; Eqseed fica pelo valor investido. "Acima da inflação" usa a rentabilidade aproximada da carteira toda.</p></section>
-      <section class="card xq-box"><h2>Alocação da carteira toda</h2><p class="xq-sub">Mesma classe somada em todas as plataformas · embaixo de cada classe, onde está</p>
-        <div class="xq-aloc"><div class="xq-rw">${App.XPV ? App.XPV.rosca(itensRosca) : ''}</div><div class="xq-lcs">${itensRosca.map((x, i) => `<button class="xq-lc${i === 0 ? ' on' : ''}" data-xql="${i}" data-k="${x.k}"><i style="background:${x.cor}"></i><span><b>${esc(x.nome)}</b><small>${esc(onde(x.k).join(' · '))}</small></span><em>${pctP(x.v, tot)}</em><strong>${esc(bs(x.v))}</strong></button>`).join('')}</div></div></section>
+      <section class="card xq-box"><h2>Alocação da carteira toda</h2><p class="xq-sub">Mesma classe somada em todas as plataformas · o exterior aberto pelo que a carteira tem de fato</p>
+        ${split}
+        <div class="xq-aloc cc-aloc"><div class="xq-rw">${rosca(0)}</div><div class="xq-lcs">${itensRosca.map(cartao).join('')}</div></div>
+        ${temCoeSP || its.some(x => x.k === 'rfusd' && x.plat === 'mb') ? `<p class="muted small cc-nota">${temCoeSP ? 'O COE "XP Bolsa Americana" conta como S&P 500 pelo valor de hoje (tem proteção, então não acompanha o índice 1 por 1); os outros COEs continuam em "COE". ' : ''}${its.some(x => x.k === 'rfusd' && x.plat === 'mb') ? 'Renda fixa em dólar inclui o que está no MB indexado ao dólar.' : ''}</p>` : ''}</section>
       <section class="card xq-box"><div class="xq-tbar"><h2>Detalhe da carteira <span class="count">${U.plural(its.length, 'ativo', 'ativos')}</span></h2><span class="grow"></span>
           <button class="btn ghost" id="ccFecha">Recolher tudo</button><button class="btn ghost" id="ccAbre">Abrir tudo</button></div>
         <div class="seg cc-abas" role="group" aria-label="Ver por">${[['classe', 'Por classe'], ['plataforma', 'Por plataforma'], ['ativo', 'Por ativo']].map(([k, t]) => `<button data-cca="${k}" aria-pressed="${st.aba === k}">${t}</button>`).join('')}</div>
@@ -13480,9 +13552,12 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     el.querySelectorAll('.cc-pl').forEach(b => b.onclick = () => mostra('plataforma', `.cc-d1[data-p="${b.dataset.ccp}"]`));
     /* rosca: passar o mouse destaca; clique abre a classe no detalhe */
     const box = el.querySelector('.xq-aloc');
-    if (box && App.XPV) { const sel = i => { box.querySelector('.xq-rw').innerHTML = App.XPV.rosca(itensRosca, i); box.querySelectorAll('.xq-lc').forEach((b, j) => b.classList.toggle('on', j === i)); arcos(); };
+    if (box && App.XPV) { const sel = i => { box.querySelector('.xq-rw').innerHTML = rosca(i); box.querySelectorAll('.xq-lc').forEach((b, j) => b.classList.toggle('on', j === i)); arcos(); };
       const arcos = () => box.querySelectorAll('[data-xqg]').forEach(c => { c.onmouseenter = () => sel(+c.dataset.xqg); c.onclick = () => mostra('classe', `.cc-d1[data-k="${itensRosca[+c.dataset.xqg].k}"]`); });
-      box.querySelectorAll('.xq-lc').forEach((b, i) => b.onclick = () => { sel(i); mostra('classe', `.cc-d1[data-k="${b.dataset.k}"]`); }); arcos(); }
+      /* S&P 500: o clique abre/fecha as plataformas (2026.12.39); as outras classes abrem o detalhe */
+      const abreSP = ab => { st.spAberto = ab; const w = box.querySelector('.cc-spw'); if (!w) return; w.classList.toggle('open', ab); w.querySelector('.cc-spx').hidden = !ab; w.querySelector('[data-sp]').setAttribute('aria-expanded', ab); };
+      box.querySelectorAll('.xq-lc').forEach((b, i) => b.onclick = () => { sel(i); if (b.dataset.sp) abreSP(!st.spAberto); else mostra('classe', `.cc-d1[data-k="${b.dataset.k}"]`); });
+      const vd = box.querySelector('.cc-spd'); if (vd) vd.onclick = () => mostra('classe', '.cc-d1[data-k="sp500"]'); arcos(); }
     const ap = el.querySelector('#ccApr'); if (ap) ap.onclick = () => App.Apres.abrir(cli.id);
     /* gráfico interativo */
     const cw = el.querySelector('.cc-cw');
