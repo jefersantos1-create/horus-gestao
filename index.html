@@ -3410,6 +3410,23 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .dg-bt:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .lt-addnota { margin-right: 4px; }
 .lt-det > .m360-sum .lt-addnota .ic, .lt-det[open] > .m360-sum .lt-addnota .ic { transform: none; width: 15px; height: 15px; }
+/* 2026.12.41 · ficha: cartão do contato vira uma barra fina (anel 5/6 + "Diagnóstico · contato há X dias" + Falei hoje + seta) */
+.lt-card.lt-fina { padding: 6px 8px 6px 10px; }
+.lt-fina > .lt-det { margin: 0; padding: 0; border: 0; }
+.lt-bar { display: flex; align-items: center; gap: 12px; min-height: 42px; cursor: pointer; list-style: none; flex-wrap: wrap; }
+.lt-bar::-webkit-details-marker { display: none; }
+.lt-bar .lt-st { flex: 1; font-size: 14.5px; }
+.lt-bar .lt-st small { color: var(--muted); font-size: 14.5px; }
+.lt-bar .lt-falei { min-height: 36px; padding: 0 10px; font-size: 13.5px; font-weight: 700; }
+.lt-bar > .ic { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .2s; transform: rotate(90deg); }
+.lt-det[open] > .lt-bar > .ic { transform: rotate(-90deg); }
+.dg-mini { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.dg-mini .dg-ring b { font-size: 11px; font-weight: 700; }
+.dg-mini > b { font-size: 14.5px; } .dg-mini:hover > b { color: var(--accent); }
+.dg-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.lt-corpo { margin: 6px 0 4px; padding: 10px 6px 0; border-top: 1px solid var(--line); }
+.lt-corpo-h { display: flex; align-items: center; gap: 8px; } .lt-corpo-h h2 { font-size: 15px; margin: 0; }
+.lt-corpo-h .lt-addnota .ic { width: 15px; height: 15px; }
 
 </style>
 
@@ -3453,7 +3470,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.40 · Central';
+window.DONNA_VERSAO = '2026.12.41 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -7584,6 +7601,7 @@ App.ICONES = {
   Rg.ligar = root => {
     root.querySelectorAll('[data-rg-falei]').forEach(b => b.onclick = e => { e.stopPropagation(); Rg.falei(b.dataset.rgFalei); });
     root.querySelectorAll('[data-rg-cli]').forEach(b => b.onclick = () => App.go('clientes', { cliente: b.dataset.rgCli }, { origem: true }));
+    root.querySelectorAll('.lt-bar button').forEach(b => b.addEventListener('click', e => e.preventDefault())); /* 2026.12.41: botões da barra não abrem/fecham a linha do tempo */
     const ld = root.querySelector('#ltd'); if (ld) ld.addEventListener('toggle', () => { try { localStorage.setItem('donna-lt', ld.open ? '1' : '0'); } catch (e) {} });
     root.querySelectorAll('[data-lt-atv]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.ltAtv));
     root.querySelectorAll('[data-lt-ag]').forEach(b => b.onclick = () => App.Agenda && App.Agenda.comoFoi(b.dataset.ltAg));
@@ -7634,14 +7652,17 @@ App.ICONES = {
   Rg.cartao = c => {
     const l = Rg.linhaTempo(c), MAX = 4, reg = C().ehCliente(c) && !c.saiu, sit = reg ? Rg.situacao(c) : null;
     let aberto = false; try { aberto = localStorage.getItem('donna-lt') === '1'; } catch (e) {}
-    const txt = !reg ? 'Contatos e atividades' : sit.nunca ? 'Nenhum contato registrado ainda' : `Último contato: <b>${U.fmtDate(sit.u.data)}</b> (${sit.desde === 0 ? 'hoje' : sit.desde === 1 ? 'ontem' : 'há ' + sit.desde + ' dias'})`;
-    const tag = !reg || sit.nunca ? '' : sit.faltam < 0 ? `<span class="rg-tag atras">Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'} da régua</span>` : `<span class="rg-tag">Próximo até ${U.fmtDate(sit.prox)}</span>`;
-    /* 2026.12.40: o diagnóstico (anel + "Diagnóstico (mês/ano)", abre a ficha de evolução) fica no alto deste cartão; "+ Nota" na barra da linha do tempo (notas já entram nela) */
-    const dg = App.Diag && App.Diag.botao ? App.Diag.botao(c) : '';
-    return `<section class="card lt-card${reg && !sit.nunca && sit.faltam < 0 ? ' atras' : ''}">${dg}<div class="lt-top"><div class="lt-st"><span>${txt}</span>${tag}</div><button class="btn primary sm" data-rg-falei="${c.id}">${App.UI.icon('check')}Falei hoje</button></div>
-      <details class="lt-det" id="ltd"${aberto ? ' open' : ''}><summary class="m360-sum"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.Notas ? `<button class="btn ghost sm lt-addnota" data-nt-nova-cli="${c.id}">${App.UI.icon('mais')}Nota</button>` : ''}${App.UI.icon('seta')}</summary>
+    /* 2026.12.41: barra fina (modelo "FichaDiagBarraFina" B): anel 5/6 + "Diagnóstico · contato há X dias" + Falei hoje + seta.
+       Saíram a data do diagnóstico e o "Próximo até"; o aviso de régua atrasada continua. "+ Nota" fica dentro da linha do tempo aberta. */
+    const dg = App.Diag && App.Diag.mini ? App.Diag.mini(c) : '';
+    const quando = !reg ? '' : sit.nunca ? 'sem contato registrado' : 'contato ' + (sit.desde === 0 ? 'hoje' : sit.desde === 1 ? 'ontem' : 'há ' + sit.desde + ' dias');
+    const atras = reg && !sit.nunca && sit.faltam < 0 ? `<span class="rg-tag atras">Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'} da régua</span>` : '';
+    const st = dg ? `${dg}${quando ? `<small>· ${quando}</small>` : ''}` : quando ? `<span>${quando.charAt(0).toUpperCase() + quando.slice(1)}</span>` : '<span>Contatos e atividades</span>';
+    return `<section class="card lt-card lt-fina${atras ? ' atras' : ''}"><details class="lt-det" id="ltd"${aberto ? ' open' : ''}>
+      <summary class="lt-bar" aria-label="Linha do tempo · ${l.length}"><div class="lt-st">${st}${atras}</div><button class="link lt-falei" data-rg-falei="${c.id}">Falei hoje</button>${App.UI.icon('seta')}</summary>
+      <div class="lt-corpo"><div class="lt-corpo-h"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.Notas ? `<button class="btn ghost sm lt-addnota" data-nt-nova-cli="${c.id}">${App.UI.icon('mais')}Nota</button>` : ''}</div>
         ${l.length ? `<ol class="lt-list">${l.slice(0, MAX).map(itemT).join('')}</ol>${l.length > MAX ? `<details class="lt-mais"><summary>Ver tudo · ${l.length}</summary><ol class="lt-list">${l.slice(MAX).map(itemT).join('')}</ol></details>` : ''}`
-          : '<p class="muted small">Nada registrado ainda. Ao concluir uma atividade com este cliente, o que foi tratado aparece aqui.</p>'}</details></section>`;
+          : '<p class="muted small">Nada registrado ainda. Ao concluir uma atividade com este cliente, o que foi tratado aparece aqui.</p>'}</div></details></section>`;
   };
   App.Regua = Rg;
 })(window.App = window.App || {});
@@ -13683,6 +13704,12 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const l = D.lista(c); if (!l.length) return '';
     const d = l[0].d, k = D.conta(c, d);
     return `<button class="dg-bt" data-dg-abrir="${c.id}" aria-label="Abrir a ficha de evolução: ${k.f} de ${k.tot} recomendações feitas">${ring(k.f, k.tot, 52)}<span><b>Diagnóstico</b> <small>(${esc(curto(d.data))})</small></span><i aria-hidden="true">›</i></button>`;
+  };
+  /* 2026.12.41: anel pequeno + "Diagnóstico" para a barra fina do contato */
+  D.mini = c => {
+    const l = D.lista(c); if (!l.length) return '';
+    const d = l[0].d, k = D.conta(c, d);
+    return `<button class="dg-mini" data-dg-abrir="${c.id}" aria-label="Abrir a ficha de evolução: ${k.f} de ${k.tot} recomendações feitas">${ring(k.f, k.tot, 40)}<b>Diagnóstico</b></button>`;
   };
   D.ligarFicha = (el, c) => el.querySelectorAll('[data-dg-abrir]').forEach(b => b.onclick = () => App.go('clientes', { evolucao: c.id }));
 
