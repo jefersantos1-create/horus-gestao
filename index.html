@@ -3410,23 +3410,59 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .dg-bt:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .lt-addnota { margin-right: 4px; }
 .lt-det > .m360-sum .lt-addnota .ic, .lt-det[open] > .m360-sum .lt-addnota .ic { transform: none; width: 15px; height: 15px; }
-/* 2026.12.41 · ficha: cartão do contato vira uma barra fina (anel 5/6 + "Diagnóstico · contato há X dias" + Falei hoje + seta) */
+
+/* ===== 2026.12.41 · ficha: barra fina de diagnóstico e contato (opção B da prancheta FichaDiagBarraFina) ===== */
 .lt-card.lt-fina { padding: 6px 8px 6px 10px; }
-.lt-fina > .lt-det { margin: 0; padding: 0; border: 0; }
-.lt-bar { display: flex; align-items: center; gap: 12px; min-height: 42px; cursor: pointer; list-style: none; flex-wrap: wrap; }
+.lt-fina .lt-det { margin: 0; padding: 0; border: 0; }
+.lt-bar { display: flex; align-items: center; gap: 10px; min-height: 42px; cursor: pointer; list-style: none; }
 .lt-bar::-webkit-details-marker { display: none; }
-.lt-bar .lt-st { flex: 1; font-size: 14.5px; }
-.lt-bar .lt-st small { color: var(--muted); font-size: 14.5px; }
-.lt-bar .lt-falei { min-height: 36px; padding: 0 10px; font-size: 13.5px; font-weight: 700; }
-.lt-bar > .ic { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .2s; transform: rotate(90deg); }
-.lt-det[open] > .lt-bar > .ic { transform: rotate(-90deg); }
-.dg-mini { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
-.dg-mini .dg-ring b { font-size: 11px; font-weight: 700; }
-.dg-mini > b { font-size: 14.5px; } .dg-mini:hover > b { color: var(--accent); }
+.lt-bt { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 14.5px; min-width: 0; }
+.dg-mini { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; flex: none; }
+.dg-mini .dg-ring b { font-size: 11px; }
+.dg-mini > b { font-size: 14.5px; font-weight: 700; }
+.dg-mini:hover > b { color: var(--accent); }
 .dg-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-.lt-corpo { margin: 6px 0 4px; padding: 10px 6px 0; border-top: 1px solid var(--line); }
-.lt-corpo-h { display: flex; align-items: center; gap: 8px; } .lt-corpo-h h2 { font-size: 15px; margin: 0; }
-.lt-corpo-h .lt-addnota .ic { width: 15px; height: 15px; }
+.lt-falei { height: 36px; padding: 0 10px; font-weight: 700; flex: none; }
+.lt-chev { width: 36px; height: 36px; display: grid; place-items: center; color: var(--muted); flex: none; border-radius: 999px; }
+.lt-chev .ic { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s; }
+.lt-det[open] > .lt-bar .lt-chev .ic { transform: rotate(-90deg); }
+.lt-bar:hover .lt-chev { background: var(--surface-2); color: var(--ink); }
+.lt-in { border-top: 1px solid var(--line); margin-top: 6px; padding: 10px 4px 6px; }
+.lt-h { display: flex; align-items: center; gap: 8px; }
+.lt-h h2 { font-size: 15px; font-weight: 700; margin: 0; }
+.lt-h .lt-addnota .ic { width: 15px; height: 15px; }
+@media (max-width: 560px) { .lt-bar { gap: 8px; } .lt-bt { font-size: 13.5px; flex: 1; } .lt-bar > .grow { display: none; } .lt-falei { padding: 0 4px; } .lt-chev { width: 32px; } .dg-mini { gap: 8px; } .lt-tag > .muted, .lt-rg { display: none; } .lt-tag .rg-tag { white-space: nowrap; } }
+
+/* ===== 2026.12.42 · Receita condicionada (modelo ReceitaCondicionada) ===== */
+.fc-tg { margin: 6px 0 4px; } .fc-tg small { font-weight: 400; }
+.fc-cond { border: 1.5px dashed #E8C98A; background: #FFFBF2; border-radius: 14px; padding: 12px 14px; margin: 6px 0 10px; }
+.fc-cond.fc-fim { font-size: 13.5px; border-style: solid; background: var(--surface-2); border-color: var(--line); }
+.fc-vl { display: flex; gap: 8px; align-items: center; } .fc-vl input { flex: 1; min-width: 0; } .fc-vl .segpick { flex: none; }
+.fc-calc { font-size: 12.5px; color: var(--muted); } .fc-calc b { color: var(--ink); }
+.fc-tag { display: inline-block; white-space: nowrap; font-size: 12px; font-weight: 700; color: #8A5A00; background: #FFF4DC; border-radius: 999px; padding: 3px 10px; }
+.fc-q { margin: 0 0 16px; }
+.fc-qh { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; } .fc-qh h2 { margin: 0 0 2px; }
+.fc-qt { margin-left: auto; text-align: right; } .fc-qt small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fc-qt b { display: block; font-family: var(--display); font-size: 24px; color: #5A2FD6; } .fc-qt em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.fc-tw { overflow-x: auto; }
+.fc-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.fc-t th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 800; }
+.fc-t td { padding: 10px; border-bottom: 1px solid #F3F0F8; vertical-align: middle; } .fc-t .r { text-align: right; font-variant-numeric: tabular-nums; }
+.fc-t td b { display: block; } .fc-t td small { display: block; font-size: 12px; } .fc-t .ldot { margin-right: 4px; }
+.fc-nm { text-align: left; color: var(--ink); } .fc-pv { margin-top: 3px; }
+.fc-ac { white-space: nowrap; text-align: right; } .fc-ac .btn + .btn { margin-left: 6px; }
+.fc-ok { background: #E8F6EE; color: #1E6B44; border-color: #BFE3CD; }
+@media (max-width: 720px) {
+  .fc-qt { margin-left: 0; text-align: left; }
+  .fc-t thead { display: none; } .fc-t, .fc-t tbody, .fc-t tr, .fc-t td { display: block; width: 100%; }
+  .fc-t tr { border: 1px solid var(--line); border-radius: 14px; padding: 6px 4px; margin-bottom: 10px; } .fc-t td { border: 0; padding: 5px 10px; }
+  .fc-t .r { text-align: left; } .fc-ac { text-align: left; white-space: normal; }
+  .fc-vl { flex-wrap: wrap; }
+}
+.fc-ct { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; font-size: 13.5px; background: #FFFBF2; border: 1px solid #F3E2C4; border-radius: 10px; padding: 8px 10px; }
+.fc-ct small { margin-left: auto; font-size: 12.5px; }
+/* 2026.12.42 · correção: lista de Potenciais estourava 7px no celular (tela do produto Zentis) */
+.pot-list { grid-template-columns: minmax(0, 1fr); } .pot-list li { min-width: 0; } .pot-list small { overflow-wrap: anywhere; }
 
 </style>
 
@@ -3470,7 +3506,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.41 · Central';
+window.DONNA_VERSAO = '2026.12.43 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4366,7 +4402,77 @@ App.ICONES = {
     if (!silent) Store.commit();
     return p;
   };
-  Fat.excluirProducao = id => { Store.removeWhere('recebiveis', r => r.producaoId === id, { silent: true }); Store.remove('producoes', id, { silent: true }); Store.commit(); };
+  Fat.excluirProducao = id => { const p0 = Store.get('producoes', id); if (p0) Fat.tirarLembreteCond(p0); Store.removeWhere('recebiveis', r => r.producaoId === id, { silent: true }); Store.remove('producoes', id, { silent: true }); Store.commit(); };
+
+  /* ---------- 2026.12.42 · Receita condicionada (bônus que depende de um evento; modelo ReceitaCondicionada) ----------
+     Fica na própria produção: producoes[].condicionado = { evento, modo: 'pct'|'valor', pct, valor, previsao (texto livre), revisarMeses,
+       revisarEm, lembreteId (atividade "Ver andamento"), contratoId, status: 'aguardando'|'aconteceu'|'cancelado', abertoEm,
+       aconteceuEm, recebivelId, valorReal, canceladoEm, motivo }.
+     Enquanto aguarda, não vira recebível: não entra no total do mês, nos 12 meses nem nas metas. "Aconteceu" cria um recebível
+     avulso normal (condDe = id da produção; sem producaoId, para o gerarRecebiveis não apagar). */
+  Fat.condValor = p => { const c = p && p.condicionado; if (!c) return 0; return c.modo === 'pct' ? Math.round((+p.valor || 0) * (+c.pct || 0)) / 100 : (+c.valor || 0); };
+  Fat.condStatus = p => (p && p.condicionado && p.condicionado.status) || 'aguardando';
+  Fat.condicionadas = (st = 'aguardando') => Store.all('producoes').filter(p => p.condicionado && Fat.condStatus(p) === st)
+    .sort((a, b) => String(a.condicionado.abertoEm || a.data).localeCompare(String(b.condicionado.abertoEm || b.data)));
+  Fat.condDoContrato = ctId => Store.all('producoes').filter(p => p.condicionado && p.condicionado.contratoId === ctId && Fat.condStatus(p) === 'aguardando');
+  Fat.addMeses = (d, n) => { const x = U.parse(d) || new Date(); const dia = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); x.setDate(Math.min(dia, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return U.iso(x); };
+  const respCond = () => (App.Ren && App.Ren.respRenovacao ? App.Ren.respRenovacao() : null) || (App.M && App.M.respAtivas ? App.M.respAtivas()[0] : null) || {};
+  const cliDaProd = p => p.cliente && App.Cli && App.Cli.porNome ? App.Cli.porNome(p.cliente) : null;
+  /* atividade "Ver andamento" na data de revisar (aparece no Painel em Para hoje) */
+  Fat.lembreteCond = p => { const c = p.condicionado; if (!c || !c.revisarEm || !App.M) return null; const cli = cliDaProd(p);
+    return App.M.criarAtividade({ titulo: 'Ver andamento · ' + (p.cliente || 'cliente') + ' · ' + Fat.linhaNome(p.linhaId) + ' · ' + (c.evento || 'bônus'), prazo: c.revisarEm, prioridade: 'media', categoria: 'Negócios',
+      responsabilidadeId: respCond().id || null, respIds: [], clienteId: cli ? cli.id : null, cliente: p.cliente || null,
+      descricao: 'Receita condicionada: ' + U.brlC(Fat.condValor(p)) + ' quando acontecer "' + (c.evento || 'o evento') + '".' + (c.previsao ? '\nPrevisão: ' + c.previsao : '') + '\nAconteceu? Em Receitas › "A receber quando acontecer", use "Aconteceu".' }, { semCommit: true });
+  };
+  const lembreteAberto = c => { const a = c && c.lembreteId ? Store.get('atividades', c.lembreteId) : null; return a && a.status !== 'concluida' ? a : null; };
+  Fat.tirarLembreteCond = p => { const a = lembreteAberto(p.condicionado); if (a) Store.remove('atividades', a.id, { silent: true }); };
+  /* liga ao contrato do cliente quando houver um só contrato ativo do produto com o nome da linha (ex.: linha "Zentis" → contrato Zentis) */
+  Fat.contratoDaProd = p => { const cli = cliDaProd(p); if (!cli || !App.Cli) return null; const ln = (App.M && App.M.norm ? App.M.norm : x => String(x || '').toLowerCase())(Fat.linhaNome(p.linhaId));
+    const cts = App.Cli.contratos({ clienteId: cli.id }).filter(ct => (ct.status || 'ativo') === 'ativo' && ln.includes((App.M && App.M.norm ? App.M.norm : x => String(x || '').toLowerCase())(App.Cli.produto(ct.produto).nome)));
+    return cts.length === 1 ? cts[0].id : null; };
+  /* grava (ou tira) o bônus de uma produção; cria/move o lembrete */
+  Fat.salvarCond = (prodId, c, { silent } = {}) => {
+    const p = Store.get('producoes', prodId); if (!p) return null; const ant = p.condicionado || null;
+    if (!c) { if (ant && Fat.condStatus(p) === 'aguardando') { Fat.tirarLembreteCond(p); Store.update('producoes', p.id, { condicionado: null }, { silent: true }); } if (!silent) Store.commit(); return null; }
+    const novo = { status: 'aguardando', abertoEm: U.today(), ...(ant || {}), ...c };
+    if (!novo.revisarMeses) novo.revisarMeses = 6;
+    if (!novo.revisarEm || (ant && ant.revisarMeses !== novo.revisarMeses && !c.revisarEm)) novo.revisarEm = Fat.addMeses(novo.abertoEm || U.today(), novo.revisarMeses);
+    if (novo.contratoId === undefined || novo.contratoId === null) novo.contratoId = Fat.contratoDaProd(p);
+    Store.update('producoes', p.id, { condicionado: novo }, { silent: true });
+    const p2 = Store.get('producoes', p.id), la = lembreteAberto(ant);
+    if (la && la.prazo !== novo.revisarEm) Store.update('atividades', la.id, { prazo: novo.revisarEm }, { silent: true });
+    if (!la && novo.status === 'aguardando') { const a = Fat.lembreteCond(p2); if (a) Store.update('producoes', p.id, { condicionado: { ...novo, lembreteId: a.id } }, { silent: true }); }
+    if (!silent) Store.commit(); return Store.get('producoes', p.id);
+  };
+  /* lembrete concluído e o evento ainda não aconteceu → próxima revisão (a cada N meses a partir de hoje) */
+  Fat.garantirCond = () => { let mudou = false;
+    Fat.condicionadas().forEach(p => { const c = p.condicionado; if (lembreteAberto(c)) return;
+      const prox = c.revisarEm && c.revisarEm > U.today() && !c.lembreteId ? c.revisarEm : Fat.addMeses(U.today(), c.revisarMeses || 6);
+      const a = Fat.lembreteCond({ ...p, condicionado: { ...c, revisarEm: prox } }); if (!a) return;
+      Store.update('producoes', p.id, { condicionado: { ...c, revisarEm: prox, lembreteId: a.id } }, { silent: true }); mudou = true; });
+    if (mudou) Store.commit(); };
+  const fotoCond = p => ({ cond: JSON.parse(JSON.stringify(p.condicionado || null)), lemb: lembreteAberto(p.condicionado) ? { ...lembreteAberto(p.condicionado) } : null });
+  Fat.aconteceu = (prodId, { valor, data }) => {
+    const p = Store.get('producoes', prodId); if (!p || !p.condicionado) return null; const foto = fotoCond(p), c = p.condicionado;
+    const r = Store.insert('recebiveis', { tipo: 'avulso', condDe: p.id, descricao: 'Bônus · ' + (c.evento || 'evento'), linhaId: p.linhaId, produtoId: p.produtoId, cliente: p.cliente || null,
+      previstoEm: data, previsto: +valor, status: 'previsto', demo: !!p.demo }, { silent: true });
+    const la = lembreteAberto(c); if (la) { Store.update('atividades', la.id, { status: 'concluida', concluidaEm: U.nowISO() }, { silent: true }); if (App.M) App.M.log(la.id, 'concluida', 'Concluída: o evento aconteceu (' + (c.evento || '') + ')'); }
+    Store.update('producoes', p.id, { condicionado: { ...c, status: 'aconteceu', aconteceuEm: U.today(), valorReal: +valor, recebivelId: r.id } }, { silent: true });
+    Store.commit(); return { r, foto };
+  };
+  Fat.naoVai = (prodId, motivo) => {
+    const p = Store.get('producoes', prodId); if (!p || !p.condicionado) return null; const foto = fotoCond(p);
+    Fat.tirarLembreteCond(p);
+    Store.update('producoes', p.id, { condicionado: { ...p.condicionado, status: 'cancelado', canceladoEm: U.today(), motivo: motivo || '' } }, { silent: true });
+    Store.commit(); return foto;
+  };
+  /* Desfazer de "Aconteceu" / "Não vai acontecer" */
+  Fat.desfazerCond = (prodId, foto) => {
+    const p = Store.get('producoes', prodId); if (!p) return; const c = p.condicionado || {};
+    if (c.recebivelId) Store.remove('recebiveis', c.recebivelId, { silent: true });
+    if (foto.lemb) { if (Store.get('atividades', foto.lemb.id)) Store.update('atividades', foto.lemb.id, { status: foto.lemb.status, concluidaEm: foto.lemb.concluidaEm || null }, { silent: true }); else Store.insert('atividades', foto.lemb, { silent: true }); }
+    Store.update('producoes', p.id, { condicionado: foto.cond }, { silent: true }); Store.commit();
+  };
   Fat.recebidosDaProducao = id => Store.where('recebiveis', r => r.producaoId === id && r.status === 'recebido').length;
 
   /* ---------- Recebíveis do mês (inclui recorrências ainda não confirmadas) ---------- */
@@ -4464,7 +4570,8 @@ App.ICONES = {
       { k: 'premio', l: 'Prêmio anual', t: 'brl', lista: true }, { k: 'inicio', l: 'Início da vigência', t: 'data' },
       { k: 'fimVigencia', l: 'Fim da vigência / renovação', t: 'data', lista: true }] },
     { id: 'zentis', nome: 'Zentis', cor: '#4F46C8', principal: 'valor', campos: [
-      { k: 'operacao', l: 'Produto / operação', t: 'texto', lista: true }, { k: 'valor', l: 'Valor', t: 'brl', lista: true },
+      { k: 'operacao', l: 'Produto / operação', t: 'texto', lista: true }, { k: 'valor', l: 'Valor (posição)', t: 'brl', lista: true },
+      { k: 'valorAplicado', l: 'Valor aplicado', t: 'brl', lista: true }, { k: 'rentabilidade', l: 'Rentabilidade (%)', t: 'num' }, /* 2026.12.43 */
       { k: 'data', l: 'Data', t: 'data', lista: true }, { k: 'vencimento', l: 'Vencimento', t: 'data' }] },
     { id: 'stonex', nome: 'StoneX', sub: 'Conta internacional', cor: '#1F6F8B', campos: [
       { k: 'valor', l: 'Valor em conta', t: 'usd', lista: true }, { k: 'dataPosicao', l: 'Posição em', t: 'data', lista: true },
@@ -4720,6 +4827,8 @@ App.ICONES = {
     if (pagas == null) return null; pagas = Math.min(pagas, prazo);
     return { pagas, prazo, pct: pagas / prazo * 100, estimado: est, txt: `${pagas} de ${prazo} parcelas (${Math.round(pagas / prazo * 100)}%)` };
   };
+  /* 2026.12.42: faixa do bônus condicionado ligado ao contrato (Receitas › "A receber quando acontecer"), no detalhe do produto */
+  C.faixaCond = ct => App.Fat && App.Fat.condDoContrato ? App.Fat.condDoContrato(ct.id).map(p => `<div class="fc-ct"><span class="fc-tag">Bônus</span><span><b>${U.brlC(App.Fat.condValor(p))}</b> quando acontecer: ${U.esc(p.condicionado.evento || 'evento')}</span>${p.condicionado.revisarEm ? `<small class="muted">revisar em ${U.fmtDate(p.condicionado.revisarEm)}</small>` : ''}</div>`).join('') : '';
   C.extras = ct => { if (ct.produto === 'consorcio') { const pc = C.parcelasConsorcio(ct); return pc ? [['Parcelas', pc.txt]] : []; } if (ct.produto !== 'ita') return []; const n = C.aportesITA(ct), out = [];
     if (n != null) out.push(['Aportes pagos', n + (ct.prazoAnos ? ' de ' + ct.prazoAnos : '') + (ct.contribuicao ? ' · US$ ' + (+ct.contribuicao * n).toLocaleString('pt-BR') + ' aportados' : '')]);
     const r = C.rentITA(ct);
@@ -5170,9 +5279,12 @@ App.ICONES = {
       add(pid, NOME_I[pid], ({ avenue: '#1B5E8C', ita: '#12A39A', stonex: '#5B7C99', dominion: '#3A4F7A' })[pid], iniU * cotIni, apU * cotHoje, hojeU * cotHoje, serieU, { usd: hojeU, usdIni: iniU, usdAp: apU }); });
     /* Previdência fora da XP e Zentis (R$) */
     P.PZ.forEach(pid => { const cts = C().contratos({ clienteId: cli.id, produto: pid }); if (!cts.length) return;
-      let ini = 0, hoje = 0; const serie = refs.map(() => 0);
-      cts.forEach(ct => { const pi = posCt(ct, refIni), ph = posCt(ct, ate); if (pi) ini += pi.v; if (ph) hoje += ph.v; refs.forEach((r, i) => { const p = posCt(ct, r); if (p) serie[i] += p.v; }); });
-      add(pid, pid === 'zentis' ? 'Zentis' : 'Previdência', PAL[pid] || '#4361EE', ini, ini ? 0 : hoje, hoje, serie); });
+      let ini = 0, hoje = 0, ap = 0; const serie = refs.map(() => 0);
+      /* 2026.12.43: dinheiro novo por contrato. Contrato sem posição no início do ano = novo; se tem "valor aplicado" (Zentis),
+         o dinheiro novo é esse valor e a diferença até a posição de hoje vira ganho (antes: a posição inteira contava como aporte) */
+      cts.forEach(ct => { const pi = posCt(ct, refIni), ph = posCt(ct, ate); if (pi) ini += pi.v; if (ph) hoje += ph.v; refs.forEach((r, i) => { const p = posCt(ct, r); if (p) serie[i] += p.v; });
+        if (!pi && ph) ap += +ct.valorAplicado > 0 ? +ct.valorAplicado : ph.v; });
+      add(pid, pid === 'zentis' ? 'Zentis' : 'Previdência', PAL[pid] || '#4361EE', ini, ap, hoje, serie); });
     /* a série termina em "hoje" */
     plats.forEach(p => { if (p.serie && p.serie.length) p.serie[p.serie.length - 1] = p.hoje; });
     const soma = k => plats.reduce((t, p) => t + p[k], 0);
@@ -6714,6 +6826,21 @@ App.ICONES = {
   const clientes = () => [...new Set([...Store.all('producoes').map(x => x.cliente), ...Store.all('atividades').map(x => x.cliente)].filter(Boolean))].sort();
   const num = v => v == null || v === '' ? '' : U.num(v);
 
+  /* ---------- 2026.12.42 · bônus condicionado (recebe quando um evento acontecer) ---------- */
+  const condHTML = v => { const c = v.condicionado || null, st = c ? (c.status || 'aguardando') : null;
+    if (c && st !== 'aguardando') return `<div class="fc-cond fc-fim"><span class="fc-tag">Bônus condicionado</span> <b>${U.esc(c.evento || '')}</b> · ${st === 'aconteceu' ? `aconteceu em ${U.fmtDate(c.aconteceuEm)} · ${U.brlC(c.valorReal)} virou recebimento` : `não vai acontecer${c.motivo ? ' · ' + U.esc(c.motivo) : ''}`}</div>`;
+    const modo = (c && c.modo) || 'pct';
+    return `<label class="neg-toggle sm fc-tg"><input type="checkbox" id="fcOn" ${c ? 'checked' : ''}><span class="tg"><i></i></span><span><b>Tem bônus condicionado</b> <small class="muted">recebe quando um evento acontecer (ex.: ágio futuro)</small></span></label>
+      <div class="fc-cond" id="fcBox"${c ? '' : ' hidden'}>
+        <label class="f full"><span>O que precisa acontecer</span><input id="fcEv" value="${U.esc((c && c.evento) || '')}" placeholder="Ex.: Encerramento do processo judicial"></label>
+        <div class="row2"><div class="f"><span>Valor</span><div class="fc-vl">${UI.segmented('fcModo', [{ id: 'pct', label: '% da produção' }, { id: 'valor', label: 'R$' }], modo)}<input id="fcNum" data-num inputmode="decimal" value="${c ? num(modo === 'pct' ? c.pct : c.valor) : ''}" placeholder="${modo === 'pct' ? 'Ex.: 14,22' : 'R$'}" aria-label="Valor do bônus"></div><small class="fc-calc" id="fcCalc"></small></div>
+          <label class="f"><span>Previsão (opcional)</span><input id="fcPrev" value="${U.esc((c && c.previsao) || '')}" placeholder="Ex.: 2 a 3 anos"></label></div>
+        <label class="f full"><span>Lembrar de revisar</span><select id="fcRev">${UI.options([3, 6, 12].map(n => ({ id: String(n), label: 'a cada ' + n + ' meses' })), String((c && c.revisarMeses) || 6))}</select></label>
+      </div>`; };
+  const condLer = (el, valorProd) => { const on = el.querySelector('#fcOn'); if (!on) return undefined; if (!on.checked) return null;
+    const modo = (el.querySelector('[name=fcModo]:checked') || {}).value || 'pct', n = U.parseNum ? U.parseNum(el.querySelector('#fcNum').value) : parseFloat(String(el.querySelector('#fcNum').value).replace(/\./g, '').replace(',', '.'));
+    return { evento: el.querySelector('#fcEv').value.trim(), modo, pct: modo === 'pct' ? n : null, valor: modo === 'valor' ? n : null, previsao: el.querySelector('#fcPrev').value.trim(), revisarMeses: +el.querySelector('#fcRev').value || 6 }; };
+
   /* ---------- Lançar produção (cliente a cliente) ---------- */
   F.producao = (id, preset = {}, opts = {}) => {
     const p = id ? Store.get('producoes', id) : null;
@@ -6747,6 +6874,7 @@ App.ICONES = {
           <label class="f" id="boxLiqU"><span>Última parcela (se diferente)</span><input name="liquidoUltima" data-num inputmode="decimal" value="${num(v.liquidoUltima)}" placeholder="Opcional"></label>
         </div>
         <div class="sched" id="prSched"></div>
+        ${condHTML(v)}
         <label class="f full"><span>Observações</span><input name="observacoes" value="${U.esc(v.observacoes || '')}" placeholder="Ex.: campanha de novembro"></label>
         ${jaRec ? `<p class="note">${U.plural(jaRec, 'parcela já foi recebida e não muda', 'parcelas já foram recebidas e não mudam')}. As demais são recalculadas.</p>` : ''}
         <p class="ferr" id="errPr" hidden></p></form>`,
@@ -6773,6 +6901,8 @@ App.ICONES = {
             if (r !== 'parcelado' && !liqManual) f.liquido.value = num(Math.round(tot * 100) / 100);
             if (r === 'parcelado' && !liqPManual) f.liquidoParcela.value = num(Math.round(tot / d1.parcelas * 100) / 100);
           }
+          const fb = el.querySelector('#fcBox'); if (fb) { fb.hidden = !el.querySelector('#fcOn').checked; const cc = condLer(el); const vv0 = cc ? (cc.modo === 'pct' ? (ler().valor || 0) * (cc.pct || 0) / 100 : cc.valor || 0) : 0;
+            el.querySelector('#fcCalc').innerHTML = cc && cc.modo === 'pct' ? (ler().valor ? `= <b>${U.brlC(Math.round(vv0 * 100) / 100)}</b> quando acontecer` : 'Informe o valor / aporte acima') : ''; }
           const d2 = ler(); if (r !== 'parcelado') { d2.liquidoParcela = null; d2.liquidoUltima = null; } else d2.liquido = null;
           const ds = Fat.datas(d2.data || U.today(), r, d2.parcelas, d2.grupo), vv = Fat.valores({ ...d2, regra: r });
           const tot = vv.liq.reduce((s, x) => s + x, 0);
@@ -6799,7 +6929,12 @@ App.ICONES = {
           if (d.bruto == null && d.liquido == null && d.liquidoParcela == null) { er.textContent = 'Informe o resultado bruto ou o líquido.'; er.hidden = false; return; }
           if (d.regra !== 'parcelado') { d.liquidoParcela = null; d.liquidoUltima = null; d.parcelas = null; d.grupo = null; } else d.liquido = null;
           if (preset.atividadeId && !p) d.atividadeId = preset.atividadeId;
-          Fat.salvarProducao(d, p ? p.id : null); api.close();
+          const cc = condLer(el); ['fcModo'].forEach(k => delete d[k]);
+          if (cc && !cc.evento) { er.textContent = 'Diga o que precisa acontecer para o bônus entrar.'; er.hidden = false; return; }
+          if (cc && !(cc.modo === 'pct' ? cc.pct > 0 && d.valor : cc.valor > 0)) { er.textContent = cc.modo === 'pct' ? 'Informe o % do bônus e o valor / aporte da produção.' : 'Informe o valor do bônus.'; er.hidden = false; return; }
+          const salvo = Fat.salvarProducao(d, p ? p.id : null, { silent: true });
+          if (cc !== undefined) Fat.salvarCond(salvo.id, cc, { silent: true });
+          Store.commit(); api.close();
           UI.toast(p ? 'Produção atualizada' : 'Produção lançada');
         };
         const del = el.querySelector('[data-del]');
@@ -7599,9 +7734,8 @@ App.ICONES = {
       ${nunca.length ? `<details class="rg-mais"${ligar.length ? '' : ' open'}><summary>Sem contato registrado · ${nunca.length}</summary><p class="muted small" style="margin:4px 0 6px">Use "Falei hoje" quando falar com cada um; a partir daí a régua de ${Rg.dias()} dias começa a contar.</p><ul class="rg-list rg-rola${nunca.length > MAX ? ' rg-rola-on' : ''}">${nunca.map(linha).join('')}</ul></details>` : ''}</section>`;
   };
   Rg.ligar = root => {
-    root.querySelectorAll('[data-rg-falei]').forEach(b => b.onclick = e => { e.stopPropagation(); Rg.falei(b.dataset.rgFalei); });
+    root.querySelectorAll('[data-rg-falei]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); Rg.falei(b.dataset.rgFalei); }); /* preventDefault: na ficha o botão fica dentro do <summary> (2026.12.41) */
     root.querySelectorAll('[data-rg-cli]').forEach(b => b.onclick = () => App.go('clientes', { cliente: b.dataset.rgCli }, { origem: true }));
-    root.querySelectorAll('.lt-bar button').forEach(b => b.addEventListener('click', e => e.preventDefault())); /* 2026.12.41: botões da barra não abrem/fecham a linha do tempo */
     const ld = root.querySelector('#ltd'); if (ld) ld.addEventListener('toggle', () => { try { localStorage.setItem('donna-lt', ld.open ? '1' : '0'); } catch (e) {} });
     root.querySelectorAll('[data-lt-atv]').forEach(b => b.onclick = () => App.Forms.detalhes(b.dataset.ltAtv));
     root.querySelectorAll('[data-lt-ag]').forEach(b => b.onclick = () => App.Agenda && App.Agenda.comoFoi(b.dataset.ltAg));
@@ -7652,15 +7786,18 @@ App.ICONES = {
   Rg.cartao = c => {
     const l = Rg.linhaTempo(c), MAX = 4, reg = C().ehCliente(c) && !c.saiu, sit = reg ? Rg.situacao(c) : null;
     let aberto = false; try { aberto = localStorage.getItem('donna-lt') === '1'; } catch (e) {}
-    /* 2026.12.41: barra fina (modelo "FichaDiagBarraFina" B): anel 5/6 + "Diagnóstico · contato há X dias" + Falei hoje + seta.
-       Saíram a data do diagnóstico e o "Próximo até"; o aviso de régua atrasada continua. "+ Nota" fica dentro da linha do tempo aberta. */
+    /* 2026.12.41 · "barra fina" (opção B da prancheta FichaDiagBarraFina): uma linha com anel 40px + "Diagnóstico" (abre a ficha de evolução),
+       "· contato há X dias", tag vermelha só se passou da régua, "Falei hoje" em link e a seta que abre/fecha a linha do tempo.
+       Sem a data do diagnóstico e sem o "Próximo até". "+ Nota" fica no cabeçalho "Linha do tempo (N)" da área aberta. */
     const dg = App.Diag && App.Diag.mini ? App.Diag.mini(c) : '';
-    const quando = !reg ? '' : sit.nunca ? 'sem contato registrado' : 'contato ' + (sit.desde === 0 ? 'hoje' : sit.desde === 1 ? 'ontem' : 'há ' + sit.desde + ' dias');
-    const atras = reg && !sit.nunca && sit.faltam < 0 ? `<span class="rg-tag atras">Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'} da régua</span>` : '';
-    const st = dg ? `${dg}${quando ? `<small>· ${quando}</small>` : ''}` : quando ? `<span>${quando.charAt(0).toUpperCase() + quando.slice(1)}</span>` : '<span>Contatos e atividades</span>';
+    const cto = !reg ? 'contatos e atividades' : sit.nunca ? 'nenhum contato registrado ainda' : 'contato ' + (sit.desde === 0 ? 'hoje' : sit.desde === 1 ? 'ontem' : 'há ' + sit.desde + ' dias');
+    const txt = dg ? `<span class="muted">· ${cto}</span>` : `<span>${cto.charAt(0).toUpperCase() + cto.slice(1)}</span>`;
+    const atras = reg && !sit.nunca && sit.faltam < 0;
+    const tag = atras ? `<span class="rg-tag atras" title="Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'} da régua · contato há ${sit.desde} dias">Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'}<span class="lt-rg"> da régua</span></span>` : '';
     return `<section class="card lt-card lt-fina${atras ? ' atras' : ''}"><details class="lt-det" id="ltd"${aberto ? ' open' : ''}>
-      <summary class="lt-bar" aria-label="Linha do tempo · ${l.length}"><div class="lt-st">${st}${atras}</div><button class="link lt-falei" data-rg-falei="${c.id}">Falei hoje</button>${App.UI.icon('seta')}</summary>
-      <div class="lt-corpo"><div class="lt-corpo-h"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.Notas ? `<button class="btn ghost sm lt-addnota" data-nt-nova-cli="${c.id}">${App.UI.icon('mais')}Nota</button>` : ''}</div>
+      <summary class="lt-bar" aria-label="Linha do tempo (${l.length})">${dg}<span class="lt-bt${tag ? ' lt-tag' : ''}">${txt}${tag}</span><span class="grow"></span>
+        <button class="link lt-falei" data-rg-falei="${c.id}">Falei hoje</button><span class="lt-chev">${App.UI.icon('seta')}</span></summary>
+      <div class="lt-in"><div class="lt-h"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.Notas ? `<button class="btn ghost sm lt-addnota" data-nt-nova-cli="${c.id}">${App.UI.icon('mais')}Nota</button>` : ''}</div>
         ${l.length ? `<ol class="lt-list">${l.slice(0, MAX).map(itemT).join('')}</ol>${l.length > MAX ? `<details class="lt-mais"><summary>Ver tudo · ${l.length}</summary><ol class="lt-list">${l.slice(MAX).map(itemT).join('')}</ol></details>` : ''}`
           : '<p class="muted small">Nada registrado ainda. Ao concluir uma atividade com este cliente, o que foi tratado aparece aqui.</p>'}</div></details></section>`;
   };
@@ -8883,7 +9020,9 @@ App.ICONES = {
     credito: { ids: [], re: /cr[ée]dito/i }
   };
   const fatIds = pid => { const f = FAT[pid]; if (!f) return new Set();
-    return new Set(Store.all('produtos').filter(p => f.ids.includes(p.id) || (f.re.test(p.nome || '') && !(f.nao && f.nao.test(p.nome || '')))).map(p => p.id).concat(f.ids)); };
+    /* 2026.12.43: também casa pelo nome da linha (a linha "Zentis" tem produtos como "ALOÉS") */
+    const ln = id => ((Store.get('linhas', id) || {}).nome || '');
+    return new Set(Store.all('produtos').filter(p => f.ids.includes(p.id) || ((f.re.test(p.nome || '') || f.re.test(ln(p.linhaId))) && !(f.nao && f.nao.test(p.nome || '')))).map(p => p.id).concat(f.ids)); };
   /* Receita do ano (recebido ou previsto com data no ano) e a receber (previsto de hoje em diante) */
   RP.receita = pid => {
     const ids = fatIds(pid), y = ano(), hoje = U.today(); let doAno = 0, aRec = 0, n = 0;
@@ -10263,6 +10402,45 @@ App.ICONES = {
   const navMes = (id, ym) => `<div class="mnav"><button class="icon-btn" data-nav="${id}" data-d="-1" aria-label="Mês anterior">${UI.icon('voltar')}</button><b>${Fat.nomeMes(ym, true)}</b><button class="icon-btn flip" data-nav="${id}" data-d="1" aria-label="Próximo mês">${UI.icon('voltar')}</button></div>`;
   const linhaFiltro = () => `<select id="fLinha" aria-label="Linha de negócio">${UI.options(Fat.linhas(true).map(l => ({ id: l.id, label: l.nome })), fLinha, { vazio: 'Todas as linhas' })}</select>`;
 
+  /* ---------- 2026.12.42 · A receber quando acontecer (receita condicionada) ---------- */
+  function condQuadro() {
+    const ls = Fat.condicionadas(); if (!ls.length) return '';
+    const tot = ls.reduce((s, p) => s + Fat.condValor(p), 0), hoje = U.today();
+    const desde = d => { if (!d) return ''; const m = Math.round((U.parse(hoje) - U.parse(d)) / (30.44 * 864e5)); return m < 1 ? 'este mês' : m < 12 ? 'há ' + U.plural(m, 'mês', 'meses') : 'há ' + (m / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' anos'; };
+    const base = p => { const c = p.condicionado; return c.modo === 'pct' ? (+c.pct || 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '% sobre ' + U.brlShort(+p.valor || 0) : 'valor fixo'; };
+    return `<section class="card fc-q"><div class="fc-qh"><div><h2>A receber quando acontecer</h2><p class="muted small">Receitas que dependem de um evento. Não entram no total do mês, nos 12 meses nem nas metas até acontecerem.</p></div>
+        <div class="fc-qt"><small>Em aberto</small><b>${U.brlC(tot)}</b><em>${U.plural(ls.length, 'receita condicionada', 'receitas condicionadas')}</em></div></div>
+      <div class="fc-tw"><table class="fc-t"><thead><tr><th>Cliente e produto</th><th>Quando entra</th><th class="r">Valor estimado</th><th>Aberto desde</th><th></th></tr></thead><tbody>
+      ${ls.map(p => { const c = p.condicionado; return `<tr><td data-l="Cliente"><button class="link fc-nm" data-prod="${p.id}"><b>${U.esc(p.cliente || '—')}</b></button><small class="muted">${ldot(p.linhaId)}${U.esc(Fat.linhaNome(p.linhaId))}${p.valor ? ' · ' + U.brlShort(+p.valor) : ''}${p.observacoes ? ' · ' + U.esc(String(p.observacoes).split('·')[1] || '').trim() : ''}</small></td>
+        <td data-l="Quando entra"><span class="fc-tag">${U.esc(c.evento || 'Evento')}</span>${c.previsao ? `<small class="muted fc-pv">previsão: ${U.esc(c.previsao)}</small>` : ''}</td>
+        <td class="r" data-l="Valor"><b>${U.brlC(Fat.condValor(p))}</b><small class="muted">${base(p)}</small></td>
+        <td data-l="Aberto"><b>${U.fmtDate(c.abertoEm || p.data)}</b><small class="muted">${desde(c.abertoEm || p.data)}${c.revisarEm ? ' · revisar em ' + U.fmtDate(c.revisarEm) : ''}</small></td>
+        <td class="fc-ac"><button class="btn sm fc-ok" data-fc-ok="${p.id}">Aconteceu</button><button class="btn ghost sm" data-fc-nao="${p.id}">Não vai acontecer</button></td></tr>`; }).join('')}
+      </tbody></table></div></section>`;
+  }
+  function condAconteceu(id, el) { const p = Store.get('producoes', id); if (!p) return;
+    UI.modal({ title: 'Aconteceu: ' + (p.condicionado.evento || 'evento'), size: 'sm',
+      body: `<form class="form" id="fFc"><p class="muted small">${U.esc(p.cliente || '')} · ${U.esc(Fat.linhaNome(p.linhaId))}</p>
+        <div class="row2"><label class="f"><span>Valor a receber</span><input name="valor" data-num inputmode="decimal" required value="${U.num(Fat.condValor(p))}"></label>
+        <label class="f"><span>Recebe em</span><input type="date" name="data" required value="${Fat.dia15(Fat.proximoPagamento())}"></label></div>
+        <p class="note">Vira um recebimento normal desse mês, que você marca como recebido quando entrar.</p><p class="ferr" id="errFc" hidden></p></form>`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fFc" type="submit">Confirmar</button>`,
+      onMount(m, api) { m.querySelector('#fFc').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target);
+        if (!(d.valor > 0) || !d.data) { const er = m.querySelector('#errFc'); er.textContent = 'Informe o valor e a data.'; er.hidden = false; return; }
+        const r = Fat.aconteceu(id, d); api.close(); V.render(el);
+        UI.toast('Bônus virou recebimento em ' + U.fmtDate(d.data), 'ok', { label: 'Desfazer', fn: () => { Fat.desfazerCond(id, r.foto); V.render(el); UI.toast('Desfeito'); } }); }; } });
+  }
+  function condNao(id, el) { const p = Store.get('producoes', id); if (!p) return;
+    UI.modal({ title: 'Não vai acontecer', size: 'sm',
+      body: `<form class="form" id="fFn"><p class="muted small">${U.esc(p.cliente || '')} · ${U.esc(p.condicionado.evento || '')} · ${U.brlC(Fat.condValor(p))}</p>
+        <label class="f full"><span>Motivo</span><input name="motivo" required placeholder="Ex.: processo perdido, cliente resgatou antes" autofocus></label><p class="ferr" id="errFn" hidden></p></form>`,
+      footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fFn" type="submit">Tirar da lista</button>`,
+      onMount(m, api) { m.querySelector('#fFn').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target);
+        if (!d.motivo) { const er = m.querySelector('#errFn'); er.textContent = 'Escreva o motivo.'; er.hidden = false; return; }
+        const foto = Fat.naoVai(id, d.motivo); api.close(); V.render(el);
+        UI.toast('Tirado de "A receber quando acontecer"', 'ok', { label: 'Desfazer', fn: () => { Fat.desfazerCond(id, foto); V.render(el); UI.toast('Desfeito'); } }); }; } });
+  }
+
   /* ---------- Resumo ---------- */
   function resumo() {
     const prox = Fat.proximoPagamento(), rp = Fat.resumoMes(prox), hoje = Fat.ymHoje();
@@ -10296,6 +10474,7 @@ App.ICONES = {
           <div class="kpi ${pend.length ? 'k-warn' : ''}"><span>Pendências</span><b>${pend.length}</b><em>${pend.length ? U.brlC(pendV) + ' previstos que não foram conferidos' : 'Nada atrasado'}</em></div>
         </div>
       </div>
+      ${condQuadro()}
       <div class="grid-main">
         <section class="card">
           <div class="card-h"><h2>Recebimentos de ${ano}</h2><div class="mnav"><button class="icon-btn" data-ano="-1" aria-label="Ano anterior">${UI.icon('voltar')}</button><b>${ano}</b><button class="icon-btn flip" data-ano="1" aria-label="Próximo ano">${UI.icon('voltar')}</button></div></div>
@@ -10379,6 +10558,7 @@ App.ICONES = {
   }
 
   V.render = el => {
+    if (Fat.garantirCond) try { Fat.garantirCond(); } catch (e) { console.error(e); } /* 2026.12.42: próxima revisão das receitas condicionadas */
     const corpo = { resumo, producao, recebimentos, recorrencias, linhas }[aba]();
     el.innerHTML = `<div class="page-h"><div><h1>Receitas</h1><p class="muted">O que você produziu, quando recebe e quanto já entrou.</p></div>${aba === 'resumo' ? `<button class="btn primary" id="novaProdTop">${UI.icon('mais')}Lançar produção</button>` : ''}</div>
       <nav class="tabs" role="tablist">${ABAS.map(([k, t]) => `<button role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join('')}</nav>${corpo}`;
@@ -10391,6 +10571,8 @@ App.ICONES = {
     const fl = q('#fLinha'); if (fl) fl.onchange = () => { fLinha = fl.value; V.render(el); };
     ['#novaProd', '#novaProd2', '#novaProdTop'].forEach(s => on(s, () => App.Forms.producao(null, mesProd && mesProd !== Fat.ymHoje() ? { data: mesProd + '-01' } : {})));
     el.querySelectorAll('[data-prod]').forEach(tr => tr.onclick = () => App.Forms.producao(tr.dataset.prod));
+    el.querySelectorAll('[data-fc-ok]').forEach(b => b.onclick = e => { e.stopPropagation(); condAconteceu(b.dataset.fcOk, el); });
+    el.querySelectorAll('[data-fc-nao]').forEach(b => b.onclick = e => { e.stopPropagation(); condNao(b.dataset.fcNao, el); });
     on('#novoAv', () => App.Forms.avulso(null, { previstoEm: Fat.dia15(mesRec || Fat.proximoPagamento()) }));
     on('#todos', async () => {
       const ym = mesRec || Fat.proximoPagamento(), ab = Fat.doMes(ym).filter(x => x.status !== 'recebido' && (!fLinha || x.linhaId === fLinha));
@@ -13705,13 +13887,13 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const d = l[0].d, k = D.conta(c, d);
     return `<button class="dg-bt" data-dg-abrir="${c.id}" aria-label="Abrir a ficha de evolução: ${k.f} de ${k.tot} recomendações feitas">${ring(k.f, k.tot, 52)}<span><b>Diagnóstico</b> <small>(${esc(curto(d.data))})</small></span><i aria-hidden="true">›</i></button>`;
   };
-  /* 2026.12.41: anel pequeno + "Diagnóstico" para a barra fina do contato */
+  /* 2026.12.41: anel de 40px + "Diagnóstico" para a barra fina do cartão do contato (sem a data) */
   D.mini = c => {
     const l = D.lista(c); if (!l.length) return '';
-    const d = l[0].d, k = D.conta(c, d);
+    const k = D.conta(c, l[0].d);
     return `<button class="dg-mini" data-dg-abrir="${c.id}" aria-label="Abrir a ficha de evolução: ${k.f} de ${k.tot} recomendações feitas">${ring(k.f, k.tot, 40)}<b>Diagnóstico</b></button>`;
   };
-  D.ligarFicha = (el, c) => el.querySelectorAll('[data-dg-abrir]').forEach(b => b.onclick = () => App.go('clientes', { evolucao: c.id }));
+  D.ligarFicha = (el, c) => el.querySelectorAll('[data-dg-abrir]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); App.go('clientes', { evolucao: c.id }); });
 
   /* ---------- tela ---------- */
   const st = {};
@@ -14840,7 +15022,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     UI.modal({
       title: p.nome + ' · ' + Cli.apelido(cli), size: 'md',
       body: `<div class="pd-list">${cts.map(ct => `<div class="ct-card${(ct.status || 'ativo') === 'encerrado' ? ' off' : ''}" style="--pc:${p.cor}"><div class="ct-h"><b>${U.esc(pid === 'eqseed' ? (ct.startup || 'Investimento') : pid === 're' ? (ct.tipo || 'Apólice') : pid === 'consorcio' ? '' : p.nome)}${pid === 'consorcio' ? (ct.administradora ? Cli.mk(ct.administradora, true) : 'Cota') : ''}</b>${(ct.status || 'ativo') === 'encerrado' ? '<span class="tag">Encerrado</span>' : ''}${ct.link ? `<a class="doc-link" href="${U.esc(ct.link)}" target="_blank" rel="noopener">${UI.icon('arquivo')}Documento</a>` : ''}<button class="icon-btn" data-ed="${ct.id}" title="Editar" aria-label="Editar">${UI.icon('editar')}</button></div>
-          <div class="ct-kv">${p.campos.filter(cp => cp.t !== 'url' && !(pid === 'eqseed' && cp.k === 'startup') && !(pid === 're' && cp.k === 'tipo')).map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${l === 'Rentabilidade' ? `<b style="color:${t[0] === '−' ? '#C2410C' : '#15803D'}">${U.esc(t)}</b>` : U.esc(t)}</span>`).join('')}</div>${pid === 'vida' ? vidaDet(ct) : ''}${ct.observacoes ? `<p class="muted small">${U.esc(ct.observacoes)}</p>` : ''}</div>`).join('')}</div>`,
+          <div class="ct-kv">${p.campos.filter(cp => cp.t !== 'url' && !(pid === 'eqseed' && cp.k === 'startup') && !(pid === 're' && cp.k === 'tipo')).map(cp => { const t = Cli.fmt(cp, ct[cp.k]); return t ? `<span><small>${U.esc(cp.l)}</small>${Cli.ehMarca(cp) ? Cli.mk(t, true) : U.esc(t)}</span>` : ''; }).join('')}${Cli.extras(ct).map(([l, t]) => `<span><small>${U.esc(l)}</small>${l === 'Rentabilidade' ? `<b style="color:${t[0] === '−' ? '#C2410C' : '#15803D'}">${U.esc(t)}</b>` : U.esc(t)}</span>`).join('')}</div>${Cli.faixaCond ? Cli.faixaCond(ct) : ''}${pid === 'vida' ? vidaDet(ct) : ''}${ct.observacoes ? `<p class="muted small">${U.esc(ct.observacoes)}</p>` : ''}</div>`).join('')}</div>`,
       footer: `<button class="btn ghost" data-close>Fechar</button><button class="btn primary" id="pdAdd">${UI.icon('mais')}Adicionar ${U.esc(p.nome)}</button>`,
       onMount(el, api) {
         el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { api.close(); App.Forms.contrato(b.dataset.ed); });
@@ -15146,6 +15328,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       try {
         const r = await Store.sincronizar();
         App.Fat.garantir();
+        try { App.Fat.garantirCond(); } catch (e) { console.error(e); } /* 2026.12.42 */
         try { App.Cli.ligarAtividadesSoltas(); } catch (e) { console.error(e); }
         if (r.vazio && !Store.config('inicializado')) C.boasVindas();
       } catch (e) {
