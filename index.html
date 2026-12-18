@@ -3395,6 +3395,22 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .cc-spd { margin-top: 6px; font-size: 12.5px; }
 @media (max-width: 560px) { .cc-spx { padding: 0 12px 10px; } .cc-bxl { flex-direction: column; } }
 
+/* ===== 2026.12.40 · Carteira completa: cabeçalho único (modelo Lote40) ===== */
+.cc-hero .xq-k { position: relative; }
+.cc-hero .cc-hin { display: inline; font-size: inherit; margin: 0; font-family: inherit; font-weight: 800; }
+.cc-hop { position: absolute; left: -7px; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; background: #3A2378; border: 1px solid rgba(255, 255, 255, .3); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; line-height: 1; z-index: 1; }
+.cc-hero .cc-hinf { background: transparent; border-style: dashed; }
+@media (max-width: 1100px) { .cc-hop { display: none; } }
+/* 2026.12.40 · ficha: diagnóstico no alto do cartão do contato e "+ Nota" na linha do tempo (modelo Lote40) */
+.dg-bt { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; margin: 0 0 12px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.dg-bt .dg-ring b { font-size: 14px; }
+.dg-bt span { flex: 1; min-width: 0; } .dg-bt span b { font-family: var(--display); font-size: 16px; } .dg-bt span small { font-size: 14px; color: var(--muted); }
+.dg-bt i { font-style: normal; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; }
+.dg-bt:hover span b { color: var(--accent); }
+.dg-bt:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.lt-addnota { margin-right: 4px; }
+.lt-det > .m360-sum .lt-addnota .ic, .lt-det[open] > .m360-sum .lt-addnota .ic { transform: none; width: 15px; height: 15px; }
+
 </style>
 
 <div class="app">
@@ -3437,7 +3453,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.39 · Central';
+window.DONNA_VERSAO = '2026.12.40 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -7620,8 +7636,10 @@ App.ICONES = {
     let aberto = false; try { aberto = localStorage.getItem('donna-lt') === '1'; } catch (e) {}
     const txt = !reg ? 'Contatos e atividades' : sit.nunca ? 'Nenhum contato registrado ainda' : `Último contato: <b>${U.fmtDate(sit.u.data)}</b> (${sit.desde === 0 ? 'hoje' : sit.desde === 1 ? 'ontem' : 'há ' + sit.desde + ' dias'})`;
     const tag = !reg || sit.nunca ? '' : sit.faltam < 0 ? `<span class="rg-tag atras">Passou ${-sit.faltam} ${-sit.faltam === 1 ? 'dia' : 'dias'} da régua</span>` : `<span class="rg-tag">Próximo até ${U.fmtDate(sit.prox)}</span>`;
-    return `<section class="card lt-card${reg && !sit.nunca && sit.faltam < 0 ? ' atras' : ''}"><div class="lt-top"><div class="lt-st"><span>${txt}</span>${tag}</div><button class="btn primary sm" data-rg-falei="${c.id}">${App.UI.icon('check')}Falei hoje</button></div>
-      <details class="lt-det" id="ltd"${aberto ? ' open' : ''}><summary class="m360-sum"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.UI.icon('seta')}</summary>
+    /* 2026.12.40: o diagnóstico (anel + "Diagnóstico (mês/ano)", abre a ficha de evolução) fica no alto deste cartão; "+ Nota" na barra da linha do tempo (notas já entram nela) */
+    const dg = App.Diag && App.Diag.botao ? App.Diag.botao(c) : '';
+    return `<section class="card lt-card${reg && !sit.nunca && sit.faltam < 0 ? ' atras' : ''}">${dg}<div class="lt-top"><div class="lt-st"><span>${txt}</span>${tag}</div><button class="btn primary sm" data-rg-falei="${c.id}">${App.UI.icon('check')}Falei hoje</button></div>
+      <details class="lt-det" id="ltd"${aberto ? ' open' : ''}><summary class="m360-sum"><h2>Linha do tempo</h2><span class="count">${l.length}</span><span class="grow"></span>${App.Notas ? `<button class="btn ghost sm lt-addnota" data-nt-nova-cli="${c.id}">${App.UI.icon('mais')}Nota</button>` : ''}${App.UI.icon('seta')}</summary>
         ${l.length ? `<ol class="lt-list">${l.slice(0, MAX).map(itemT).join('')}</ol>${l.length > MAX ? `<details class="lt-mais"><summary>Ver tudo · ${l.length}</summary><ol class="lt-list">${l.slice(MAX).map(itemT).join('')}</ol></details>` : ''}`
           : '<p class="muted small">Nada registrado ainda. Ao concluir uma atividade com este cliente, o que foi tratado aparece aqui.</p>'}</details></section>`;
   };
@@ -13472,10 +13490,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const itensRosca = cls.map(([k, v]) => ({ k, v, ...info(k) }));
     /* 2026.12.39: Brasil × exterior (faixa no topo e anel fino da rosca) e o cartão do S&P 500 que abre as plataformas */
     const vExt = its.filter(x => CC.INTL.includes(x.k)).reduce((s, x) => s + x.v, 0), vBr = tot - vExt;
-    const anel = vExt > 0 ? [{ v: vExt, cor: '#0F3F66', nome: 'Exterior e dólar' }, { v: vBr, cor: '#CFC8E3', nome: 'Brasil' }] : null;
+    const anel = vExt > 0 ? [{ v: vExt, cor: '#0F3F66', nome: 'Exterior e dólar' }, { v: vBr, cor: '#3F9B4F', nome: 'Brasil' }] : null;
     const rosca = i => App.XPV ? App.XPV.rosca(itensRosca, i, anel) : '';
-    const split = vExt > 0 ? `<div class="cc-bx" role="img" aria-label="No Brasil ${pctP(vBr, tot, 0)}, exposição internacional ${pctP(vExt, tot, 0)}"><i style="flex:${vBr.toFixed(0)};background:#CFC8E3"></i><i style="flex:${vExt.toFixed(0)};background:#0F3F66"></i></div>
-      <div class="cc-bxl"><span><em style="background:#CFC8E3"></em>No Brasil <b>${pctP(vBr, tot, 0)}</b> · ${esc(bs(vBr))}</span><span><em style="background:#0F3F66"></em>Exposição internacional <b>${pctP(vExt, tot, 0)}</b> · ${esc(bs(vExt))}</span></div>` : '';
+    const split = vExt > 0 ? `<div class="cc-bx" role="img" aria-label="No Brasil ${pctP(vBr, tot, 0)}, exposição internacional ${pctP(vExt, tot, 0)}"><i style="flex:${vBr.toFixed(0)};background:#3F9B4F"></i><i style="flex:${vExt.toFixed(0)};background:#0F3F66"></i></div>
+      <div class="cc-bxl"><span><em style="background:#3F9B4F"></em>No Brasil <b>${pctP(vBr, tot, 0)}</b> · ${esc(bs(vBr))}</span><span><em style="background:#0F3F66"></em>Exposição internacional <b>${pctP(vExt, tot, 0)}</b> · ${esc(bs(vExt))}</span></div>` : '';
     const subPlat = (p, xs) => { if (p === 'ita') return xs.map(x => String(x.nome).split(' · ')[0]).join(', ') + ' · plano S&P 500';
       if (xs.every(x => x.tipo === 'COE')) return U.plural(xs.length, 'COE', 'COEs') + ' Bolsa Americana · referência S&P 500';
       const nm = xs.map(x => { const [n, c] = String(x.nome).split(' · '); return c && c.length <= 5 ? c : n.replace(/\s*\((USD|BRL)\).*$/i, '').replace(/\s+ACC$/i, '').slice(0, 34); });
@@ -13522,15 +13540,12 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       <div class="page-h"><div><h1>Carteira completa · ${esc(C().apelido ? C().apelido(cli) || cli.nome : cli.nome)}</h1><p class="muted">Todas as plataformas juntas: ${esc(ano.plats.map(p => p.nome).join(', ') || '—')}${cotTxt}</p></div>
         <div class="page-act">${App.Apres ? `<button class="btn ghost" id="ccApr">${UI.icon('tela')}Apresentar</button>` : ''}</div></div>
       ${!ano.plats.length ? `<section class="card empty"><b>Sem posição em nenhuma plataforma.</b><p>Importe o XPerformance, o relatório do MB ou o PDF da Avenue, ou cadastre os produtos do cliente.</p></section>` : `
-      <section class="xq-hero"><div><small>Patrimônio total</small><b class="xq-big">${brl(ano.hoje)}</b><em>em ${U.plural(ano.plats.length, 'plataforma', 'plataformas')}</em></div>
-        <div class="xq-k"><small>Cresceu no ano</small><b class="${cresc >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(cresc)}</b><em>de ${bs(ano.ini)} para ${bs(ano.hoje)}</em></div>
-        <div class="xq-k"><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates em todas</em></div>
-        <div class="xq-k"><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(ano.ganho)}</b><em>${ano.rent != null ? '≈ ' + pct(ano.rent) + ' no ano · ' : ''}depois do IR</em></div>
-        <div class="xq-k"><small>Acima da inflação</small><b class="${(ano.real || 0) >= 0 ? 'xq-hup' : 'xq-hdn'}">${ano.real != null ? pct(ano.real) : '—'}</b><em>${ano.ipca != null ? 'carteira toda × IPCA ' + pct(ano.ipca) : 'sem IPCA do ano'}</em></div></section>
-      <section class="card xq-box"><h2>Como a carteira cresceu em ${ano.ano}</h2><p class="xq-sub">Começou o ano, entrou dinheiro novo, rendeu: plataforma por plataforma</p>
-        <div class="xq-eq cc-eq"><div><small>Começou o ano</small><b>${brl(ano.ini)}</b><em>posição de dezembro</em><span class="op">+</span></div><div><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates</em><span class="op">+</span></div>
-          <div><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-up' : 'xq-dn'}">${brlS(ano.ganho)}</b><em>depois do IR e do câmbio</em><span class="op">=</span></div>
-          <div class="hj"><small>Hoje</small><b>${brl(ano.hoje)}</b><em>${ano.ini > 0 ? `cresceu ${pct(cresc / ano.ini * 100, 0)} no ano` : 'começou do zero este ano'}${cresc > 0 && ano.ap > 0 ? ` · ${Math.round(Math.min(ano.ap / cresc, 1) * 100)}% disso foi dinheiro novo` : ''}</em></div></div>
+      <section class="xq-hero cc-hero"><div><small>Patrimônio total</small><b class="xq-big">${brl(ano.hoje)}</b><em>em ${U.plural(ano.plats.length, 'plataforma', 'plataformas')}${ano.ini > 0 || cresc ? ` · cresceu <b class="cc-hin ${cresc >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(cresc)}</b>${ano.ini > 0 ? ` (${pct(cresc / ano.ini * 100, 0)})` : ''} no ano` : ''}</em></div>
+        <div class="xq-k"><small>Começou o ano</small><b>${brl(ano.ini)}</b><em>${ano.ini > 0 ? 'posição de dezembro' : 'começou do zero este ano'}</em></div>
+        <div class="xq-k"><span class="cc-hop" aria-hidden="true">+</span><small>Dinheiro novo</small><b>${brlS(ano.ap)}</b><em>aportes − resgates${cresc > 0 && ano.ap > 0 ? ` · ${Math.round(Math.min(ano.ap / cresc, 1) * 100)}% do crescimento` : ''}</em></div>
+        <div class="xq-k"><span class="cc-hop" aria-hidden="true">+</span><small>Ganho</small><b class="${ano.ganho >= 0 ? 'xq-hup' : 'xq-hdn'}">${brlS(ano.ganho)}</b><em>${ano.rent != null ? '≈ ' + pct(ano.rent) + ' no ano · ' : ''}depois do IR e do câmbio</em></div>
+        <div class="xq-k cc-hinf"><small>Acima da inflação</small><b class="${(ano.real || 0) >= 0 ? 'xq-hup' : 'xq-hdn'}">${ano.real != null ? pct(ano.real) : '—'}</b><em>${ano.ipca != null ? 'carteira toda × IPCA ' + pct(ano.ipca) : 'sem IPCA do ano'}</em></div></section>
+      <section class="card xq-box"><h2>Como a carteira cresceu em ${ano.ano}</h2><p class="xq-sub">Mês a mês, plataforma por plataforma</p>
         <div class="cc-cw"><div class="xq-cols" id="ccCols">${colsHTML()}</div><div class="cc-tip" id="ccTip" hidden></div></div><div class="xq-lg2 cc-lg" id="ccLg">${legHTML()}</div>
         ${tabPlat}
         <p class="muted small cc-nota">Ganho = hoje − começou o ano − dinheiro novo. No exterior, inclui a variação do dólar; Eqseed fica pelo valor investido. "Acima da inflação" usa a rentabilidade aproximada da carteira toda.</p></section>
@@ -13662,6 +13677,12 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       <p>${k.f} de ${k.tot} recomendações feitas${k.a ? ' · ' + U.plural(k.a, 'em aberto', 'em aberto') : ' · nada em aberto'}</p>
       <div class="dg-chips">${chips.join('')}${resto > 0 ? `<span class="m">+${resto}</span>` : ''}</div></div>
       <button class="btn primary" data-dg-abrir="${c.id}">Abrir ficha de evolução ›</button></div></section>`;
+  };
+  /* 2026.12.40: versão enxuta para o alto do cartão do contato (o cartão grande saiu da ficha) */
+  D.botao = c => {
+    const l = D.lista(c); if (!l.length) return '';
+    const d = l[0].d, k = D.conta(c, d);
+    return `<button class="dg-bt" data-dg-abrir="${c.id}" aria-label="Abrir a ficha de evolução: ${k.f} de ${k.tot} recomendações feitas">${ring(k.f, k.tot, 52)}<span><b>Diagnóstico</b> <small>(${esc(curto(d.data))})</small></span><i aria-hidden="true">›</i></button>`;
   };
   D.ligarFicha = (el, c) => el.querySelectorAll('[data-dg-abrir]').forEach(b => b.onclick = () => App.go('clientes', { evolucao: c.id }));
 
@@ -13993,7 +14014,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       ${ls.length ? ls.slice(0, 5).map(n => `<button class="nt-fi" data-nt-ir="${n.id}"><b>${n.fixada ? '📌 ' : ''}${esc(titulo(n))}</b><small>${esc(quando(n.recebidoEm || n.criadoEm))}${n.fonte ? ' · ' + esc(n.fonte) : ''} · ${(n.temas || []).map(temaRot).join(', ')}</small></button>`).join('') + (ls.length > 5 ? `<button class="link sm" data-nt-ir="">Ver todas (${ls.length}) ›</button>` : '')
         : '<p class="muted small nt-fv">Nada anotado ainda. Use o botão de notas no canto ou "+ Nota".</p>'}</section>`; };
   N.ligarFicha = (el, c) => {
-    el.querySelectorAll('[data-nt-nova-cli]').forEach(b => b.onclick = () => N.abrir(c.id));
+    el.querySelectorAll('[data-nt-nova-cli]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); N.abrir(c.id); });
     el.querySelectorAll('[data-nt-ir]').forEach(b => b.onclick = () => App.go('clientes', b.dataset.ntIr ? { notas: 1, nota: b.dataset.ntIr } : { notas: 1 }));
   };
   N.eventos = c => N.doCliente(c.id).map(n => ({ em: n.recebidoEm || (n.criadoEm || '').slice(0, 10), ord: n.criadoEm || n.recebidoEm, tipo: 'nota', titulo: titulo(n), texto: (n.resumo || n.texto || '').slice(0, 280), rot: 'Nota', notaId: n.id }));
@@ -14933,8 +14954,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         </div>
       </section>
       ${App.Regua ? App.Regua.cartao(c) : ''}
-      ${App.Diag ? App.Diag.cartao(c) : ''}
-      ${App.Notas ? App.Notas.blocoFicha(c) : ''}
+      ${/* 2026.12.40: cartão Diagnósticos e bloco Notas saíram da ficha (diagnóstico no alto do cartão do contato; notas na linha do tempo) */ ''}
       ${App.Agenda ? App.Agenda.ficha(c) : ''}
       ${App.PatView ? App.PatView.ficha(c) : ''}
       ${c.observacoes ? `<p class="cl-obs">${U.esc(c.observacoes)}</p>` : ''}
