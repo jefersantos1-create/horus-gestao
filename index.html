@@ -3464,6 +3464,13 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 /* 2026.12.42 · correção: lista de Potenciais estourava 7px no celular (tela do produto Zentis) */
 .pot-list { grid-template-columns: minmax(0, 1fr); } .pot-list li { min-width: 0; } .pot-list small { overflow-wrap: anywhere; }
 
+/* ===== 2026.12.44 · ficha sem cartões de produto: o nome em "Onde está" abre a carteira (modelo FichaSemCartoes) ===== */
+.pf-go { display: inline-flex; align-items: center; background: none; border: 0; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; max-width: 100%; }
+.pf-go b, .pf-go { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .15s, color .15s; }
+.pf-go:hover, .pf-go:hover b { color: var(--accent); text-decoration-color: currentColor; }
+.pf-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.m360-a.s-comigo { cursor: pointer; }
+
 </style>
 
 <div class="app">
@@ -3506,7 +3513,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.43 · Central';
+window.DONNA_VERSAO = '2026.12.44 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -5001,7 +5008,7 @@ App.ICONES = {
     { id: 'mb', nome: 'MB', cor: '#0E9AA7' },
     { id: 'xp', nome: 'XP', cor: '#374151' },
     { id: 'eqseed', nome: 'Eqseed', cor: '#9A5CE6' },
-    { id: 'intl', nome: 'Exterior', sub: 'ITA · StoneX · Avenue · Dominion', cor: '#1B5E8C' },
+    { id: 'intl', nome: 'Internacional', sub: 'ITA · StoneX · Avenue · Dominion', cor: '#1B5E8C' },
     /* Parte 6 (24/11): Previdência e Zentis entram no total pelo valor do contrato (saldo / valor), com posHist mensal */
     { id: 'pz', nome: 'Previdência e Zentis', sub: 'saldo e valor dos contratos', cor: '#4361EE' }
   ];
@@ -11297,12 +11304,19 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
         <div class="pf-leg">${gs.map((g, i) => `<button class="pf-lg${i === 0 ? ' on' : ''}" data-pfg="${i}" style="--gc:${g.cor}"><span class="pf-lb"></span><span class="pf-lt"><b>${U.esc(g.nome)}</b><small>${g.nota ? U.esc(g.nota) : g.itens.length > 1 || (g.itens[0] && g.itens[0][0] !== g.nome) ? g.itens.sort((a, b) => b[1] - a[1]).map(([k, v]) => U.esc(curtoCls(k, g)) + ' ' + vS(v)).join(' · ') : ''}</small></span><span class="pf-lv"><b class="num">${vS(g.v)}</b><small class="num">${Math.round(g.v / tot * 100)}%</small></span></button>`).join('')}</div>
       </div></div>`;
   };
+  /* 2026.12.44: o nome de cada instituição abre a carteira (data-pb-go, tratado na ficha em clientes.js; os cartões de produto saíram).
+     Exterior → "Internacional"; "Previdência e Zentis" abre por produto (uma linha por produto quando há os dois). */
+  const nomeBt = (pid, html) => pid ? `<button class="pf-go" data-pb-go="${pid}">${html}</button>` : html;
   const ondeHTML = (x, P) => {
-    const mx = Math.max(...x.plats.map(p => p.v), 1);
+    const mx = Math.max(...x.plats.map(p => p.v), 1), pz = x.l && x.l.pz ? [['zentis', 'Zentis', x.l.pz.zen, '#38BDF8'], ['previdencia', 'Previdência', x.l.pz.prev, '#2F7FB5']].filter(d => +d[2] > 0) : [];
+    const sub = p => p.id === 'intl' ? (x.intlDet || []).map(d => ({ pid: d.pid, nome: d.nome, v: d.v, cor: d.cor, extra: usd(d.usd) })) : p.id === 'pz' ? pz.map(([pid, nome, v, cor]) => ({ pid, nome, v, cor })) : [];
+    const goDe = p => { const ss = sub(p); return ['xp', 'mb', 'eqseed'].includes(p.id) ? p.id : ss.length === 1 ? ss[0].pid : null; };
+    const nomeDe = p => p.id === 'pz' && pz.length === 1 ? pz[0][1] : p.nome;
     return `<div class="pf-bx"><div class="pf-bh"><h3>Onde está</h3><span class="muted small">${U.plural(x.plats.length, 'instituição', 'instituições')}</span></div>
-      <div class="pf-on">${x.plats.slice().sort((a, b) => b.v - a.v).map(p => `<div class="pf-oi"><div class="pf-or"><span><i style="background:${p.cor}"></i><b>${U.esc(p.nome)}</b>${p.id === 'intl' && x.usd ? ` <small class="muted">${usd(x.usd)}</small>` : ''}${p.repetido ? ` <small class="muted">posição de ${P.rotulo(p.refPos).toLowerCase()}</small>` : ''}</span><b class="num">${U.brlShort(p.v)}</b><small class="num muted">${pct(p.v, x.total)}</small></div>
+      <div class="pf-on">${x.plats.slice().sort((a, b) => b.v - a.v).map(p => { const ss = sub(p);
+        return `<div class="pf-oi"><div class="pf-or"><span>${nomeBt(goDe(p), `<i style="background:${p.cor}"></i><b>${U.esc(nomeDe(p))}</b>`)}${p.id === 'intl' && x.usd ? ` <small class="muted">${usd(x.usd)}</small>` : ''}${p.repetido ? ` <small class="muted">posição de ${P.rotulo(p.refPos).toLowerCase()}</small>` : ''}</span><b class="num">${U.brlShort(p.v)}</b><small class="num muted">${pct(p.v, x.total)}</small></div>
         <span class="pf-ot"><i style="width:${(p.v / mx * 100).toFixed(1)}%;background:${p.cor}"></i></span>
-        ${p.id === 'intl' && x.intlDet && x.intlDet.length ? `<div class="pf-os">${x.intlDet.map(d => `<div><span><i style="background:${d.cor}"></i>${U.esc(d.nome)} <small class="muted">· ${usd(d.usd)}</small></span><span class="num">${U.brlShort(d.v)}</span><small class="num muted">${pct(d.v, x.total)}</small></div>`).join('')}</div>` : ''}</div>`).join('')}</div></div>`;
+        ${ss.length > 1 || (p.id === 'intl' && ss.length) ? `<div class="pf-os">${ss.map(d => `<div><span>${nomeBt(d.pid, `<i style="background:${d.cor}"></i>${U.esc(d.nome)}`)}${d.extra ? ` <small class="muted">· ${d.extra}</small>` : ''}</span><span class="num">${U.brlShort(d.v)}</span><small class="num muted">${pct(d.v, x.total)}</small></div>`).join('')}</div>` : ''}</div>`; }).join('')}</div></div>`;
   };
   PV.ficha = cli => {
     const P = App.Pat, x = P.consolidado(cli);
@@ -15174,9 +15188,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       ${App.Acomp ? App.Acomp.card({ cliente: c }) : ''}
       ${mapaFicha(c)}
       ${App.FP ? App.FP.linhaFicha(c) : ''}
-      <div class="pblocks">${pids.map(pid => blocoHTML(bloco(pid, porProd[pid] || [], c, m), pid)).join('')}
-        ${falta.map(pid => `<button class="pblock ghost" style="--pc:${Cli.produto(pid).cor}" data-novo-ct="${pid}" data-cid="${c.id}"><span>${UI.icon('mais')}</span><b>${U.esc(Cli.produto(pid).nome)}</b><small>Ainda não tem · adicionar</small></button>`).join('')}
-      </div>`;
+      ${/* 2026.12.44: os cartões de produto (pblocks) saíram da ficha: seguros, consórcio e outros abrem pelo Mapa 360; investimentos pelo nome em "Onde está". Novo produto: botão "+ Produto" do topo. */ ''}`;
     el.querySelector('#clEd').onclick = () => App.Forms.cliente(c.id);
     if (App.Ren) App.Ren.ligar(el);
     el.querySelector('#clAts').onclick = () => atividadesModal(c, ats);
@@ -15189,7 +15201,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     if (App.Acomp) App.Acomp.ligar(el);
     if (App.Apres) App.Apres.ligar(el);
     if (App.FP) App.FP.ligar(el);
-    el.querySelectorAll('[data-m360]').forEach(b => b.onclick = () => editarArea(c, b.dataset.m360));
+    /* 2026.12.44: "Comigo" de produto que não é investimento abre o produto (o que o cartão abria); o resto abre a edição */
+    el.querySelectorAll('[data-m360]').forEach(b => b.onclick = () => { const mm = Cli.mapa(c, b.dataset.m360), inv = (App.Pat && App.Pat.INVEST) || [];
+      const pids = mm && mm.sit === 'comigo' && mm.cts && mm.cts.length ? [...new Set(mm.cts.map(x => x.produto))] : [];
+      if (pids.length && pids.every(pid => !inv.includes(pid))) detalheProduto(c, pids[0]); else editarArea(c, b.dataset.m360); });
     const md = el.querySelector('#m360d'); if (md) md.addEventListener('toggle', () => { try { localStorage.setItem('donna-m360', md.open ? '1' : '0'); } catch (e) {} });
     el.querySelectorAll('[data-pb-go]').forEach(b => b.onclick = () => {
       const pid = b.dataset.pbGo;
