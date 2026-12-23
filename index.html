@@ -3545,6 +3545,24 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
   .dp-t thead { display: none; } .dp-t, .dp-t tbody, .dp-t tr, .dp-t td { display: block; width: 100%; } .dp-t tr { border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 8px; } .dp-t td { border: 0; padding: 4px 8px; } .dp-t .r { text-align: left; }
   .dp-mes { order: 3; }
 }
+/* 2026.12.46 · Despesas: gastos de outras pessoas (modelo DespesasTerceiros) */
+.dp-ter { display: inline-block; font-size: 11.5px; font-weight: 700; background: #FFF4DC; color: #8A5A00; border-radius: 6px; padding: 1px 7px; margin-right: 5px; } .dp-ter.ok { background: #E8F6EE; color: #1E6B44; }
+.dp-tb { display: inline-block; font-size: 11.5px; font-weight: 800; background: #FFF4DC; color: #8A5A00; border-radius: 999px; padding: 1px 7px; margin-left: 2px; }
+.dp-qa [name=terPessoa] { flex: 1 1 170px; } .dp-qa [name=terMotivo] { flex: 1 1 170px; } .dp-qa [name=terMotivo][hidden] { display: none; }
+.dp-hter { background: none; border: 0; padding: 0; font: inherit; color: #FFD58A; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.dp-split { display: flex; gap: 8px; margin: 0 0 6px; } .dp-split > * { flex: 1; background: #F6F4FB; border-radius: 10px; padding: 7px 10px; text-align: left; border: 0; font: inherit; color: inherit; }
+.dp-split small { display: block; font-size: 11.5px; color: var(--muted); } .dp-split b { font-size: 15px; } .dp-split .dp-so { background: #FFFBF2; cursor: pointer; } .dp-split .dp-so:hover { background: #FFF4DC; }
+.dp-tertop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; } .dp-tertop small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.dp-tertop b { font-family: var(--display); font-size: 26px; color: #5A2FD6; }
+.dp-seg { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .dp-seg button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); padding: 7px 14px; cursor: pointer; } .dp-seg button.on { background: #1D1630; color: #fff; }
+.dp-pes { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+.dp-peh { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .dp-peh b { font-family: var(--display); font-size: 16px; display: block; } .dp-peh small { font-size: 12.5px; }
+.dp-av { width: 36px; height: 36px; border-radius: 50%; background: #F1ECFF; color: #5A2FD6; display: grid; place-items: center; font-weight: 800; flex: none; }
+.dp-pev { margin-left: auto; text-align: right; } .dp-pev small { display: block; font-size: 12px; } .dp-pev b { font-size: 20px; }
+.dp-pe .dp-ln { grid-template-columns: 46px minmax(0, 1fr) auto auto auto; } .dp-pef { display: flex; justify-content: flex-end; margin-top: 10px; }
+.dp-terf { border: 1.5px dashed #E8C98A; background: #FFFBF2; border-radius: 14px; padding: 10px 12px; margin-top: 4px; } .dp-terl { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.dp-chips { flex-wrap: wrap; } .dp-terx { margin-top: 10px; } .dp-terx[hidden], .dp-ternome[hidden] { display: none; }
+@media (max-width: 560px) { .dp-pes { grid-template-columns: 1fr; } .dp-seg { margin-left: 0; } .dp-pe .dp-ln { grid-template-columns: 42px minmax(0, 1fr) auto; } .dp-split { flex-wrap: wrap; } .dp-split > * { flex: 1 1 30%; } .dp-qa [name=terPessoa], .dp-qa [name=terMotivo] { flex: 1 1 100%; } }
 
 </style>
 
@@ -3589,7 +3607,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.45 · Central';
+window.DONNA_VERSAO = '2026.12.46 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4653,7 +4671,8 @@ App.ICONES = {
     const out = [];
     D.gastos().filter(g => g.forma === 'cartao' && g.cartaoId === ctId).forEach(g => {
       const n = Math.max(1, +g.parcelas || 1), y0 = D.faturaDe(ct, g.data), k = D.difYm(y0, venceYm);
-      if (k >= 0 && k < n) out.push({ origem: 'gasto', id: g.id, data: g.data, descricao: g.descricao, categoria: g.categoria, valor: Math.round((+g.valor || 0) / n * 100) / 100, parcela: n > 1 ? (k + 1) + '/' + n : '' });
+      if (k >= 0 && k < n) out.push({ origem: 'gasto', id: g.id, data: g.data, descricao: g.descricao, categoria: g.categoria, valor: Math.round((+g.valor || 0) / n * 100) / 100, parcela: n > 1 ? (k + 1) + '/' + n : '',
+        terceiro: g.terceiro && g.terceiro.pessoa ? { pessoa: g.terceiro.pessoa, motivo: g.terceiro.motivo || '', valor: Math.round(D.valorTerceiro(g) / n * 100) / 100, acertado: !!g.terceiro.acertadoEm } : null });
     });
     D.fixas().filter(f => f.forma === 'cartao' && f.cartaoId === ctId).forEach(f => {
       /* a conta fixa cai no cartão no dia dela; procura o mês da cobrança cuja fatura vence em venceYm */
@@ -4665,6 +4684,19 @@ App.ICONES = {
   D.totalFatura = (ctId, ym) => D.itensFatura(ctId, ym).reduce((s, x) => s + x.valor, 0);
 
   const ativa = (f, ym) => (!f.inicio || f.inicio <= ym) && (!f.fim || f.fim >= ym) && f.ativa !== false;
+
+  /* ---------- 2026.12.46 · gastos de outras pessoas (família) no seu cartão ----------
+     gasto.terceiro = { pessoa, motivo, valor (parte dela; vazio = o gasto todo), acertadoEm (data em que acertou com você) } */
+  D.valorTerceiro = g => g && g.terceiro && g.terceiro.pessoa ? Math.min(+g.valor || 0, +g.terceiro.valor > 0 ? +g.terceiro.valor : (+g.valor || 0)) : 0;
+  D.pessoas = () => [...new Set(D.gastos().filter(g => g.terceiro && g.terceiro.pessoa).map(g => String(g.terceiro.pessoa).trim()))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  D.deTerceiros = (aberto = true) => D.gastos().filter(g => g.terceiro && g.terceiro.pessoa && (aberto ? !g.terceiro.acertadoEm : !!g.terceiro.acertadoEm))
+    .sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  D.porPessoa = (aberto = true) => { const m = {}; D.deTerceiros(aberto).forEach(g => { const p = String(g.terceiro.pessoa).trim(); (m[p] = m[p] || { pessoa: p, itens: [], total: 0 }).itens.push(g); m[p].total += D.valorTerceiro(g); });
+    return Object.values(m).sort((a, b) => b.total - a.total); };
+  D.acertar = (ids, em) => { const ant = []; ids.forEach(id => { const g = Store.get('despesas', id); if (!g || !g.terceiro) return; ant.push({ id, t: { ...g.terceiro } }); Store.update('despesas', id, { terceiro: { ...g.terceiro, acertadoEm: em || U.today() } }, { silent: true }); }); Store.commit(); return ant; };
+  D.desfazerAcerto = ant => { (ant || []).forEach(a => Store.update('despesas', a.id, { terceiro: a.t }, { silent: true })); Store.commit(); };
+  /* parte de outras pessoas numa fatura */
+  D.terceirosFatura = (ctId, ym) => D.itensFatura(ctId, ym).reduce((s, x) => s + (x.terceiro ? x.terceiro.valor : 0), 0);
 
   /* ---------- pago ---------- */
   D.pagoRec = ref => all('pago').find(p => p.ref === ref);
@@ -4699,7 +4731,8 @@ App.ICONES = {
     const pago = cs.filter(x => x.pago).reduce((s, x) => s + x.valor, 0) + avista;
     const fixasNoCartao = D.cartoes().reduce((s, ct) => s + D.itensFatura(ct.id, ym).filter(i => i.origem === 'fixa').reduce((t, i) => t + i.valor, 0), 0);
     let entradas = 0; try { const t = App.Fat && App.Fat.totalMes ? App.Fat.totalMes(ym) : null; entradas = t ? (t.recebido || 0) + (t.aberto || 0) : 0; } catch (e) { entradas = 0; }
-    return { ym, contas: cs, fixas, fixasNoCartao, dividas, faturas, avista, total, pago, aPagar: total - pago, entradas, sobra: entradas - total,
+    const terceiros = D.cartoes().reduce((s, ct) => s + D.terceirosFatura(ct.id, ym), 0) + av.reduce((s, g) => s + D.valorTerceiro(g), 0);
+    return { ym, contas: cs, fixas, fixasNoCartao, dividas, faturas, avista, total, pago, aPagar: total - pago, entradas, sobra: entradas - total, terceiros,
       atrasadas: cs.filter(x => !x.pago && x.data < U.today() && !x.aberta).length, nFixas: cs.filter(x => x.origem === 'fixa').length, nFixasPagas: cs.filter(x => x.origem === 'fixa' && x.pago).length,
       nParcelas: cs.filter(x => x.origem === 'divida').length };
   };
@@ -10826,8 +10859,8 @@ App.ICONES = {
 (function (App) {
   const { U, UI, Store } = App;
   const V = { titulo: 'Despesas' };
-  const ABAS = [['mes', 'Mês'], ['cartoes', 'Cartões'], ['fixas', 'Contas fixas'], ['dividas', 'Dívidas'], ['cats', 'Categorias e limites']];
-  let aba = 'mes', ym = null, fatSel = {};
+  const ABAS = [['mes', 'Mês'], ['cartoes', 'Cartões'], ['terceiros', 'De outras pessoas'], ['fixas', 'Contas fixas'], ['dividas', 'Dívidas'], ['cats', 'Categorias e limites']];
+  let aba = 'mes', ym = null, fatSel = {}, terAberto = true;
   const D = () => App.Desp;
   const esc = U.esc, brl = v => U.brlC(v), brlR = v => U.brl(v);
   V.setParams = q => { if (q && q.aba) aba = q.aba; };
@@ -10837,6 +10870,7 @@ App.ICONES = {
   const catOpts = sel => D().categorias().map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
   const lerForma = v => String(v || '').startsWith('cartao:') ? { forma: 'cartao', cartaoId: v.slice(7) } : { forma: v || 'debito', cartaoId: null };
   const formaVal = x => x.forma === 'cartao' ? 'cartao:' + x.cartaoId : x.forma;
+  const terTag = t => t && t.pessoa ? `<span class="dp-ter${t.acertadoEm || t.acertado ? ' ok' : ''}">${esc(t.pessoa)}${t.motivo ? ' · ' + esc(t.motivo) : ''}</span>` : '';
   const dia = d => `<span class="dp-d">${+String(d).slice(8, 10)}<small>${D().mesCurto(D().ym(d)).split('/')[0]}</small></span>`;
 
   /* ---------- formulários ---------- */
@@ -10906,17 +10940,39 @@ App.ICONES = {
         <label class="f"><span>Data</span><input name="data" type="date" required value="${esc(g.data)}"></label></div>
         <label class="f full"><span>O que foi</span><input name="descricao" value="${esc(g.descricao || '')}"></label>
         <div class="row2"><label class="f"><span>Categoria</span><select name="categoria">${catOpts(g.categoria)}</select></label><label class="f"><span>Como pagou</span><select name="formaSel">${formasOpts(formaVal(g))}</select></label></div>
-        <label class="f full"><span>Parcelas (só no cartão)</span><input name="parcelas" type="number" min="1" max="48" value="${esc(g.parcelas || 1)}"></label><p class="ferr" id="eDg" hidden></p></form>`,
+        <label class="f full"><span>Parcelas (só no cartão)</span><input name="parcelas" type="number" min="1" max="48" value="${esc(g.parcelas || 1)}"></label>
+        ${terForm(g)}<p class="ferr" id="eDg" hidden></p></form>`,
       footer: `<button class="btn ghost danger" id="dgDel">Excluir</button><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fDg" type="submit">Salvar</button>`,
       onMount(m, api) {
         m.querySelector('#fDg').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target); Object.assign(d, lerForma(d.formaSel)); delete d.formaSel; d.parcelas = d.forma === 'cartao' ? Math.max(1, +d.parcelas || 1) : 1;
           if (!(d.valor > 0) || !d.data) { const er = m.querySelector('#eDg'); er.textContent = 'Informe o valor e a data.'; er.hidden = false; return; }
+          const t = terLer(m, g); if (t === false) { const er = m.querySelector('#eDg'); er.textContent = 'Escreva o nome da pessoa.'; er.hidden = false; return; }
+          ['terP', 'terNome', 'terMotivo', 'terValor'].forEach(k => delete d[k]); d.terceiro = t;
           D().salvar('gasto', d, id); api.close(); V.render(el); UI.toast('Gasto salvo', 'ok'); };
+        terLigar(m);
         m.querySelector('#dgDel').onclick = () => { const x = D().excluir(id); api.close(); V.render(el); UI.toast('Gasto excluído', 'ok', { label: 'Desfazer', fn: () => { D().restaurar(x); V.render(el); } }); };
       } });
   }
+  /* 2026.12.46 · "É de outra pessoa?" no formulário do gasto */
+  function terForm(g) { const t = g.terceiro || {}, ps = D().pessoas(), sel = t.pessoa || '';
+    return `<div class="dp-terf"><span class="dp-terl">É de outra pessoa?</span><div class="segpick dp-chips">
+      <label class="sp"><input type="radio" name="terP" value=""${!sel ? ' checked' : ''}><span>Não, é meu</span></label>
+      ${ps.map(p => `<label class="sp"><input type="radio" name="terP" value="${esc(p)}"${p === sel ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}
+      <label class="sp"><input type="radio" name="terP" value="__nova"><span>+ Outra pessoa</span></label></div>
+      <div class="dp-terx"${sel ? '' : ' hidden'}><label class="f full dp-ternome" hidden><span>Nome</span><input name="terNome" placeholder="Ex.: Mãe, Ana, Pedro"></label>
+      <div class="row2"><label class="f"><span>Para quê</span><input name="terMotivo" value="${esc(t.motivo || '')}" placeholder="Ex.: churrasco, remédio"></label>
+      <label class="f"><span>Quanto é dela/dele</span><input name="terValor" data-num inputmode="decimal" value="${t.valor ? U.num(t.valor) : ''}" placeholder="vazio = o gasto todo"></label></div>
+      ${t.acertadoEm ? `<p class="note">Acertou em ${U.fmtDate(t.acertadoEm)}.</p>` : ''}</div></div>`; }
+  function terLigar(m) { const x = m.querySelector('.dp-terx'), nm = m.querySelector('.dp-ternome');
+    m.querySelectorAll('[name=terP]').forEach(r => r.onchange = () => { const v = (m.querySelector('[name=terP]:checked') || {}).value || ''; x.hidden = !v; nm.hidden = v !== '__nova'; if (v === '__nova') nm.querySelector('input').focus(); }); }
+  function terLer(m, g) { const v = (m.querySelector('[name=terP]:checked') || {}).value || ''; if (!v) return null;
+    const pessoa = v === '__nova' ? (m.querySelector('[name=terNome]').value || '').trim() : v; if (!pessoa) return false;
+    const ant = g && g.terceiro && g.terceiro.pessoa === pessoa ? g.terceiro : {};
+    return { pessoa, motivo: (m.querySelector('[name=terMotivo]').value || '').trim(), valor: U.parseNum(m.querySelector('[name=terValor]').value) || null, acertadoEm: ant.acertadoEm || null }; }
+
   /* onde cai: texto do aviso depois de lançar */
-  const ondeCai = g => { if (g.forma !== 'cartao') return 'Conta em ' + D().mesCurto(D().ym(g.data)) + ' (' + D().nomeForma(g) + ')';
+  const ondeCai = g => { const de = g.terceiro && g.terceiro.pessoa ? ' · de ' + g.terceiro.pessoa : ''; return ondeCai0(g) + de; };
+  const ondeCai0 = g => { if (g.forma !== 'cartao') return 'Conta em ' + D().mesCurto(D().ym(g.data)) + ' (' + D().nomeForma(g) + ')';
     const ct = D().cartao(g.cartaoId), v = D().faturaDe(ct, g.data); return 'Entra na fatura ' + ct.nome + ' de ' + D().mesCurto(v) + ' (vence ' + U.fmtDate(D().diaNoMes(v, ct.vence)) + ')' + (+g.parcelas > 1 ? ' · ' + g.parcelas + 'x de ' + brl(g.valor / g.parcelas) : ''); };
 
   /* ---------- partes da aba Mês ---------- */
@@ -10925,7 +10981,7 @@ App.ICONES = {
         ${r.entradas ? `<b class="dp-big ${r.sobra >= 0 ? 'up' : 'dn'}">${r.sobra >= 0 ? '+' : '−'}${brlR(Math.abs(r.sobra))}</b><em>entram ${brlR(r.entradas)} (Receitas) · saem ${brlR(r.total)}</em>` : `<b class="dp-big">${brlR(r.total)}</b><em>sem entradas previstas em Receitas para este mês</em>`}
         <span class="dp-pb" role="img" aria-label="${brlR(r.pago)} pagos de ${brlR(r.total)}"><i style="width:${r.total ? (r.pago / r.total * 100).toFixed(1) : 0}%"></i></span><em>${brlR(r.pago)} já pagos · ${brlR(r.aPagar)} a pagar</em></div>
       <button class="dp-k dp-prox" data-dp-ym="${prox.ym}"><small>${esc(D().mesNome(prox.ym).split(' ')[0])} · já comprometido</small><b>${brlR(prox.total)}</b><em>faturas ${brlR(prox.faturas)} · fixas ${brlR(prox.fixas)} · parcelas ${brlR(prox.dividas)}</em></button>
-      <div class="dp-k"><small>Faturas dos cartões</small><b>${brlR(r.faturas)}</b><em>${D().cartoes().length ? U.plural(r.contas.filter(c => c.origem === 'fatura').length, 'fatura', 'faturas') + ' vencem no mês' : 'nenhum cartão cadastrado'}</em></div>
+      <div class="dp-k"><small>Faturas dos cartões</small><b>${brlR(r.faturas)}</b><em>${D().cartoes().length ? U.plural(r.contas.filter(c => c.origem === 'fatura').length, 'fatura', 'faturas') + ' vencem no mês' : 'nenhum cartão cadastrado'}${r.terceiros ? ` · <button class="dp-hter" data-aba="terceiros">${brlR(r.terceiros)} de outras pessoas</button>` : ''}</em></div>
       <div class="dp-k"><small>Fixas e dívidas</small><b>${brlR(r.fixas + r.dividas)}</b><em>${U.plural(r.nFixas, 'conta', 'contas')} · ${U.plural(r.nParcelas, 'parcela', 'parcelas')}${r.fixasNoCartao ? ' · +' + brlR(r.fixasNoCartao) + ' no cartão' : ''}</em></div>
       <div class="dp-k"><small>À vista (débito, Pix)</small><b>${brlR(r.avista)}</b><em>já saíram da conta</em></div></section>`;
   const contasHTML = r => { const cs = r.contas; if (!cs.length) return '<p class="muted small">Nenhuma conta neste mês. Cadastre suas contas fixas, dívidas e cartões.</p>';
@@ -10936,8 +10992,10 @@ App.ICONES = {
     return `<form class="dp-qa" id="dpQa"><input name="valor" data-num inputmode="decimal" placeholder="R$ 0,00" aria-label="Valor" required><input name="descricao" placeholder="O que foi?" aria-label="O que foi">
       <select name="categoria" aria-label="Categoria">${catOpts('Mercado')}</select><select name="formaSel" aria-label="Como pagou">${formasOpts(temCt ? 'cartao:' + D().cartoes()[0].id : 'debito')}</select>
       <input name="parcelas" type="number" min="1" max="48" value="1" aria-label="Parcelas" title="Parcelas (cartão)" class="dp-parc"><input name="data" type="date" value="${U.today()}" aria-label="Data">
+      <input name="terPessoa" list="dpPessoas" placeholder="De quem? (vazio = meu)" aria-label="De outra pessoa" class="dp-qter"><input name="terMotivo" placeholder="Para quê? (churrasco…)" aria-label="Para quê" class="dp-qmot" hidden>
+      <datalist id="dpPessoas">${D().pessoas().map(p => `<option value="${esc(p)}">`).join('')}</datalist>
       <button class="btn primary sm" type="submit">${UI.icon('mais')}Lançar</button></form><p class="ferr" id="dpQaErr" hidden></p>`; };
-  const gastosHTML = (lista, max) => !lista.length ? '<p class="muted small dp-vazio">Nenhum gasto lançado neste mês.</p>' : lista.slice(0, max).map(g => `<div class="dp-ln">${dia(g.data)}<span class="dp-tx"><b>${esc(g.descricao || g.categoria)}</b><small>${esc(g.categoria || 'Outros')} · ${esc(D().nomeForma(g))}${+g.parcelas > 1 ? ' · ' + g.parcelas + 'x de ' + brl(g.valor / g.parcelas) : ''}</small></span><span class="dp-v">${brl(g.valor)}</span><button class="btn ghost sm dp-ed" data-dp-gasto="${g.id}" aria-label="Editar gasto">${UI.icon('editar')}</button></div>`).join('')
+  const gastosHTML = (lista, max) => !lista.length ? '<p class="muted small dp-vazio">Nenhum gasto lançado neste mês.</p>' : lista.slice(0, max).map(g => `<div class="dp-ln">${dia(g.data)}<span class="dp-tx"><b>${esc(g.descricao || g.categoria)}</b><small>${terTag(g.terceiro)}${esc(g.categoria || 'Outros')} · ${esc(D().nomeForma(g))}${+g.parcelas > 1 ? ' · ' + g.parcelas + 'x de ' + brl(g.valor / g.parcelas) : ''}</small></span><span class="dp-v">${brl(g.valor)}</span><button class="btn ghost sm dp-ed" data-dp-gasto="${g.id}" aria-label="Editar gasto">${UI.icon('editar')}</button></div>`).join('')
     + (lista.length > max ? `<button class="link dp-mais" data-dp-mais>Ver todos (${lista.length})</button>` : '');
   const catHTML = r => { const cs = D().porCategoria(r.ym); if (!cs.length) return '<p class="muted small">Sem gastos neste mês.</p>';
     return cs.map(c => { const p = c.limite ? c.v / c.limite * 100 : 0, over = c.limite && c.v > c.limite;
@@ -10967,7 +11025,20 @@ App.ICONES = {
       const estado = sel < aberta ? (pago ? 'paga' : 'fechada') : sel === aberta ? 'aberta' : 'futura';
       return `<section class="card dp-box dp-ct"><div class="dp-bh"><i class="dp-dot" style="background:${esc(ct.cor || '#6E3FF0')}"></i><h2>${esc(ct.nome)}</h2><span class="muted small">fecha dia ${ct.fecha} · vence dia ${ct.vence}${ct.limite ? ' · limite ' + brlR(ct.limite) : ''}</span><button class="btn ghost sm dp-r" data-dp-ct="${ct.id}" aria-label="Editar cartão">${UI.icon('editar')}</button></div>
         <div class="dp-fnav"><button class="btn ghost sm" data-dp-fn="${ct.id}" data-d="-1" aria-label="Fatura anterior">‹</button><div><small>Fatura de ${esc(D().mesNome(sel).toLowerCase())} · <span class="dp-est ${estado}">${estado}</span></small><b>${brl(tot)}</b><em>${estado === 'aberta' ? 'fecha em ' + U.fmtDate(D().fechamento(ct, sel)) + ' · ' : ''}vence em ${U.fmtDate(D().diaNoMes(sel, ct.vence))}${ct.limite && estado === 'aberta' ? ' · usa ' + Math.round(tot / ct.limite * 100) + '% do limite' : ''}</em></div><button class="btn ghost sm" data-dp-fn="${ct.id}" data-d="1" aria-label="Próxima fatura">›</button></div>
-        ${it.length ? it.map(x => `<div class="dp-ln">${dia(x.data)}<span class="dp-tx"><b>${esc(x.descricao || x.categoria)}</b><small>${esc(x.categoria || 'Outros')}${x.parcela ? ' · parcela ' + x.parcela : ''}${x.origem === 'fixa' ? ' · conta fixa' : ''}</small></span><span class="dp-v">${brl(x.valor)}</span>${x.origem === 'gasto' ? `<button class="btn ghost sm dp-ed" data-dp-gasto="${x.id}" aria-label="Editar gasto">${UI.icon('editar')}</button>` : `<button class="btn ghost sm dp-ed" data-dp-fixa="${x.id}" aria-label="Editar conta fixa">${UI.icon('editar')}</button>`}</div>`).join('') : '<p class="muted small dp-vazio">Nada nesta fatura.</p>'}</section>`; }).join('')}</div>`;
+        ${(() => { const ter = it.reduce((s2, x) => s2 + (x.terceiro ? x.terceiro.valor : 0), 0); return ter ? `<div class="dp-split"><div><small>Total</small><b>${brl(tot)}</b></div><button class="dp-so" data-aba="terceiros"><small>De outras pessoas</small><b>${brl(ter)}</b></button><div><small>Seu de fato</small><b>${brl(tot - ter)}</b></div></div>` : ''; })()}
+        ${it.length ? it.map(x => `<div class="dp-ln">${dia(x.data)}<span class="dp-tx"><b>${esc(x.descricao || x.categoria)}</b><small>${terTag(x.terceiro)}${esc(x.categoria || 'Outros')}${x.parcela ? ' · parcela ' + x.parcela : ''}${x.origem === 'fixa' ? ' · conta fixa' : ''}</small></span><span class="dp-v">${brl(x.valor)}</span>${x.origem === 'gasto' ? `<button class="btn ghost sm dp-ed" data-dp-gasto="${x.id}" aria-label="Editar gasto">${UI.icon('editar')}</button>` : `<button class="btn ghost sm dp-ed" data-dp-fixa="${x.id}" aria-label="Editar conta fixa">${UI.icon('editar')}</button>`}</div>`).join('') : '<p class="muted small dp-vazio">Nada nesta fatura.</p>'}</section>`; }).join('')}</div>`;
+  }
+  function abaTerceiros() {
+    const ps = D().porPessoa(terAberto), tot = ps.reduce((s2, p) => s2 + p.total, 0), n = ps.reduce((s2, p) => s2 + p.itens.length, 0);
+    const antigo = ps.flatMap(p => p.itens).map(g => g.data).sort()[0];
+    const det = g => { const ct = g.forma === 'cartao' ? D().cartao(g.cartaoId) : null; return [g.descricao, D().nomeForma(g) + (+g.parcelas > 1 ? ' ' + g.parcelas + 'x' : ''), ct ? 'fatura ' + D().mesCurto(D().faturaDe(ct, g.data)) : ''].filter(Boolean).join(' · '); };
+    return `<section class="card dp-box dp-tertop"><span><small>${terAberto ? 'Para receber da família' : 'Já acertado'}</small><b>${brl(tot)}</b></span><span class="muted small">${n ? U.plural(n, 'gasto', 'gastos') + ' · ' + U.plural(ps.length, 'pessoa', 'pessoas') + (terAberto && antigo ? ' · o mais antigo de ' + U.fmtDate(antigo) : '') : ''}</span>
+        <span class="dp-seg"><button class="${terAberto ? 'on' : ''}" data-ter="1">Em aberto</button><button class="${terAberto ? '' : 'on'}" data-ter="0">Acertados</button></span></section>
+      ${ps.length ? `<div class="dp-pes">${ps.map(p => `<section class="card dp-box dp-pe"><div class="dp-peh"><span class="dp-av">${esc(p.pessoa.slice(0, 1).toUpperCase())}</span><span><b>${esc(p.pessoa)}</b><small class="muted">${U.plural(p.itens.length, terAberto ? 'gasto em aberto' : 'gasto acertado', terAberto ? 'gastos em aberto' : 'gastos acertados')}</small></span><span class="dp-pev"><small class="muted">${terAberto ? 'te deve' : 'acertou'}</small><b>${brl(p.total)}</b></span></div>
+        ${p.itens.map(g => `<div class="dp-ln">${dia(g.data)}<span class="dp-tx"><b>${g.terceiro.motivo ? `<span class="dp-ter">${esc(g.terceiro.motivo)}</span>` : esc(g.descricao || g.categoria)}</b><small>${esc(det(g))}${D().valorTerceiro(g) < (+g.valor || 0) ? ' · do total de ' + brl(g.valor) : ''}${!terAberto && g.terceiro.acertadoEm ? ' · acertou em ' + U.fmtDate(g.terceiro.acertadoEm) : ''}</small></span><span class="dp-v">${brl(D().valorTerceiro(g))}</span>
+          ${terAberto ? `<button class="btn sm dp-ok" data-ter-ok="${g.id}">Recebi</button>` : `<button class="btn ghost sm" data-ter-volta="${g.id}">Reabrir</button>`}<button class="btn ghost sm dp-ed" data-dp-gasto="${g.id}" aria-label="Editar gasto">${UI.icon('editar')}</button></div>`).join('')}
+        ${terAberto && p.itens.length > 1 ? `<div class="dp-pef"><button class="btn sm" data-ter-tudo="${esc(p.pessoa)}">Acertou tudo · ${brl(p.total)}</button></div>` : ''}</section>`).join('')}</div>`
+        : `<section class="card dp-box dp-empty"><h2>${terAberto ? 'Ninguém te deve nada' : 'Nada acertado ainda'}</h2><p class="muted">Ao lançar ou editar um gasto, diga de quem é e para quê. Ele aparece aqui até a pessoa acertar com você.</p></section>`}`;
   }
   function abaFixas() {
     const fs = D().fixas().sort((a, b) => (+a.dia || 0) - (+b.dia || 0)), ativas = fs.filter(f => f.ativa !== false && (!f.fim || f.fim >= D().hojeYm()));
@@ -10991,11 +11062,11 @@ App.ICONES = {
   V.render = el => {
     if (!App.Desp) { el.innerHTML = '<p>Despesas indisponível.</p>'; return; }
     ym = ym || D().hojeYm();
-    const corpo = aba === 'cartoes' ? abaCartoes() : aba === 'fixas' ? abaFixas() : aba === 'dividas' ? abaDividas() : aba === 'cats' ? abaCats() : abaMes();
+    const corpo = aba === 'cartoes' ? abaCartoes() : aba === 'terceiros' ? abaTerceiros() : aba === 'fixas' ? abaFixas() : aba === 'dividas' ? abaDividas() : aba === 'cats' ? abaCats() : abaMes();
     el.innerHTML = `<div class="page-h dp-ph"><div><h1>Despesas</h1><p class="muted">Contas fixas, dívidas, cartões e gastos do dia a dia, mês a mês.</p></div>
         ${aba === 'mes' || aba === 'cats' ? `<div class="dp-mes"><button class="btn ghost sm" data-dp-m="-1" aria-label="Mês anterior">‹</button><b>${esc(D().mesNome(ym))}</b><button class="btn ghost sm" data-dp-m="1" aria-label="Próximo mês">›</button>${ym !== D().hojeYm() ? '<button class="link" data-dp-m="0">hoje</button>' : ''}</div>` : ''}
         <div class="dp-acts">${aba === 'cartoes' ? `<button class="btn primary" data-dp-act="cartao">${UI.icon('mais')}Novo cartão</button>` : ''}</div></div>
-      <nav class="tabs" role="tablist">${ABAS.map(([k, t]) => `<button role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join('')}</nav>${corpo}`;
+      <nav class="tabs" role="tablist">${ABAS.map(([k, t]) => `<button role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}${k === 'terceiros' && D().deTerceiros().length ? ` <span class="dp-tb">${D().deTerceiros().length}</span>` : ''}</button>`).join('')}</nav>${corpo}`;
 
     const q = s => el.querySelector(s);
     el.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; V.render(el); });
@@ -11013,12 +11084,18 @@ App.ICONES = {
     const mais = q('[data-dp-mais]'); if (mais) mais.onclick = () => { q('#dpGs').innerHTML = gastosHTML(D().gastosDoMes(ym), 999); q('#dpGs').querySelectorAll('[data-dp-gasto]').forEach(b => b.onclick = () => fGasto(b.dataset.dpGasto, el)); };
     const qa = q('#dpQa');
     if (qa) { const parc = qa.querySelector('.dp-parc'), fs = qa.querySelector('[name=formaSel]'); const tg = () => { parc.hidden = !String(fs.value).startsWith('cartao:'); }; fs.onchange = tg; tg();
+      const tp = qa.querySelector('[name=terPessoa]'), tm = qa.querySelector('[name=terMotivo]'); tp.oninput = () => { tm.hidden = !tp.value.trim(); };
       qa.onsubmit = e => { e.preventDefault(); const d = UI.formData(qa); Object.assign(d, lerForma(d.formaSel)); delete d.formaSel; d.parcelas = d.forma === 'cartao' ? Math.max(1, +d.parcelas || 1) : 1; d.data = d.data || U.today();
         if (!(d.valor > 0)) { const er = q('#dpQaErr'); er.textContent = 'Informe o valor.'; er.hidden = false; qa.querySelector('[name=valor]').focus(); return; }
         if (!d.descricao) d.descricao = d.categoria;
+        d.terceiro = d.terPessoa ? { pessoa: d.terPessoa, motivo: d.terMotivo || '', valor: null, acertadoEm: null } : null; delete d.terPessoa; delete d.terMotivo;
         const g = D().salvar('gasto', d); const msg = ondeCai(g); V.render(el);
         UI.toast(msg, 'ok', { label: 'Desfazer', fn: () => { const x = D().excluir(g.id); V.render(el); return x; } });
         const v = el.querySelector('#dpQa [name=valor]'); if (v) v.focus(); }; }
+    el.querySelectorAll('[data-ter]').forEach(b => b.onclick = () => { terAberto = b.dataset.ter === '1'; V.render(el); });
+    el.querySelectorAll('[data-ter-ok]').forEach(b => b.onclick = () => { const a = D().acertar([b.dataset.terOk]); V.render(el); UI.toast('Recebido', 'ok', { label: 'Desfazer', fn: () => { D().desfazerAcerto(a); V.render(el); } }); });
+    el.querySelectorAll('[data-ter-tudo]').forEach(b => b.onclick = () => { const p = D().porPessoa(true).find(x => x.pessoa === b.dataset.terTudo); if (!p) return; const a = D().acertar(p.itens.map(g => g.id)); V.render(el); UI.toast(p.pessoa + ' acertou ' + brl(p.total), 'ok', { label: 'Desfazer', fn: () => { D().desfazerAcerto(a); V.render(el); } }); });
+    el.querySelectorAll('[data-ter-volta]').forEach(b => b.onclick = () => { const g = Store.get('despesas', b.dataset.terVolta); if (!g) return; const a = [{ id: g.id, t: { ...g.terceiro } }]; Store.update('despesas', g.id, { terceiro: { ...g.terceiro, acertadoEm: null } }); V.render(el); UI.toast('Voltou para em aberto', 'ok', { label: 'Desfazer', fn: () => { D().desfazerAcerto(a); V.render(el); } }); });
     el.querySelectorAll('[data-dp-lim]').forEach(inp => inp.onchange = () => { const nome = inp.dataset.dpLim, v = U.parseNum(inp.value) || 0, r = D().catRecs().find(x => x.nome === nome);
       if (r) Store.update('despesas', r.id, { limite: v }); else Store.insert('despesas', { tipo: 'cat', nome, limite: v }); UI.toast(v ? 'Limite de ' + nome + ': ' + brlR(v) : 'Sem limite em ' + nome, 'ok'); });
     const nc = q('#dpNc'); if (nc) nc.onsubmit = e => { e.preventDefault(); const n = (nc.querySelector('[name=nome]').value || '').trim(); if (!n) return; if (D().categorias().includes(n)) { UI.toast('Essa categoria já existe', 'err'); return; } Store.insert('despesas', { tipo: 'cat', nome: n, limite: 0 }); V.render(el); };
