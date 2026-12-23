@@ -683,7 +683,7 @@ button.mb { border: 0; background: none; padding: 0; cursor: pointer; }
 .em-mok-t { color: #2F855A !important; font-size: 13px !important; }
 
 /* ---------- Menu enxuto (4 itens) ---------- */
-@media (max-width: 860px) { .nav { grid-template-columns: repeat(4, 1fr) !important; } .nav a { font-size: 11px; } }
+@media (max-width: 860px) { .nav { grid-template-columns: repeat(5, 1fr) !important; } .nav a { font-size: 11px; } } /* 2026.12.45: + Despesas */
 .card-h .grow { flex: 1; }
 .card-h .count + .link { margin-left: 10px; }
 .aj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
@@ -3471,6 +3471,81 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .pf-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .m360-a.s-comigo { cursor: pointer; }
 
+/* ===== 2026.12.45 · Despesas (modelo Despesas/DespesasCel) · prefixo .dp- ===== */
+.dp-ph { flex-wrap: wrap; gap: 12px; } .dp-acts { margin-left: auto; }
+.dp-mes { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px; } .dp-mes b { padding: 0 6px; font-size: 14px; white-space: nowrap; }
+.dp-hero { background: linear-gradient(135deg, #1D1630, #2B1B57 60%, #3A2378); border-radius: 22px; padding: 22px 24px; color: #fff; display: grid; grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.dp-hero small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #C9B8FF; }
+.dp-hero em { font-style: normal; font-size: 12.5px; color: #D9CFF6; display: block; line-height: 1.4; }
+.dp-big { display: block; font-family: var(--display); font-size: 32px; margin: 6px 0 4px; } .dp-hero .up { color: #7BE0A4; } .dp-hero .dn { color: #FF9C8C; }
+.dp-pb { display: block; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .14); margin: 10px 0 6px; overflow: hidden; } .dp-pb i { display: block; height: 100%; background: #B79CFF; border-radius: 999px; }
+.dp-k { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 13px 14px; color: #fff; text-align: left; font: inherit; }
+.dp-k b { display: block; font-family: var(--display); font-size: 20px; margin: 6px 0 3px; }
+.dp-prox { cursor: pointer; background: rgba(183, 156, 255, .16); border-color: rgba(183, 156, 255, .45); } .dp-prox:hover { background: rgba(183, 156, 255, .24); }
+.dp-g2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; align-items: start; }
+.dp-box h2 { margin: 0; font-size: 16px; } .dp-bh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; } .dp-r { margin-left: auto; }
+.dp-bh .dp-st { margin-left: auto; }
+.dp-ln { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #F3F0F8; font-size: 13.5px; }
+.dp-ln.pago .dp-tx b, .dp-ln.pago .dp-v { color: var(--muted); }
+.dp-d { font-weight: 800; font-size: 13px; text-align: center; border-radius: 10px; padding: 4px 0; background: #F6F4FB; line-height: 1.15; } .dp-d small { display: block; font-weight: 600; font-size: 10.5px; color: var(--muted); }
+.dp-tx { min-width: 0; } .dp-tx b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dp-tx small { display: block; color: var(--muted); font-size: 12px; }
+.dp-nm { text-align: left; color: var(--ink); padding: 0; } .dp-nm:hover b { color: var(--accent); }
+.dp-v { font-weight: 800; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dp-st { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; white-space: nowrap; border: 0; font-family: inherit; }
+.dp-st.pg { background: #E8F6EE; color: #1E6B44; cursor: pointer; } .dp-st.at { background: #FDECEA; color: #B4231A; }
+.dp-ln > .dp-st.at + .dp-ok { margin-left: 0; } .dp-ln:has(.dp-st.at) { grid-template-columns: 46px minmax(0, 1fr) auto auto auto; }
+.dp-ok { background: #E8F6EE; color: #1E6B44; border-color: #BFE3CD; }
+.dp-ed { padding: 4px 6px; } .dp-ed .ic { width: 15px; height: 15px; }
+.dp-qa { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.dp-qa [name=valor] { flex: 0 0 110px; } .dp-qa [name=descricao] { flex: 1 1 180px; } .dp-qa [name=categoria] { flex: 1 1 150px; } .dp-qa [name=formaSel] { flex: 1 1 130px; }
+.dp-qa [name=parcelas] { flex: 0 0 62px; } .dp-qa [name=data] { flex: 0 0 140px; } .dp-qa button { flex: 0 0 auto; }
+.dp-qa input, .dp-qa select { min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 9px; font: inherit; font-size: 13.5px; background: var(--surface); }
+.dp-qa .dp-parc[hidden] { display: none; }
+.dp-mais { margin-top: 8px; font-size: 13px; } .dp-vazio { margin: 8px 0 0; }
+.dp-cat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 8px 0; border-top: 1px solid #F3F0F8; font-size: 13.5px; } .dp-cat em { font-style: normal; color: var(--muted); font-size: 12.5px; } .dp-cat .dn { color: #B4231A; }
+.dp-cb { grid-column: 1 / -1; display: block; height: 7px; border-radius: 999px; background: #F1EEF7; overflow: hidden; } .dp-cb i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.dp-fut { display: flex; align-items: flex-end; gap: 8px; height: 190px; }
+.dp-fm { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; border-radius: 10px; }
+.dp-fm:hover { background: #F6F4FB; }
+.dp-fb { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 130px; width: 100%; } .dp-fb i { display: block; width: 38%; border-radius: 5px 5px 2px 2px; min-height: 2px; }
+.dp-fb .e, .dp-lg .e { background: #7BC9A0; } .dp-fb .c, .dp-lg .c { background: var(--accent); }
+.dp-fv { font-size: 11.5px; font-weight: 800; } .dp-fv.up { color: #1E6B44; } .dp-fv.dn { color: #B4231A; } .dp-fm small { font-size: 11.5px; color: var(--muted); }
+.dp-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; } .dp-lg span { display: inline-flex; align-items: center; gap: 5px; } .dp-lg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.dp-start { margin-bottom: 16px; } .dp-start h2 { margin: 0 0 2px; font-size: 16px; }
+.dp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.dp-step { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: var(--surface); border: 1px dashed #BEA9F8; border-radius: 12px; padding: 10px 12px; font: inherit; color: inherit; cursor: pointer; }
+.dp-step i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #BEA9F8; display: grid; place-items: center; } .dp-step i .ic { width: 13px; height: 13px; }
+.dp-step.ok { border-style: solid; border-color: #BFE3CD; background: #F5FBF7; } .dp-step.ok i { background: #2F855A; border-color: #2F855A; color: #fff; }
+.dp-step b { display: block; font-size: 14px; } .dp-step small { display: block; font-size: 12px; color: var(--muted); }
+.dp-cts { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; align-items: start; }
+.dp-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dp-fnav { display: flex; align-items: center; gap: 10px; background: #F6F4FB; border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; } .dp-fnav > div { flex: 1; text-align: center; }
+.dp-fnav small { display: block; font-size: 12px; color: var(--muted); } .dp-fnav b { display: block; font-family: var(--display); font-size: 24px; margin: 2px 0; } .dp-fnav em { font-style: normal; font-size: 12px; color: var(--muted); }
+.dp-est { font-weight: 800; } .dp-est.aberta { color: #8A5A00; } .dp-est.fechada { color: #B4231A; } .dp-est.paga { color: #1E6B44; } .dp-est.futura { color: #5A2FD6; }
+.dp-tw { overflow-x: auto; } .dp-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.dp-t th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 800; }
+.dp-t td { padding: 9px 10px; border-bottom: 1px solid #F3F0F8; } .dp-t .r { text-align: right; } .dp-t tr.enc td { opacity: .55; }
+.dp-dvs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.dp-dv { display: grid; gap: 4px; text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); font: inherit; color: inherit; cursor: pointer; }
+.dp-dv:hover { border-color: #BEA9F8; } .dp-dvt { display: flex; gap: 8px; align-items: baseline; } .dp-dvt b { font-size: 14.5px; } .dp-dvt span { margin-left: auto; font-weight: 800; white-space: nowrap; }
+.dp-dv small { color: var(--muted); font-size: 12.5px; } .dp-dv .dp-cb i { background: #E24B4A; }
+.dp-lims { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 16px; }
+.dp-lim { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #F3F0F8; } .dp-lim span { flex: 1; min-width: 0; } .dp-lim b { display: block; font-size: 14px; } .dp-lim small { font-size: 12px; }
+.dp-lim input { width: 120px; border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 9px; font: inherit; font-size: 13.5px; text-align: right; }
+.dp-newcat { display: flex; gap: 8px; margin-top: 12px; } .dp-newcat input { flex: 1; max-width: 300px; border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 10px; font: inherit; }
+.dp-empty { text-align: center; padding: 28px; } .dp-empty p { max-width: 520px; margin: 8px auto 14px; }
+@media (max-width: 1180px) { .dp-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dp-h1 { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .dp-g2 { grid-template-columns: 1fr; } .dp-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .dp-hero { padding: 18px; } .dp-big { font-size: 28px; }
+  .dp-qa [name=valor], .dp-qa [name=categoria], .dp-qa [name=formaSel], .dp-qa [name=data] { flex: 1 1 40%; } .dp-qa [name=descricao] { flex: 1 1 100%; } .dp-qa button { flex: 1 1 100%; justify-content: center; }
+  .dp-ln, .dp-ln:has(.dp-st.at) { grid-template-columns: 42px minmax(0, 1fr) auto; } .dp-ln > :nth-child(n+4) { grid-column: 2 / -1; justify-self: start; }
+  .dp-ln > .dp-ed { grid-column: auto; justify-self: end; grid-row: 1; grid-column: 4; } .dp-ln:has(.dp-ed) { grid-template-columns: 42px minmax(0, 1fr) auto auto; }
+  .dp-steps { grid-template-columns: 1fr; } .dp-cts, .dp-dvs, .dp-lims { grid-template-columns: 1fr; }
+  .dp-t thead { display: none; } .dp-t, .dp-t tbody, .dp-t tr, .dp-t td { display: block; width: 100%; } .dp-t tr { border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 8px; } .dp-t td { border: 0; padding: 4px 8px; } .dp-t .r { text-align: left; }
+  .dp-mes { order: 3; }
+}
+
 </style>
 
 <div class="app">
@@ -3482,6 +3557,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
       <a href="#painel" data-go="painel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Painel</span></a>
       <a href="#clientes" data-go="clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.4 1.8 5 4.4"/></svg><span>Gestão</span></a>
       <a href="#faturamento" data-go="faturamento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><span>Receitas</span></a>
+      <a href="#despesas" data-go="despesas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Despesas</span></a>
       <a href="#dados" data-go="dados"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></a>
     </nav>
     <div class="side-foot">
@@ -3513,7 +3589,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.44 · Central';
+window.DONNA_VERSAO = '2026.12.45 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -3659,7 +3735,7 @@ App.ICONES = {
  */
 (function (App) {
   const BASE = 'gestao-pessoal:dados:v1', QBASE = 'gestao-pessoal:fila:v1';
-  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas', 'acompanhamentos', 'notas'];
+  const COLS = ['responsabilidades', 'atividades', 'metas', 'metaRegistros', 'historico', 'faturamento', 'linhas', 'produtos', 'producoes', 'recebiveis', 'recorrencias', 'emails', 'clientes', 'contratos', 'mb', 'renovacoes', 'agenda', 'resumos', 'fpFichas', 'acompanhamentos', 'notas', 'despesas'];
   const SCHEMA = 1;
 
   const ls = {
@@ -4518,6 +4594,131 @@ App.ICONES = {
   Fat.producaoEntre = (ymIni, ymFim) => Store.all('producoes').filter(p => { const k = Fat.ym(p.data); return k >= ymIni && k <= ymFim; });
 
   App.Fat = Fat;
+})(window.App = window.App || {});
+
+</script>
+<script>
+/* js/core/despesas.js */
+/* 2026.12.45 · Despesas pessoais (modelo Despesas/DespesasCel no canvas, aprovado em 23/12 com o ajuste dos cartões).
+   Tudo na tabela `despesas` (user_id, id, dados jsonb), um registro por item, com `tipo`:
+   - cartao : { nome, fecha (dia do fechamento), vence (dia do vencimento), limite?, cor }
+   - fixa   : { descricao, valor, categoria, dia, forma: 'boleto'|'debito'|'pix'|'cartao', cartaoId?, inicio 'AAAA-MM', fim? 'AAAA-MM' }
+   - divida : { descricao, credor, valorParcela, parcelas, primeira 'AAAA-MM-DD', juros?, obs }  (empréstimos/financiamentos fora do cartão)
+   - gasto  : { data 'AAAA-MM-DD', descricao, valor, categoria, forma: 'debito'|'pix'|'dinheiro'|'boleto'|'cartao', cartaoId?, parcelas (1 = à vista) }
+   - pago   : { ref ('fixa:<id>:AAAA-MM' | 'div:<id>:AAAA-MM' | 'fat:<cartaoId>:AAAA-MM'), em, valor }
+   - cat    : { nome, limite }  (limite mensal; categorias padrão ficam no código)
+   Regras do cartão: compra antes do dia do fechamento entra na fatura que fecha naquele mês; no dia do fechamento ou depois,
+   na do mês seguinte. A fatura vence no dia de vencimento do mês em que fecha (ou do mês seguinte, se o vencimento é antes
+   do fechamento). Compra parcelada: uma parcela em cada fatura a partir dessa. Débito, Pix, dinheiro e boleto contam no mês da compra. */
+(function (App) {
+  const U = App.U, Store = App.Store;
+  const D = {};
+  D.CATS = ['Moradia', 'Mercado', 'Restaurantes e delivery', 'Transporte e combustível', 'Saúde', 'Educação', 'Filhos e família', 'Lazer e viagens', 'Assinaturas', 'Casa e contas', 'Compras', 'Impostos e taxas', 'Dívidas', 'Outros'];
+  D.FORMAS = [{ id: 'debito', nome: 'Débito' }, { id: 'pix', nome: 'Pix' }, { id: 'dinheiro', nome: 'Dinheiro' }, { id: 'boleto', nome: 'Boleto' }];
+  D.CORES = ['#FF7A00', '#1D4FB8', '#6E3FF0', '#0E9AA7', '#D6457A', '#2F855A'];
+
+  const all = tipo => Store.all('despesas').filter(x => x.tipo === tipo);
+  D.cartoes = () => all('cartao').sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+  D.fixas = () => all('fixa');
+  D.dividas = () => all('divida');
+  D.gastos = () => all('gasto');
+  D.cartao = id => Store.get('despesas', id);
+  D.catRecs = () => all('cat');
+  D.categorias = () => { const extra = D.catRecs().map(c => c.nome).filter(n => n && !D.CATS.includes(n)); return [...D.CATS.filter(c => c !== 'Outros'), ...extra, 'Outros']; };
+  D.limite = nome => { const c = D.catRecs().find(x => x.nome === nome); return c && +c.limite > 0 ? +c.limite : 0; };
+
+  /* ---------- meses ---------- */
+  D.ym = d => String(d || '').slice(0, 7);
+  D.addYm = (ym, n) => { const [y, m] = ym.split('-').map(Number); const t = (y * 12 + (m - 1)) + n; return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0'); };
+  D.difYm = (a, b) => { const [ya, ma] = a.split('-').map(Number), [yb, mb] = b.split('-').map(Number); return (yb * 12 + mb) - (ya * 12 + ma); };
+  D.hojeYm = () => D.ym(U.today());
+  const diaNoMes = (ym, dia) => { const [y, m] = ym.split('-').map(Number); const ult = new Date(y, m, 0).getDate(); return ym + '-' + String(Math.min(Math.max(+dia || 1, 1), ult)).padStart(2, '0'); };
+  D.diaNoMes = diaNoMes;
+  D.mesNome = ym => { const [y, m] = ym.split('-').map(Number); return ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'][m - 1] + ' ' + y; };
+  D.mesCurto = ym => { const [y, m] = ym.split('-').map(Number); return ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][m - 1] + (y !== new Date().getFullYear() ? '/' + String(y).slice(2) : ''); };
+
+  /* ---------- cartão: em que fatura cai uma compra ---------- */
+  D.faturaDe = (ct, data) => {
+    const d = +String(data).slice(8, 10), fecha = +ct.fecha || 1, vence = +ct.vence || 10;
+    const fechaYm = d < fecha ? D.ym(data) : D.addYm(D.ym(data), 1);
+    return +vence > fecha ? fechaYm : D.addYm(fechaYm, 1);
+  };
+  /* fatura aberta hoje: a próxima a fechar */
+  D.faturaAberta = ct => D.faturaDe(ct, U.today());
+  D.fechamento = (ct, venceYm) => { const fechaYm = +ct.vence > +ct.fecha ? venceYm : D.addYm(venceYm, -1); return diaNoMes(fechaYm, ct.fecha); };
+
+  /* lançamentos de um cartão numa fatura (compras, parcelas de compras e contas fixas no cartão) */
+  D.itensFatura = (ctId, venceYm) => {
+    const ct = D.cartao(ctId); if (!ct) return [];
+    const out = [];
+    D.gastos().filter(g => g.forma === 'cartao' && g.cartaoId === ctId).forEach(g => {
+      const n = Math.max(1, +g.parcelas || 1), y0 = D.faturaDe(ct, g.data), k = D.difYm(y0, venceYm);
+      if (k >= 0 && k < n) out.push({ origem: 'gasto', id: g.id, data: g.data, descricao: g.descricao, categoria: g.categoria, valor: Math.round((+g.valor || 0) / n * 100) / 100, parcela: n > 1 ? (k + 1) + '/' + n : '' });
+    });
+    D.fixas().filter(f => f.forma === 'cartao' && f.cartaoId === ctId).forEach(f => {
+      /* a conta fixa cai no cartão no dia dela; procura o mês da cobrança cuja fatura vence em venceYm */
+      [-1, 0, 1, -2].forEach(dm => { const cobYm = D.addYm(venceYm, dm), data = diaNoMes(cobYm, f.dia);
+        if (ativa(f, cobYm) && D.faturaDe(ct, data) === venceYm) out.push({ origem: 'fixa', id: f.id, data, descricao: f.descricao, categoria: f.categoria, valor: +f.valor || 0, parcela: '' }); });
+    });
+    return out.sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  };
+  D.totalFatura = (ctId, ym) => D.itensFatura(ctId, ym).reduce((s, x) => s + x.valor, 0);
+
+  const ativa = (f, ym) => (!f.inicio || f.inicio <= ym) && (!f.fim || f.fim >= ym) && f.ativa !== false;
+
+  /* ---------- pago ---------- */
+  D.pagoRec = ref => all('pago').find(p => p.ref === ref);
+  D.pagar = (ref, valor) => { if (D.pagoRec(ref)) return; Store.insert('despesas', { tipo: 'pago', ref, em: U.today(), valor: +valor || 0 }); };
+  D.despagar = ref => { const p = D.pagoRec(ref); if (p) Store.remove('despesas', p.id); };
+
+  /* ---------- contas a pagar de um mês (o que sai do bolso em ym) ---------- */
+  D.contasMes = ym => {
+    const out = [];
+    D.fixas().filter(f => f.forma !== 'cartao' && ativa(f, ym)).forEach(f => { const ref = 'fixa:' + f.id + ':' + ym;
+      out.push({ ref, origem: 'fixa', id: f.id, data: diaNoMes(ym, f.dia), descricao: f.descricao, detalhe: 'Fixa · ' + (f.categoria || 'Outros') + ' · ' + nomeForma(f), categoria: f.categoria || 'Outros', valor: +f.valor || 0, pago: !!D.pagoRec(ref) }); });
+    D.dividas().forEach(d => { const k = D.difYm(D.ym(d.primeira), ym), n = +d.parcelas || 0; if (k < 0 || k >= n) return; const ref = 'div:' + d.id + ':' + ym;
+      out.push({ ref, origem: 'divida', id: d.id, data: diaNoMes(ym, String(d.primeira).slice(8, 10)), descricao: d.descricao, detalhe: 'Dívida · parcela ' + (k + 1) + ' de ' + n + (d.credor ? ' · ' + d.credor : ''), categoria: 'Dívidas', valor: +d.valorParcela || 0, pago: !!D.pagoRec(ref) }); });
+    D.cartoes().forEach(ct => { const v = D.totalFatura(ct.id, ym); const ref = 'fat:' + ct.id + ':' + ym; const aberta = D.faturaAberta(ct) <= ym;
+      if (v > 0 || D.pagoRec(ref)) out.push({ ref, origem: 'fatura', id: ct.id, data: diaNoMes(ym, ct.vence), descricao: 'Fatura ' + ct.nome, detalhe: aberta ? 'Fatura aberta · fecha dia ' + ct.fecha + ' · ainda pode subir' : 'Fatura fechada em ' + U.fmtDate(D.fechamento(ct, ym)), categoria: 'Cartão', valor: v, pago: !!D.pagoRec(ref), aberta }); });
+    return out.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  };
+  /* gastos à vista do mês (débito, Pix, dinheiro, boleto): já saíram */
+  D.avistaMes = ym => D.gastos().filter(g => g.forma !== 'cartao' && D.ym(g.data) === ym).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  /* gastos lançados no mês (todas as formas), para a lista "Gastos do mês" */
+  D.gastosDoMes = ym => D.gastos().filter(g => D.ym(g.data) === ym).sort((a, b) => String(b.data).localeCompare(String(a.data)) || String(b.criadoEm || '').localeCompare(String(a.criadoEm || '')));
+  const nomeForma = x => x.forma === 'cartao' ? ((D.cartao(x.cartaoId) || {}).nome || 'Cartão') : ((D.FORMAS.find(f => f.id === x.forma) || {}).nome || '');
+  D.nomeForma = nomeForma;
+
+  /* ---------- resumo do mês ---------- */
+  D.resumo = ym => {
+    const cs = D.contasMes(ym), av = D.avistaMes(ym);
+    const soma = f => cs.filter(f).reduce((s, x) => s + x.valor, 0);
+    const fixas = soma(x => x.origem === 'fixa'), dividas = soma(x => x.origem === 'divida'), faturas = soma(x => x.origem === 'fatura');
+    const avista = av.reduce((s, g) => s + (+g.valor || 0), 0);
+    const total = fixas + dividas + faturas + avista;
+    const pago = cs.filter(x => x.pago).reduce((s, x) => s + x.valor, 0) + avista;
+    const fixasNoCartao = D.cartoes().reduce((s, ct) => s + D.itensFatura(ct.id, ym).filter(i => i.origem === 'fixa').reduce((t, i) => t + i.valor, 0), 0);
+    let entradas = 0; try { const t = App.Fat && App.Fat.totalMes ? App.Fat.totalMes(ym) : null; entradas = t ? (t.recebido || 0) + (t.aberto || 0) : 0; } catch (e) { entradas = 0; }
+    return { ym, contas: cs, fixas, fixasNoCartao, dividas, faturas, avista, total, pago, aPagar: total - pago, entradas, sobra: entradas - total,
+      atrasadas: cs.filter(x => !x.pago && x.data < U.today() && !x.aberta).length, nFixas: cs.filter(x => x.origem === 'fixa').length, nFixasPagas: cs.filter(x => x.origem === 'fixa' && x.pago).length,
+      nParcelas: cs.filter(x => x.origem === 'divida').length };
+  };
+  /* gasto por categoria no mês (parcela da compra no mês da compra em diante; contas fixas e parcelas de dívida no mês) */
+  D.porCategoria = ym => {
+    const m = {};
+    const add = (c, v) => { c = c || 'Outros'; m[c] = (m[c] || 0) + v; };
+    D.gastos().forEach(g => { const n = Math.max(1, +g.parcelas || 1), k = D.difYm(D.ym(g.data), ym); if (k >= 0 && k < n) add(g.categoria, (+g.valor || 0) / n); });
+    D.fixas().filter(f => ativa(f, ym)).forEach(f => add(f.categoria, +f.valor || 0));
+    D.dividas().forEach(d => { const k = D.difYm(D.ym(d.primeira), ym); if (k >= 0 && k < (+d.parcelas || 0)) add('Dívidas', +d.valorParcela || 0); });
+    return Object.entries(m).map(([nome, v]) => ({ nome, v: Math.round(v * 100) / 100, limite: D.limite(nome) })).sort((a, b) => b.v - a.v);
+  };
+  D.saldoDivida = d => { const k = Math.max(0, D.difYm(D.ym(d.primeira), D.hojeYm())), n = +d.parcelas || 0; const pagas = Math.min(n, k + (D.pagoRec('div:' + d.id + ':' + D.hojeYm()) ? 1 : 0)); return { pagas, restantes: n - pagas, saldo: (n - pagas) * (+d.valorParcela || 0), fim: D.addYm(D.ym(d.primeira), n - 1) }; };
+
+  D.salvar = (tipo, dados, id) => { const r = id ? Store.update('despesas', id, dados) : Store.insert('despesas', { tipo, ...dados }); Store.commit(); return r; };
+  D.excluir = id => { const r = Store.get('despesas', id); if (!r) return null; const pagos = all('pago').filter(p => String(p.ref).split(':')[1] === id); pagos.forEach(p => Store.remove('despesas', p.id, { silent: true })); Store.remove('despesas', id, { silent: true }); Store.commit(); return { r, pagos }; };
+  D.restaurar = f => { if (!f) return; Store.insert('despesas', f.r, { silent: true }); (f.pagos || []).forEach(p => Store.insert('despesas', p, { silent: true })); Store.commit(); };
+
+  App.Desp = D;
 })(window.App = window.App || {});
 
 </script>
@@ -5438,9 +5639,9 @@ App.ICONES = {
     faturamento: ['id', 'data', 'cliente', 'tipo', 'descricao', 'valor', 'receita', 'responsabilidadeId', 'atividadeId', 'observacoes', 'demo', 'criadoEm', 'atualizadoEm']
   };
   /* Tabelas do faturamento guardam o registro inteiro em JSON (fácil de evoluir sem mudar o banco) */
-  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas', acompanhamentos: 'acompanhamentos', notas: 'notas' };
+  const JSONT = { linhas: 'fat_linhas', produtos: 'fat_produtos', producoes: 'fat_producoes', recebiveis: 'fat_recebiveis', recorrencias: 'fat_recorrencias', emails: 'emails', clientes: 'clientes', contratos: 'contratos', mb: 'carteira_mb', renovacoes: 'renovacoes', agenda: 'agenda', resumos: 'resumos', fpFichas: 'fp_fichas', acompanhamentos: 'acompanhamentos', notas: 'notas', despesas: 'despesas' };
   /* Tabelas novas: se ainda não existem no banco, o painel segue funcionando (guarda só neste aparelho) e avisa uma vez */
-  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true, acompanhamentos: true, notas: true }, ausentes = {};
+  const OPCIONAIS = { renovacoes: true, agenda: true, resumos: true, fpFichas: true, fp_fichas: true, acompanhamentos: true, notas: true, despesas: true }, ausentes = {};
   const faltaTabela = e => /does not exist|could not find the table|PGRST205|42P01/i.test(((e && (e.message || '')) + ' ' + (e && e.code || '')));
   Object.assign(TABELAS, JSONT);
   const DATAS = ['inicio', 'prazo', 'fim', 'data', 'concluidaEm', 'em', 'criadoEm', 'atualizadoEm'];
@@ -10616,6 +10817,219 @@ App.ICONES = {
 
 </script>
 <script>
+/* js/views/despesas.js */
+/*
+ * Tela: Despesas (2026.12.45). Menu próprio, separado de Receitas. Lógica em js/core/despesas.js (App.Desp).
+ * Abas: Mês · Cartões · Contas fixas · Dívidas · Categorias e limites.
+ * Responde: quanto sai neste mês e no mês que vem (faturas + fixas + parcelas + à vista) e em que fatura cai cada compra.
+ */
+(function (App) {
+  const { U, UI, Store } = App;
+  const V = { titulo: 'Despesas' };
+  const ABAS = [['mes', 'Mês'], ['cartoes', 'Cartões'], ['fixas', 'Contas fixas'], ['dividas', 'Dívidas'], ['cats', 'Categorias e limites']];
+  let aba = 'mes', ym = null, fatSel = {};
+  const D = () => App.Desp;
+  const esc = U.esc, brl = v => U.brlC(v), brlR = v => U.brl(v);
+  V.setParams = q => { if (q && q.aba) aba = q.aba; };
+
+  const formasOpts = sel => [...D().cartoes().map(c => ({ id: 'cartao:' + c.id, nome: 'Cartão ' + c.nome })), ...D().FORMAS.map(f => ({ id: f.id, nome: f.nome }))]
+    .map(o => `<option value="${esc(o.id)}"${o.id === sel ? ' selected' : ''}>${esc(o.nome)}</option>`).join('');
+  const catOpts = sel => D().categorias().map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const lerForma = v => String(v || '').startsWith('cartao:') ? { forma: 'cartao', cartaoId: v.slice(7) } : { forma: v || 'debito', cartaoId: null };
+  const formaVal = x => x.forma === 'cartao' ? 'cartao:' + x.cartaoId : x.forma;
+  const dia = d => `<span class="dp-d">${+String(d).slice(8, 10)}<small>${D().mesCurto(D().ym(d)).split('/')[0]}</small></span>`;
+
+  /* ---------- formulários ---------- */
+  function fCartao(id, el) {
+    const c = id ? D().cartao(id) : {}, n = D().cartoes().length;
+    UI.modal({ title: id ? 'Editar cartão' : 'Novo cartão', size: 'sm',
+      body: `<form class="form" id="fDc"><label class="f full"><span>Nome do cartão</span><input name="nome" required value="${esc(c.nome || '')}" placeholder="Ex.: Inter, Itaú" autofocus></label>
+        <div class="row2"><label class="f"><span>Dia do fechamento</span><input name="fecha" type="number" min="1" max="31" required value="${esc(c.fecha || '')}" placeholder="Ex.: 3"></label>
+        <label class="f"><span>Dia do vencimento</span><input name="vence" type="number" min="1" max="31" required value="${esc(c.vence || '')}" placeholder="Ex.: 10"></label></div>
+        <label class="f full"><span>Limite (opcional)</span><input name="limite" data-num inputmode="decimal" value="${c.limite ? U.num(c.limite) : ''}"></label>
+        <p class="note">Compra antes do dia do fechamento entra na fatura que fecha naquele mês. No dia do fechamento ou depois, vai para a fatura do mês seguinte.</p><p class="ferr" id="eDc" hidden></p></form>`,
+      footer: `${id ? '<button class="btn ghost danger" id="dcDel">Excluir</button>' : ''}<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fDc" type="submit">Salvar</button>`,
+      onMount(m, api) {
+        m.querySelector('#fDc').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target); d.fecha = +d.fecha; d.vence = +d.vence;
+          if (!d.nome || !(d.fecha >= 1 && d.fecha <= 31) || !(d.vence >= 1 && d.vence <= 31)) { const er = m.querySelector('#eDc'); er.textContent = 'Preencha o nome e os dias de fechamento e vencimento (1 a 31).'; er.hidden = false; return; }
+          if (!id) d.cor = D().CORES[n % D().CORES.length];
+          D().salvar('cartao', d, id); api.close(); V.render(el); UI.toast(id ? 'Cartão salvo' : 'Cartão cadastrado', 'ok'); };
+        const del = m.querySelector('#dcDel'); if (del) del.onclick = async () => { const usado = D().gastos().some(g => g.cartaoId === id) || D().fixas().some(f => f.cartaoId === id);
+          if (usado) { UI.toast('Este cartão tem gastos ou contas lançados. Mude a forma de pagamento deles antes de excluir.', 'err'); return; }
+          if (!(await UI.confirm({ title: 'Excluir cartão?', text: c.nome, ok: 'Excluir' }))) return; const f = D().excluir(id); api.close(); V.render(el); UI.toast('Cartão excluído', 'ok', { label: 'Desfazer', fn: () => { D().restaurar(f); V.render(el); } }); };
+      } });
+  }
+  function fFixa(id, el) {
+    const f = id ? Store.get('despesas', id) : { forma: 'boleto', inicio: D().hojeYm() };
+    UI.modal({ title: id ? 'Editar conta fixa' : 'Nova conta fixa', size: 'sm',
+      body: `<form class="form" id="fDf"><label class="f full"><span>Conta</span><input name="descricao" required value="${esc(f.descricao || '')}" placeholder="Ex.: Aluguel, escola, plano de saúde" autofocus></label>
+        <div class="row2"><label class="f"><span>Valor por mês</span><input name="valor" data-num inputmode="decimal" required value="${f.valor ? U.num(f.valor) : ''}"></label>
+        <label class="f"><span>Dia do vencimento</span><input name="dia" type="number" min="1" max="31" required value="${esc(f.dia || '')}"></label></div>
+        <div class="row2"><label class="f"><span>Categoria</span><select name="categoria">${catOpts(f.categoria || 'Moradia')}</select></label>
+        <label class="f"><span>Como paga</span><select name="formaSel">${formasOpts(formaVal(f))}</select></label></div>
+        <div class="row2"><label class="f"><span>Desde</span><input name="inicio" type="month" value="${esc(f.inicio || D().hojeYm())}"></label>
+        <label class="f"><span>Até (opcional)</span><input name="fim" type="month" value="${esc(f.fim || '')}"></label></div>
+        <p class="note">Paga no cartão: entra na fatura daquele cartão. Senão, aparece em "Contas do mês" para marcar "Paguei".</p><p class="ferr" id="eDf" hidden></p></form>`,
+      footer: `${id ? '<button class="btn ghost danger" id="dfDel">Excluir</button>' : ''}<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fDf" type="submit">Salvar</button>`,
+      onMount(m, api) {
+        m.querySelector('#fDf').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target); Object.assign(d, lerForma(d.formaSel)); delete d.formaSel; d.dia = +d.dia;
+          if (!d.descricao || !(d.valor > 0) || !(d.dia >= 1 && d.dia <= 31)) { const er = m.querySelector('#eDf'); er.textContent = 'Preencha a conta, o valor e o dia do vencimento.'; er.hidden = false; return; }
+          /* conta nova cujo dia já passou neste mês: começa no mês seguinte (senão aparece como atrasada logo ao cadastrar) */
+          let aviso = 'Conta fixa salva';
+          if (!id && (!d.inicio || d.inicio === D().hojeYm()) && d.dia < +U.today().slice(8, 10)) { d.inicio = D().addYm(D().hojeYm(), 1); aviso = 'Conta fixa salva · começa em ' + D().mesCurto(d.inicio) + ' (o dia ' + d.dia + ' deste mês já passou)'; }
+          D().salvar('fixa', d, id); api.close(); V.render(el); UI.toast(aviso, 'ok'); };
+        const del = m.querySelector('#dfDel'); if (del) del.onclick = () => { const x = D().excluir(id); api.close(); V.render(el); UI.toast('Conta fixa excluída', 'ok', { label: 'Desfazer', fn: () => { D().restaurar(x); V.render(el); } }); };
+      } });
+  }
+  function fDivida(id, el) {
+    const d0 = id ? Store.get('despesas', id) : {};
+    UI.modal({ title: id ? 'Editar dívida' : 'Nova dívida', size: 'sm',
+      body: `<form class="form" id="fDd"><label class="f full"><span>Dívida</span><input name="descricao" required value="${esc(d0.descricao || '')}" placeholder="Ex.: Empréstimo, financiamento do carro" autofocus></label>
+        <label class="f full"><span>Credor (opcional)</span><input name="credor" value="${esc(d0.credor || '')}" placeholder="Banco ou pessoa"></label>
+        <div class="row2"><label class="f"><span>Valor da parcela</span><input name="valorParcela" data-num inputmode="decimal" required value="${d0.valorParcela ? U.num(d0.valorParcela) : ''}"></label>
+        <label class="f"><span>Número de parcelas</span><input name="parcelas" type="number" min="1" max="480" required value="${esc(d0.parcelas || '')}"></label></div>
+        <div class="row2"><label class="f"><span>1ª parcela vence em</span><input name="primeira" type="date" required value="${esc(d0.primeira || '')}"></label>
+        <label class="f"><span>Juros ao mês % (opcional)</span><input name="juros" data-num inputmode="decimal" value="${d0.juros ? U.num(d0.juros) : ''}"></label></div>
+        <p class="note">Já está pagando? Informe a data da 1ª parcela: a Allve conta quantas já passaram. Dívida no cartão (compra parcelada) se lança como gasto no cartão, com as parcelas.</p><p class="ferr" id="eDd" hidden></p></form>`,
+      footer: `${id ? '<button class="btn ghost danger" id="ddDel">Excluir</button>' : ''}<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fDd" type="submit">Salvar</button>`,
+      onMount(m, api) {
+        m.querySelector('#fDd').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target); d.parcelas = +d.parcelas;
+          if (!d.descricao || !(d.valorParcela > 0) || !(d.parcelas >= 1) || !d.primeira) { const er = m.querySelector('#eDd'); er.textContent = 'Preencha a dívida, o valor da parcela, o número de parcelas e a data da 1ª.'; er.hidden = false; return; }
+          D().salvar('divida', d, id); api.close(); V.render(el); UI.toast('Dívida salva', 'ok'); };
+        const del = m.querySelector('#ddDel'); if (del) del.onclick = () => { const x = D().excluir(id); api.close(); V.render(el); UI.toast('Dívida excluída', 'ok', { label: 'Desfazer', fn: () => { D().restaurar(x); V.render(el); } }); };
+      } });
+  }
+  function fGasto(id, el) {
+    const g = Store.get('despesas', id); if (!g) return;
+    UI.modal({ title: 'Editar gasto', size: 'sm',
+      body: `<form class="form" id="fDg"><div class="row2"><label class="f"><span>Valor ${+g.parcelas > 1 ? '(total da compra)' : ''}</span><input name="valor" data-num inputmode="decimal" required value="${U.num(g.valor)}"></label>
+        <label class="f"><span>Data</span><input name="data" type="date" required value="${esc(g.data)}"></label></div>
+        <label class="f full"><span>O que foi</span><input name="descricao" value="${esc(g.descricao || '')}"></label>
+        <div class="row2"><label class="f"><span>Categoria</span><select name="categoria">${catOpts(g.categoria)}</select></label><label class="f"><span>Como pagou</span><select name="formaSel">${formasOpts(formaVal(g))}</select></label></div>
+        <label class="f full"><span>Parcelas (só no cartão)</span><input name="parcelas" type="number" min="1" max="48" value="${esc(g.parcelas || 1)}"></label><p class="ferr" id="eDg" hidden></p></form>`,
+      footer: `<button class="btn ghost danger" id="dgDel">Excluir</button><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fDg" type="submit">Salvar</button>`,
+      onMount(m, api) {
+        m.querySelector('#fDg').onsubmit = e => { e.preventDefault(); const d = UI.formData(e.target); Object.assign(d, lerForma(d.formaSel)); delete d.formaSel; d.parcelas = d.forma === 'cartao' ? Math.max(1, +d.parcelas || 1) : 1;
+          if (!(d.valor > 0) || !d.data) { const er = m.querySelector('#eDg'); er.textContent = 'Informe o valor e a data.'; er.hidden = false; return; }
+          D().salvar('gasto', d, id); api.close(); V.render(el); UI.toast('Gasto salvo', 'ok'); };
+        m.querySelector('#dgDel').onclick = () => { const x = D().excluir(id); api.close(); V.render(el); UI.toast('Gasto excluído', 'ok', { label: 'Desfazer', fn: () => { D().restaurar(x); V.render(el); } }); };
+      } });
+  }
+  /* onde cai: texto do aviso depois de lançar */
+  const ondeCai = g => { if (g.forma !== 'cartao') return 'Conta em ' + D().mesCurto(D().ym(g.data)) + ' (' + D().nomeForma(g) + ')';
+    const ct = D().cartao(g.cartaoId), v = D().faturaDe(ct, g.data); return 'Entra na fatura ' + ct.nome + ' de ' + D().mesCurto(v) + ' (vence ' + U.fmtDate(D().diaNoMes(v, ct.vence)) + ')' + (+g.parcelas > 1 ? ' · ' + g.parcelas + 'x de ' + brl(g.valor / g.parcelas) : ''); };
+
+  /* ---------- partes da aba Mês ---------- */
+  const hero = (r, prox) => `<section class="dp-hero">
+      <div class="dp-h1"><small>${r.entradas ? 'Sobra de ' : 'Saídas de '}${esc(D().mesNome(r.ym).split(' ')[0].toLowerCase())}</small>
+        ${r.entradas ? `<b class="dp-big ${r.sobra >= 0 ? 'up' : 'dn'}">${r.sobra >= 0 ? '+' : '−'}${brlR(Math.abs(r.sobra))}</b><em>entram ${brlR(r.entradas)} (Receitas) · saem ${brlR(r.total)}</em>` : `<b class="dp-big">${brlR(r.total)}</b><em>sem entradas previstas em Receitas para este mês</em>`}
+        <span class="dp-pb" role="img" aria-label="${brlR(r.pago)} pagos de ${brlR(r.total)}"><i style="width:${r.total ? (r.pago / r.total * 100).toFixed(1) : 0}%"></i></span><em>${brlR(r.pago)} já pagos · ${brlR(r.aPagar)} a pagar</em></div>
+      <button class="dp-k dp-prox" data-dp-ym="${prox.ym}"><small>${esc(D().mesNome(prox.ym).split(' ')[0])} · já comprometido</small><b>${brlR(prox.total)}</b><em>faturas ${brlR(prox.faturas)} · fixas ${brlR(prox.fixas)} · parcelas ${brlR(prox.dividas)}</em></button>
+      <div class="dp-k"><small>Faturas dos cartões</small><b>${brlR(r.faturas)}</b><em>${D().cartoes().length ? U.plural(r.contas.filter(c => c.origem === 'fatura').length, 'fatura', 'faturas') + ' vencem no mês' : 'nenhum cartão cadastrado'}</em></div>
+      <div class="dp-k"><small>Fixas e dívidas</small><b>${brlR(r.fixas + r.dividas)}</b><em>${U.plural(r.nFixas, 'conta', 'contas')} · ${U.plural(r.nParcelas, 'parcela', 'parcelas')}${r.fixasNoCartao ? ' · +' + brlR(r.fixasNoCartao) + ' no cartão' : ''}</em></div>
+      <div class="dp-k"><small>À vista (débito, Pix)</small><b>${brlR(r.avista)}</b><em>já saíram da conta</em></div></section>`;
+  const contasHTML = r => { const cs = r.contas; if (!cs.length) return '<p class="muted small">Nenhuma conta neste mês. Cadastre suas contas fixas, dívidas e cartões.</p>';
+    return cs.map(c => { const atras = !c.pago && !c.aberta && c.data < U.today();
+      return `<div class="dp-ln${c.pago ? ' pago' : ''}">${dia(c.data)}<span class="dp-tx">${c.origem === 'fatura' ? `<button class="link dp-nm" data-dp-fat="${c.id}" data-ym="${r.ym}"><b>${esc(c.descricao)}</b></button>` : `<b>${esc(c.descricao)}</b>`}<small>${esc(c.detalhe)}</small></span><span class="dp-v">${brl(c.valor)}</span>
+        ${c.pago ? `<button class="dp-st pg" data-dp-despagar="${esc(c.ref)}" title="Desfazer">Paga</button>` : `${atras ? '<span class="dp-st at">Atrasada</span>' : ''}<button class="btn sm dp-ok" data-dp-pagar="${esc(c.ref)}" data-v="${c.valor}"${c.aberta ? ' title="A fatura ainda está aberta"' : ''}>Paguei</button>`}</div>`; }).join(''); };
+  const quickAdd = () => { const temCt = D().cartoes().length;
+    return `<form class="dp-qa" id="dpQa"><input name="valor" data-num inputmode="decimal" placeholder="R$ 0,00" aria-label="Valor" required><input name="descricao" placeholder="O que foi?" aria-label="O que foi">
+      <select name="categoria" aria-label="Categoria">${catOpts('Mercado')}</select><select name="formaSel" aria-label="Como pagou">${formasOpts(temCt ? 'cartao:' + D().cartoes()[0].id : 'debito')}</select>
+      <input name="parcelas" type="number" min="1" max="48" value="1" aria-label="Parcelas" title="Parcelas (cartão)" class="dp-parc"><input name="data" type="date" value="${U.today()}" aria-label="Data">
+      <button class="btn primary sm" type="submit">${UI.icon('mais')}Lançar</button></form><p class="ferr" id="dpQaErr" hidden></p>`; };
+  const gastosHTML = (lista, max) => !lista.length ? '<p class="muted small dp-vazio">Nenhum gasto lançado neste mês.</p>' : lista.slice(0, max).map(g => `<div class="dp-ln">${dia(g.data)}<span class="dp-tx"><b>${esc(g.descricao || g.categoria)}</b><small>${esc(g.categoria || 'Outros')} · ${esc(D().nomeForma(g))}${+g.parcelas > 1 ? ' · ' + g.parcelas + 'x de ' + brl(g.valor / g.parcelas) : ''}</small></span><span class="dp-v">${brl(g.valor)}</span><button class="btn ghost sm dp-ed" data-dp-gasto="${g.id}" aria-label="Editar gasto">${UI.icon('editar')}</button></div>`).join('')
+    + (lista.length > max ? `<button class="link dp-mais" data-dp-mais>Ver todos (${lista.length})</button>` : '');
+  const catHTML = r => { const cs = D().porCategoria(r.ym); if (!cs.length) return '<p class="muted small">Sem gastos neste mês.</p>';
+    return cs.map(c => { const p = c.limite ? c.v / c.limite * 100 : 0, over = c.limite && c.v > c.limite;
+      return `<div class="dp-cat"><span>${esc(c.nome)}</span><span><b class="${over ? 'dn' : ''}">${brlR(c.v)}</b> <em>${c.limite ? 'de ' + brlR(c.limite) : 'sem limite'}</em></span><span class="dp-cb"><i style="width:${c.limite ? Math.min(100, p).toFixed(0) : Math.min(100, c.v / cs[0].v * 100).toFixed(0)}%;${over ? 'background:#E24B4A' : c.limite ? '' : 'background:#B9B3CC'}"></i></span></div>`; }).join(''); };
+  const futHTML = r => { const ms = Array.from({ length: 6 }, (_, i) => D().resumo(D().addYm(r.ym, i + 1))); const mx = Math.max(1, ...ms.map(m => Math.max(m.total, m.entradas)));
+    return `<div class="dp-fut">${ms.map(m => `<button class="dp-fm" data-dp-ym="${m.ym}" title="${esc(D().mesNome(m.ym))}: entram ${brlR(m.entradas)} · comprometido ${brlR(m.total)}"><span class="dp-fv ${m.entradas >= m.total ? 'up' : 'dn'}">${m.entradas ? (m.entradas >= m.total ? '+' : '−') + U.brlShort(Math.abs(m.entradas - m.total)).replace('R$ ', '') : U.brlShort(m.total).replace('R$ ', '')}</span><span class="dp-fb"><i class="e" style="height:${(m.entradas / mx * 100).toFixed(0)}%"></i><i class="c" style="height:${(m.total / mx * 100).toFixed(0)}%"></i></span><small>${esc(D().mesCurto(m.ym))}</small></button>`).join('')}</div>
+      <div class="dp-lg"><span><i class="e"></i>Entradas previstas (Receitas)</span><span><i class="c"></i>Já comprometido (faturas, fixas, parcelas)</span></div>`; };
+  const comeco = () => { const tem = { c: D().cartoes().length, f: D().fixas().length, d: D().dividas().length, g: D().gastos().length };
+    if (tem.c && tem.f && tem.g) return '';
+    const p = (ok, t, s, act) => `<button class="dp-step${ok ? ' ok' : ''}" data-dp-act="${act}"><i>${ok ? UI.icon('check') : ''}</i><span><b>${t}</b><small>${s}</small></span></button>`;
+    return `<section class="card dp-start"><h2>Para começar</h2><p class="muted small">Quatro passos e a Allve já responde quanto sai neste mês e no próximo.</p><div class="dp-steps">
+      ${p(tem.c, '1. Cartões', 'Inter, Itaú: dia de fechamento e vencimento', 'cartao')}${p(tem.f, '2. Contas fixas', 'Aluguel, escola, saúde, assinaturas', 'fixa')}${p(tem.d, '3. Dívidas', 'Empréstimos e financiamentos', 'divida')}${p(tem.g, '4. Gastos', 'Lance cada compra no dia', 'gasto')}</div></section>`; };
+
+  /* ---------- abas ---------- */
+  function abaMes() {
+    const r = D().resumo(ym), prox = D().resumo(D().addYm(ym, 1)), gs = D().gastosDoMes(ym);
+    return `${comeco()}${hero(r, prox)}
+      <div class="dp-g2"><section class="card dp-box"><div class="dp-bh"><h2>Contas do mês</h2><span class="muted small">faturas, fixas e parcelas, pelo vencimento</span>${r.atrasadas ? `<span class="dp-st at">${U.plural(r.atrasadas, 'atrasada', 'atrasadas')}</span>` : ''}</div>${contasHTML(r)}</section>
+        <section class="card dp-box"><div class="dp-bh"><h2>Gastos do mês</h2><span class="muted small">${gs.length ? brlR(gs.reduce((s, g) => s + (+g.valor || 0), 0)) + ' em ' + U.plural(gs.length, 'compra', 'compras') : 'débito, Pix e cartão'}</span></div>${quickAdd()}<div id="dpGs">${gastosHTML(gs, 8)}</div></section></div>
+      <div class="dp-g2"><section class="card dp-box"><div class="dp-bh"><h2>Por categoria</h2><span class="muted small">gasto do mês × limite</span><button class="link dp-r" data-aba="cats">Limites ›</button></div>${catHTML(r)}</section>
+        <section class="card dp-box"><div class="dp-bh"><h2>Próximos 6 meses</h2><span class="muted small">o que já está comprometido × o que já está previsto para entrar</span></div>${futHTML(r)}</section></div>`;
+  }
+  function abaCartoes() {
+    const cs = D().cartoes();
+    if (!cs.length) return `<section class="card dp-box dp-empty"><h2>Nenhum cartão cadastrado</h2><p class="muted">Cadastre cada cartão com o dia de fechamento e o de vencimento. A Allve põe cada compra na fatura certa.</p><button class="btn primary" data-dp-act="cartao">${UI.icon('mais')}Novo cartão</button></section>`;
+    return `<div class="dp-cts">${cs.map(ct => { const aberta = D().faturaAberta(ct), sel = fatSel[ct.id] || aberta, it = D().itensFatura(ct.id, sel), tot = it.reduce((s, x) => s + x.valor, 0), ref = 'fat:' + ct.id + ':' + sel, pago = D().pagoRec(ref);
+      const estado = sel < aberta ? (pago ? 'paga' : 'fechada') : sel === aberta ? 'aberta' : 'futura';
+      return `<section class="card dp-box dp-ct"><div class="dp-bh"><i class="dp-dot" style="background:${esc(ct.cor || '#6E3FF0')}"></i><h2>${esc(ct.nome)}</h2><span class="muted small">fecha dia ${ct.fecha} · vence dia ${ct.vence}${ct.limite ? ' · limite ' + brlR(ct.limite) : ''}</span><button class="btn ghost sm dp-r" data-dp-ct="${ct.id}" aria-label="Editar cartão">${UI.icon('editar')}</button></div>
+        <div class="dp-fnav"><button class="btn ghost sm" data-dp-fn="${ct.id}" data-d="-1" aria-label="Fatura anterior">‹</button><div><small>Fatura de ${esc(D().mesNome(sel).toLowerCase())} · <span class="dp-est ${estado}">${estado}</span></small><b>${brl(tot)}</b><em>${estado === 'aberta' ? 'fecha em ' + U.fmtDate(D().fechamento(ct, sel)) + ' · ' : ''}vence em ${U.fmtDate(D().diaNoMes(sel, ct.vence))}${ct.limite && estado === 'aberta' ? ' · usa ' + Math.round(tot / ct.limite * 100) + '% do limite' : ''}</em></div><button class="btn ghost sm" data-dp-fn="${ct.id}" data-d="1" aria-label="Próxima fatura">›</button></div>
+        ${it.length ? it.map(x => `<div class="dp-ln">${dia(x.data)}<span class="dp-tx"><b>${esc(x.descricao || x.categoria)}</b><small>${esc(x.categoria || 'Outros')}${x.parcela ? ' · parcela ' + x.parcela : ''}${x.origem === 'fixa' ? ' · conta fixa' : ''}</small></span><span class="dp-v">${brl(x.valor)}</span>${x.origem === 'gasto' ? `<button class="btn ghost sm dp-ed" data-dp-gasto="${x.id}" aria-label="Editar gasto">${UI.icon('editar')}</button>` : `<button class="btn ghost sm dp-ed" data-dp-fixa="${x.id}" aria-label="Editar conta fixa">${UI.icon('editar')}</button>`}</div>`).join('') : '<p class="muted small dp-vazio">Nada nesta fatura.</p>'}</section>`; }).join('')}</div>`;
+  }
+  function abaFixas() {
+    const fs = D().fixas().sort((a, b) => (+a.dia || 0) - (+b.dia || 0)), ativas = fs.filter(f => f.ativa !== false && (!f.fim || f.fim >= D().hojeYm()));
+    return `<section class="card dp-box"><div class="dp-bh"><h2>Contas fixas</h2><span class="muted small">${U.plural(ativas.length, 'conta ativa', 'contas ativas')} · ${brlR(ativas.reduce((s, f) => s + (+f.valor || 0), 0))} por mês</span><button class="btn primary sm dp-r" data-dp-act="fixa">${UI.icon('mais')}Nova conta fixa</button></div>
+      ${fs.length ? `<div class="dp-tw"><table class="dp-t"><thead><tr><th>Conta</th><th>Categoria</th><th>Vence</th><th>Como paga</th><th class="r">Valor</th><th></th></tr></thead><tbody>${fs.map(f => `<tr${f.fim && f.fim < D().hojeYm() ? ' class="enc"' : ''}><td data-l="Conta"><b>${esc(f.descricao)}</b>${f.fim ? `<small class="muted"> até ${esc(D().mesCurto(f.fim))}</small>` : ''}</td><td data-l="Categoria">${esc(f.categoria || 'Outros')}</td><td data-l="Vence">dia ${f.dia}</td><td data-l="Como paga">${esc(D().nomeForma(f))}</td><td class="r" data-l="Valor"><b>${brl(f.valor)}</b></td><td><button class="btn ghost sm" data-dp-fixa="${f.id}" aria-label="Editar">${UI.icon('editar')}</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nenhuma conta fixa. Comece pelas maiores: aluguel, escola, plano de saúde.</p>'}</section>`;
+  }
+  function abaDividas() {
+    const ds = D().dividas(), info = ds.map(d => ({ d, s: D().saldoDivida(d) })), tot = info.reduce((t, x) => t + x.s.saldo, 0), mes = info.filter(x => x.s.restantes > 0).reduce((t, x) => t + (+x.d.valorParcela || 0), 0);
+    const fim = info.filter(x => x.s.restantes > 0).map(x => x.s.fim).sort().pop();
+    return `<section class="card dp-box"><div class="dp-bh"><h2>Dívidas</h2><span class="muted small">${ds.length ? 'saldo devedor ' + brlR(tot) + ' · ' + brlR(mes) + ' por mês' + (fim ? ' · a última termina em ' + D().mesCurto(fim) : '') : 'empréstimos e financiamentos fora do cartão'}</span><button class="btn primary sm dp-r" data-dp-act="divida">${UI.icon('mais')}Nova dívida</button></div>
+      <div class="dp-dvs">${info.map(({ d, s }) => `<button class="dp-dv" data-dp-div="${d.id}"><span class="dp-dvt"><b>${esc(d.descricao)}</b><span>${brl(d.valorParcela)}/mês</span></span><small>${s.restantes ? 'parcela ' + Math.min(+d.parcelas, s.pagas + 1) + ' de ' + d.parcelas + ' · saldo ' + brlR(s.saldo) + ' · termina ' + D().mesCurto(s.fim) : 'quitada'}${d.credor ? ' · ' + esc(d.credor) : ''}${d.juros ? ' · juros ' + U.num(d.juros) + '% a.m.' : ''}</small><span class="dp-cb"><i style="width:${(s.pagas / (+d.parcelas || 1) * 100).toFixed(0)}%"></i></span></button>`).join('')}
+      ${ds.length ? '' : '<p class="muted">Nenhuma dívida cadastrada.</p>'}</div></section>`;
+  }
+  function abaCats() {
+    const gasto = Object.fromEntries(D().porCategoria(ym).map(c => [c.nome, c.v]));
+    return `<section class="card dp-box"><div class="dp-bh"><h2>Categorias e limites</h2><span class="muted small">limite por mês · gasto em ${esc(D().mesNome(ym).toLowerCase())}</span></div>
+      <div class="dp-lims">${D().categorias().map(c => `<label class="dp-lim"><span><b>${esc(c)}</b><small class="muted">${gasto[c] ? brlR(gasto[c]) + ' no mês' : 'sem gasto no mês'}</small></span><input data-dp-lim="${esc(c)}" data-num inputmode="decimal" placeholder="sem limite" value="${D().limite(c) ? U.num(D().limite(c)) : ''}" aria-label="Limite de ${esc(c)}"></label>`).join('')}</div>
+      <form class="dp-newcat" id="dpNc"><input name="nome" placeholder="Nova categoria" aria-label="Nova categoria"><button class="btn sm" type="submit">${UI.icon('mais')}Adicionar</button></form></section>`;
+  }
+
+  V.render = el => {
+    if (!App.Desp) { el.innerHTML = '<p>Despesas indisponível.</p>'; return; }
+    ym = ym || D().hojeYm();
+    const corpo = aba === 'cartoes' ? abaCartoes() : aba === 'fixas' ? abaFixas() : aba === 'dividas' ? abaDividas() : aba === 'cats' ? abaCats() : abaMes();
+    el.innerHTML = `<div class="page-h dp-ph"><div><h1>Despesas</h1><p class="muted">Contas fixas, dívidas, cartões e gastos do dia a dia, mês a mês.</p></div>
+        ${aba === 'mes' || aba === 'cats' ? `<div class="dp-mes"><button class="btn ghost sm" data-dp-m="-1" aria-label="Mês anterior">‹</button><b>${esc(D().mesNome(ym))}</b><button class="btn ghost sm" data-dp-m="1" aria-label="Próximo mês">›</button>${ym !== D().hojeYm() ? '<button class="link" data-dp-m="0">hoje</button>' : ''}</div>` : ''}
+        <div class="dp-acts">${aba === 'cartoes' ? `<button class="btn primary" data-dp-act="cartao">${UI.icon('mais')}Novo cartão</button>` : ''}</div></div>
+      <nav class="tabs" role="tablist">${ABAS.map(([k, t]) => `<button role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join('')}</nav>${corpo}`;
+
+    const q = s => el.querySelector(s);
+    el.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; V.render(el); });
+    el.querySelectorAll('[data-dp-m]').forEach(b => b.onclick = () => { const d = +b.dataset.dpM; ym = d ? D().addYm(ym, d) : D().hojeYm(); V.render(el); });
+    el.querySelectorAll('[data-dp-ym]').forEach(b => b.onclick = () => { ym = b.dataset.dpYm; aba = 'mes'; V.render(el); window.scrollTo({ top: 0 }); });
+    el.querySelectorAll('[data-dp-act]').forEach(b => b.onclick = () => { const a = b.dataset.dpAct; if (a === 'cartao') fCartao(null, el); else if (a === 'fixa') fFixa(null, el); else if (a === 'divida') fDivida(null, el); else { aba = 'mes'; V.render(el); const v = el.querySelector('#dpQa [name=valor]'); if (v) v.focus(); } });
+    el.querySelectorAll('[data-dp-ct]').forEach(b => b.onclick = () => fCartao(b.dataset.dpCt, el));
+    el.querySelectorAll('[data-dp-fixa]').forEach(b => b.onclick = () => fFixa(b.dataset.dpFixa, el));
+    el.querySelectorAll('[data-dp-div]').forEach(b => b.onclick = () => fDivida(b.dataset.dpDiv, el));
+    el.querySelectorAll('[data-dp-gasto]').forEach(b => b.onclick = () => fGasto(b.dataset.dpGasto, el));
+    el.querySelectorAll('[data-dp-fat]').forEach(b => b.onclick = () => { fatSel[b.dataset.dpFat] = b.dataset.ym; aba = 'cartoes'; V.render(el); });
+    el.querySelectorAll('[data-dp-fn]').forEach(b => b.onclick = () => { const id = b.dataset.dpFn, ct = D().cartao(id); fatSel[id] = D().addYm(fatSel[id] || D().faturaAberta(ct), +b.dataset.d); V.render(el); });
+    el.querySelectorAll('[data-dp-pagar]').forEach(b => b.onclick = () => { const ref = b.dataset.dpPagar; D().pagar(ref, +b.dataset.v); V.render(el); UI.toast('Marcada como paga', 'ok', { label: 'Desfazer', fn: () => { D().despagar(ref); V.render(el); } }); });
+    el.querySelectorAll('[data-dp-despagar]').forEach(b => b.onclick = () => { const ref = b.dataset.dpDespagar, p = D().pagoRec(ref); D().despagar(ref); V.render(el); UI.toast('Voltou para "a pagar"', 'ok', { label: 'Desfazer', fn: () => { if (p) D().pagar(ref, p.valor); V.render(el); } }); });
+    const mais = q('[data-dp-mais]'); if (mais) mais.onclick = () => { q('#dpGs').innerHTML = gastosHTML(D().gastosDoMes(ym), 999); q('#dpGs').querySelectorAll('[data-dp-gasto]').forEach(b => b.onclick = () => fGasto(b.dataset.dpGasto, el)); };
+    const qa = q('#dpQa');
+    if (qa) { const parc = qa.querySelector('.dp-parc'), fs = qa.querySelector('[name=formaSel]'); const tg = () => { parc.hidden = !String(fs.value).startsWith('cartao:'); }; fs.onchange = tg; tg();
+      qa.onsubmit = e => { e.preventDefault(); const d = UI.formData(qa); Object.assign(d, lerForma(d.formaSel)); delete d.formaSel; d.parcelas = d.forma === 'cartao' ? Math.max(1, +d.parcelas || 1) : 1; d.data = d.data || U.today();
+        if (!(d.valor > 0)) { const er = q('#dpQaErr'); er.textContent = 'Informe o valor.'; er.hidden = false; qa.querySelector('[name=valor]').focus(); return; }
+        if (!d.descricao) d.descricao = d.categoria;
+        const g = D().salvar('gasto', d); const msg = ondeCai(g); V.render(el);
+        UI.toast(msg, 'ok', { label: 'Desfazer', fn: () => { const x = D().excluir(g.id); V.render(el); return x; } });
+        const v = el.querySelector('#dpQa [name=valor]'); if (v) v.focus(); }; }
+    el.querySelectorAll('[data-dp-lim]').forEach(inp => inp.onchange = () => { const nome = inp.dataset.dpLim, v = U.parseNum(inp.value) || 0, r = D().catRecs().find(x => x.nome === nome);
+      if (r) Store.update('despesas', r.id, { limite: v }); else Store.insert('despesas', { tipo: 'cat', nome, limite: v }); UI.toast(v ? 'Limite de ' + nome + ': ' + brlR(v) : 'Sem limite em ' + nome, 'ok'); });
+    const nc = q('#dpNc'); if (nc) nc.onsubmit = e => { e.preventDefault(); const n = (nc.querySelector('[name=nome]').value || '').trim(); if (!n) return; if (D().categorias().includes(n)) { UI.toast('Essa categoria já existe', 'err'); return; } Store.insert('despesas', { tipo: 'cat', nome: n, limite: 0 }); V.render(el); };
+  };
+
+  App.Views = App.Views || {};
+  App.Views.despesas = V;
+})(window.App = window.App || {});
+
+</script>
+<script>
 /* js/views/metas.js */
 /* Tela: Metas e indicadores. Atividade realizada ≠ resultado alcançado. */
 (function (App) {
@@ -15226,7 +15640,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 /* Inicialização, navegação entre telas e botão "+ Nova atividade". */
 (function (App) {
   const { Store, UI, Demo } = App;
-  const ROTAS = ['painel', 'clientes', 'meta', 'atividades', 'negocios', 'funil', 'emails', 'metas', 'faturamento', 'responsabilidades', 'dados'];
+  const ROTAS = ['painel', 'clientes', 'meta', 'atividades', 'negocios', 'funil', 'emails', 'metas', 'faturamento', 'despesas', 'responsabilidades', 'dados'];
   let atual = 'painel';
   const main = () => document.getElementById('view');
 
