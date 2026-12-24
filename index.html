@@ -3609,6 +3609,14 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .dp-tchip { font-size: 11.5px; font-weight: 700; line-height: 1.5; }
 .dp-pt input { border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 14px; background: #fff; width: 100%; }
 .fc-qs h2, .fc-qv { white-space: nowrap; } @media (max-width: 560px) { .fc-qs > .muted { display: none; } }
+/* 2026.12.48 · uma chave por app (modelo ChavesPorApp) */
+.cnx-k { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F1EEF7; }
+.cnx-k b { display: block; font-size: 14.5px; } .cnx-k small { color: var(--muted); font-size: 12.5px; } .cnx-on { color: #1E6B44; font-weight: 700; }
+.cnx-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px; }
+.cnx-off { color: #B3261E; } .cnx-vazio { margin: 8px 0; } .cnx-card .btns { margin-top: 10px; }
+.cnx-apps { flex-wrap: wrap; margin-bottom: 10px; } .cnx-outro[hidden], .cnx-aviso[hidden] { display: none; }
+.cnx-aviso { background: #FFF4DC; color: #8A5A00; border-radius: 10px; padding: 8px 10px; }
+#cnxMsg { white-space: pre-wrap; }
 
 </style>
 
@@ -3653,7 +3661,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.47 · Central';
+window.DONNA_VERSAO = '2026.12.48 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -11429,11 +11437,11 @@ App.ICONES = {
           <p class="note">Perdeu o celular? Peça ao Claude num chat para remover o código; depois é só ativar de novo com o celular novo.</p>
         </section>` : ''}
         ${App.Seg && App.Seg.nuvem() ? `<section class="card cnx-card" id="cnxCard">
-          <div class="card-h"><h2>Conectar ao Claude</h2><span class="tag" id="cnxTag">…</span></div>
-          <p class="small">Liga o <b>seu</b> Claude (app do celular ou computador) à Allve: você fala com o Claude, por texto ou voz, e ele anota, cria e conclui atividades, registra contatos, acompanhamentos e renovações aqui. A chave só abre os <b>seus</b> dados.</p>
-          <p class="small muted" id="cnxInfo"></p>
-          <div class="btns"><button class="btn primary" id="cnxGerar">Gerar chave</button><button class="btn ghost" id="cnxRevogar" hidden>Desligar</button></div>
-          <p class="note">Gerar uma chave nova desliga a anterior. Não mande a chave para ninguém: quem tiver a chave acessa seus dados pelo Claude.</p>
+          <div class="card-h"><h2>Conectar a assistentes de IA</h2><span class="tag" id="cnxTag">…</span></div>
+          <p class="small">Liga o <b>seu</b> Claude, Muse ou outro assistente à Allve: você fala com ele, por texto ou voz, e ele anota, cria e conclui atividades, registra contatos e renovações aqui. Cada app tem a sua chave, e cada chave só abre os <b>seus</b> dados.</p>
+          <div id="cnxLista"></div>
+          <div class="btns"><button class="btn primary" id="cnxGerar">${UI.icon('mais')}Nova chave</button></div>
+          <p class="note">Desligar uma chave não afeta as outras. Não mande a chave para ninguém: quem tiver a chave acessa seus dados.</p>
         </section>` : ''}
         <section class="card">
           <div class="card-h"><h2>Restaurar backup</h2></div>
@@ -11507,45 +11515,67 @@ App.ICONES = {
   App.Views = App.Views || {};
   App.Views.dados = V;
 
-  /* Conector Donna (desde 2026.12.05): chave pessoal para o Claude do assessor. A chave aparece uma vez; o banco guarda só o hash. */
+  /* Conector Allve (desde 2026.12.05; 2026.12.48: uma chave por app, ex.: Claude e Muse). A chave aparece uma vez; o banco guarda só o hash. */
+  const APPS = { claude: { nome: 'Claude', cor: '#D97757' }, muse: { nome: 'Muse', cor: '#0866FF' } };
+  const corApp = n => (APPS[String(n || '').toLowerCase()] || { cor: '#6E3FF0' }).cor;
   V.conector = async el => {
     const sb = App.Cloud && App.Cloud.sb && App.Cloud.sb(); if (!sb) return;
-    const tag = el.querySelector('#cnxTag'), info = el.querySelector('#cnxInfo'), bG = el.querySelector('#cnxGerar'), bR = el.querySelector('#cnxRevogar');
+    const tag = el.querySelector('#cnxTag'), lista = el.querySelector('#cnxLista'), bG = el.querySelector('#cnxGerar');
     const url = (window.HORUS_CONFIG.supabaseUrl || '').replace(/\/$/, '') + '/functions/v1/donna-conector';
-    let ativo = null;
+    let ativas = [];
     try {
-      const { data } = await sb.from('conector_tokens').select('criado_em, ultimo_uso').is('revogado_em', null).order('criado_em', { ascending: false }).limit(1);
-      ativo = (data || [])[0] || null;
-      const desde = new Date(Date.now() - 7 * 864e5).toISOString();
-      const { count } = ativo ? await sb.from('conector_uso').select('id', { count: 'exact', head: true }).gte('em', desde) : { count: 0 };
-      tag.textContent = ativo ? 'Ligado' : 'Desligado'; tag.className = 'tag ' + (ativo ? 't-ok' : '');
-      info.textContent = ativo ? `Chave criada em ${U.fmtDate(ativo.criado_em.slice(0, 10))}` + (ativo.ultimo_uso ? ` · último uso ${U.fmtDateTime(ativo.ultimo_uso)}` : ' · ainda não usada') + ` · ${count || 0} ações nos últimos 7 dias` : '';
-      bG.textContent = ativo ? 'Gerar chave nova' : 'Gerar chave'; bR.hidden = !ativo;
+      const { data } = await sb.from('conector_tokens').select('id, nome, criado_em, ultimo_uso').is('revogado_em', null).order('criado_em', { ascending: true });
+      ativas = data || [];
+      tag.textContent = ativas.length ? U.plural(ativas.length, 'ligado', 'ligados') : 'Desligado'; tag.className = 'tag ' + (ativas.length ? 't-ok' : '');
+      lista.innerHTML = ativas.map(t => { const n = t.nome || 'Claude';
+        return `<div class="cnx-k"><span class="cnx-ic" style="background:${corApp(n)}">${U.esc(n.slice(0, 1).toUpperCase())}</span><span><b>${U.esc(n)}</b><small>criada em ${U.fmtDate(String(t.criado_em).slice(0, 10))} · ${t.ultimo_uso ? 'último uso ' + U.fmtDateTime(t.ultimo_uso) : 'ainda não usada'} · <span class="cnx-on">ligada</span></small></span><button class="btn ghost sm cnx-off" data-cnx-off="${U.esc(t.id)}" data-nome="${U.esc(n)}">Desligar</button></div>`; }).join('')
+        || '<p class="small muted cnx-vazio">Nenhum assistente ligado ainda.</p>';
     } catch (e) { tag.textContent = ''; }
-    bG.onclick = async () => {
-      if (ativo && !(await UI.confirm({ title: 'Gerar chave nova?', text: 'A chave atual para de funcionar. Depois, troque a chave no conector do Claude.', ok: 'Gerar nova', danger: false }))) return;
-      const { data: chave, error } = await sb.rpc('gerar_token_conector');
-      if (error || !chave) { UI.toast(error && /2 etapas/.test(error.message) ? 'Entre com as 2 etapas para gerar a chave.' : 'Não foi possível gerar a chave agora.', 'erro'); return; }
-      V.mostrarChave(url, chave); V.conector(el);
-    };
-    bR.onclick = async () => {
-      if (!(await UI.confirm({ title: 'Desligar o Claude da Allve?', text: 'O conector para de funcionar até você gerar uma chave nova.', ok: 'Desligar' }))) return;
-      const { error } = await sb.rpc('revogar_token_conector');
-      UI.toast(error ? 'Não foi possível desligar agora.' : 'Conector desligado', error ? 'erro' : 'ok'); V.conector(el);
-    };
+    bG.onclick = () => V.novaChave(sb, url, ativas, () => V.conector(el));
+    lista.querySelectorAll('[data-cnx-off]').forEach(b => b.onclick = async () => {
+      if (!(await UI.confirm({ title: 'Desligar o ' + b.dataset.nome + '?', text: 'Só a chave do ' + b.dataset.nome + ' para de funcionar. As outras continuam ligadas.', ok: 'Desligar' }))) return;
+      const { error } = await sb.rpc('revogar_chave_app', { p_id: b.dataset.cnxOff });
+      UI.toast(error ? 'Não foi possível desligar agora.' : b.dataset.nome + ' desligado', error ? 'erro' : 'ok'); V.conector(el);
+    });
   };
-  V.mostrarChave = (url, chave) => {
+  /* escolher o app; se já houver chave dele, avisar que ela será trocada */
+  V.novaChave = (sb, url, ativas, depois) => {
+    let app = ativas.some(t => (t.nome || '').toLowerCase() === 'claude') ? 'Muse' : 'Claude';
+    UI.modal({ title: 'Nova chave', size: 'sm',
+      body: `<p class="small muted">Para qual app?</p><div class="segpick cnx-apps">${['Claude', 'Muse', 'Outro'].map(n => `<label class="sp"><input type="radio" name="cnxApp" value="${n}"${n === app ? ' checked' : ''}><span>${n === 'Outro' ? 'Outro…' : n}</span></label>`).join('')}</div>
+        <label class="f full cnx-outro" hidden><span>Nome do app</span><input name="cnxNome" maxlength="30" placeholder="Ex.: ChatGPT"></label>
+        <p class="small cnx-aviso" hidden></p><p class="ferr" id="cnxErr" hidden></p>`,
+      footer: '<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="cnxOk">Gerar chave</button>',
+      onMount(m, api) {
+        const outro = m.querySelector('.cnx-outro'), aviso = m.querySelector('.cnx-aviso'), err = m.querySelector('#cnxErr');
+        const nome = () => { const v = (m.querySelector('[name=cnxApp]:checked') || {}).value; return v === 'Outro' ? (m.querySelector('[name=cnxNome]').value || '').trim() : v; };
+        const tg = () => { const v = (m.querySelector('[name=cnxApp]:checked') || {}).value; outro.hidden = v !== 'Outro'; const n = nome(), ja = n && ativas.find(t => (t.nome || 'Claude').toLowerCase() === n.toLowerCase());
+          aviso.hidden = !ja; aviso.innerHTML = ja ? `O ${U.esc(ja.nome || n)} já tem uma chave. Gerar outra <b>desliga a atual dele</b>; depois troque a chave no ${U.esc(ja.nome || n)}.` : ''; };
+        m.querySelectorAll('[name=cnxApp]').forEach(r => r.onchange = () => { tg(); if (r.value === 'Outro') m.querySelector('[name=cnxNome]').focus(); }); m.querySelector('[name=cnxNome]').oninput = tg; tg();
+        m.querySelector('#cnxOk').onclick = async () => { const n = nome(); if (!n || n.length < 2) { err.textContent = 'Escreva o nome do app.'; err.hidden = false; return; }
+          const { data, error } = await sb.rpc('gerar_chave_app', { p_nome: n });
+          if (error || !data || !data.chave) { err.textContent = error && error.message && /etapas|Limite|nome/.test(error.message) ? error.message : 'Não foi possível gerar a chave agora.'; err.hidden = false; return; }
+          api.close(); V.mostrarChave(url, data.chave, n); depois(); };
+      } });
+  };
+  V.mostrarChave = (url, chave, app = 'Claude') => {
     const campo = (id, v) => `<div class="cnx-campo"><code id="${id}">${U.esc(v)}</code><button class="btn ghost sm" data-copiar="${id}">Copiar</button></div>`;
-    const m = UI.modal({ title: 'Sua chave do Conector Allve', size: 'md', body: `
-      <p class="small"><b>Copie agora:</b> por segurança, a chave só aparece desta vez.</p>
-      <p class="small muted">Endereço do conector</p>${campo('cnxUrl', url)}
-      <p class="small muted">Chave</p>${campo('cnxKey', chave)}
-      <ol class="small cnx-passos">
+    const a = String(app).toLowerCase();
+    const msgMuse = `Create a Custom Connector for a remote MCP server and connect to it:\n- Name: Allve AI\n- Transport: remote streamable HTTP\n- URL: ${url}\n- Auth: Authorization: Bearer <API key>\nOpen the secure credentials store so I can enter the key there, not in this chat. Then list its tools to confirm the connection works.`;
+    const passos = a === 'muse' ? `<p class="small muted">No Muse</p><ol class="small cnx-passos">
+        <li>Abra um chat novo e mande a mensagem abaixo (botão <b>Copiar</b>).</li>
+        <li>Cole a chave <b>só na tela segura</b> que o Muse abrir, nunca no chat.</li>
+        <li>Aceite salvar como skill e peça: “o que tenho hoje na Allve?”.</li></ol>${campo('cnxMsg', msgMuse)}`
+      : a === 'claude' ? `<ol class="small cnx-passos">
         <li>No Claude (claude.ai no computador): <b>Configurações → Conectores → Adicionar conector personalizado</b>.</li>
         <li>Nome: <b>Allve AI</b>. Endereço: o de cima.</li>
         <li>Em <b>Cabeçalhos da requisição</b> (Request headers), adicione <code>Authorization</code> com o valor <code>Bearer </code> + a chave. Se não houver essa opção, use como endereço: endereço + <code>?k=</code> + a chave.</li>
-        <li>Salve e ligue o conector numa conversa. Peça: “o que tenho hoje na Allve?”.</li>
-      </ol>`,
+        <li>Salve e ligue o conector numa conversa. Peça: “o que tenho hoje na Allve?”.</li></ol>`
+      : `<p class="small">No ${U.esc(app)}, adicione um conector MCP remoto (streamable HTTP) com o endereço acima e o cabeçalho <code>Authorization: Bearer </code> + a chave. Se só aceitar endereço, use endereço + <code>?k=</code> + a chave.</p>`;
+    const m = UI.modal({ title: 'Chave do ' + app, size: 'md', body: `
+      <p class="small"><b>Copie agora:</b> por segurança, a chave só aparece desta vez.</p>
+      <p class="small muted">Endereço do conector</p>${campo('cnxUrl', url)}
+      <p class="small muted">Chave</p>${campo('cnxKey', chave)}${passos}`,
       footer: '<button class="btn primary" data-close>Pronto, copiei</button>',
       onMount: me => me.querySelectorAll('[data-copiar]').forEach(b => b.onclick = async () => {
         try { await navigator.clipboard.writeText(me.querySelector('#' + b.dataset.copiar).textContent); b.textContent = 'Copiado'; } catch (e) { UI.toast('Selecione e copie à mão.', 'aviso'); }
