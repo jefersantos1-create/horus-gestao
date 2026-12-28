@@ -3658,6 +3658,16 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
   .ia-h small { display: none; } .ia-h [data-ia-notas] { display: none; }
 }
 
+/* 2026.12.50 · Allve IA: microfone (ditado pelo navegador) */
+.ia-mic { width: 40px; height: 40px; flex: none; border: 1px solid #E5E0F0; border-radius: 12px; background: #fff; color: #5A2FD6; display: grid; place-items: center; cursor: pointer; transition: background .15s, box-shadow .15s; }
+.ia-mic:hover { background: #F6F2FF; } .ia-mic:disabled { opacity: .5; cursor: default; }
+.ia-mic.rec { background: #C2412D; border-color: #C2412D; color: #fff; animation: iaMicPulso 1.4s ease-in-out infinite; }
+@keyframes iaMicPulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(194, 65, 45, .28); } 50% { box-shadow: 0 0 0 7px rgba(194, 65, 45, .08); } }
+.ia-in textarea.ouvindo { border-color: #C2412D; background: #FFF9F8; }
+.ia-rec { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 12px; color: #C2412D; } .ia-rec[hidden] { display: none; }
+.ia-rec i { width: 8px; height: 8px; border-radius: 50%; background: #C2412D; animation: iaPula 1.2s infinite; } .ia-rec small { color: #8A84A0; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .ia-mic.rec, .ia-rec i { animation: none; } }
+
 </style>
 
 <div class="app">
@@ -3701,7 +3711,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.49 · Central';
+window.DONNA_VERSAO = '2026.12.50 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -14792,20 +14802,54 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   const vazio = () => `<div class="ia-vazio"><b>Pergunte ou peça.</b><span>Exemplos:</span>
     ${['o que tenho hoje?', 'quem renova este mês?', 'falei com a Lidia hoje, ela vai aportar em janeiro', 'quanto sai do cartão em janeiro?'].map(x => `<button class="ia-ex" data-ia-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 
+  /* ---------- microfone: o navegador transcreve a fala direto na caixa (nenhum áudio é enviado ou guardado) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  const MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const STOP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
+  const voz = { rec: null, ouvindo: false, base: '', ini: 0, timer: null };
+  const elsVoz = () => { const p = document.getElementById('iaChat'); return p ? { ta: p.querySelector('#iaTx'), mic: p.querySelector('#iaMic'), lin: p.querySelector('#iaRec'), t: p.querySelector('#iaRecT') } : {}; };
+  function mostrarVoz() { const e = elsVoz(); if (!e.mic) return;
+    e.mic.classList.toggle('rec', voz.ouvindo); e.mic.innerHTML = voz.ouvindo ? STOP : MIC; e.mic.setAttribute('aria-label', voz.ouvindo ? 'Parar de ouvir' : 'Falar');
+    if (e.lin) e.lin.hidden = !voz.ouvindo; if (e.ta) e.ta.classList.toggle('ouvindo', voz.ouvindo); }
+  function iniciarRec() {
+    const r = new SR(); r.lang = 'pt-BR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.onresult = ev => { const e = elsVoz(); if (!e.ta || !voz.ouvindo) return; let txt = '';
+      for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+      e.ta.value = (voz.base + txt).replace(/^\s+/, '').replace(/ {2,}/g, ' '); e.ta.dispatchEvent(new Event('input')); e.ta.scrollTop = e.ta.scrollHeight; };
+    r.onerror = ev => { if (ev.error === 'no-speech' || ev.error === 'aborted') return;
+      voz.ouvindo = false; mostrarVoz(); clearInterval(voz.timer);
+      UI.toast(ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Libere o microfone para a Allve nas permissões do navegador.' : 'Não consegui ouvir. Tente de novo.', 'aviso'); };
+    // sem "continuous" (no Android ele repete o texto): ao fim de cada frase, guarda o que foi dito e volta a ouvir
+    r.onend = () => { const e = elsVoz(); if (voz.ouvindo && e.ta && Date.now() - voz.ini < 180000) { voz.base = e.ta.value ? e.ta.value.replace(/\s*$/, ' ') : ''; try { r.start(); return; } catch (x) { /* segue para parar */ } }
+      voz.ouvindo = false; voz.rec = null; clearInterval(voz.timer); mostrarVoz(); };
+    return r;
+  }
+  function ouvir() {
+    if (!SR || st.carregando) return; const e = elsVoz(); if (!e.ta) return;
+    voz.base = e.ta.value ? e.ta.value.replace(/\s*$/, ' ') : ''; voz.ouvindo = true; voz.ini = Date.now(); voz.rec = iniciarRec();
+    try { voz.rec.start(); } catch (x) { voz.ouvindo = false; }
+    clearInterval(voz.timer); voz.timer = setInterval(() => { const t = elsVoz().t; if (t) { const s = Math.floor((Date.now() - voz.ini) / 1000); t.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, 500);
+    mostrarVoz();
+  }
+  function pararVoz() { voz.ouvindo = false; clearInterval(voz.timer); if (voz.rec) { try { voz.rec.stop(); } catch (x) { /* já parado */ } } mostrarVoz(); const ta = elsVoz().ta; if (ta) ta.focus(); }
+  A.pararVoz = pararVoz;
+
   function render() {
     const p = document.getElementById('iaChat'); if (!p || p.hidden) return;
+    if (voz.ouvindo) pararVoz();
     const ta0 = p.querySelector('#iaTx'), rasc = ta0 ? ta0.value : '';
     p.innerHTML = `<div class="ia-h"><span class="ia-av">✦</span><div><b>Allve IA</b><small>Pergunte ou peça · "anota: …" vira nota</small></div>
         <span class="ia-hs"></span>${usoChip()}<button class="ia-hb" data-ia-nova title="Nova conversa">Nova</button><button class="ia-hb" data-ia-notas>Notas ›</button><button class="ia-hb x" data-ia-fechar aria-label="Fechar">✕</button></div>
       <div class="ia-b" id="iaB">${st.msgs.length || st.carregando ? '' : vazio()}${st.msgs.map(m => m.de === 'eu' ? `<div class="ia-me">${esc(m.texto)}</div>` : m.de === 'ok' ? `<div class="ia-ok">${esc(m.texto)}</div>` : m.de === 'erro' ? `<div class="ia-err">${esc(m.texto)}</div>` : `<div class="ia-ia">${md(m.texto)}</div>`).join('')}
         ${cartao()}${st.carregando ? '<div class="ia-ia ia-pensa"><i></i><i></i><i></i></div>' : ''}</div>
-      <div class="ia-f"><div class="ia-in"><textarea id="iaTx" rows="1" placeholder="${st.pend ? 'Ou escreva o que ajustar…' : 'Escreva ou use o microfone do teclado…'}" ${st.carregando ? 'disabled' : ''}></textarea><button class="ia-send" id="iaEnv" aria-label="Enviar" ${st.carregando ? 'disabled' : ''}>↑</button></div>
-        <small><span>Enter envia · Shift+Enter quebra linha</span><span>Haiku${st.uso ? ' · ' + st.uso.pedidos + ' pedidos no mês' : ''}</span></small></div>`;
+      <div class="ia-f"><div class="ia-in"><textarea id="iaTx" rows="1" placeholder="${st.pend ? 'Ou escreva o que ajustar…' : SR ? 'Escreva ou toque no microfone…' : 'Escreva sua mensagem…'}" ${st.carregando ? 'disabled' : ''}></textarea>${SR ? `<button class="ia-mic" id="iaMic" type="button" aria-label="Falar" title="Falar (o texto aparece na caixa)" ${st.carregando ? 'disabled' : ''}>${MIC}</button>` : ''}<button class="ia-send" id="iaEnv" aria-label="Enviar" ${st.carregando ? 'disabled' : ''}>↑</button></div>
+        <div class="ia-rec" id="iaRec" hidden><i></i><b>Ouvindo · <span id="iaRecT">0:00</span></b><small>toque no ■ para parar</small></div></div>`;
     const b = p.querySelector('#iaB'); b.scrollTop = b.scrollHeight;
     const ta = p.querySelector('#iaTx'); ta.value = rasc;
     const auto = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; }; ta.oninput = auto; auto();
     ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(); } };
     p.querySelector('#iaEnv').onclick = enviar;
+    const mic = p.querySelector('#iaMic'); if (mic) mic.onclick = () => voz.ouvindo ? pararVoz() : ouvir();
     p.querySelector('[data-ia-fechar]').onclick = A.fechar;
     p.querySelector('[data-ia-notas]').onclick = () => { A.fechar(); App.go('clientes', { notas: 1 }); };
     p.querySelector('[data-ia-nova]').onclick = () => { if (st.carregando) return; st = { ...st, conv: null, msgs: [], pend: null }; render(); p.querySelector('#iaTx').focus(); };
@@ -14831,6 +14875,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
   }
   async function enviar() {
     const ta = document.querySelector('#iaTx'); if (!ta || st.carregando) return;
+    if (voz.ouvindo) pararVoz();
     const t = ta.value.trim(); if (!t) return;
     ta.value = ''; st.msgs.push({ de: 'eu', texto: t }); st.pend = null; st.carregando = true; render();
     aplicar(await chamar({ acao: 'enviar', conversa_id: st.conv, texto: t }));
@@ -14856,7 +14901,7 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
       if (r.erro) { st.msgs.push({ de: 'erro', texto: r.erro }); } else { st.conv = r.conversa_id || null; st.msgs = r.mensagens || []; st.pend = r.pendente || null; st.uso = r.uso || null; }
       render(); }
   };
-  A.fechar = () => { const p = document.getElementById('iaChat'); if (p) p.hidden = true; st.aberto = false; document.body.classList.remove('nt-aberto'); };
+  A.fechar = () => { if (voz.ouvindo) pararVoz(); const p = document.getElementById('iaChat'); if (p) p.hidden = true; st.aberto = false; document.body.classList.remove('nt-aberto'); };
   A.alternar = () => { const p = document.getElementById('iaChat'); if (p && !p.hidden) A.fechar(); else A.abrir(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('iaChat'); if (p && !p.hidden && !document.querySelector('.modal-wrap')) A.fechar(); } });
 
