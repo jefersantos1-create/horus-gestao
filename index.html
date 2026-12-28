@@ -3617,6 +3617,46 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .cnx-apps { flex-wrap: wrap; margin-bottom: 10px; } .cnx-outro[hidden], .cnx-aviso[hidden] { display: none; }
 .cnx-aviso { background: #FFF4DC; color: #8A5A00; border-radius: 10px; padding: 8px 10px; }
 #cnxMsg { white-space: pre-wrap; }
+/* 2026.12.49 · Allve IA no balão (modelo IAChat / IAChatCel / IAUso) */
+.ia-chat { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 46; width: 440px; height: min(740px, calc(100vh - 130px)); background: #fff; border-radius: 22px; border: 1px solid #EEEAF6; box-shadow: 0 24px 60px rgba(29,22,48,.28); display: flex; flex-direction: column; overflow: hidden; }
+.ia-chat[hidden] { display: none; }
+.ia-h { background: linear-gradient(135deg, #1D1630, #3A2378); color: #fff; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 8px; flex: none; }
+.ia-h > div { min-width: 0; } .ia-h b { font-size: 15px; display: block; } .ia-h small { color: #C9B8FF; font-size: 11.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ia-hs { flex: 1; }
+.ia-av { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; font-weight: 800; }
+.ia-hb { font-size: 12px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 5px 10px; cursor: pointer; white-space: nowrap; flex: none; } .ia-hb:hover { background: rgba(255,255,255,.1); } .ia-hb.x { padding: 5px 9px; }
+.ia-uso { font-size: 11.5px; font-weight: 700; color: #BFF0D2; background: rgba(142,224,176,.14); border: 1px solid rgba(142,224,176,.4); border-radius: 999px; padding: 4px 9px; cursor: pointer; white-space: nowrap; flex: none; }
+.ia-uso.alto { color: #FFE2A6; background: rgba(224,161,0,.18); border-color: rgba(224,161,0,.5); }
+.ia-b { flex: 1; overflow-y: auto; background: #FBFAFE; padding: 14px; display: flex; flex-direction: column; gap: 10px; } .ia-b > :first-child { margin-top: auto; }
+.ia-me { align-self: flex-end; max-width: 84%; background: linear-gradient(135deg, #6E3FF0, #8D52EE); color: #fff; border-radius: 16px 16px 4px 16px; padding: 9px 13px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ia-ia { align-self: flex-start; max-width: 92%; background: #fff; border: 1px solid #EAE6F3; border-radius: 16px 16px 16px 4px; padding: 9px 13px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.ia-ia p { margin: 0 0 4px; } .ia-ia p:last-child { margin: 0; } .ia-ia ul { margin: 4px 0; padding-left: 18px; } .ia-ia li { margin: 2px 0; }
+.ia-ok { align-self: flex-start; font-size: 12.5px; color: #1E6B44; background: #E8F6EE; border-radius: 999px; padding: 5px 11px; font-weight: 700; }
+.ia-err { align-self: stretch; font-size: 13px; color: #8A2E2E; background: #FDECEC; border-radius: 12px; padding: 9px 12px; }
+.ia-conf { align-self: stretch; background: #fff; border: 1.5px solid #BEA9F8; border-radius: 16px; padding: 12px 13px; }
+.ia-conf h4 { margin: 0 0 6px; font-size: 13.5px; color: #5A2FD6; }
+.ia-it { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-top: 1px solid #F1EEF7; font-size: 13px; } .ia-it:first-of-type { border-top: 0; }
+.ia-it i { width: 22px; height: 22px; border-radius: 7px; background: #F1ECFF; color: #5A2FD6; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; }
+.ia-it b { display: block; overflow-wrap: anywhere; } .ia-it small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.ia-bt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ia-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--muted); } .ia-vazio b { color: var(--ink, #1D1630); font-size: 15px; }
+.ia-ex { border: 1px solid #E5E0F0; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; color: #5A2FD6; cursor: pointer; text-align: left; } .ia-ex:hover { border-color: #BEA9F8; }
+.ia-pensa { display: flex; gap: 4px; padding: 12px 14px; } .ia-pensa i { width: 7px; height: 7px; border-radius: 50%; background: #BEA9F8; animation: iaPula 1s infinite ease-in-out; } .ia-pensa i:nth-child(2) { animation-delay: .15s; } .ia-pensa i:nth-child(3) { animation-delay: .3s; }
+@keyframes iaPula { 0%, 80%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.ia-f { border-top: 1px solid #EEEAF6; padding: 10px 12px; background: #fff; flex: none; }
+.ia-in { display: flex; gap: 8px; align-items: flex-end; } .ia-in textarea { flex: 1; min-width: 0; resize: none; border: 1.5px solid #E5E0F0; border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; line-height: 1.4; max-height: 140px; } .ia-in textarea:focus { outline: none; border-color: #BEA9F8; }
+.ia-send { width: 40px; height: 40px; flex: none; border: 0; border-radius: 12px; background: linear-gradient(135deg, #6E3FF0, #A54BEA); color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; } .ia-send:disabled { opacity: .5; cursor: default; }
+.ia-f small { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #8A84A0; margin-top: 6px; }
+.ia-tot b { font-family: var(--display); font-size: 28px; margin-right: 6px; }
+.ia-bar { height: 10px; background: #F1EEF8; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; } .ia-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2F855A, #6E3FF0); border-radius: 999px; min-width: 3px; }
+.ia-k3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; } .ia-k3 div { background: #F6F4FB; border-radius: 12px; padding: 9px 11px; } .ia-k3 small { display: block; color: var(--muted); font-size: 11.5px; } .ia-k3 b { font-size: 15px; }
+.ia-lbl { font-weight: 700; margin: 0 0 4px; } .ia-dias { display: flex; align-items: flex-end; gap: 3px; height: 70px; border-bottom: 1px solid var(--line); } .ia-dias i { flex: 1; background: #BEA9F8; border-radius: 3px 3px 0 0; } .ia-dias i.on { background: #6E3FF0; }
+.ia-dx { display: flex; justify-content: space-between; font-size: 11px; color: #8A84A0; margin-top: 4px; }
+.ia-mods { margin-top: 10px; } .ia-mods div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid #F1EEF7; font-size: 13px; }
+.ia-lim { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .ia-limv { border: 1.5px solid var(--line); border-radius: 10px; padding: 5px 11px; font-weight: 700; }
+@media (max-width: 860px) {
+  .ia-chat { left: 0; right: 0; bottom: 0; top: 56px; width: auto; height: auto; border-radius: 22px 22px 0 0; z-index: 70; }
+  .ia-h small { display: none; } .ia-h [data-ia-notas] { display: none; }
+}
 
 </style>
 
@@ -3661,7 +3701,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.48 · Central';
+window.DONNA_VERSAO = '2026.12.49 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -11436,6 +11476,7 @@ App.ICONES = {
           <div class="btns">${App.Seg.ativo() ? '<button class="btn ghost" id="mfaOff">Desativar</button>' : '<button class="btn primary" id="mfaOn">Ativar</button>'}</div>
           <p class="note">Perdeu o celular? Peça ao Claude num chat para remover o código; depois é só ativar de novo com o celular novo.</p>
         </section>` : ''}
+        ${App.IA ? App.IA.cartaoAjustes() : ''}
         ${App.Seg && App.Seg.nuvem() ? `<section class="card cnx-card" id="cnxCard">
           <div class="card-h"><h2>Conectar a assistentes de IA</h2><span class="tag" id="cnxTag">…</span></div>
           <p class="small">Liga o <b>seu</b> Claude, Muse ou outro assistente à Allve: você fala com ele, por texto ou voz, e ele anota, cria e conclui atividades, registra contatos e renovações aqui. Cada app tem a sua chave, e cada chave só abre os <b>seus</b> dados.</p>
@@ -11486,6 +11527,7 @@ App.ICONES = {
     const bs = el.querySelector('#bkSem'); if (bs) bs.onclick = async () => { const m = await Backup.semanal(); if (m) UI.toast(m); V.render(el); };
     const bp = el.querySelector('#bkPasta'); if (bp) bp.onclick = async () => { try { const n = await Backup.escolherPasta(); UI.toast('Pasta escolhida: ' + n); V.render(el); } catch (e) {} };
     if (el.querySelector('#cnxCard')) V.conector(el);
+    if (el.querySelector('#iaCard') && App.IA) App.IA.ligarAjustes(el).catch(e => { console.error(e); const b = el.querySelector('#iaUso'); if (b) b.innerHTML = '<p class="small muted">Não foi possível ler o gasto agora.</p>'; });
     const m1 = el.querySelector('#mfaOn'); if (m1) m1.onclick = () => App.Seg.ativar();
     const m0 = el.querySelector('#mfaOff'); if (m0) m0.onclick = () => App.Seg.desativar();
     if (App.Seg && App.Seg.nuvem() && App.Seg.ativo() == null) App.Seg.atualizar().then(v => { if (v != null && el.isConnected) V.render(el); });
@@ -11525,7 +11567,7 @@ App.ICONES = {
     let ativas = [];
     try {
       const { data } = await sb.from('conector_tokens').select('id, nome, criado_em, ultimo_uso').is('revogado_em', null).order('criado_em', { ascending: true });
-      ativas = data || [];
+      ativas = (data || []).filter(t => t.nome !== 'Allve IA (app)'); /* 2026.12.49: chave temporária da IA do app não aparece */
       tag.textContent = ativas.length ? U.plural(ativas.length, 'ligado', 'ligados') : 'Desligado'; tag.className = 'tag ' + (ativas.length ? 't-ok' : '');
       lista.innerHTML = ativas.map(t => { const n = t.nome || 'Claude';
         return `<div class="cnx-k"><span class="cnx-ic" style="background:${corApp(n)}">${U.esc(n.slice(0, 1).toUpperCase())}</span><span><b>${U.esc(n)}</b><small>criada em ${U.fmtDate(String(t.criado_em).slice(0, 10))} · ${t.ultimo_uso ? 'último uso ' + U.fmtDateTime(t.ultimo_uso) : 'ainda não usada'} · <span class="cnx-on">ligada</span></small></span><button class="btn ghost sm cnx-off" data-cnx-off="${U.esc(t.id)}" data-nome="${U.esc(n)}">Desligar</button></div>`; }).join('')
@@ -14708,6 +14750,152 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
 
 </script>
 <script>
+/* js/ui/ia.js */
+/* =============================================================
+ * Allve IA (2026.12.49) · chat da IA dentro do app, no balão de Notas.
+ * Modelo IAChat / IAChatCel / IAUso no canvas. Fala com a função "allve-ia" (Supabase), que usa a API da Anthropic
+ * e as ações do conector. Consultas respondem direto; gravações chegam como "pendente" e só rodam no Confirmar.
+ * Liberado só para o administrador, na nuvem. O "+ Nota" da ficha continua abrindo o chat de Notas (ui/notas.js).
+ * ============================================================= */
+(function () {
+  'use strict';
+  const { U, UI, Store } = App;
+  const A = App.IA = {};
+  const esc = s => U.esc(s);
+  let st = { conv: null, msgs: [], pend: null, uso: null, carregando: false, aberto: false, iniciado: false };
+
+  A.ativa = () => !!(App.Seg && App.Seg.nuvem && App.Seg.nuvem() && App.perfil && App.perfil.admin && App.Cloud && App.Cloud.sb && App.Cloud.sb());
+  const usd = v => 'US$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: (+v || 0) < 0.1 && v > 0 ? 3 : 2 });
+
+  async function chamar(body) {
+    const { data, error } = await App.Cloud.sb().functions.invoke('allve-ia', { body });
+    if (error) {
+      let msg = 'A IA não respondeu. Tente de novo.';
+      try { const j = error.context && await error.context.json(); if (j && j.erro) msg = j.erro; } catch (e) { /* sem corpo */ }
+      return { erro: msg };
+    }
+    return data || { erro: 'Resposta vazia da IA.' };
+  }
+
+  /* texto da IA → HTML simples: **negrito**, listas com "- ", quebras de linha */
+  const md = t => { const linhas = esc(t).split('\n'); let html = '', lista = false;
+    linhas.forEach(l => { const b = l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); const m = b.match(/^\s*[-•]\s+(.*)$/);
+      if (m) { if (!lista) { html += '<ul>'; lista = true; } html += `<li>${m[1]}</li>`; }
+      else { if (lista) { html += '</ul>'; lista = false; } html += b.trim() ? `<p>${b}</p>` : ''; } });
+    return html + (lista ? '</ul>' : ''); };
+
+  const usoChip = () => { const u = st.uso; if (!u) return ''; const pct = u.limite ? u.gasto / u.limite : 0;
+    return `<button class="ia-uso${pct >= 0.8 ? ' alto' : ''}" data-ia-uso title="Gasto da IA neste mês">${usd(u.gasto)} de ${usd(u.limite).replace('US$ ', '')}</button>`; };
+  const cartao = () => { const p = st.pend; if (!p) return '';
+    return `<div class="ia-conf"><h4>Vou gravar isto. Confirma?</h4>${p.itens.map(it => `<div class="ia-it"><i>✓</i><span><b>${esc(it.titulo)}</b>${it.detalhe ? `<small>${esc(it.detalhe)}</small>` : ''}</span></div>`).join('')}
+      <div class="ia-bt"><button class="btn primary sm" data-ia-ok ${st.carregando ? 'disabled' : ''}>Confirmar</button><button class="btn ghost sm" data-ia-ajustar ${st.carregando ? 'disabled' : ''}>Ajustar</button><button class="btn ghost sm" data-ia-nao ${st.carregando ? 'disabled' : ''}>Cancelar</button></div></div>`; };
+  const vazio = () => `<div class="ia-vazio"><b>Pergunte ou peça.</b><span>Exemplos:</span>
+    ${['o que tenho hoje?', 'quem renova este mês?', 'falei com a Lidia hoje, ela vai aportar em janeiro', 'quanto sai do cartão em janeiro?'].map(x => `<button class="ia-ex" data-ia-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+
+  function render() {
+    const p = document.getElementById('iaChat'); if (!p || p.hidden) return;
+    const ta0 = p.querySelector('#iaTx'), rasc = ta0 ? ta0.value : '';
+    p.innerHTML = `<div class="ia-h"><span class="ia-av">✦</span><div><b>Allve IA</b><small>Pergunte ou peça · "anota: …" vira nota</small></div>
+        <span class="ia-hs"></span>${usoChip()}<button class="ia-hb" data-ia-nova title="Nova conversa">Nova</button><button class="ia-hb" data-ia-notas>Notas ›</button><button class="ia-hb x" data-ia-fechar aria-label="Fechar">✕</button></div>
+      <div class="ia-b" id="iaB">${st.msgs.length || st.carregando ? '' : vazio()}${st.msgs.map(m => m.de === 'eu' ? `<div class="ia-me">${esc(m.texto)}</div>` : m.de === 'ok' ? `<div class="ia-ok">${esc(m.texto)}</div>` : m.de === 'erro' ? `<div class="ia-err">${esc(m.texto)}</div>` : `<div class="ia-ia">${md(m.texto)}</div>`).join('')}
+        ${cartao()}${st.carregando ? '<div class="ia-ia ia-pensa"><i></i><i></i><i></i></div>' : ''}</div>
+      <div class="ia-f"><div class="ia-in"><textarea id="iaTx" rows="1" placeholder="${st.pend ? 'Ou escreva o que ajustar…' : 'Escreva ou use o microfone do teclado…'}" ${st.carregando ? 'disabled' : ''}></textarea><button class="ia-send" id="iaEnv" aria-label="Enviar" ${st.carregando ? 'disabled' : ''}>↑</button></div>
+        <small><span>Enter envia · Shift+Enter quebra linha</span><span>Haiku${st.uso ? ' · ' + st.uso.pedidos + ' pedidos no mês' : ''}</span></small></div>`;
+    const b = p.querySelector('#iaB'); b.scrollTop = b.scrollHeight;
+    const ta = p.querySelector('#iaTx'); ta.value = rasc;
+    const auto = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; }; ta.oninput = auto; auto();
+    ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(); } };
+    p.querySelector('#iaEnv').onclick = enviar;
+    p.querySelector('[data-ia-fechar]').onclick = A.fechar;
+    p.querySelector('[data-ia-notas]').onclick = () => { A.fechar(); App.go('clientes', { notas: 1 }); };
+    p.querySelector('[data-ia-nova]').onclick = () => { if (st.carregando) return; st = { ...st, conv: null, msgs: [], pend: null }; render(); p.querySelector('#iaTx').focus(); };
+    const uc = p.querySelector('[data-ia-uso]'); if (uc) uc.onclick = () => { A.fechar(); App.go('dados'); setTimeout(() => { const c = document.getElementById('iaCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300); };
+    p.querySelectorAll('[data-ia-ex]').forEach(x => x.onclick = () => { ta.value = x.dataset.iaEx; enviar(); });
+    const ok = p.querySelector('[data-ia-ok]'); if (ok) ok.onclick = () => confirmar(true);
+    const nao = p.querySelector('[data-ia-nao]'); if (nao) nao.onclick = () => confirmar(false);
+    const aj = p.querySelector('[data-ia-ajustar]'); if (aj) aj.onclick = () => { ta.focus(); ta.placeholder = 'Diga o que ajustar (ex.: o prazo é sexta)…'; };
+    if (!st.carregando && st.aberto) setTimeout(() => { if (document.activeElement === document.body) ta.focus(); }, 0);
+  }
+
+  async function aplicar(r, depois) {
+    st.carregando = false;
+    if (r.uso) st.uso = r.uso;
+    if (r.erro) { st.msgs.push({ de: 'erro', texto: r.erro }); render(); return; }
+    if (r.conversa_id) st.conv = r.conversa_id;
+    (r.mensagens || []).forEach(m => st.msgs.push(m));
+    st.pend = r.pendente || null;
+    if (r.erros && r.erros.length) st.msgs.push({ de: 'erro', texto: 'Não gravou: ' + r.erros.join(' · ') });
+    if (r.gravou) { st.msgs.push({ de: 'ok', texto: '✓ Gravado na Allve' }); try { await Store.sincronizar(); if (App.render) App.render(); } catch (e) { console.error(e); } }
+    if (depois) depois();
+    render();
+  }
+  async function enviar() {
+    const ta = document.querySelector('#iaTx'); if (!ta || st.carregando) return;
+    const t = ta.value.trim(); if (!t) return;
+    ta.value = ''; st.msgs.push({ de: 'eu', texto: t }); st.pend = null; st.carregando = true; render();
+    aplicar(await chamar({ acao: 'enviar', conversa_id: st.conv, texto: t }));
+  }
+  async function confirmar(sim) {
+    if (st.carregando || !st.pend) return;
+    st.carregando = true; render();
+    const r = await chamar({ acao: 'confirmar', conversa_id: st.conv, aprovar: sim });
+    if (!sim && !r.erro) st.msgs.push({ de: 'ok', texto: 'Cancelado: nada foi gravado' });
+    aplicar(r);
+  }
+
+  A.montar = () => {
+    if (document.getElementById('iaChat')) return;
+    const p = document.createElement('div'); p.id = 'iaChat'; p.className = 'ia-chat'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Allve IA');
+    document.body.appendChild(p);
+  };
+  A.abrir = async () => {
+    A.montar(); const p = document.getElementById('iaChat');
+    if (App.Notas && App.Notas.fechar) App.Notas.fechar();
+    p.hidden = false; st.aberto = true; document.body.classList.add('nt-aberto'); render();
+    if (!st.iniciado) { st.iniciado = true; st.carregando = true; render(); const r = await chamar({ acao: 'abrir' }); st.carregando = false;
+      if (r.erro) { st.msgs.push({ de: 'erro', texto: r.erro }); } else { st.conv = r.conversa_id || null; st.msgs = r.mensagens || []; st.pend = r.pendente || null; st.uso = r.uso || null; }
+      render(); }
+  };
+  A.fechar = () => { const p = document.getElementById('iaChat'); if (p) p.hidden = true; st.aberto = false; document.body.classList.remove('nt-aberto'); };
+  A.alternar = () => { const p = document.getElementById('iaChat'); if (p && !p.hidden) A.fechar(); else A.abrir(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('iaChat'); if (p && !p.hidden && !document.querySelector('.modal-wrap')) A.fechar(); } });
+
+  /* ---------- Ajustes › Inteligência artificial (gasto do mês) ---------- */
+  A.cartaoAjustes = () => A.ativa() ? `<section class="card ia-card" id="iaCard"><div class="card-h"><h2>Inteligência artificial</h2><span class="tag" id="iaTag">…</span></div>
+      <p class="small muted">Gasto com a API da Anthropic neste mês. Quem cobra é a Anthropic, na sua conta da API.</p><div id="iaUso"><p class="small muted">Carregando…</p></div></section>` : '';
+  A.ligarAjustes = async el => {
+    const box = el.querySelector('#iaUso'); if (!box) return; const sb = App.Cloud.sb(), uid = (await sb.auth.getUser()).data.user.id;
+    const hoje = U.today(), mes = hoje.slice(0, 7), ini = mes + '-01T03:00:00Z';
+    const [{ data: us }, { data: cf }] = await Promise.all([sb.from('ia_uso').select('em, modelo, custo_usd').gte('em', ini).order('em'), sb.from('ia_config').select('limite_usd, pausada').maybeSingle()]);
+    const lista = us || [], lim = cf ? +cf.limite_usd : 10, pausada = !!(cf && cf.pausada);
+    const doMes = lista.filter(u => new Date(u.em).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }).slice(0, 7) === mes);
+    const dia = u => new Date(u.em).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    const total = doMes.reduce((s, u) => s + (+u.custo_usd || 0), 0), hojeV = doMes.filter(u => dia(u) === hoje).reduce((s, u) => s + (+u.custo_usd || 0), 0);
+    const nd = new Date(+mes.slice(0, 4), +mes.slice(5, 7), 0).getDate(), porDia = Array.from({ length: nd }, (_, i) => doMes.filter(u => +dia(u).slice(8, 10) === i + 1).reduce((s, u) => s + (+u.custo_usd || 0), 0));
+    const mx = Math.max(...porDia, 0.000001), porModelo = {}; doMes.forEach(u => { const k = /sonnet/.test(u.modelo) ? 'Sonnet 5.5 · PDF, prints, tarefas pesadas' : 'Haiku 5.5 · dia a dia'; porModelo[k] = (porModelo[k] || 0) + (+u.custo_usd || 0); });
+    const pct = lim ? Math.min(100, total / lim * 100) : 0, tag = el.querySelector('#iaTag');
+    tag.textContent = pausada ? 'Pausada' : total >= lim ? 'No limite' : 'Ligada'; tag.className = 'tag ' + (pausada || total >= lim ? '' : 't-ok');
+    const mesNome = new Date(+mes.slice(0, 4), +mes.slice(5, 7) - 1, 1).toLocaleDateString('pt-BR', { month: 'long' });
+    const prox = new Date(+mes.slice(0, 4), +mes.slice(5, 7), 1).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+    box.innerHTML = `<div class="ia-tot"><b>${usd(total)}</b><span class="muted">de ${usd(lim)} · ${esc(mesNome)}</span></div><div class="ia-bar"><i style="width:${pct.toFixed(1)}%;${pct >= 80 ? 'background:#E0A100' : ''}"></i></div>
+      <p class="small muted">${total >= lim ? 'Chegou no limite: a IA fica pausada até ' + esc(prox) + ' ou até você aumentar o limite.' : `Sobram ${usd(lim - total)} · aviso em 80% (${usd(lim * 0.8)}) · ao chegar em ${usd(lim)}, a IA pausa até ${esc(prox)}`}</p>
+      <div class="ia-k3"><div><small>Pedidos</small><b>${doMes.length}</b></div><div><small>Custo médio</small><b>${usd(doMes.length ? total / doMes.length : 0)}</b></div><div><small>Hoje</small><b>${usd(hojeV)}</b></div></div>
+      <p class="small ia-lbl">Por dia</p><div class="ia-dias">${porDia.map((v, i) => `<i style="height:${v ? Math.max(4, v / mx * 100).toFixed(0) : 0}%"${i + 1 === +hoje.slice(8, 10) ? ' class="on"' : ''} title="${i + 1}: ${usd(v)}"></i>`).join('')}</div><div class="ia-dx"><span>1</span><span>15</span><span>${nd}</span></div>
+      ${Object.keys(porModelo).length ? `<div class="ia-mods">${Object.entries(porModelo).map(([k, v]) => `<div><span>${esc(k)}</span><b>${usd(v)}</b></div>`).join('')}</div>` : ''}
+      <div class="ia-lim"><span class="small"><b>Limite por mês</b></span><span class="ia-limv">${usd(lim)}</span><button class="btn ghost sm" data-ia-lim>Alterar</button><button class="btn ghost sm" data-ia-pausa>${pausada ? 'Retomar a IA' : 'Pausar a IA'}</button></div>
+      <p class="note">A chave da API fica guardada no servidor (Supabase), nunca no app nem no navegador. Vale pôr o mesmo limite no console da Anthropic, como segunda trava.</p>`;
+    const salvarCfg = async patch => { const { error } = await sb.from('ia_config').upsert({ user_id: uid, limite_usd: lim, pausada, ...patch, atualizado_em: new Date().toISOString() });
+      if (error) UI.toast('Não foi possível salvar agora.', 'erro'); else { st.uso = null; A.ligarAjustes(el); } };
+    box.querySelector('[data-ia-pausa]').onclick = () => salvarCfg({ pausada: !pausada }).then(() => UI.toast(pausada ? 'IA retomada' : 'IA pausada', 'ok'));
+    box.querySelector('[data-ia-lim]').onclick = () => UI.modal({ title: 'Limite da IA por mês', size: 'sm',
+      body: `<form class="form" id="fIaLim"><label class="f full"><span>Limite em US$</span><input name="lim" data-num inputmode="decimal" value="${U.num(lim)}"></label><p class="note">Ao chegar no limite, a IA pausa até o mês seguinte.</p></form>`,
+      footer: '<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fIaLim" type="submit">Salvar</button>',
+      onMount(m, api) { m.querySelector('#fIaLim').onsubmit = e => { e.preventDefault(); const v = U.parseNum(e.target.lim.value); if (!(v > 0) || v > 1000) { UI.toast('Use um valor entre 1 e 1000.', 'erro'); return; } api.close(); salvarCfg({ limite_usd: v }).then(() => UI.toast('Limite salvo', 'ok')); }; } });
+  };
+})();
+
+</script>
+<script>
 /* js/ui/notas.js */
 /* Notas · 2026.12.36 (modelo aprovado no canvas: NotasChat, NotasCelular, NotasPagina, NotasFicha)
    Botão de chat fixo no canto inferior direito (todas as telas): cola o texto, a Allve sugere cliente (nome no texto), tema e lembrete (mês citado).
@@ -14780,9 +14968,10 @@ App.FP_TEMPLATE = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset
     const b = document.createElement('button'); b.id = 'ntFab'; b.className = 'nt-fab'; b.setAttribute('aria-label', 'Notas'); b.title = 'Notas'; b.innerHTML = ICO;
     const p = document.createElement('div'); p.id = 'ntChat'; p.className = 'nt-chat'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Notas');
     document.body.appendChild(p); document.body.appendChild(b);
-    b.onclick = () => (p.hidden ? N.abrir() : N.fechar());
+    b.onclick = () => { if (App.IA && App.IA.ativa()) { if (!p.hidden) N.fechar(); App.IA.alternar(); return; } (p.hidden ? N.abrir() : N.fechar()); };
+    if (App.IA && App.IA.ativa()) { b.setAttribute('aria-label', 'Allve IA'); b.title = 'Allve IA'; b.classList.add('ia-fab'); } /* 2026.12.49 */
   };
-  N.abrir = (clienteId) => { const p = document.getElementById('ntChat'); if (!p) return; if (clienteId) preCli = clienteId; p.hidden = false; document.body.classList.add('nt-aberto'); render(); const ta = p.querySelector('#ntTx'); if (ta && !rasc) ta.focus(); };
+  N.abrir = (clienteId) => { const p = document.getElementById('ntChat'); if (!p) return; if (App.IA && App.IA.fechar) App.IA.fechar(); if (clienteId) preCli = clienteId; p.hidden = false; document.body.classList.add('nt-aberto'); render(); const ta = p.querySelector('#ntTx'); if (ta && !rasc) ta.focus(); };
   N.fechar = () => { const p = document.getElementById('ntChat'); if (p) p.hidden = true; document.body.classList.remove('nt-aberto'); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('ntChat'); if (p && !p.hidden && !document.querySelector('.modal-wrap')) N.fechar(); } });
 
