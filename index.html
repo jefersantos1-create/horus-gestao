@@ -3668,6 +3668,9 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
 .ia-rec i { width: 8px; height: 8px; border-radius: 50%; background: #C2412D; animation: iaPula 1.2s infinite; } .ia-rec small { color: #8A84A0; font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .ia-mic.rec, .ia-rec i { animation: none; } }
 
+/* 2026.12.51 · meta em R$: sem a unidade, os dois campos dividem a linha */
+@media (min-width: 521px) { .row3.me-din { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .row3.me-din > [hidden] { display: none; }
+
 </style>
 
 <div class="app">
@@ -3711,7 +3714,7 @@ button.nt-bb:hover { border-color: #BEA9F8; } .nt-bb b { display: block; font-si
  * NUNCA use a chave "service_role" ou "secret" aqui: esta página é pública.
  * Com os dois campos vazios, o painel funciona só neste navegador (como na versão 1).
  */
-window.DONNA_VERSAO = '2026.12.50 · Central';
+window.DONNA_VERSAO = '2026.12.51 · Central';
 window.HORUS_CONFIG = {
   supabaseUrl: 'https://efxbzvugjaazcjnvwosb.supabase.co',
   supabaseAnonKey: 'sb_publishable_tDMzjeitPwnsjDrf4psQ_A_K_sNmKbd'
@@ -4267,6 +4270,10 @@ App.ICONES = {
   /* Meta em dinheiro (unidade R$) mostra "R$ 5.000"; as outras, "3 indicações" */
   M.ehDinheiro = m => /^(r\$|reais|brl|real)$/i.test(String((m && m.unidade) || '').trim());
   M.fmtMeta = (v, m, semUn) => M.ehDinheiro(m) ? U.brl(v) : U.num(v) + (semUn || !m.unidade ? '' : ' ' + m.unidade);
+  // curto para listas: "R$ 250 mil" em meta de valor; número em meta de quantidade
+  M.fmtMetaCurto = (v, m) => M.ehDinheiro(m) ? U.brlShort(v) : U.num(v);
+  // "R$ 250 mil de R$ 1 mi" · "12 de 30 indicações"
+  M.fmtMetaDe = (atual, m) => M.ehDinheiro(m) ? `${U.brlShort(atual)} de ${U.brlShort(m.alvo)}` : `${U.num(atual)} de ${U.num(m.alvo)}${m.unidade ? ' ' + m.unidade : ''}`;
   M.metaAtividades = metaId => Store.where('atividades', a => M.metasDa(a).includes(metaId));
   M.metaAtual = m => m.modo === 'atividades'
     ? M.metaAtividades(m.id).reduce((s, a) => s + (M.resMeta(a, m.id) || 0), 0)
@@ -7042,6 +7049,7 @@ App.ICONES = {
   F.meta = id => {
     const mt = id ? Store.get('metas', id) : null;
     const t = U.today(), d0 = new Date();
+    const dinheiro = !!(mt && M.ehDinheiro(mt));
     const v = mt || { periodicidade: 'mensal', modo: 'manual', inicio: U.iso(new Date(d0.getFullYear(), d0.getMonth(), 1)), fim: U.iso(new Date(d0.getFullYear(), d0.getMonth() + 1, 0)), responsabilidadeId: (M.respAtivas()[0] || {}).id, atual: 0 };
     UI.modal({
       title: mt ? 'Editar meta' : 'Nova meta', size: 'md',
@@ -7051,10 +7059,11 @@ App.ICONES = {
           <label class="f"><span>Responsabilidade</span><select name="responsabilidadeId">${UI.respOptions(v.responsabilidadeId)}</select></label>
           <label class="f"><span>Periodicidade</span><select name="periodicidade" id="selPer">${UI.options(M.PERIODICIDADES, v.periodicidade)}</select></label>
         </div>
-        <div class="row3">
-          <label class="f"><span>Quantidade desejada</span><input name="alvo" data-num inputmode="decimal" required value="${v.alvo ?? ''}" placeholder="30"></label>
-          <label class="f"><span>Unidade de medida</span><input name="unidade" value="${U.esc(v.unidade || '')}" placeholder="indicações"></label>
-          <label class="f" id="boxAtual"><span>Resultado atual</span><input name="atual" data-num inputmode="decimal" value="${v.atual ?? 0}"></label>
+        <div class="f full"><span>O que a meta mede</span>${UI.segmented('tipoMeta', [{ id: 'qtd', label: 'Quantidade' }, { id: 'valor', label: 'Valor em R$' }], dinheiro ? 'valor' : 'qtd')}</div>
+        <div class="row3" id="meCampos">
+          <label class="f"><span id="lbAlvo">Quantidade desejada</span><input name="alvo" data-num inputmode="decimal" required value="${v.alvo != null ? U.esc(dinheiro ? U.brlC(v.alvo) : String(v.alvo)) : ''}" placeholder="30"></label>
+          <label class="f" id="boxUn"><span>Unidade de medida</span><input name="unidade" value="${U.esc(dinheiro ? '' : v.unidade || '')}" placeholder="indicações"></label>
+          <label class="f" id="boxAtual"><span>Resultado atual</span><input name="atual" data-num inputmode="decimal" value="${U.esc(dinheiro ? U.brlC(v.atual || 0) : String(v.atual ?? 0))}"></label>
         </div>
         <div class="row2">
           <label class="f"><span>Data inicial</span><input type="date" name="inicio" value="${v.inicio || ''}"></label>
@@ -7070,6 +7079,11 @@ App.ICONES = {
         const modo = () => { const at = f.querySelector('[name=modo]:checked').value === 'atividades'; el.querySelector('#boxAtual').hidden = at;
           el.querySelector('#modoNote').textContent = at ? 'Cada atividade ligada a esta meta pede o resultado ao ser concluída, e a meta soma tudo automaticamente.' : 'Você registra o resultado atual sempre que quiser, e cada registro fica na evolução da meta.'; };
         f.querySelectorAll('[name=modo]').forEach(r => r.onchange = modo); modo();
+        const tipo = () => { const din = f.querySelector('[name=tipoMeta]:checked').value === 'valor';
+          el.querySelector('#boxUn').hidden = din; el.querySelector('#meCampos').classList.toggle('me-din', din);
+          el.querySelector('#lbAlvo').textContent = din ? 'Valor desejado' : 'Quantidade desejada';
+          f.alvo.placeholder = din ? 'R$ 1.000.000,00' : '30'; };
+        f.querySelectorAll('[name=tipoMeta]').forEach(r => r.onchange = tipo); tipo();
         el.querySelector('#selPer').onchange = e => {
           const n = new Date(), p = e.target.value; let a, b;
           if (p === 'semanal') { const s = new Date(n); s.setDate(n.getDate() - ((n.getDay() + 6) % 7)); a = U.iso(s); b = U.addDays(a, 6); }
@@ -7081,9 +7095,11 @@ App.ICONES = {
         f.onsubmit = e => {
           e.preventDefault(); const d = UI.formData(f); const er = el.querySelector('#errMe');
           if (!d.nome) { er.textContent = 'Dê um nome à meta.'; er.hidden = false; return; }
-          if (!(d.alvo > 0)) { er.textContent = 'Informe a quantidade desejada (maior que zero).'; er.hidden = false; return; }
+          if (!(d.alvo > 0)) { er.textContent = d.tipoMeta === 'valor' ? 'Informe o valor desejado (maior que zero).' : 'Informe a quantidade desejada (maior que zero).'; er.hidden = false; return; }
           if (d.inicio && d.fim && d.fim < d.inicio) { er.textContent = 'A data final precisa ser depois da inicial.'; er.hidden = false; return; }
           d.atual = d.atual || 0;
+          if (d.tipoMeta === 'valor') d.unidade = 'R$'; else if (M.ehDinheiro(d)) d.unidade = '';
+          delete d.tipoMeta;
           if (mt) { const mudou = d.modo === 'manual' && d.atual !== mt.atual; Store.update('metas', mt.id, d); if (mudou) M.registrarMeta(mt.id, d.atual, 'Ajuste na edição'); }
           else { const n = Store.insert('metas', d); if (d.modo === 'manual') M.registrarMeta(n.id, d.atual, 'Início'); }
           api.close(); UI.toast(mt ? 'Meta atualizada' : 'Meta criada');
@@ -7098,10 +7114,11 @@ App.ICONES = {
     const regs = M.metaRegistros(id);
     UI.modal({
       title: 'Atualizar resultado', size: 'sm',
-      body: `<form class="form" id="fUp"><p class="muted" style="margin:0">${U.esc(mt.nome)} · meta: <b>${U.num(mt.alvo)} ${U.esc(mt.unidade || '')}</b></p>
-        <div class="stepper"><button type="button" class="btn ghost" data-s="-1">−1</button><input name="valor" data-num inputmode="decimal" value="${mt.atual || 0}" autofocus><button type="button" class="btn ghost" data-s="1">+1</button><button type="button" class="btn ghost" data-s="5">+5</button></div>
-        <label class="f full"><span>Anotação (opcional)</span><input name="nota" placeholder="Ex.: 2 indicações na reunião de indicações"></label>
-        ${regs.length ? `<h3 class="sub-h">Evolução</h3>${App.Charts.spark(regs.map(r => r.valor), mt.alvo)}<ol class="timeline compact">${regs.slice().reverse().slice(0, 6).map(r => `<li><b>${U.num(r.valor)} ${U.esc(mt.unidade || '')}</b>${r.nota ? ' · ' + U.esc(r.nota) : ''}<small>${U.fmtDateTime(r.em)}</small></li>`).join('')}</ol>` : ''}</form>`,
+      body: `<form class="form" id="fUp"><p class="muted" style="margin:0">${U.esc(mt.nome)} · meta: <b>${U.esc(M.fmtMeta(mt.alvo, mt))}</b></p>
+        ${M.ehDinheiro(mt) ? `<label class="f full"><span>Total alcançado até agora (R$)</span><input name="valor" data-num inputmode="decimal" value="${U.esc(U.brlC(mt.atual || 0))}" autofocus></label>`
+          : `<div class="stepper"><button type="button" class="btn ghost" data-s="-1">−1</button><input name="valor" data-num inputmode="decimal" value="${mt.atual || 0}" autofocus><button type="button" class="btn ghost" data-s="1">+1</button><button type="button" class="btn ghost" data-s="5">+5</button></div>`}
+        <label class="f full"><span>Anotação (opcional)</span><input name="nota" placeholder="${M.ehDinheiro(mt) ? 'Ex.: carta de R$ 180 mil do Vitor' : 'Ex.: 2 indicações na reunião de indicações'}"></label>
+        ${regs.length ? `<h3 class="sub-h">Evolução</h3>${App.Charts.spark(regs.map(r => r.valor), mt.alvo)}<ol class="timeline compact">${regs.slice().reverse().slice(0, 6).map(r => `<li><b>${U.esc(M.fmtMeta(r.valor, mt))}</b>${r.nota ? ' · ' + U.esc(r.nota) : ''}<small>${U.fmtDateTime(r.em)}</small></li>`).join('')}</ol>` : ''}</form>`,
       footer: `<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" form="fUp" type="submit">Registrar</button>`,
       onMount(el, api) {
         const f = el.querySelector('#fUp');
@@ -9980,7 +9997,7 @@ App.ICONES = {
     const cardMetas = `<section class="card metas-card">
             <div class="card-h"><h2>Metas</h2><a class="link" href="#metas" data-go="metas">Ver todas</a></div>
             ${linhaMeta27()}
-            ${metas.length ? `<ul class="mlist">${metas.slice(0, 5).map(m => { const p = M.metaPct(m), s = M.metaSituacao(m); return `<li><div class="mrow"><span class="mname">${U.esc(m.nome)}</span><span class="tag t-${s.id}">${s.label}</span></div>${UI.bar(p, M.respCor(m.responsabilidadeId))}<div class="mrow small muted"><span>${U.num(M.metaAtual(m))} de ${U.num(m.alvo)} ${U.esc(m.unidade || '')}</span><span>${U.pct(p)}</span></div>${M.podeRenovar(m) ? `<button class="link mt-ren" data-renova="${m.id}">${UI.icon('adiar')}Renovar para ${U.esc(M.rotPeriodo(M.proxPeriodo(m)))}</button>` : ''}</li>`; }).join('')}</ul>`
+            ${metas.length ? `<ul class="mlist">${metas.slice(0, 5).map(m => { const p = M.metaPct(m), s = M.metaSituacao(m); return `<li><div class="mrow"><span class="mname">${U.esc(m.nome)}</span><span class="tag t-${s.id}">${s.label}</span></div>${UI.bar(p, M.respCor(m.responsabilidadeId))}<div class="mrow small muted"><span>${U.esc(M.fmtMetaDe(M.metaAtual(m), m))}</span><span>${U.pct(p)}</span></div>${M.podeRenovar(m) ? `<button class="link mt-ren" data-renova="${m.id}">${UI.icon('adiar')}Renovar para ${U.esc(M.rotPeriodo(M.proxPeriodo(m)))}</button>` : ''}</li>`; }).join('')}</ul>`
               : App.Meta27 ? '' : `<div class="empty sm"><p>Nenhuma meta ativa.</p><a class="btn ghost" href="#metas" data-go="metas">Criar meta</a></div>`}
           </section>`;
     const temRes = !!(App.Resumo && App.Resumo.atual());
@@ -11325,11 +11342,11 @@ App.ICONES = {
     const falta = Math.max(0, m.alvo - atual);
     return `<article class="card meta" data-id="${m.id}" style="--c:${cor}">
       <div class="meta-h"><div>${UI.respChip(m.responsabilidadeId)}<h3>${U.esc(m.nome)}</h3></div><span class="tag t-${s.id}">${s.label}</span></div>
-      <div class="meta-num"><b>${U.num(atual)}</b><span>de ${U.num(m.alvo)} ${U.esc(m.unidade || '')}</span><em>${U.pct(p)}</em></div>
+      <div class="meta-num"><b>${U.esc(M.fmtMetaCurto(atual, m))}</b><span>de ${U.esc(M.ehDinheiro(m) ? U.brlShort(m.alvo) : U.num(m.alvo) + ' ' + (m.unidade || ''))}</span><em>${U.pct(p)}</em></div>
       <div class="meta-bar">${UI.bar(p, cor)}${t != null ? `<i class="tmark" style="left:${t * 100}%" title="Tempo decorrido do período"></i>` : ''}</div>
-      <div class="meta-info small muted"><span>${M.period(m.periodicidade).label}${m.inicio && m.fim ? ' · ' + U.fmtDate(m.inicio) + ' a ' + U.fmtDate(m.fim) : ''}</span>${p < 1 ? `<span>Faltam ${U.num(falta)}</span>` : ''}</div>
+      <div class="meta-info small muted"><span>${M.period(m.periodicidade).label}${m.inicio && m.fim ? ' · ' + U.fmtDate(m.inicio) + ' a ' + U.fmtDate(m.fim) : ''}</span>${p < 1 ? `<span>Faltam ${U.esc(M.fmtMetaCurto(falta, m))}</span>` : ''}</div>
       ${vals.length > 1 ? Charts.spark(vals, m.alvo) : ''}
-      ${m.modo === 'atividades' ? `<div class="meta-acts-info"><span><b>${ats.length}</b> atividades vinculadas</span><span><b>${feitas.length}</b> realizadas</span><span><b>${U.num(atual)}</b> ${U.esc(m.unidade || 'resultados')} obtidos</span></div>` : ''}
+      ${m.modo === 'atividades' ? `<div class="meta-acts-info"><span><b>${ats.length}</b> atividades vinculadas</span><span><b>${feitas.length}</b> realizadas</span><span>${M.ehDinheiro(m) ? `<b>${U.esc(U.brlShort(atual))}</b> gerados` : `<b>${U.num(atual)}</b> ${U.esc(m.unidade || 'resultados')} obtidos`}</span></div>` : ''}
       ${m.descricao ? `<p class="small muted">${U.esc(m.descricao)}</p>` : ''}
       <div class="meta-f">
         ${m.modo === 'manual' ? `<button class="btn primary sm" data-act="atualizar">Atualizar resultado</button>` : `<button class="btn ghost sm" data-act="nova-at">${UI.icon('mais')}Atividade para esta meta</button>`}
